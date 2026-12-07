@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VÉRA MEDICAL SPA — Your Look. Your Confidence. Your Choice.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --charcoal: #171717;
+      --charcoal-soft: #222222;
+      --white: #F7F7F5;
+      --lime: #C8E36A;
+      --lime-hover: #B8D652;
+      --grey: #D8D8D4;
+      --muted: #666662;
+      --border: rgba(23, 23, 23, 0.14);
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-sans: 'DM Sans', sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--charcoal);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .display { font-family: var(--font-display); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .vera-media { overflow: hidden; border: 2px solid var(--charcoal); background: var(--charcoal-soft); }
+    .vera-media img { transition: transform 400ms var(--ease); }
+    .bold-card:hover .vera-media img { transform: scale(1.04); }
+
+    .container { max-width: 1340px; margin: 0 auto; padding: 0 clamp(18px, 3.5vw, 48px); }
+    .section { padding: clamp(56px, 7.5vw, 100px) 0; }
+    .tag-lime {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--charcoal);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 28px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 240ms var(--ease);
+    }
+    .btn-lime { background: var(--lime); color: var(--charcoal); }
+    .btn-lime:hover { background: var(--lime-hover); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--charcoal); }
+    .btn-dark { background: var(--charcoal); color: var(--white); }
+    .btn-dark:hover { background: #000; transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--lime); }
+    .btn-outline { border: 2px solid var(--charcoal); color: var(--charcoal); }
+    .btn-outline:hover { background: var(--charcoal); color: var(--white); }
+
+    /* Fixed / Sticky Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--charcoal);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 20px; }
+    .brand { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: 0.12em; }
+    .brand span { color: var(--lime); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-item { position: relative; }
+    .nav-link { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey); padding: 10px 0; transition: color 200ms; }
+    .nav-link:hover, .nav-link.active { color: var(--lime); }
+
+    .mega-trigger:hover .mega-menu, .mega-trigger:focus-within .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .mega-menu {
+      position: fixed; left: 0; right: 0; top: 74px;
+      background: var(--charcoal-soft);
+      color: var(--white);
+      border-bottom: 2px solid var(--lime);
+      padding: 32px 0;
+      opacity: 0; visibility: hidden; transform: translateY(-6px);
+      transition: all 240ms var(--ease);
+      z-index: 55;
+    }
+    .mega-grid { display: grid; grid-template-columns: repeat(3, 1fr) 260px; gap: 24px; }
+    .mega-list { list-style: none; display: grid; gap: 6px; margin-top: 10px; }
+    .mega-list button { font-size: 13.5px; color: var(--grey); text-align: left; }
+    .mega-list button:hover { color: var(--lime); }
+
+    .mobile-toggle { display: none; padding: 8px 14px; border: 1px solid var(--lime); color: var(--lime); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .mobile-drawer { display: none; position: fixed; inset: 74px 0 0 0; background: var(--charcoal); color: var(--white); z-index: 58; padding: 24px; overflow-y: auto; flex-direction: column; gap: 10px; }
+    .mobile-drawer.open { display: flex; }
+
+    /* Bold Hero + Kinetic Marquee */
+    .hero-vera {
+      background: var(--charcoal);
+      color: var(--white);
+      padding: clamp(56px, 8vw, 110px) 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-stagger { opacity: 0; transform: translateY(20px); animation: staggerIn 600ms var(--ease) forwards; }
+    @keyframes staggerIn { to { opacity: 1; transform: translateY(0); } }
+    .hero-title { font-size: clamp(44px, 7vw, 92px); text-transform: uppercase; margin-bottom: 24px; }
+    .marquee-strip {
+      margin-top: 56px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      background: var(--lime);
+      color: var(--charcoal);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 12px 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .marquee-track { display: inline-block; animation: marquee 24s linear infinite; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Asymmetric Cards */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .bold-card {
+      background: #fff;
+      border: 2px solid var(--charcoal);
+      padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 220ms var(--ease), box-shadow 220ms ease;
+    }
+    .bold-card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--lime); }
+
+    /* Interactive Before/After Comparison Slider */
+    .ba-slider-box {
+      border: 2px solid var(--charcoal);
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 28px;
+    }
+    .ba-stage {
+      position: relative;
+      height: 220px;
+      border: 1px solid rgba(255,255,255,0.2);
+      overflow: hidden;
+      margin: 16px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .ba-side { padding: 22px; display: flex; flex-direction: column; justify-content: center; }
+    .ba-after-overlay {
+      position: absolute; inset: 0;
+      background: var(--lime);
+      color: var(--charcoal);
+      padding: 22px;
+      display: flex; flex-direction: column; justify-content: center;
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-pill { padding: 9px 16px; border: 2px solid var(--charcoal); font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; background: #fff; }
+    .filter-pill.active, .filter-pill:hover { background: var(--lime); }
+
+    .accordion-item { border-bottom: 2px solid var(--charcoal); }
+    .accordion-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-family: var(--font-display); font-size: 18px; font-weight: 700; text-align: left; }
+    .accordion-body { display: none; padding-bottom: 16px; color: var(--muted); }
+    .accordion-item.open .accordion-body { display: block; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-family: var(--font-display); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+    .field input, .field select, .field textarea { padding: 12px; border: 2px solid var(--charcoal); background: #fff; font-family: inherit; font-size: 14px; }
+    .notice-box { background: var(--grey); border-left: 4px solid var(--charcoal); padding: 14px 18px; font-size: 13px; margin-top: 16px; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 550ms var(--ease), transform 550ms var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .site-footer { background: var(--charcoal); color: var(--white); padding: 64px 0 32px; margin-top: 40px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .footer-links { list-style: none; display: grid; gap: 8px; }
+    .footer-links button { font-size: 13.5px; color: var(--grey); text-align: left; }
+    .footer-links button:hover { color: var(--lime); }
+
+    @media (max-width: 1024px) {
+      .nav-links, .header-cta { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .grid-4, .grid-3, .grid-2, .mega-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal, .hero-stagger { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="brand" onclick="navigate('home')">VÉRA<span>.</span></button>
+      <nav class="nav-links">
+        <div class="nav-item mega-trigger">
+          <button class="nav-link" data-nav="treatments" onclick="navigate('treatments')">Treatments</button>
+          <div class="mega-menu">
+            <div class="container mega-grid" id="mega-menu"></div>
+          </div>
+        </div>
+        <button class="nav-link" data-nav="results" onclick="navigate('results')">Results</button>
+        <button class="nav-link" data-nav="team" onclick="navigate('team')">Team</button>
+        <button class="nav-link" data-nav="membership" onclick="navigate('membership')">Membership</button>
+        <button class="nav-link" data-nav="pricing" onclick="navigate('pricing')">Pricing</button>
+        <button class="nav-link" data-nav="contact" onclick="navigate('contact')">Contact</button>
+      </nav>
+      <div class="header-cta">
+        <button class="btn btn-lime" onclick="navigate('booking')">Book Now</button>
+      </div>
+      <button class="mobile-toggle" onclick="toggleMobile()">Menu</button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <button class="btn btn-outline" style="border-color:var(--lime); color:var(--white);" onclick="navigate('home'); toggleMobile()">Home</button>
+    <button class="btn btn-outline" style="border-color:var(--lime); color:var(--white);" onclick="navigate('treatments'); toggleMobile()">All 23 Treatments</button>
+    <button class="btn btn-outline" style="border-color:var(--lime); color:var(--white);" onclick="navigate('results'); toggleMobile()">Results</button>
+    <button class="btn btn-outline" style="border-color:var(--lime); color:var(--white);" onclick="navigate('about'); toggleMobile()">About VÉRA</button>
+    <button class="btn btn-outline" style="border-color:var(--lime); color:var(--white);" onclick="navigate('team'); toggleMobile()">Team</button>
+    <button class="btn btn-outline" style="border-color:var(--lime); color:var(--white);" onclick="navigate('membership'); toggleMobile()">Membership</button>
+    <button class="btn btn-outline" style="border-color:var(--lime); color:var(--white);" onclick="navigate('pricing'); toggleMobile()">Pricing</button>
+    <button class="btn btn-outline" style="border-color:var(--lime); color:var(--white);" onclick="navigate('new-patients'); toggleMobile()">New Patients</button>
+    <button class="btn btn-outline" style="border-color:var(--lime); color:var(--white);" onclick="navigate('journal'); toggleMobile()">Journal</button>
+    <button class="btn btn-outline" style="border-color:var(--lime); color:var(--white);" onclick="navigate('faqs'); toggleMobile()">FAQs</button>
+    <button class="btn btn-outline" style="border-color:var(--lime); color:var(--white);" onclick="navigate('contact'); toggleMobile()">Contact</button>
+    <button class="btn btn-lime" onclick="navigate('booking'); toggleMobile()">Book Now</button>
+  </div>
+
+  <main id="app-root"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">VÉRA<span>.</span></div>
+          <p style="margin-top:12px; font-size:14px; color:var(--grey);">Your Look. Your Confidence. Your Choice.</p>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display); font-size:11px; text-transform:uppercase; color:var(--lime); margin-bottom:12px;">Pages</div>
+          <ul class="footer-links">
+            <li><button onclick="navigate('home')">Home</button></li>
+            <li><button onclick="navigate('treatments')">Treatments</button></li>
+            <li><button onclick="navigate('results')">Before &amp; After</button></li>
+            <li><button onclick="navigate('about')">About VÉRA</button></li>
+            <li><button onclick="navigate('new-patients')">New Patients</button></li>
+            <li><button onclick="navigate('resources')">Resources &amp; Financing</button></li>
+            <li><button onclick="navigate('faqs')">FAQs</button></li>
+            <li><button onclick="navigate('legal')">Legal &amp; Compliance</button></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display); font-size:11px; text-transform:uppercase; color:var(--lime); margin-bottom:12px;">The Edit</div>
+          <ul class="footer-links">
+            <li><button onclick="openTreatment('botox')">Botox &amp; Neuromodulators</button></li>
+            <li><button onclick="openTreatment('dermal-fillers')">Dermal Fillers</button></li>
+            <li><button onclick="openTreatment('hydrafacial')">HydraFacial</button></li>
+            <li><button onclick="openTreatment('microneedling')">Microneedling</button></li>
+            <li><button onclick="openTreatment('laser-hair-removal')">Laser Hair Removal</button></li>
+            <li><button onclick="openTreatment('body-contouring')">Body Contouring</button></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display); font-size:11px; text-transform:uppercase; color:var(--lime); margin-bottom:12px;">Clinic</div>
+          <p style="font-size:13.5px; color:var(--grey);" id="footer-contact"></p>
+        </div>
+      </div>
+      <div style="padding-top:24px; font-size:12px; color:var(--grey); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+        <span>© 2026 VÉRA Medical Spa. All Rights Reserved.</span>
+        <span id="footer-disclaimer"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../shared-data.js"></script>
+  <script>
+    const D = window.MEDSPA_DATA;
+    let route = 'home';
+    let treatmentId = 'botox';
+    let catFilter = 'all';
+
+    function toggleMobile() { document.getElementById('mobile-drawer').classList.toggle('open'); }
+    function navigate(r) {
+      route = r;
+      document.querySelectorAll('.nav-link').forEach(n => n.classList.toggle('active', n.dataset.nav === r));
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openTreatment(id) {
+      treatmentId = id;
+      route = 'treatment-detail';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildMega() {
+      document.getElementById('mega-menu').innerHTML = D.categories.slice(0, 3).map(c => `
+        <div>
+          <div style="font-family:var(--font-display); font-size:13px; text-transform:uppercase; color:var(--lime);">${c.name}</div>
+          <ul class="mega-list">
+            ${D.treatments.filter(t => t.categoryId === c.id).map(t => `<li><button onclick="openTreatment('${t.id}')">${t.name}</button></li>`).join('')}
+          </ul>
+        </div>
+      `).join('') + `
+        <div style="border:1px solid var(--lime); padding:18px;">
+          <div style="font-family:var(--font-display); font-size:16px; margin-bottom:8px;">ALL 23 TREATMENTS</div>
+          <p style="font-size:13px; color:var(--grey); margin-bottom:14px;">Explore injectables, lasers, body contouring &amp; wellness.</p>
+          <button class="btn btn-lime" style="padding:10px 16px;" onclick="navigate('treatments')">View All</button>
+        </div>
+      `;
+    }
+
+    function observe() {
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      els.forEach(e => io.observe(e));
+    }
+
+    function updateBaSlider(val) {
+      const overlay = document.getElementById('ba-overlay');
+      if (overlay) overlay.style.clipPath = `inset(0 0 0 ${100 - val}%)`;
+    }
+
+    function renderHome() {
+      const selector = [
+        { concern: 'Fine Lines & Wrinkles', explore: 'Facial Aesthetics', id: 'botox' },
+        { concern: 'Skin Texture', explore: 'Microneedling', id: 'microneedling' },
+        { concern: 'Uneven Skin Tone', explore: 'Pigmentation Treatments', id: 'hyperpigmentation' },
+        { concern: 'Unwanted Hair', explore: 'Laser Hair Removal', id: 'laser-hair-removal' },
+        { concern: 'Skin Hydration', explore: 'Medical Facials', id: 'hydrafacial' },
+        { concern: 'Localized Body Concerns', explore: 'Body Contouring', id: 'body-contouring' }
+      ];
+      const editIds = ['botox', 'dermal-fillers', 'hydrafacial', 'microneedling', 'chemical-peels', 'laser-hair-removal', 'skin-tightening', 'body-contouring'];
+      const editList = editIds.map(id => D.treatments.find(t => t.id === id)).filter(Boolean);
+
+      return `
+        <section class="hero-vera">
+          <div class="container grid-2" style="align-items:center; gap:36px;">
+            <div>
+              <span class="tag-lime hero-stagger">Medical Aesthetics. Redefined.</span>
+              <h1 class="hero-title hero-stagger" style="animation-delay:120ms;">
+                LOOK GOOD.<br>
+                FEEL CONFIDENT.<br>
+                <span style="color:var(--lime);">BE YOURSELF.</span>
+              </h1>
+              <p class="hero-stagger" style="animation-delay:240ms; max-width:560px; color:var(--grey); font-size:17px; margin-bottom:28px;">
+                Personalized aesthetic treatments backed by professional expertise, modern technology, and a commitment to your individual goals.
+              </p>
+              <div class="hero-stagger" style="animation-delay:340ms; display:flex; flex-wrap:wrap; gap:12px;">
+                <button class="btn btn-lime" onclick="navigate('treatments')">Find Your Treatment</button>
+                <button class="btn btn-outline" style="border-color:var(--white); color:var(--white);" onclick="navigate('booking')">Book Consultation</button>
+              </div>
+            </div>
+            <div class="vera-media hero-stagger" style="height:400px; border-color:var(--lime); animation-delay:220ms;">
+              ${window.medspaImg(D.images.heroContemporary, 'VÉRA Medical Spa Contemporary Aesthetics')}
+            </div>
+          </div>
+          <div class="marquee-strip">
+            <div class="marquee-track">
+              PERSONALIZED TREATMENT PLANS · ADVANCED AESTHETIC TECHNOLOGY · EXPERIENCED MEDICAL PROFESSIONALS · PATIENT-CENTERED CARE · PERSONALIZED TREATMENT PLANS · ADVANCED AESTHETIC TECHNOLOGY · EXPERIENCED MEDICAL PROFESSIONALS · PATIENT-CENTERED CARE ·
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container reveal">
+            <span class="tag-lime">Fast Treatment Discovery</span>
+            <h2 style="font-size:clamp(32px, 4.2vw, 52px); margin-bottom:28px;">WHAT ARE WE WORKING ON?</h2>
+            <div class="grid-3">
+              ${selector.map(s => `
+                <button class="bold-card" style="text-align:left;" onclick="openTreatment('${s.id}')">
+                  <div>
+                    <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);">Concern</div>
+                    <h3 style="font-size:24px; margin:6px 0;">${s.concern}</h3>
+                  </div>
+                  <div style="font-family:var(--font-display); font-weight:700; font-size:13px; text-transform:uppercase;">Explore ${s.explore} →</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="background:var(--grey); border-top:2px solid var(--charcoal); border-bottom:2px solid var(--charcoal);">
+          <div class="container reveal">
+            <div style="display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:16px; margin-bottom:28px;">
+              <div>
+                <span class="tag-lime">Most Popular Services</span>
+                <h2 style="font-size:clamp(32px, 4.2vw, 52px);">THE VÉRA EDIT.</h2>
+              </div>
+              <button class="btn btn-dark" onclick="navigate('treatments')">View All 23 Treatments</button>
+            </div>
+            <div class="grid-4">
+              ${editList.map(t => `
+                <div class="bold-card" style="padding:0; overflow:hidden;">
+                  <div class="vera-media" style="height:155px; border:none; border-bottom:2px solid var(--charcoal);">
+                    ${window.medspaImg(t.image, t.name)}
+                  </div>
+                  <div style="padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; flex:1;">
+                    <div>
+                      <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted);">${t.categoryName}</div>
+                      <h4 style="font-size:20px; margin:8px 0;">${t.name}</h4>
+                      <p style="font-size:13.5px; color:var(--muted);">${t.shortDesc}</p>
+                    </div>
+                    <div>
+                      <div style="font-weight:700; margin-bottom:10px;">${t.startingPrice}</div>
+                      <button class="btn btn-outline" style="width:100%; padding:10px;" onclick="openTreatment('${t.id}')">Explore</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container reveal">
+            <span class="tag-lime">Results With Perspective</span>
+            <h2 style="font-size:clamp(32px, 4.2vw, 52px); margin-bottom:14px;">REAL PEOPLE. INDIVIDUAL RESULTS.</h2>
+            <p style="color:var(--muted); max-width:680px; margin-bottom:24px;">Discover approved examples of aesthetic treatment outcomes. Drag the comparison slider below to inspect before &amp; after clinical notes.</p>
+            <div class="ba-slider-box">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                <strong>Case Study: Medical Microneedling Series (4 Sessions · 16 Weeks)</strong>
+                <span style="color:var(--lime); font-size:12px; font-weight:700;">INDIVIDUAL RESULTS VARY</span>
+              </div>
+              <div class="ba-stage">
+                <div class="ba-side">
+                  <small style="color:var(--lime); font-weight:700;">BEFORE ASSESSMENT</small>
+                  <p style="margin-top:6px;">${D.gallery.entries[1].beforeNote}</p>
+                </div>
+                <div class="ba-side" style="opacity:0.3;"></div>
+                <div class="ba-after-overlay" id="ba-overlay">
+                  <small style="font-weight:700;">AFTER OUTCOME</small>
+                  <p style="margin-top:6px; font-weight:600;">${D.gallery.entries[1].afterNote}</p>
+                </div>
+              </div>
+              <label style="font-size:12px; display:flex; align-items:center; gap:12px;">
+                <span>COMPARE BEFORE / AFTER</span>
+                <input type="range" min="0" max="100" value="50" oninput="updateBaSlider(this.value)" style="flex:1;" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="background:var(--charcoal); color:var(--white);">
+          <div class="container reveal">
+            <span class="tag-lime">Why VÉRA</span>
+            <h2 style="font-size:clamp(32px, 4.2vw, 52px); margin-bottom:28px;">GOOD AESTHETICS START WITH GOOD CARE.</h2>
+            <div class="grid-4">
+              ${D.homepage.whyChooseUs.benefits.slice(0, 4).map(b => `
+                <div style="border:1px solid rgba(255,255,255,0.18); padding:24px;">
+                  <h4 style="color:var(--lime); font-size:20px; margin-bottom:8px;">${b.title}</h4>
+                  <p style="font-size:14px; color:var(--grey);">${b.text}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container reveal">
+            <span class="tag-lime">Your First Appointment</span>
+            <h2 style="font-size:clamp(32px, 4.2vw, 52px); margin-bottom:26px;">FIRST TIME HERE? WE'VE GOT YOU.</h2>
+            <div class="grid-3">
+              <div class="bold-card"><div style="font-size:34px; font-weight:800;">01</div><h4>Book Your Consultation</h4><p style="color:var(--muted);">Pick a convenient date and tell us what you want to explore.</p></div>
+              <div class="bold-card"><div style="font-size:34px; font-weight:800;">02</div><h4>Meet Your Provider</h4><p style="color:var(--muted);">Complete your medical assessment and review suitability.</p></div>
+              <div class="bold-card"><div style="font-size:34px; font-weight:800;">03</div><h4>Explore Treatment Options</h4><p style="color:var(--muted);">Receive a transparent plan with costs, benefits, and aftercare.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="background:var(--grey); border-top:2px solid var(--charcoal);">
+          <div class="container reveal">
+            <span class="tag-lime">Your Routine. Your Rewards.</span>
+            <h2 style="font-size:clamp(32px, 4.2vw, 52px); margin-bottom:26px;">MEMBERSHIPS &amp; OFFERS.</h2>
+            <div class="grid-3">
+              ${D.memberships.plans.map(p => `
+                <div class="bold-card">
+                  <div>
+                    <span class="tag-lime">${p.badge}</span>
+                    <h3 style="font-size:26px;">${p.name}</h3>
+                    <div style="font-size:30px; font-weight:800; margin:10px 0;">${p.price}</div>
+                    <ul style="padding-left:18px; font-size:14px; color:var(--muted);">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+                  </div>
+                  <button class="btn btn-dark" onclick="navigate('booking')">Join Inquiry</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="text-align:center; background:var(--lime);">
+          <div class="container reveal" style="max-width:740px;">
+            <h2 style="font-size:clamp(36px, 5vw, 64px); margin-bottom:14px;">READY WHEN YOU ARE.</h2>
+            <p style="font-size:18px; margin-bottom:26px;">Your aesthetic journey starts with one conversation.</p>
+            <button class="btn btn-dark" onclick="navigate('booking')">Book Your Consultation</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTreatments() {
+      const list = catFilter === 'all' ? D.treatments : D.treatments.filter(t => t.categoryId === catFilter);
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="tag-lime">Complete Directory</span>
+            <h1 style="font-size:clamp(34px, 4.4vw, 56px); margin-bottom:20px;">ALL 23 TREATMENTS.</h1>
+            <div class="filter-row">
+              <button class="filter-pill ${catFilter === 'all' ? 'active' : ''}" onclick="catFilter='all'; render()">All (23)</button>
+              ${D.categories.map(c => `<button class="filter-pill ${catFilter === c.id ? 'active' : ''}" onclick="catFilter='${c.id}'; render()">${c.name}</button>`).join('')}
+            </div>
+            <div class="grid-3">
+              ${list.map(t => `
+                <div class="bold-card" style="padding:0; overflow:hidden;">
+                  <div class="vera-media" style="height:165px; border:none; border-bottom:2px solid var(--charcoal);">
+                    ${window.medspaImg(t.image, t.name)}
+                  </div>
+                  <div style="padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; flex:1;">
+                    <div>
+                      <div style="font-size:12px; font-weight:700; color:var(--muted);">${t.number} · ${t.categoryName}</div>
+                      <h4 style="font-size:22px; margin:8px 0;">${t.name}</h4>
+                      <p style="font-size:14px; color:var(--muted);">${t.shortDesc}</p>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <strong>${t.startingPrice}</strong>
+                      <button class="btn btn-lime" style="padding:9px 14px;" onclick="openTreatment('${t.id}')">Details →</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTreatmentDetail() {
+      const t = D.treatments.find(x => x.id === treatmentId) || D.treatments[0];
+      return `
+        <section class="section">
+          <div class="container">
+            <button class="btn btn-outline" style="margin-bottom:20px; padding:8px 16px;" onclick="navigate('treatments')">← All Treatments</button>
+            <div class="bold-card grid-2" style="background:var(--charcoal); color:var(--white); margin-bottom:28px; align-items:center;">
+              <div>
+                <span class="tag-lime">${t.number} · ${t.categoryName}</span>
+                <h1 style="font-size:clamp(32px, 4.4vw, 54px); margin-bottom:10px;">${t.name}</h1>
+                <p style="color:var(--lime); font-weight:700; margin-bottom:8px;">${t.heroHeadline}</p>
+                <p style="color:var(--grey); margin-bottom:18px;">${t.heroDesc}</p>
+                <button class="btn btn-lime" onclick="navigate('booking')">Book Consultation</button>
+              </div>
+              <div class="vera-media" style="height:280px; border-color:var(--lime);">
+                ${window.medspaImg(t.image, t.name)}
+              </div>
+            </div>
+            <div class="grid-2" style="margin-bottom:24px;">
+              <div class="bold-card"><h3>About &amp; Benefits</h3><p style="color:var(--muted);">${t.about}</p><ul style="padding-left:18px;">${t.benefits.map(b => `<li>${b}</li>`).join('')}</ul></div>
+              <div class="bold-card"><h3>Candidacy &amp; Results</h3><p style="color:var(--muted);">${t.candidacy}</p><p><strong>Areas:</strong> ${t.areas.join(', ')}</p><p><strong>Duration:</strong> ${t.resultsDuration}</p></div>
+            </div>
+            <div class="notice-box" style="margin-bottom:28px;"><strong>Risks &amp; Side Effects:</strong> ${t.risks}</div>
+            <h3 style="margin-bottom:14px;">FAQs</h3>
+            ${t.faqs.map(f => `<div class="accordion-item"><button class="accordion-btn" onclick="this.parentElement.classList.toggle('open')"><span>${f.q}</span><span>+</span></button><div class="accordion-body">${f.a}</div></div>`).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPage(title, tag, body) {
+      return `<section class="section"><div class="container"><span class="tag-lime">${tag}</span><h1 style="font-size:clamp(34px, 4.4vw, 54px); margin-bottom:24px;">${title}</h1>${body}</div></section>`;
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      if (route === 'home') root.innerHTML = renderHome();
+      else if (route === 'treatments') root.innerHTML = renderTreatments();
+      else if (route === 'treatment-detail') root.innerHTML = renderTreatmentDetail();
+      else if (route === 'results') root.innerHTML = renderPage('REAL PEOPLE. INDIVIDUAL RESULTS.', 'Before & After', `<p style="color:var(--muted); margin-bottom:24px;">${D.gallery.description}</p><div class="grid-3">${D.gallery.entries.map(e => `<div class="bold-card"><div class="vera-media" style="height:165px;">${window.medspaImg(e.image, e.treatment)}</div><span class="tag-lime">${e.category}</span><h4>${e.treatment}</h4><p style="font-size:13.5px; color:var(--muted);">${e.beforeNote} → ${e.afterNote}</p><small>${e.sessions}</small></div>`).join('')}</div>`);
+      else if (route === 'team') root.innerHTML = renderPage('THE PEOPLE BEHIND THE RESULTS.', 'Clinical Team', `<div class="grid-2">${D.team.map(m => `<div class="bold-card"><div style="display:grid; grid-template-columns:96px 1fr; gap:18px; align-items:start;"><div class="vera-media" style="height:118px;">${window.medspaImg(m.image, m.name, '', 'object-position: top center;')}</div><div><span class="tag-lime">${m.license}</span><h3>${m.name}</h3><strong>${m.title}</strong><p style="font-size:14px; color:var(--muted); margin-top:6px;">${m.bio}</p><p style="font-size:13px; margin-top:6px;">${m.qualifications} · ${m.experience}</p></div></div></div>`).join('')}</div>`);
+      else if (route === 'about') root.innerHTML = renderPage('ABOUT VÉRA.', 'Brand Philosophy', `<p style="max-width:740px; margin-bottom:24px;">${D.about.heroDesc}</p><div class="grid-2"><div class="bold-card"><h3>Mission</h3><p>${D.about.mission}</p></div><div class="bold-card"><h3>Vision</h3><p>${D.about.vision}</p></div></div>`);
+      else if (route === 'membership') root.innerHTML = renderPage('YOUR ROUTINE. YOUR REWARDS.', 'Membership', `<div class="grid-3">${D.memberships.plans.map(p => `<div class="bold-card"><span class="tag-lime">${p.badge}</span><h3>${p.name}</h3><div style="font-size:28px; font-weight:800;">${p.price}</div><ul style="padding-left:18px;">${p.features.map(f => `<li>${f}</li>`).join('')}</ul><button class="btn btn-dark" onclick="navigate('booking')">Inquire</button></div>`).join('')}</div><div class="notice-box">${D.memberships.disclaimer}</div>`);
+      else if (route === 'pricing') root.innerHTML = renderPage('TRANSPARENT PRICING.', 'Pricing & Packages', `<div class="bold-card" style="margin-bottom:24px;">${D.pricing.table.map(r => `<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border);"><strong>${r.treatment}</strong><span>${r.price}</span></div>`).join('')}</div><div class="grid-2">${D.pricing.packages.map(p => `<div class="bold-card"><h4>${p.name}</h4><ul style="padding-left:18px;">${p.items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('')}</div><div class="notice-box">${D.pricing.disclaimer} ${D.pricing.packagesNote}</div>`);
+      else if (route === 'new-patients') root.innerHTML = renderPage(D.newPatient.heroHeadline, 'New Patients', `<div class="grid-3" style="margin-bottom:24px;">${D.newPatient.steps.map(s => `<div class="bold-card"><span class="tag-lime">0${s.num}</span><h4>${s.title}</h4><p style="font-size:14px; color:var(--muted);">${s.desc}</p></div>`).join('')}</div><div class="grid-2"><div class="bold-card"><h4>What to Bring</h4><ul style="padding-left:18px;">${D.newPatient.whatToBring.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="bold-card"><h4>Forms</h4><ul style="padding-left:18px;">${D.newPatient.forms.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`);
+      else if (route === 'journal') root.innerHTML = renderPage('THE AESTHETIC JOURNAL.', 'Education', `<div class="grid-3">${D.blog.articles.map(a => `<div class="bold-card"><div class="vera-media" style="height:160px;">${window.medspaImg(a.image, a.title)}</div><span class="tag-lime">${a.category}</span><h4>${a.title}</h4><p style="font-size:14px; color:var(--muted);">${a.summary}</p></div>`).join('')}</div>`);
+      else if (route === 'resources') root.innerHTML = renderPage(D.resources.heading, 'Resources & Financing', `<div class="grid-3" style="margin-bottom:24px;">${D.resources.items.map(r => `<div class="bold-card"><h4>${r.title}</h4><p style="font-size:14px; color:var(--muted);">${r.desc}</p></div>`).join('')}</div><div class="grid-2">${D.financing.sections.map(s => `<div class="bold-card"><h4>${s.title}</h4><ul style="padding-left:18px;">${s.items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`);
+      else if (route === 'faqs') root.innerHTML = renderPage('FREQUENTLY ASKED QUESTIONS.', 'FAQs', D.faqs.map(f => `<div class="accordion-item"><button class="accordion-btn" onclick="this.parentElement.classList.toggle('open')"><span>${f.q}</span><span>+</span></button><div class="accordion-body">${f.a}</div></div>`).join(''));
+      else if (route === 'legal') root.innerHTML = renderPage('LEGAL & COMPLIANCE.', 'Governance', `<div class="notice-box" style="margin-bottom:24px;">${D.complianceNote}</div><div class="grid-3">${D.legal.map(l => `<div class="bold-card"><h4>${l.title}</h4><p style="font-size:14px; color:var(--muted);">${l.summary}</p></div>`).join('')}</div>`);
+      else if (route === 'contact') root.innerHTML = renderPage('CONTACT VÉRA.', 'Get in Touch', `<div class="grid-2"><div class="bold-card"><p><strong>Address:</strong> ${D.clinicDefaults.address}</p><p><strong>Phone:</strong> ${D.clinicDefaults.phone}</p><p><strong>Email:</strong> ${D.clinicDefaults.email}</p><p><strong>Hours:</strong> ${D.clinicDefaults.hours}</p></div><div class="bold-card"><form class="form-grid" onsubmit="event.preventDefault(); document.getElementById('v-ok').style.display='block';"><div class="field full"><label>Full Name</label><input required /></div><div class="field"><label>Email</label><input type="email" required /></div><div class="field"><label>Phone</label><input type="tel" required /></div><div class="field full"><label>Message</label><textarea rows="3"></textarea></div><div class="field full"><button class="btn btn-dark" type="submit">Send Request</button></div></form><div id="v-ok" class="notice-box" style="display:none;">Request received by VÉRA Medical Spa.</div><div class="notice-box">Do not submit sensitive medical information through an ordinary contact form.</div></div></div>`);
+      else if (route === 'booking') root.innerHTML = renderPage('BOOK YOUR CONSULTATION.', 'Appointment Request', `<div class="bold-card" style="max-width:760px;"><form class="form-grid" onsubmit="event.preventDefault(); document.getElementById('vb-ok').style.display='block';"><div class="field"><label>First Name</label><input required /></div><div class="field"><label>Last Name</label><input required /></div><div class="field"><label>Email</label><input type="email" required /></div><div class="field"><label>Phone</label><input type="tel" required /></div><div class="field full"><label>Treatment</label><select>${D.treatments.map(t => `<option>${t.name}</option>`).join('')}</select></div><div class="field"><label>Preferred Date</label><input type="date" required /></div><div class="field"><label>Preferred Time</label><input type="time" required /></div><div class="field full"><button class="btn btn-lime" type="submit">Confirm Request</button></div></form><div id="vb-ok" class="notice-box" style="display:none;">Thank you for requesting an appointment with VÉRA Medical Spa.</div></div>`);
+      observe();
+    }
+
+    document.getElementById('footer-contact').innerHTML = `${D.clinicDefaults.address}<br>${D.clinicDefaults.phone}<br>${D.clinicDefaults.email}`;
+    document.getElementById('footer-disclaimer').textContent = D.footerDisclaimer;
+    buildMega();
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETVERSE — Interactive Pet Healthcare Universe</title>
+  <meta name="description" content="Big Love. Little Paws. Healthier Tomorrows. Friendly, interactive veterinary care for dogs, cats, rabbits, and birds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --peach: #F4B58E;
+      --peach-soft: #FDF0E6;
+      --lavender: #C7B8ED;
+      --lavender-soft: #F2EEFB;
+      --butter: #F6DF9B;
+      --butter-soft: #FEF9E7;
+      --mint: #B8DCC9;
+      --mint-soft: #ECF7F1;
+      --ink: #302D3C;
+      --ink-soft: #5D5870;
+      --bg: #FFFDF9;
+      --white: #FFFFFF;
+      --border: rgba(48, 45, 60, 0.1);
+      --alert: #D94848;
+
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --container: 1220px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, select, textarea { font-family: inherit; }
+
+    img { max-width: 100%; display: block; object-fit: cover; }
+
+    .pv-photo {
+      width: 100%;
+      height: 168px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .pv-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--spring);
+    }
+
+    .care-card:hover .pv-photo img,
+    .companion-card:hover .companion-icon img {
+      transform: scale(1.06);
+    }
+
+    .companion-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 2px solid var(--ink);
+      transition: transform 0.4s var(--spring);
+    }
+
+    .doc-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 26px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(18px, 4vw, 36px);
+    }
+
+    /* Header */
+    .pv-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .pv-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+
+    .pv-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pv-paw-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: var(--peach);
+      display: grid;
+      place-items: center;
+      transition: transform 0.4s var(--spring);
+    }
+
+    .pv-logo:hover .pv-paw-badge {
+      transform: rotate(-10deg) scale(1.1);
+    }
+
+    .pv-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pv-nav-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      transition: all 0.3s var(--spring);
+    }
+
+    .pv-nav-btn:hover, .pv-nav-btn.active {
+      background: var(--lavender-soft);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.98rem;
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 0 6px 0 rgba(48, 45, 60, 0.16);
+      transition: transform 0.35s var(--spring), box-shadow 0.25s ease, background 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 9px 0 rgba(48, 45, 60, 0.18);
+    }
+
+    .btn-pill:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 0 rgba(48, 45, 60, 0.16);
+    }
+
+    .btn-pill-peach {
+      background: var(--peach);
+      color: var(--ink);
+    }
+
+    .btn-pill-outline {
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: none;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--butter-soft);
+      border: 2px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 76px 0 0 0;
+      background: var(--bg);
+      z-index: 85;
+      padding: 24px;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open { display: flex; }
+
+    .mobile-drawer .pv-nav-btn {
+      text-align: left;
+      font-size: 1.25rem;
+      padding: 14px 18px;
+      background: var(--white);
+      border: 2px solid var(--border);
+    }
+
+    /* Views */
+    .page-view { display: none; animation: popIn 0.45s var(--spring) forwards; }
+    .page-view.active { display: block; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Floating Paws */
+    .hero-wrap {
+      position: relative;
+      padding: clamp(48px, 7vw, 88px) 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 85% 20%, var(--lavender-soft), transparent 45%),
+                  radial-gradient(circle at 12% 80%, var(--mint-soft), transparent 42%);
+    }
+
+    .float-paw {
+      position: absolute;
+      opacity: 0.25;
+      pointer-events: none;
+      animation: floatY 6s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(8deg); }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pill-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--butter);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 5.6vw, 4.7rem);
+      margin-bottom: 20px;
+    }
+
+    .highlight-chip {
+      display: inline-block;
+      background: var(--mint);
+      padding: 2px 14px;
+      border-radius: 18px;
+      transform: rotate(-1.5deg);
+    }
+
+    .floating-booking-card {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 32px;
+      padding: 32px;
+      box-shadow: 10px 10px 0 var(--lavender);
+    }
+
+    .quick-species-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 20px;
+    }
+
+    .species-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--peach-soft);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.25s var(--spring);
+    }
+
+    .species-chip.active {
+      background: var(--peach);
+      border-color: var(--ink);
+      transform: scale(1.05);
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(56px, 7vw, 96px) 0;
+    }
+
+    .section-soft-mint { background: var(--mint-soft); }
+    .section-soft-lav { background: var(--lavender-soft); }
+    .section-soft-peach { background: var(--peach-soft); }
+
+    .section-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
+
+    /* Companion Cards */
+    .companion-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .companion-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.35s var(--spring);
+    }
+
+    .companion-card:hover, .companion-card.selected {
+      transform: translateY(-6px);
+      border-color: var(--ink);
+      box-shadow: 0 10px 0 var(--peach);
+    }
+
+    .companion-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 22px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .companion-detail-banner {
+      margin-top: 28px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 28px;
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 6px 6px 0 var(--mint);
+    }
+
+    /* Journey Steps */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .journey-card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 28px;
+      border: 2px solid var(--border);
+      position: relative;
+      transition: transform 0.35s var(--spring);
+    }
+
+    .journey-card:hover { transform: translateY(-5px); }
+
+    .journey-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: var(--butter);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    /* Colorful Service Cards */
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .care-card {
+      border-radius: 28px;
+      padding: 32px 28px;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      transition: transform 0.35s var(--spring), box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .care-card:hover {
+      transform: translateY(-6px) rotate(-0.5deg);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .bg-peach { background: var(--peach-soft); }
+    .bg-lav { background: var(--lavender-soft); }
+    .bg-mint { background: var(--mint-soft); }
+    .bg-butter { background: var(--butter-soft); }
+
+    /* Doctors */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .doc-card {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 30px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 6px 6px 0 var(--butter);
+    }
+
+    .doc-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 28px;
+      background: var(--lavender);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      border: 2px solid var(--ink);
+    }
+
+    /* Chat Bubble Testimonials */
+    .bubbles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .chat-bubble {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 28px 28px 28px 6px;
+      padding: 28px;
+      box-shadow: 6px 6px 0 var(--mint);
+    }
+
+    /* Wizard Form */
+    .wizard-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 32px;
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: 10px 10px 0 var(--peach);
+    }
+
+    .wizard-progress {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .wiz-bar {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      transition: background 0.3s ease;
+    }
+
+    .wiz-bar.done { background: var(--ink); }
+
+    .pv-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .pv-input:focus { border-color: var(--ink); background: var(--white); }
+
+    .pv-label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    /* Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(48, 45, 60, 0.55);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 32px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 36px;
+      position: relative;
+      box-shadow: 10px 10px 0 var(--butter);
+    }
+
+    /* Footer */
+    .pv-footer {
+      background: var(--ink);
+      color: var(--white);
+      padding: 64px 0 32px;
+      border-radius: 36px 36px 0 0;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .footer-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .footer-list button:hover { color: var(--peach); }
+
+    .sticky-cta { display: none; }
+
+    @media (max-width: 1024px) {
+      .pv-nav, .pv-header-inner .btn-pill { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .hero-grid, .doc-grid, .footer-grid { grid-template-columns: 1fr; }
+      .companion-grid, .journey-grid { grid-template-columns: 1fr 1fr; }
+      .care-grid, .bubbles-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .companion-grid, .journey-grid, .care-grid, .bubbles-grid { grid-template-columns: 1fr; }
+      .doc-card { grid-template-columns: 1fr; text-align: center; }
+      .doc-avatar { margin: 0 auto; }
+      .sticky-cta {
+        display: block;
+        position: fixed;
+        bottom: 12px;
+        left: 16px;
+        right: 16px;
+        z-index: 80;
+      }
+      body { padding-bottom: 72px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="pv-header">
+    <div class="container pv-header-inner">
+      <button class="pv-logo" onclick="goPage('home')">
+        <span class="pv-paw-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#302D3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/>
+            <path d="M9 14c-1.5 1.5-2.5 3.5-1.5 5s3 1 4.5 0 3.5.5 4.5-1 0-3.5-1.5-5c-1.2-1.2-4.8-1.2-6 0z"/>
+          </svg>
+        </span>
+        PETVERSE
+      </button>
+
+      <nav class="pv-nav" aria-label="Primary Navigation">
+        <button class="pv-nav-btn active" data-p="home" onclick="goPage('home')">Explore</button>
+        <button class="pv-nav-btn" data-p="services" onclick="goPage('services')">Our Care</button>
+        <button class="pv-nav-btn" data-p="doctors" onclick="goPage('doctors')">Pet Doctors</button>
+        <button class="pv-nav-btn" data-p="hub" onclick="goPage('hub')">Pet Parents</button>
+        <button class="pv-nav-btn" data-p="pricing" onclick="goPage('pricing')">Packages</button>
+        <button class="pv-nav-btn" data-p="contact" onclick="goPage('contact')">Contact</button>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="btn-pill btn-pill-peach" onclick="goPage('booking')">Let's Book!</button>
+        <button class="mobile-menu-btn" onclick="document.getElementById('pvDrawer').classList.toggle('open')" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="pvDrawer">
+    <button class="pv-nav-btn" onclick="goPage('home')">Explore Home</button>
+    <button class="pv-nav-btn" onclick="goPage('about')">About PETVERSE</button>
+    <button class="pv-nav-btn" onclick="goPage('services')">Our Care &amp; Services</button>
+    <button class="pv-nav-btn" onclick="goPage('doctors')">Pet Doctors</button>
+    <button class="pv-nav-btn" onclick="goPage('hub')">Pet Parent Hub &amp; Conditions</button>
+    <button class="pv-nav-btn" onclick="goPage('pricing')">Simple Packages</button>
+    <button class="pv-nav-btn" onclick="goPage('blog')">Pet Parent Magazine</button>
+    <button class="pv-nav-btn" onclick="goPage('gallery')">Happy Pet Moments</button>
+    <button class="pv-nav-btn" onclick="goPage('contact')">Contact Us</button>
+    <button class="btn-pill btn-pill-peach" style="margin-top:8px;" onclick="goPage('booking')">Let's Book a Visit!</button>
+  </div>
+
+  <!-- ==================== HOME ==================== -->
+  <main id="pv-home" class="page-view active">
+    <section class="hero-wrap">
+      <!-- Floating Decorative Paws -->
+      <svg class="float-paw" style="top: 12%; left: 6%; width: 46px;" viewBox="0 0 24 24" fill="#F4B58E"><circle cx="11" cy="4" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="4" cy="8" r="2.2"/><path d="M9 14c-1.5 1.5-2.5 3.5-1.5 5s3 1 4.5 0 3.5.5 4.5-1 0-3.5-1.5-5c-1.2-1.2-4.8-1.2-6 0z"/></svg>
+      <svg class="float-paw" style="bottom: 14%; right: 8%; width: 62px; animation-delay: 1.8s;" viewBox="0 0 24 24" fill="#C7B8ED"><circle cx="11" cy="4" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="4" cy="8" r="2.2"/><path d="M9 14c-1.5 1.5-2.5 3.5-1.5 5s3 1 4.5 0 3.5.5 4.5-1 0-3.5-1.5-5c-1.2-1.2-4.8-1.2-6 0z"/></svg>
+
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-eyebrow">WELCOME TO A HAPPIER PET HEALTH EXPERIENCE</span>
+          <h1 class="hero-title">Big Love. <span class="highlight-chip">Little Paws.</span> Healthier Tomorrows.</h1>
+          <p style="font-size: 1.1rem; color: var(--ink-soft); margin-bottom: 28px; max-width: 560px;">
+            From tiny puppy paws to curious kittens and beloved senior companions, we're here to make every step of your pet's healthcare journey easier, friendlier, and healthier.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+            <button class="btn-pill btn-pill-peach" onclick="goPage('booking')">Book a Visit</button>
+            <button class="btn-pill btn-pill-outline" onclick="goPage('doctors')">Meet Your Vet</button>
+          </div>
+        </div>
+
+        <!-- Floating Appointment Card -->
+        <div class="floating-booking-card">
+          <div class="pv-photo" style="height: 190px; margin-bottom: 16px;">
+            <img src="../assets/vet-puppy-wellness.jpg" alt="Puppy and kitten wellness" />
+          </div>
+          <span class="pill-eyebrow" style="background: var(--lavender-soft); margin-bottom: 10px;">QUICK VISIT PLANNER</span>
+          <h3 style="font-size: 1.65rem;">Who are we caring for today?</h3>
+          <div class="quick-species-row">
+            <button class="species-chip active" onclick="setHeroSpecies('Dog', this)">Dog</button>
+            <button class="species-chip" onclick="setHeroSpecies('Cat', this)">Cat</button>
+            <button class="species-chip" onclick="setHeroSpecies('Rabbit', this)">Rabbit</button>
+            <button class="species-chip" onclick="setHeroSpecies('Bird', this)">Bird</button>
+          </div>
+          <p id="heroSpeciesNote" style="font-size: 0.94rem; color: var(--ink-soft); margin-bottom: 20px;">
+            Preventive checkups, puppy &amp; adult vaccinations, dental smiles, and tail-wagging wellness.
+          </p>
+          <button class="btn-pill" style="width: 100%;" onclick="goPage('booking')">Start Guided Booking &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Choose Your Companion -->
+    <section class="section section-soft-mint">
+      <div class="container">
+        <div class="section-head">
+          <h2>Who's Coming to Visit Today?</h2>
+          <p>Tap your companion's species to see how our team tailors their visit.</p>
+        </div>
+
+        <div class="companion-grid">
+          <div class="companion-card selected" onclick="selectCompanion('dog', this)">
+            <div class="companion-icon" style="width:96px; height:96px;"><img src="../assets/pet-dog.jpg" alt="Dog Care" /></div>
+            <h3>Dog Care</h3>
+            <p style="font-size:0.9rem; color:var(--ink-soft); margin-top:6px;">Vaccines, wellness, surgery &amp; playful vitality.</p>
+          </div>
+          <div class="companion-card" onclick="selectCompanion('cat', this)">
+            <div class="companion-icon" style="width:96px; height:96px;"><img src="../assets/pet-cat.jpg" alt="Cat Care" /></div>
+            <h3>Cat Care</h3>
+            <p style="font-size:0.9rem; color:var(--ink-soft); margin-top:6px;">Calm feline wellness, diagnostics &amp; gentle exams.</p>
+          </div>
+          <div class="companion-card" onclick="selectCompanion('rabbit', this)">
+            <div class="companion-icon" style="width:96px; height:96px;"><img src="../assets/pet-rabbit.jpg" alt="Rabbit Care" /></div>
+            <h3>Rabbit Care</h3>
+            <p style="font-size:0.9rem; color:var(--ink-soft); margin-top:6px;">Dental checks, nutrition &amp; general health.</p>
+          </div>
+          <div class="companion-card" onclick="selectCompanion('bird', this)">
+            <div class="companion-icon" style="width:96px; height:96px;"><img src="../assets/pet-bird.jpg" alt="Bird Care" /></div>
+            <h3>Bird Care</h3>
+            <p style="font-size:0.9rem; color:var(--ink-soft); margin-top:6px;">Species-appropriate exams &amp; preventive tips.</p>
+          </div>
+        </div>
+
+        <div class="companion-detail-banner" id="companionBanner">
+          <div>
+            <strong style="font-family: var(--font-display); font-size: 1.35rem;">Recommended for Dogs:</strong>
+            <p style="color: var(--ink-soft); margin-top: 4px;">Annual Wellness Exams · Core &amp; Rabies Vaccinations · Dental Hygiene · Parasite Defense</p>
+          </div>
+          <button class="btn-pill btn-pill-peach" onclick="goPage('booking')">Book Dog Visit</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Pet Healthcare Adventure -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Every Healthy Journey Starts Somewhere.</h2>
+          <p>Four friendly, stress-free steps from your very first hello to lifelong wellness.</p>
+        </div>
+
+        <div class="journey-grid">
+          <div class="journey-card">
+            <div class="journey-num">1</div>
+            <h3>Say Hello</h3>
+            <p style="color:var(--ink-soft); font-size:0.92rem; margin-top:8px;">Tell us about your pet and what brings you in—routine checkup or a new concern.</p>
+          </div>
+          <div class="journey-card">
+            <div class="journey-num" style="background: var(--peach);">2</div>
+            <h3>Meet Your Vet</h3>
+            <p style="color:var(--ink-soft); font-size:0.92rem; margin-top:8px;">Get a thoughtful, gentle examination and clear professional assessment.</p>
+          </div>
+          <div class="journey-card">
+            <div class="journey-num" style="background: var(--lavender);">3</div>
+            <h3>Make a Care Plan</h3>
+            <p style="color:var(--ink-soft); font-size:0.92rem; margin-top:8px;">Understand recommended treatments, diagnostics, and transparent costs.</p>
+          </div>
+          <div class="journey-card">
+            <div class="journey-num" style="background: var(--mint);">4</div>
+            <h3>Keep Growing Healthy</h3>
+            <p style="color:var(--ink-soft); font-size:0.92rem; margin-top:8px;">Continue with booster reminders, nutrition tips, and wellness visits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: What Can We Help With? -->
+    <section class="section section-soft-lav">
+      <div class="container">
+        <div class="section-head">
+          <h2>What Can We Help With?</h2>
+          <p>Tap any care station to explore what's included and get quick answers.</p>
+        </div>
+
+        <div class="care-grid">
+          <div class="care-card bg-peach" onclick="openServiceQA('vaccination')">
+            <div>
+              <div class="pv-photo"><img src="../assets/vet-puppy-wellness.jpg" alt="Vaccination Station" /></div>
+              <h3>Vaccination Station</h3>
+              <p style="margin-top:10px; color:var(--ink-soft);">Puppy, kitten, adult boosters &amp; rabies protection with friendly reminders.</p>
+            </div>
+            <strong>Explore Station &rarr;</strong>
+          </div>
+          <div class="care-card bg-mint" onclick="openServiceQA('nutrition')">
+            <div>
+              <div class="pv-photo"><img src="../assets/pet-dog.jpg" alt="Healthy Tummies" /></div>
+              <h3>Healthy Tummies</h3>
+              <p style="margin-top:10px; color:var(--ink-soft);">Digestive care, deworming guidance, and balanced nutrition planning.</p>
+            </div>
+            <strong>Explore Station &rarr;</strong>
+          </div>
+          <div class="care-card bg-butter" onclick="openServiceQA('dental')">
+            <div>
+              <div class="pv-photo"><img src="../assets/vet-hero.jpg" alt="Happy Smiles Dental Care" /></div>
+              <h3>Happy Smiles</h3>
+              <p style="margin-top:10px; color:var(--ink-soft);">Oral exams, tartar checks, professional cleaning &amp; home hygiene tips.</p>
+            </div>
+            <strong>Explore Station &rarr;</strong>
+          </div>
+          <div class="care-card bg-lav" onclick="openServiceQA('dermatology')">
+            <div>
+              <div class="pv-photo"><img src="../assets/pet-cat.jpg" alt="Itch-Free Days" /></div>
+              <h3>Itch-Free Days</h3>
+              <p style="margin-top:10px; color:var(--ink-soft);">Relief for allergies, ear infections, hot spots, fleas &amp; ticks.</p>
+            </div>
+            <strong>Explore Station &rarr;</strong>
+          </div>
+          <div class="care-card bg-peach" onclick="openServiceQA('surgery')">
+            <div>
+              <div class="pv-photo"><img src="../assets/vet-surgery.jpg" alt="Surgery and Recovery" /></div>
+              <h3>Surgery &amp; Recovery</h3>
+              <p style="margin-top:10px; color:var(--ink-soft);">Spaying/neutering, soft-tissue procedures, and gentle recovery plans.</p>
+            </div>
+            <strong>Explore Station &rarr;</strong>
+          </div>
+          <div class="care-card bg-butter" onclick="openServiceQA('emergency')">
+            <div>
+              <div class="pv-photo"><img src="../assets/vet-diagnostics.jpg" alt="Emergency Assistance" /></div>
+              <h3>Emergency Assistance</h3>
+              <p style="margin-top:10px; color:var(--ink-soft);">Urgent assessment &amp; stabilization, subject to clinic operating hours.</p>
+            </div>
+            <strong>Explore Station &rarr;</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Meet Our Pet Doctors -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Friendly Faces. Expert Paws.</h2>
+          <p>Skilled veterinary professionals who treat every companion like family.</p>
+        </div>
+
+        <div class="doc-grid">
+          <div class="doc-card">
+            <div class="doc-avatar"><img src="../assets/vet-cat-exam.jpg" alt="Lead Veterinarian" /></div>
+            <div>
+              <h3>Dr. [Veterinarian Name]</h3>
+              <p style="font-weight:700; color:var(--ink-soft); font-size:0.9rem; margin: 4px 0 8px;">BVSc &amp; AH / MVSc · Reg: [Registration No.]</p>
+              <p style="font-size:0.92rem; color:var(--ink-soft); margin-bottom: 14px;">[Number of Years] experience in preventive medicine, small animal care, and nutrition.</p>
+              <button class="btn-pill btn-pill-peach" style="padding: 9px 18px; font-size:0.86rem;" onclick="goPage('booking')">Book With This Doctor</button>
+            </div>
+          </div>
+          <div class="doc-card" style="box-shadow: 6px 6px 0 var(--mint);">
+            <div class="doc-avatar" style="background: var(--mint);"><img src="../assets/vet-hero.jpg" alt="Support Team" /></div>
+            <div>
+              <h3>Compassionate Support Team</h3>
+              <p style="font-weight:700; color:var(--ink-soft); font-size:0.9rem; margin: 4px 0 8px;">Veterinary Nurses &amp; Care Coordinators</p>
+              <p style="font-size:0.92rem; color:var(--ink-soft); margin-bottom: 14px;">Dedicated to calm handling, post-op monitoring, and clear parent communication.</p>
+              <button class="btn-pill btn-pill-outline" style="padding: 9px 18px; font-size:0.86rem;" onclick="goPage('doctors')">Meet Full Team</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Pet Parent Club -->
+    <section class="section section-soft-peach">
+      <div class="container">
+        <div class="section-head">
+          <h2>A Little Knowledge Makes a Big Difference.</h2>
+          <p>Explore our Pet Parent Club for checklists, seasonal tips, and everyday wellness guides.</p>
+        </div>
+        <div class="care-grid">
+          <div class="care-card" style="background: var(--white);" onclick="goPage('hub')"><h3>New Puppy Checklist</h3><p style="color:var(--ink-soft);">First exam, vaccines, deworming &amp; socialization basics.</p></div>
+          <div class="care-card" style="background: var(--white);" onclick="goPage('hub')"><h3>Kitten Care Guide</h3><p style="color:var(--ink-soft);">Nutrition, litter habits, vaccines &amp; calm clinic visits.</p></div>
+          <div class="care-card" style="background: var(--white);" onclick="goPage('hub')"><h3>Vaccination Reminders</h3><p style="color:var(--ink-soft);">Core &amp; non-core schedules tailored to your pet's age.</p></div>
+          <div class="care-card" style="background: var(--white);" onclick="goPage('hub')"><h3>Healthy Feeding</h3><p style="color:var(--ink-soft);">Portion control, weight checks &amp; life-stage diets.</p></div>
+          <div class="care-card" style="background: var(--white);" onclick="goPage('hub')"><h3>Grooming &amp; Hygiene</h3><p style="color:var(--ink-soft);">Coat brushing, ear checks &amp; dental care routines.</p></div>
+          <div class="care-card" style="background: var(--white);" onclick="goPage('hub')"><h3>Seasonal Care</h3><p style="color:var(--ink-soft);">Summer hydration, monsoon paw care &amp; winter warmth.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07: Happy Tails -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Stories That Make Our Tails Wag.</h2>
+          <p>Sample feedback from pet parents who value gentle, clear veterinary care.</p>
+        </div>
+        <div class="bubbles-grid">
+          <div class="chat-bubble">
+            <p>"Our puppy received excellent care during his first vaccination visit. The veterinarian explained everything clearly and made the experience comfortable for us."</p>
+            <strong style="display:block; margin-top:14px;">— Pet Parent · Puppy Visit</strong>
+          </div>
+          <div class="chat-bubble" style="box-shadow: 6px 6px 0 var(--lavender);">
+            <p>"We visited the clinic when our dog was unwell. The team was supportive, professional, and attentive throughout the treatment process."</p>
+            <strong style="display:block; margin-top:14px;">— Pet Parent · Dog Care</strong>
+          </div>
+          <div class="chat-bubble" style="box-shadow: 6px 6px 0 var(--peach);">
+            <p>"Very welcoming environment and helpful veterinary guidance. We appreciate the attention given to our cat."</p>
+            <strong style="display:block; margin-top:14px;">— Pet Parent · Cat Care</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 08: CTA -->
+    <section class="section section-soft-mint">
+      <div class="container" style="text-align: center; max-width: 720px;">
+        <h2 style="font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin-bottom: 16px;">Your Pet's Next Happy Chapter Starts Here.</h2>
+        <p style="color: var(--ink-soft); font-size: 1.08rem; margin-bottom: 28px;">Let's make their next veterinary visit a positive, stress-free experience.</p>
+        <button class="btn-pill btn-pill-peach" onclick="goPage('booking')">Book Your Visit Today</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ABOUT ==================== -->
+  <main id="pv-about" class="page-view">
+    <section class="section section-soft-lav">
+      <div class="container">
+        <span class="pill-eyebrow">ABOUT PETVERSE</span>
+        <h1 class="hero-title" style="font-size: clamp(2.4rem, 4.5vw, 3.8rem);">Veterinary Excellence Built on Compassion.</h1>
+        <p style="max-width: 680px; color: var(--ink-soft); font-size: 1.08rem;">
+          Our clinic was established with a simple vision: to make quality veterinary healthcare accessible, reliable, and welcoming for every pet and animal owner.
+        </p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container" style="display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+        <div class="care-card bg-peach"><h3>Our Mission</h3><p>Provide accessible, ethical, and high-quality veterinary healthcare while promoting animal welfare and disease prevention.</p></div>
+        <div class="care-card bg-mint"><h3>Our Vision</h3><p>Become a trusted veterinary healthcare destination recognized for clinical excellence and compassionate service.</p></div>
+        <div class="care-card bg-butter"><h3>Our Philosophy</h3><p>Good veterinary medicine prevents disease, educates pet parents, and supports animals through every life stage.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SERVICES ==================== -->
+  <main id="pv-services" class="page-view">
+    <section class="section section-soft-mint">
+      <div class="container">
+        <span class="pill-eyebrow">ALL 12 CARE STATIONS</span>
+        <h1 class="hero-title" style="font-size: clamp(2.4rem, 4.5vw, 3.8rem);">Complete Veterinary Care, Made Friendly.</h1>
+        <p style="max-width: 660px; color: var(--ink-soft);">Tap any color-coded station to view what's included and common parent Q&amp;As.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="care-grid" id="pvAllServicesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DOCTORS ==================== -->
+  <main id="pv-doctors" class="page-view">
+    <section class="section section-soft-peach">
+      <div class="container">
+        <span class="pill-eyebrow">OUR PET DOCTORS</span>
+        <h1 class="hero-title" style="font-size: clamp(2.4rem, 4.5vw, 3.8rem);">Meet the Experts Dedicated to Animal Healthcare.</h1>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="doc-card" style="max-width: 820px; margin: 0 auto;">
+          <div class="doc-avatar">Dr.</div>
+          <div>
+            <h2>Dr. [Veterinarian Name]</h2>
+            <p style="font-weight: 800; color: var(--ink-soft); margin: 8px 0;">BVSc &amp; AH / MVSc · Reg: [Veterinary Council Registration Number]</p>
+            <p style="color: var(--ink-soft); margin-bottom: 14px;">
+              Dedicated veterinary professional experienced in preventive medicine, small animal practice, veterinary surgery, animal nutrition, and diagnostic medicine.
+            </p>
+            <button class="btn-pill btn-pill-peach" onclick="goPage('booking')">Book With Dr. [Name]</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PET PARENT HUB ==================== -->
+  <main id="pv-hub" class="page-view">
+    <section class="section section-soft-lav">
+      <div class="container">
+        <span class="pill-eyebrow">PET PARENT CLUB</span>
+        <h1 class="hero-title" style="font-size: clamp(2.4rem, 4.5vw, 3.8rem);">Better Preventive Care. Healthier Pets.</h1>
+        <p style="max-width: 660px; color: var(--ink-soft);">Explore seasonal tips, symptom checklists, and everyday answers for happy companions.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <h2 style="font-size: 2rem; margin-bottom: 20px;">Seasonal Pet Care</h2>
+        <div class="care-grid" style="margin-bottom: 48px;">
+          <div class="care-card bg-butter"><h3>Summer Care</h3><p>Fresh water always, avoid peak heat walks, never leave pets in parked cars, watch for heat stress.</p></div>
+          <div class="care-card bg-mint"><h3>Monsoon Care</h3><p>Keep bedding dry, maintain flea/tick &amp; deworming schedules, dry paws after walks, watch skin &amp; ears.</p></div>
+          <div class="care-card bg-peach"><h3>Winter Care</h3><p>Warm bedding, monitor senior joints, adjust outdoor play, keep regular nutrition &amp; hydration.</p></div>
+        </div>
+
+        <h2 style="font-size: 2rem; margin-bottom: 20px;">Symptom &amp; Condition Explorer</h2>
+        <div class="care-grid" id="pvConditionsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PRICING ==================== -->
+  <main id="pv-pricing" class="page-view">
+    <section class="section section-soft-mint">
+      <div class="container">
+        <span class="pill-eyebrow">SIMPLE PACKAGES</span>
+        <h1 class="hero-title" style="font-size: clamp(2.4rem, 4.5vw, 3.8rem);">Transparent Care. No Surprises.</h1>
+        <p style="max-width: 660px; color: var(--ink-soft);">We explain recommended services and associated charges clearly before proceeding with non-emergency care.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="companion-grid">
+          <div class="care-card bg-peach"><div><h3>Basic Wellness Visit</h3><p style="margin-top:8px;">General health exam, basic assessment, preventive &amp; nutrition guidance.</p></div><button class="btn-pill" onclick="goPage('booking')">Contact Clinic</button></div>
+          <div class="care-card bg-mint"><div><h3>Preventive Package</h3><p style="margin-top:8px;">Wellness consult, vaccination assessment, deworming &amp; record review.</p></div><button class="btn-pill" onclick="goPage('booking')">Contact Clinic</button></div>
+          <div class="care-card bg-lav"><div><h3>Diagnostic Assessment</h3><p style="margin-top:8px;">Consultation, recommended tests, report interpretation &amp; care plan.</p></div><button class="btn-pill" onclick="goPage('booking')">Contact Clinic</button></div>
+          <div class="care-card bg-butter"><div><h3>Surgical Consultation</h3><p style="margin-top:8px;">Pre-op exam, anesthesia check, procedure planning &amp; post-op guide.</p></div><button class="btn-pill" onclick="goPage('booking')">Get Estimate</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== BLOG & GALLERY ==================== -->
+  <main id="pv-blog" class="page-view">
+    <section class="section section-soft-peach">
+      <div class="container">
+        <span class="pill-eyebrow">PET PARENT MAGAZINE</span>
+        <h1 class="hero-title" style="font-size: clamp(2.4rem, 4.5vw, 3.8rem);">The Veterinary Knowledge Centre.</h1>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="care-grid" id="pvBlogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="pv-gallery" class="page-view">
+    <section class="section section-soft-mint">
+      <div class="container">
+        <span class="pill-eyebrow">HAPPY PET MOMENTS</span>
+        <h1 class="hero-title" style="font-size: clamp(2.4rem, 4.5vw, 3.8rem);">Inside Our Friendly Clinic.</h1>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container care-grid">
+        <div class="care-card bg-peach"><div class="pv-photo"><img src="../assets/vet-hero.jpg" alt="Cozy Lobby" /></div><h3>Cozy Lobby</h3><p>Bright, welcoming spaces designed to help pets feel right at home.</p></div>
+        <div class="care-card bg-lav"><div class="pv-photo"><img src="../assets/vet-cat-exam.jpg" alt="Gentle Exam Rooms" /></div><h3>Gentle Exam Rooms</h3><p>Treat-stocked consultation suites with calm lighting.</p></div>
+        <div class="care-card bg-mint"><div class="pv-photo"><img src="../assets/vet-diagnostics.jpg" alt="Diagnostic Lab" /></div><h3>Diagnostic Lab</h3><p>Modern testing equipment for fast, accurate answers.</p></div>
+        <div class="care-card bg-butter"><div class="pv-photo"><img src="../assets/vet-surgery.jpg" alt="Surgical Suite" /></div><h3>Surgical Suite</h3><p>Safe anesthesia &amp; attentive post-operative recovery care.</p></div>
+        <div class="care-card bg-peach"><div class="pv-photo"><img src="../assets/vet-puppy-wellness.jpg" alt="Wellness Visits" /></div><h3>Wellness Visits</h3><p>Tail wags, purrs, and milestone vaccination celebrations.</p></div>
+        <div class="care-card bg-lav"><div class="pv-photo"><img src="../assets/pet-dog.jpg" alt="Community Events" /></div><h3>Community Events</h3><p>Pet parent workshops and responsible adoption drives.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== GUIDED BOOKING WIZARD ==================== -->
+  <main id="pv-booking" class="page-view">
+    <section class="section section-soft-lav">
+      <div class="container">
+        <div class="wizard-box">
+          <div class="wizard-progress">
+            <div class="wiz-bar done" id="wb1"></div>
+            <div class="wiz-bar" id="wb2"></div>
+            <div class="wiz-bar" id="wb3"></div>
+          </div>
+
+          <div id="wizStep1">
+            <span class="pill-eyebrow">STEP 1 OF 3</span>
+            <h2 style="font-size: 2rem; margin-bottom: 18px;">Tell us about your companion!</h2>
+            <div style="display: grid; gap: 16px;">
+              <div>
+                <label class="pv-label">Animal Type</label>
+                <select id="wizSpecies" class="pv-input">
+                  <option>Dog</option><option>Cat</option><option>Rabbit</option><option>Bird</option>
+                </select>
+              </div>
+              <div>
+                <label class="pv-label">Pet's Name</label>
+                <input id="wizPetName" class="pv-input" type="text" placeholder="e.g., Mochi" />
+              </div>
+              <button class="btn-pill btn-pill-peach" onclick="wizNext(2)">Next: Pick Service &amp; Date &rarr;</button>
+            </div>
+          </div>
+
+          <div id="wizStep2" style="display:none;">
+            <span class="pill-eyebrow">STEP 2 OF 3</span>
+            <h2 style="font-size: 2rem; margin-bottom: 18px;">What can we help with?</h2>
+            <div style="display: grid; gap: 16px;">
+              <div>
+                <label class="pv-label">Required Service</label>
+                <select id="wizService" class="pv-input">
+                  <option>General Consultation</option>
+                  <option>Vaccination Station</option>
+                  <option>Dental Care (Happy Smiles)</option>
+                  <option>Dermatology (Itch-Free Days)</option>
+                  <option>Surgery &amp; Recovery</option>
+                  <option>Diagnostics &amp; Lab</option>
+                  <option>Nutrition &amp; Weight</option>
+                </select>
+              </div>
+              <div>
+                <label class="pv-label">Preferred Date &amp; Time</label>
+                <input id="wizDate" class="pv-input" type="datetime-local" />
+              </div>
+              <div style="display: flex; gap: 12px;">
+                <button class="btn-pill btn-pill-outline" onclick="wizNext(1)">&larr; Back</button>
+                <button class="btn-pill btn-pill-peach" style="flex:1;" onclick="wizNext(3)">Next: Your Details &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="wizStep3" style="display:none;">
+            <span class="pill-eyebrow">STEP 3 OF 3</span>
+            <h2 style="font-size: 2rem; margin-bottom: 18px;">Almost done! Pet Parent Info</h2>
+            <div style="display: grid; gap: 16px;">
+              <div><label class="pv-label">Your Full Name</label><input id="wizOwner" class="pv-input" type="text" placeholder="Your name" /></div>
+              <div><label class="pv-label">Phone Number</label><input id="wizPhone" class="pv-input" type="tel" placeholder="Phone number" /></div>
+              <div><label class="pv-label">Health Concern or Notes</label><textarea id="wizNotes" class="pv-input" rows="3" placeholder="Anything we should know before your visit?"></textarea></div>
+              <div style="display: flex; gap: 12px;">
+                <button class="btn-pill btn-pill-outline" onclick="wizNext(2)">&larr; Back</button>
+                <button class="btn-pill" style="flex:1;" onclick="wizFinish()">Confirm Visit Request!</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="wizDone" style="display:none; text-align:center;">
+            <span class="pill-eyebrow" style="background: var(--mint);">BOOKING REQUEST SENT</span>
+            <h2 style="font-size: 2.2rem; margin: 12px 0;">Yay! We can't wait to meet <span id="wizPetOut"></span>!</h2>
+            <p id="wizSummaryOut" style="color: var(--ink-soft); margin-bottom: 22px;"></p>
+            <button class="btn-pill btn-pill-peach" onclick="wizReset()">Book Another Pet</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CONTACT ==================== -->
+  <main id="pv-contact" class="page-view">
+    <section class="section section-soft-peach">
+      <div class="container">
+        <span class="pill-eyebrow">SAY HELLO</span>
+        <h1 class="hero-title" style="font-size: clamp(2.4rem, 4.5vw, 3.8rem);">We're Here to Help You Care for Your Pet.</h1>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container doc-grid">
+        <div class="wizard-box" style="margin:0; box-shadow: 8px 8px 0 var(--mint);">
+          <h3 style="font-size: 1.7rem; margin-bottom: 16px;">Send Us a Message</h3>
+          <form onsubmit="event.preventDefault(); this.innerHTML='<p style=\'font-weight:700;\'>Message received! Our friendly team will reply soon.</p>';" style="display: grid; gap: 14px;">
+            <input class="pv-input" type="text" required placeholder="Full Name" />
+            <input class="pv-input" type="tel" required placeholder="Phone Number" />
+            <input class="pv-input" type="email" required placeholder="Email Address" />
+            <input class="pv-input" type="text" placeholder="Pet Type (Dog, Cat, Rabbit, Bird)" />
+            <textarea class="pv-input" rows="3" required placeholder="How can we help?"></textarea>
+            <button type="submit" class="btn-pill btn-pill-peach">Send Message</button>
+          </form>
+        </div>
+        <div class="care-card bg-lav" style="cursor:default;">
+          <div>
+            <h3>Clinic Details &amp; Hours</h3>
+            <p style="margin-top: 12px;"><strong>Address:</strong> [Complete Clinic Address]</p>
+            <p><strong>Phone:</strong> [Contact Number]</p>
+            <p><strong>Email:</strong> [Official Email Address]</p>
+            <p style="color: var(--alert); font-weight: 800; margin-top: 8px;">Emergency Contact: [Emergency Number, subject to clinic hours]</p>
+          </div>
+          <div style="background: var(--white); padding: 18px; border-radius: 20px; border: 2px solid var(--ink);">
+            <strong>Mon – Fri:</strong> [09:00 AM – 07:00 PM]<br />
+            <strong>Saturday:</strong> [09:00 AM – 05:00 PM]<br />
+            <strong>Sunday:</strong> [Emergency / By Appointment]
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-bg" id="pvModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-card">
+      <button onclick="document.getElementById('pvModal').classList.remove('open')" style="position:absolute; top:18px; right:22px; font-size:1.6rem; font-weight:800;">&times;</button>
+      <div id="pvModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="pv-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="pv-logo" style="color: var(--white); margin-bottom: 14px;">PETVERSE</div>
+          <p style="color: rgba(255,255,255,0.75); font-size: 0.92rem;">Compassionate veterinary care for healthier, happier animals. Your friendly partner in pet wellness.</p>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:12px; color:var(--peach);">Explore</strong>
+          <ul class="footer-list">
+            <li><button onclick="goPage('home')">Home</button></li>
+            <li><button onclick="goPage('about')">About Us</button></li>
+            <li><button onclick="goPage('services')">Our Care</button></li>
+            <li><button onclick="goPage('doctors')">Pet Doctors</button></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:12px; color:var(--mint);">Resources</strong>
+          <ul class="footer-list">
+            <li><button onclick="goPage('hub')">Pet Parent Hub</button></li>
+            <li><button onclick="goPage('pricing')">Packages</button></li>
+            <li><button onclick="goPage('blog')">Magazine</button></li>
+            <li><button onclick="goPage('gallery')">Gallery</button></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:12px; color:var(--lavender);">Visit Us</strong>
+          <ul class="footer-list">
+            <li>[Clinic Address]</li>
+            <li>[Phone Number]</li>
+            <li>[Email Address]</li>
+            <li><button onclick="goPage('booking')" style="color:var(--butter); font-weight:800;">Let's Book! &rarr;</button></li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding-top: 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.84rem; color:rgba(255,255,255,0.6);">
+        <span>&copy; 2026 PETVERSE Veterinary Clinic. All Rights Reserved.</span>
+        <span>Privacy Policy · Terms &amp; Conditions · Medical Disclaimer</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-cta">
+    <button class="btn-pill btn-pill-peach" style="width: 100%;" onclick="goPage('booking')">Book a Happy Visit!</button>
+  </div>
+
+  <script>
+    function goPage(id) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const el = document.getElementById('pv-' + id);
+      if (el) el.classList.add('active');
+      document.querySelectorAll('.pv-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.p === id));
+      document.getElementById('pvDrawer').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const heroNotes = {
+      Dog: 'Preventive checkups, puppy & adult vaccinations, dental smiles, and tail-wagging wellness.',
+      Cat: 'Calm feline consultations, indoor wellness plans, vaccinations, and gentle diagnostics.',
+      Rabbit: 'Gentle dental checks, specialized diet planning, and comfortable small-mammal exams.',
+      Bird: 'Species-appropriate avian health assessments and preventive nutrition guidance.'
+    };
+
+    function setHeroSpecies(sp, btn) {
+      document.querySelectorAll('.species-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('heroSpeciesNote').textContent = heroNotes[sp];
+      document.getElementById('wizSpecies').value = sp;
+    }
+
+    const companionInfo = {
+      dog: ['Recommended for Dogs:', 'Annual Wellness Exams · Core & Rabies Vaccinations · Dental Hygiene · Parasite Defense', 'Book Dog Visit'],
+      cat: ['Recommended for Cats:', 'Feline Wellness · Low-Stress Exams · Vaccination Boosters · Nutrition & Dental Care', 'Book Cat Visit'],
+      rabbit: ['Recommended for Rabbits:', 'Dental & Molars Check · Fiber & Diet Guidance · Digestive Health · Gentle Handling', 'Book Rabbit Visit'],
+      bird: ['Recommended for Birds:', 'Species-Appropriate Exam · Beak & Feather Check · Preventive Nutrition Guidance', 'Book Bird Visit']
+    };
+
+    function selectCompanion(type, card) {
+      document.querySelectorAll('.companion-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      const [title, desc, cta] = companionInfo[type];
+      document.getElementById('companionBanner').innerHTML = `
+        <div>
+          <strong style="font-family: var(--font-display); font-size: 1.35rem;">${title}</strong>
+          <p style="color: var(--ink-soft); margin-top: 4px;">${desc}</p>
+        </div>
+        <button class="btn-pill btn-pill-peach" onclick="goPage('booking')">${cta}</button>
+      `;
+    }
+
+    const pvServices = [
+      { id: 'general', name: 'General Consultation', bg: 'bg-peach', q: 'What happens during a general checkup?', a: 'We review your pet\'s history, perform a gentle head-to-tail exam, and discuss personalized next steps.' },
+      { id: 'vaccination', name: 'Vaccination Station', bg: 'bg-mint', q: 'When should puppies & kittens start vaccines?', a: 'Vaccination begins in early life with booster doses tailored to age, vaccine type, and lifestyle.' },
+      { id: 'surgery', name: 'Surgery & Recovery', bg: 'bg-lav', q: 'How do you keep surgical patients safe?', a: 'Every surgery includes pre-operative exams, anesthesia assessment, monitoring, and clear home recovery instructions.' },
+      { id: 'diagnostics', name: 'Diagnostics & Lab', bg: 'bg-butter', q: 'What tests are available?', a: 'CBC, blood chemistry, glucose, urine/fecal analysis, parasite screening, ultrasound, and X-ray imaging.' },
+      { id: 'dental', name: 'Happy Smiles (Dental)', bg: 'bg-peach', q: 'Why does dental care matter?', a: 'Oral health prevents gum pain, tartar buildup, and secondary health complications.' },
+      { id: 'dermatology', name: 'Itch-Free Days (Skin)', bg: 'bg-mint', q: 'What skin issues do you treat?', a: 'Allergies, itching, ear infections, hot spots, dandruff, and flea/tick infestations.' },
+      { id: 'nutrition', name: 'Healthy Tummies', bg: 'bg-lav', q: 'Do you offer diet planning?', a: 'Yes! Customized puppy, kitten, adult, senior, and weight-management diet plans.' },
+      { id: 'parasite', name: 'Parasite Prevention', bg: 'bg-butter', q: 'How often is deworming needed?', a: 'We create tailored deworming and flea/tick schedules based on age and outdoor exposure.' },
+      { id: 'emergency', name: 'Emergency Assistance', bg: 'bg-peach', q: 'When should we seek urgent care?', a: 'Difficulty breathing, collapse, severe bleeding, seizures, or suspected poisoning require immediate attention.' },
+      { id: 'senior', name: 'Senior Pet Care', bg: 'bg-mint', q: 'How do you support older pets?', a: 'Mobility & arthritis checks, blood testing when indicated, and quality-of-life consultations.' },
+      { id: 'puppy', name: 'Puppy & Kitten Care', bg: 'bg-lav', q: 'What is covered in the first visit?', a: 'First exam, vaccination plan, deworming, growth tracking, and socialization tips.' },
+      { id: 'microchip', name: 'Pet Microchipping', bg: 'bg-butter', q: 'Why microchip my pet?', a: 'Permanent ID helps reunite lost pets with their families quickly.' }
+    ];
+
+    document.getElementById('pvAllServicesGrid').innerHTML = pvServices.map(s => `
+      <div class="care-card ${s.bg}" onclick="openServiceQA('${s.id}')">
+        <div>
+          <h3>${s.name}</h3>
+          <p style="margin-top:8px; color:var(--ink-soft); font-size:0.94rem;">${s.a}</p>
+        </div>
+        <strong>View Q&amp;A &rarr;</strong>
+      </div>
+    `).join('');
+
+    function openServiceQA(id) {
+      const s = pvServices.find(x => x.id === id) || pvServices[0];
+      document.getElementById('pvModalBody').innerHTML = `
+        <span class="pill-eyebrow">SERVICE Q&amp;A</span>
+        <h2 style="font-size: 2rem; margin-bottom: 14px;">${s.name}</h2>
+        <div style="background: var(--lavender-soft); padding: 20px; border-radius: 20px; margin-bottom: 20px;">
+          <strong style="display:block; margin-bottom:6px;">${s.q}</strong>
+          <p style="color: var(--ink-soft);">${s.a}</p>
+        </div>
+        <button class="btn-pill btn-pill-peach" onclick="document.getElementById('pvModal').classList.remove('open'); goPage('booking')">Book ${s.name}</button>
+      `;
+      document.getElementById('pvModal').classList.add('open');
+    }
+
+    const pvConditions = [
+      ['Digestive', 'Vomiting, diarrhea, constipation'],
+      ['Skin & Coat', 'Allergies, dermatitis, infections'],
+      ['Respiratory', 'Coughing, sneezing, breathing concerns'],
+      ['Dental', 'Tartar, gum disease, oral pain'],
+      ['Joints', 'Arthritis, limping, mobility'],
+      ['Parasites', 'Fleas, ticks, intestinal worms']
+    ];
+    document.getElementById('pvConditionsGrid').innerHTML = pvConditions.map(([k, v], i) => `
+      <div class="care-card ${['bg-peach','bg-mint','bg-lav','bg-butter'][i%4]}" onclick="goPage('booking')">
+        <h3>${k}</h3><p style="color:var(--ink-soft);">${v}</p>
+      </div>
+    `).join('');
+
+    const pvBlogs = [
+      ['Puppy Guide', 'Complete Puppy Vaccination Guide for New Pet Owners.'],
+      ['Cat Health', '15 Warning Signs That Your Cat May Be Sick.'],
+      ['Nutrition', 'Understanding Pet Obesity and Weight Management.'],
+      ['Dental', 'Why Dental Hygiene Matters for Your Pet.'],
+      ['Senior Care', 'How to Care for Senior Dogs.'],
+      ['Seasonal', 'Essential Monsoon Care Tips for Pets.']
+    ];
+    document.getElementById('pvBlogGrid').innerHTML = pvBlogs.map(([c, t], i) => `
+      <div class="care-card ${['bg-peach','bg-mint','bg-lav','bg-butter'][i%4]}" onclick="goPage('hub')">
+        <span class="pill-eyebrow" style="margin-bottom:8px;">${c}</span>
+        <h3>${t}</h3>
+      </div>
+    `).join('');
+
+    // Guided Wizard
+    function wizNext(step) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById('wizStep' + n).style.display = n === step ? 'block' : 'none';
+        document.getElementById('wb' + n).classList.toggle('done', n <= step);
+      });
+    }
+
+    function wizFinish() {
+      const pet = document.getElementById('wizPetName').value || 'your companion';
+      const sp = document.getElementById('wizSpecies').value;
+      const srv = document.getElementById('wizService').value;
+      document.getElementById('wizStep3').style.display = 'none';
+      document.getElementById('wizDone').style.display = 'block';
+      document.getElementById('wizPetOut').textContent = pet;
+      document.getElementById('wizSummaryOut').textContent = `${sp} (${pet}) · ${srv}. Our friendly front desk will reach out shortly to confirm your visit!`;
+    }
+
+    function wizReset() {
+      document.getElementById('wizDone').style.display = 'none';
+      wizNext(1);
+    }
+  </script>
+</body>
+</html>

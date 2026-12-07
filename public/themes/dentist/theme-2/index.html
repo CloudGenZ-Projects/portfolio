@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière Dental Care | Swiss Medical Luxury Dentistry</title>
+  <meta name="description" content="Experience advanced, comfortable and personalized dental care at Lumière Dental Care.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --soft: #F4F7F5;
+      --forest: #123D32;
+      --green: #26745C;
+      --sage: #C9DCCF;
+      --text: #202A26;
+      --muted: #5A6962;
+      --border: #DCE5DF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.65; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Manrope', 'DM Sans', sans-serif; font-weight: 700; color: var(--forest); }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 76px 0; border-bottom: 1px solid var(--border); }
+    .eyebrow { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+    .h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.12; margin-bottom: 12px; }
+    .btn-f { display: inline-flex; align-items: center; gap: 8px; background: var(--forest); color: #fff; padding: 13px 24px; border-radius: 6px; font-weight: 600; font-size: 14px; border: none; cursor: pointer; text-decoration: none; transition: 0.3s; }
+    .btn-f:hover { background: var(--green); transform: translateY(-2px); }
+    .btn-o { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--forest); border: 1.5px solid var(--forest); padding: 12px 22px; border-radius: 6px; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; transition: 0.3s; }
+    .btn-o:hover { background: var(--soft); }
+
+    .nav { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 15px 0; }
+    .nav-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { font-family: 'Manrope', sans-serif; font-size: 20px; font-weight: 800; color: var(--forest); text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links button { background: none; border: none; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--text); cursor: pointer; position: relative; padding: 4px 0; }
+    .nav-links button::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0%; height: 2px; background: var(--green); transition: width 0.3s; }
+    .nav-links button:hover::after, .nav-links button.active::after { width: 100%; }
+    .mob-btn { display: none; background: none; border: 1px solid var(--border); padding: 7px 12px; border-radius: 6px; cursor: pointer; }
+    .mob-drawer { display: none; background: var(--soft); padding: 16px 24px; border-bottom: 1px solid var(--border); }
+    .mob-drawer.open { display: grid; gap: 10px; }
+    .mob-drawer button { background: none; border: none; text-align: left; font-weight: 600; font-size: 14px; padding: 4px 0; cursor: pointer; }
+
+    .view { display: none; animation: fadeIn 0.3s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero { background: var(--soft); padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    .hero-img { width: 100%; height: 430px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 24px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 24px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 24px; transition: 0.3s; }
+    .card:hover { transform: translateY(-3px); border-color: var(--green); }
+    .tab-btn { background: var(--soft); border: 1px solid var(--border); padding: 9px 16px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; color: var(--text); }
+    .tab-btn.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .in-field { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 14px; margin-bottom: 12px; }
+    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; cursor: pointer; }
+    .faq-ans { display: none; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+    .faq-item.open .faq-ans { display: block; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 3000; background: rgba(18,61,50,0.75); place-items: center; padding: 20px; overflow-y: auto; }
+    .modal.open { display: grid; }
+    .modal-box { background: #fff; border-radius: 10px; max-width: 680px; width: 100%; padding: 28px; position: relative; }
+    .top-btn { position: fixed; bottom: 22px; right: 22px; width: 42px; height: 42px; border-radius: 6px; background: var(--forest); color: #fff; border: none; cursor: pointer; z-index: 900; }
+
+    footer { background: var(--forest); color: rgba(255,255,255,0.82); padding: 56px 0 28px; font-size: 13.5px; }
+    .f-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; margin-bottom: 32px; }
+    footer h4 { color: #fff; margin-bottom: 12px; font-size: 16px; }
+    footer button, footer a { color: rgba(255,255,255,0.78); background: none; border: none; font-family: inherit; font-size: 13.5px; cursor: pointer; display: block; margin-bottom: 7px; text-decoration: none; text-align: left; }
+    footer button:hover, footer a:hover { color: var(--sage); }
+
+    @media (max-width: 960px) { .hero-grid, .grid-2, .grid-3, .grid-4, .grid-5, .f-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .mob-btn { display: block; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-in">
+      <a href="#" class="brand" onclick="go('home')">Lumière Dental Care</a>
+      <ul class="nav-links">
+        <li><button class="active" data-v="home" onclick="go('home')">Home</button></li>
+        <li><button data-v="about" onclick="go('about')">About</button></li>
+        <li><button data-v="treatments" onclick="go('treatments')">Treatments</button></li>
+        <li><button data-v="doctors" onclick="go('doctors')">Doctors</button></li>
+        <li><button data-v="patient" onclick="go('patient')">Patient Info</button></li>
+        <li><button data-v="blog" onclick="go('blog')">Blog</button></li>
+        <li><button data-v="gallery" onclick="go('gallery')">Gallery</button></li>
+        <li><button data-v="contact" onclick="go('contact')">Contact</button></li>
+      </ul>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn-f" style="padding:10px 18px;" onclick="go('book')">Book Appointment</button>
+        <button class="mob-btn" onclick="document.getElementById('mobD').classList.toggle('open')" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="mob-drawer" id="mobD">
+      <button onclick="go('home')">Home</button><button onclick="go('about')">About Clinic</button><button onclick="go('treatments')">Treatments (10)</button>
+      <button onclick="go('doctors')">Our Doctors</button><button onclick="go('patient')">Patient Information</button><button onclick="go('blog')">Dental Blog</button>
+      <button onclick="go('gallery')">Gallery</button><button onclick="go('contact')">Contact &amp; FAQ</button><button onclick="go('book')">Book Appointment</button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <main id="v-home" class="view active">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Advanced Dental Care</span>
+          <h1 style="font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:1.08;margin-bottom:16px;">Your Smile Deserves Expert Care.</h1>
+          <p style="font-size:16px;color:var(--muted);margin-bottom:14px;">Experience advanced, comfortable and personalized dental care with a team dedicated to keeping your smile healthy, confident and beautiful.</p>
+          <p style="font-size:14.5px;color:var(--muted);margin-bottom:24px;">From routine dental checkups to advanced smile makeovers, we provide comprehensive dental treatments using modern technology and a patient-first approach.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn-f" onclick="go('book')">Book Your Appointment &rarr;</button>
+            <button class="btn-o" onclick="go('treatments')">Explore Our Treatments</button>
+          </div>
+          <div class="grid-4" style="margin-top:28px;gap:10px;">
+            <div class="card" style="padding:12px;"><strong style="font-size:12px;color:var(--green);">01</strong><div style="font-size:12.5px;font-weight:600;">Experienced Professionals</div></div>
+            <div class="card" style="padding:12px;"><strong style="font-size:12px;color:var(--green);">02</strong><div style="font-size:12.5px;font-weight:600;">Modern Dental Technology</div></div>
+            <div class="card" style="padding:12px;"><strong style="font-size:12px;color:var(--green);">03</strong><div style="font-size:12.5px;font-weight:600;">Personalized Plans</div></div>
+            <div class="card" style="padding:12px;"><strong style="font-size:12px;color:var(--green);">04</strong><div style="font-size:12.5px;font-weight:600;">Patient-Focused Care</div></div>
+          </div>
+        </div>
+        <img class="hero-img" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=85" alt="Modern dental clinic treatment room">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="margin-top:0;align-items:center;">
+        <div>
+          <span class="eyebrow">Welcome to Lumière Dental Care</span>
+          <h2 class="h2">Your Trusted Partner in Complete Dental Care.</h2>
+        </div>
+        <div style="font-size:15px;color:var(--muted);">
+          <p style="margin-bottom:10px;">At Lumière Dental Care, we believe that every smile deserves attention, care and confidence. Our clinic combines professional expertise, modern equipment and a comfortable environment.</p>
+          <p>Whether you need preventive care, restorative treatment or cosmetic dentistry, our team is here to guide you through every step of your dental journey.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--soft);">
+      <div class="container">
+        <span class="eyebrow">Comprehensive Dental Treatments</span>
+        <h2 class="h2">Explore Our Core Specialties</h2>
+        <div class="grid-3">
+          <div class="card" style="cursor:pointer;" onclick="openTx(0)"><span class="eyebrow">01</span><h3>General Dentistry</h3><p style="font-size:13.5px;color:var(--muted);margin:6px 0 10px;">Routine checkups, dental cleaning, fillings and preventive dental care.</p><span style="font-size:13px;font-weight:700;color:var(--green);">Explore treatment &rarr;</span></div>
+          <div class="card" style="cursor:pointer;" onclick="openTx(5)"><span class="eyebrow">02</span><h3>Cosmetic Dentistry</h3><p style="font-size:13.5px;color:var(--muted);margin:6px 0 10px;">Teeth whitening, smile design, veneers and aesthetic improvements.</p><span style="font-size:13px;font-weight:700;color:var(--green);">Explore treatment &rarr;</span></div>
+          <div class="card" style="cursor:pointer;" onclick="openTx(4)"><span class="eyebrow">03</span><h3>Orthodontic Treatment</h3><p style="font-size:13.5px;color:var(--muted);margin:6px 0 10px;">Braces, aligners and correction of teeth alignment.</p><span style="font-size:13px;font-weight:700;color:var(--green);">Explore treatment &rarr;</span></div>
+          <div class="card" style="cursor:pointer;" onclick="openTx(3)"><span class="eyebrow">04</span><h3>Dental Implants</h3><p style="font-size:13.5px;color:var(--muted);margin:6px 0 10px;">Replacement options for missing teeth and restoration of function.</p><span style="font-size:13px;font-weight:700;color:var(--green);">Explore treatment &rarr;</span></div>
+          <div class="card" style="cursor:pointer;" onclick="openTx(2)"><span class="eyebrow">05</span><h3>Root Canal Treatment</h3><p style="font-size:13.5px;color:var(--muted);margin:6px 0 10px;">Treatment for infected or damaged dental pulp.</p><span style="font-size:13px;font-weight:700;color:var(--green);">Explore treatment &rarr;</span></div>
+          <div class="card" style="cursor:pointer;" onclick="openTx(7)"><span class="eyebrow">06</span><h3>Pediatric Dentistry</h3><p style="font-size:13.5px;color:var(--muted);margin:6px 0 10px;">Dental checkups and age-appropriate oral healthcare for children.</p><span style="font-size:13px;font-weight:700;color:var(--green);">Explore treatment &rarr;</span></div>
+        </div>
+        <div style="text-align:center;margin-top:26px;"><button class="btn-f" onclick="go('treatments')">View All 10 Treatments</button></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">Why Patients Choose Us</span>
+        <h2 class="h2">Clinical Excellence &amp; Comfort</h2>
+        <div class="grid-3">
+          <div class="card"><h4>Experienced Professionals</h4><p style="font-size:13px;color:var(--muted);">Dental care delivered by qualified dental practitioners.</p></div>
+          <div class="card"><h4>Modern Equipment</h4><p style="font-size:13px;color:var(--muted);">Technology-assisted diagnosis and treatment.</p></div>
+          <div class="card"><h4>Patient Comfort</h4><p style="font-size:13px;color:var(--muted);">A welcoming and supportive clinical environment.</p></div>
+          <div class="card"><h4>Personalized Care</h4><p style="font-size:13px;color:var(--muted);">Treatment recommendations based on individual needs.</p></div>
+          <div class="card"><h4>Transparent Communication</h4><p style="font-size:13px;color:var(--muted);">Clear explanations of procedures and costs.</p></div>
+          <div class="card"><h4>Complete Solutions</h4><p style="font-size:13px;color:var(--muted);">Multiple dental services under one roof.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--soft);">
+      <div class="container">
+        <div class="grid-2" style="margin-top:0;align-items:center;">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80" alt="Lead Dentist" style="width:100%;height:340px;object-fit:cover;object-position:top;border-radius:8px;">
+          <div>
+            <span class="eyebrow">Meet Your Dentist</span>
+            <h2 class="h2">Dr. Rahul Sharma</h2>
+            <p style="font-weight:600;color:var(--green);margin-bottom:10px;">BDS, MDS — Orthodontics</p>
+            <p style="color:var(--muted);margin-bottom:20px;">With a commitment to patient care and clinical excellence, Dr. Sharma focuses on providing personalized dental treatment and helping patients make informed decisions about their oral health.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button class="btn-o" onclick="go('doctors')">Meet Our Doctor</button>
+              <button class="btn-f" onclick="go('book')">Book Consultation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">Your Dental Journey</span>
+        <h2 class="h2">Made Simple in 5 Steps</h2>
+        <div class="grid-5">
+          <div class="card"><strong>01. Book Appointment</strong><p style="font-size:12.5px;color:var(--muted);">Schedule online or by phone.</p></div>
+          <div class="card"><strong>02. Consultation</strong><p style="font-size:12.5px;color:var(--muted);">Discuss concerns &amp; history.</p></div>
+          <div class="card"><strong>03. Examination</strong><p style="font-size:12.5px;color:var(--muted);">Oral health assessment.</p></div>
+          <div class="card"><strong>04. Treatment Plan</strong><p style="font-size:12.5px;color:var(--muted);">Review clear options.</p></div>
+          <div class="card"><strong>05. Follow-Up Care</strong><p style="font-size:12.5px;color:var(--muted);">Ongoing preventive care.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--soft);">
+      <div class="container">
+        <span class="eyebrow">Patient Feedback</span>
+        <h2 class="h2">What Our Patients Say</h2>
+        <div class="grid-3">
+          <div class="card"><p style="font-style:italic;font-size:14px;color:var(--muted);">“The clinic was welcoming, and the dentist explained my treatment clearly. I had a comfortable experience.”</p><strong style="display:block;margin-top:10px;font-size:13px;">— [Patient Name]</strong></div>
+          <div class="card"><p style="font-style:italic;font-size:14px;color:var(--muted);">“Professional service and a clean environment. The entire team was helpful throughout my visit.”</p><strong style="display:block;margin-top:10px;font-size:13px;">— [Patient Name]</strong></div>
+          <div class="card"><p style="font-style:italic;font-size:14px;color:var(--muted);">“I appreciated the attention and care given during my dental treatment.”</p><strong style="display:block;margin-top:10px;font-size:13px;">— [Patient Name]</strong></div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px;">* Sample testimonial placeholders — publish only genuine patient reviews with permission.</p>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--forest);color:#fff;text-align:center;">
+      <div class="container">
+        <h2 class="h2" style="color:#fff;">Ready to Take Care of Your Smile?</h2>
+        <p style="color:var(--sage);margin-bottom:22px;">Don't wait until a small dental concern becomes a bigger problem. Schedule your dental consultation today.</p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button class="btn-o" style="background:#fff;border-color:#fff;" onclick="go('book')">Book an Appointment</button>
+          <a href="tel:5552304500" class="btn-o" style="color:#fff;border-color:rgba(255,255,255,0.5);">Call Our Clinic</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ABOUT -->
+  <section id="v-about" class="view">
+    <div class="section" style="background:var(--soft);">
+      <div class="container">
+        <span class="eyebrow">About Lumière Dental Care</span>
+        <h1 class="h2">Dedicated to Healthy Smiles and Better Dental Experiences.</h1>
+        <p style="color:var(--muted);max-width:740px;">Our objective is to help patients maintain healthy teeth and gums through preventive care, accurate diagnosis and appropriate dental treatment.</p>
+        <div class="grid-2">
+          <div class="card"><h3>Our Mission</h3><p style="font-size:14px;color:var(--muted);margin-top:6px;">To deliver accessible, ethical and quality dental care while prioritizing patient comfort, safety and long-term oral health.</p></div>
+          <div class="card"><h3>Our Vision</h3><p style="font-size:14px;color:var(--muted);margin-top:6px;">To become a trusted dental healthcare destination recognized for clinical excellence, patient satisfaction and continuous improvement.</p></div>
+        </div>
+        <div class="grid-3" style="margin-top:24px;">
+          <div class="card"><strong>Core Values</strong><p style="font-size:13.5px;color:var(--muted);margin-top:6px;">Patient First · Clinical Excellence · Ethical Practice · Transparency · Compassion · Continuous Learning</p></div>
+          <div class="card"><strong>Clinic Facilities</strong><p style="font-size:13.5px;color:var(--muted);margin-top:6px;">Consultation room, modern treatment units, sterilization facilities, digital dental imaging, and calm waiting area.</p></div>
+          <div class="card"><strong>Legal &amp; Safety</strong><p style="font-size:13.5px;color:var(--muted);margin-top:6px;">Strict infection-control sterilization protocols and documented patient consent.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREATMENTS (ALL 10) -->
+  <section id="v-treatments" class="view">
+    <div class="section">
+      <div class="container">
+        <span class="eyebrow">10 Complete Services</span>
+        <h1 class="h2">Our Dental Treatments</h1>
+        <p style="color:var(--muted);">Click any treatment card to view its full procedure overview, benefits, process, aftercare, and FAQs.</p>
+        <div class="grid-3" id="txGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section id="v-doctors" class="view">
+    <div class="section" style="background:var(--soft);">
+      <div class="container">
+        <span class="eyebrow">Dental Experts</span>
+        <h1 class="h2">Meet Our Doctors</h1>
+        <div class="grid-3">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" alt="Dr. Rahul Sharma" style="width:100%;height:230px;object-fit:cover;object-position:top;border-radius:6px;margin-bottom:14px;">
+            <h3>Dr. Rahul Sharma</h3>
+            <p style="font-size:13px;color:var(--green);font-weight:700;">BDS, MDS — Orthodontics</p>
+            <p style="font-size:13px;color:var(--muted);margin:8px 0;">Focuses on orthodontic care, teeth alignment, traditional braces, and clear aligners. Languages: English, Hindi.</p>
+            <button class="btn-f" style="width:100%;justify-content:center;" onclick="go('book')">Book with Dr. Sharma</button>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=500&q=80" alt="Dr. Ananya Mehta" style="width:100%;height:230px;object-fit:cover;object-position:top;border-radius:6px;margin-bottom:14px;">
+            <h3>Dr. Ananya Mehta</h3>
+            <p style="font-size:13px;color:var(--green);font-weight:700;">BDS, MDS — Endodontics &amp; Restorative</p>
+            <p style="font-size:13px;color:var(--muted);margin:8px 0;">Specializes in root canal therapy, crowns, bridges, and preventive restorative care.</p>
+            <button class="btn-f" style="width:100%;justify-content:center;" onclick="go('book')">Book with Dr. Mehta</button>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" alt="Dr. Vikram Nair" style="width:100%;height:230px;object-fit:cover;object-position:top;border-radius:6px;margin-bottom:14px;">
+            <h3>Dr. Vikram Nair</h3>
+            <p style="font-size:13px;color:var(--green);font-weight:700;">BDS, MDS — Prosthodontics &amp; Implants</p>
+            <p style="font-size:13px;color:var(--muted);margin:8px 0;">Focuses on dental implants, veneers, and full-mouth functional rehabilitation.</p>
+            <button class="btn-f" style="width:100%;justify-content:center;" onclick="go('book')">Book with Dr. Nair</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT BOOKING -->
+  <section id="v-book" class="view">
+    <div class="section">
+      <div class="container" style="max-width:720px;">
+        <span class="eyebrow">Appointment Request</span>
+        <h1 class="h2">Book Your Dental Appointment</h1>
+        <p style="color:var(--muted);margin-bottom:20px;">Your journey towards better oral health starts here.</p>
+        <div class="card">
+          <form onsubmit="subBook(event)">
+            <input id="bName" class="in-field" placeholder="Full Name *">
+            <input id="bMob" type="tel" class="in-field" placeholder="Mobile Number *">
+            <input id="bMail" type="email" class="in-field" placeholder="Email Address (Optional)">
+            <div class="grid-2" style="margin-top:0;gap:12px;">
+              <input id="bDate" type="date" class="in-field">
+              <select id="bTime" class="in-field"><option>10:00 AM – 11:00 AM</option><option>11:30 AM – 12:30 PM</option><option>04:00 PM – 05:00 PM</option><option>05:30 PM – 06:30 PM</option></select>
+            </div>
+            <div class="grid-2" style="margin-top:0;gap:12px;">
+              <select id="bTx" class="in-field"><option>General Dentistry</option><option>Teeth Cleaning &amp; Scaling</option><option>Root Canal Treatment</option><option>Dental Implants</option><option>Braces &amp; Aligners</option><option>Cosmetic / Whitening</option></select>
+              <select id="bDoc" class="in-field"><option>Any Available Dentist</option><option>Dr. Rahul Sharma</option><option>Dr. Ananya Mehta</option><option>Dr. Vikram Nair</option></select>
+            </div>
+            <textarea id="bMsg" class="in-field" rows="3" placeholder="Additional concerns"></textarea>
+            <div id="bErr" style="color:#B91C1C;font-size:13px;margin-bottom:10px;display:none;"></div>
+            <div id="bOk" style="background:var(--soft);border:1px solid var(--green);padding:14px;border-radius:6px;font-size:13.5px;color:var(--forest);margin-bottom:12px;display:none;"></div>
+            <button type="submit" class="btn-f" style="width:100%;justify-content:center;">Request Appointment</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATIENT INFO -->
+  <section id="v-patient" class="view">
+    <div class="section" style="background:var(--soft);">
+      <div class="container">
+        <span class="eyebrow">Preparation Guide</span>
+        <h1 class="h2">Everything You Need Before Your Visit</h1>
+        <div class="grid-3">
+          <div class="card"><h4>Your First Dental Visit</h4><p style="font-size:13.5px;color:var(--muted);">Our team understands your concerns, reviews dental history, and conducts an appropriate examination.</p></div>
+          <div class="card"><h4>What to Bring</h4><p style="font-size:13.5px;color:var(--muted);">Previous dental reports, current medication list, previous X-rays if available, medical history, and insurance details.</p></div>
+          <div class="card"><h4>Before &amp; After Treatment</h4><p style="font-size:13.5px;color:var(--muted);">Arrive a few minutes early, inform us of allergies, and follow post-treatment hygiene and food instructions.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="v-blog" class="view">
+    <div class="section">
+      <div class="container">
+        <span class="eyebrow">Dental Education</span>
+        <h1 class="h2">Learn More About Your Oral Health</h1>
+        <div class="grid-3">
+          <div class="card"><span class="eyebrow">Preventive Care</span><h4>10 Daily Habits for Healthy Teeth</h4><p style="font-size:13px;color:var(--muted);margin:8px 0;">Brushing technique, flossing, hydration, and routine six-month checkups.</p><span style="font-size:11.5px;color:var(--muted);">4 min read · Medical Disclaimer applies</span></div>
+          <div class="card"><span class="eyebrow">Endodontics</span><h4>Understanding Root Canal Treatment</h4><p style="font-size:13px;color:var(--muted);margin:8px 0;">How treating infected pulp helps preserve your natural tooth comfortably.</p><span style="font-size:11.5px;color:var(--muted);">5 min read · Educational information only</span></div>
+          <div class="card"><span class="eyebrow">Orthodontics</span><h4>Braces vs Clear Aligners</h4><p style="font-size:13px;color:var(--muted);margin:8px 0;">Comparing alignment options, hygiene routines, and bite correction goals.</p><span style="font-size:11.5px;color:var(--muted);">5 min read · Consult a dentist for evaluation</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="v-gallery" class="view">
+    <div class="section" style="background:var(--soft);">
+      <div class="container">
+        <span class="eyebrow">Explore Our Clinic</span>
+        <h1 class="h2">Clinic Facilities &amp; Equipment</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px;">
+          <button class="tab-btn active" onclick="galF('all',this)">All</button>
+          <button class="tab-btn" onclick="galF('rooms',this)">Treatment Rooms</button>
+          <button class="tab-btn" onclick="galF('equip',this)">Equipment</button>
+        </div>
+        <div class="grid-3" id="galG">
+          <div class="card" data-g="rooms" style="padding:10px;"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=80" alt="Treatment Suite" style="width:100%;height:200px;object-fit:cover;border-radius:6px;"></div>
+          <div class="card" data-g="equip" style="padding:10px;"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80" alt="Dental Equipment" style="width:100%;height:200px;object-fit:cover;border-radius:6px;"></div>
+          <div class="card" data-g="rooms" style="padding:10px;"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=700&q=80" alt="Reception & Waiting Area" style="width:100%;height:200px;object-fit:cover;border-radius:6px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & 10 FAQS -->
+  <section id="v-contact" class="view">
+    <div class="section">
+      <div class="container grid-2" style="margin-top:0;">
+        <div>
+          <span class="eyebrow">Contact Us</span>
+          <h1 class="h2">We're Here to Help You Smile</h1>
+          <div class="card" style="margin-bottom:20px;">
+            <p style="font-size:14px;"><strong>Clinic:</strong> Lumière Dental Care<br><strong>Address:</strong> [Complete Clinic Address]<br><strong>Phone:</strong> (555) 230-4500<br><strong>Hours:</strong> Mon–Sat · 9:30 AM – 7:00 PM</p>
+          </div>
+          <h3 style="margin-bottom:12px;">Frequently Asked Questions (1–10)</h3>
+          <div id="faqList"></div>
+        </div>
+        <div class="card" style="background:var(--soft);">
+          <h3 style="margin-bottom:12px;">Send Us a Message</h3>
+          <form onsubmit="event.preventDefault();document.getElementById('cOk').style.display='block';">
+            <input class="in-field" required placeholder="Full Name">
+            <input class="in-field" type="tel" required placeholder="Phone Number">
+            <input class="in-field" type="email" required placeholder="Email Address">
+            <input class="in-field" required placeholder="Subject">
+            <textarea class="in-field" rows="4" required placeholder="Your Message"></textarea>
+            <div id="cOk" style="display:none;color:var(--forest);font-weight:700;font-size:13.5px;margin-bottom:10px;">Message sent! Our reception team will reply shortly.</div>
+            <button type="submit" class="btn-f" style="width:100%;justify-content:center;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="f-grid">
+        <div><h4>Lumière Dental Care</h4><p>Healthy Smiles. Better Living. Providing professional dental care with patient comfort and preventive healthcare.</p></div>
+        <div><h4>Quick Links</h4><button onclick="go('home')">Home</button><button onclick="go('about')">About Us</button><button onclick="go('doctors')">Our Doctors</button><button onclick="go('patient')">Patient Information</button><button onclick="go('blog')">Blog</button></div>
+        <div><h4>Treatments</h4><button onclick="openTx(0)">General Dentistry</button><button onclick="openTx(2)">Root Canal</button><button onclick="openTx(3)">Dental Implants</button><button onclick="openTx(5)">Cosmetic Dentistry</button><button onclick="openTx(7)">Pediatric Dentistry</button></div>
+        <div><h4>Contact</h4><p>(555) 230-4500<br>care@lumieredental.example</p></div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:18px;font-size:12px;">&copy; 2026 Lumière Dental Care. All Rights Reserved. Privacy Policy · Terms &amp; Conditions · Medical Disclaimer</div>
+    </div>
+  </footer>
+
+  <div class="modal" id="txModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-box">
+      <button onclick="document.getElementById('txModal').classList.remove('open')" style="position:absolute;top:14px;right:18px;background:none;border:none;font-size:22px;cursor:pointer;">&times;</button>
+      <span class="eyebrow">Treatment Detail</span>
+      <h2 id="txMT" style="margin-bottom:8px;"></h2>
+      <p id="txMD" style="font-size:14px;color:var(--muted);margin-bottom:14px;"></p>
+      <button class="btn-f" onclick="document.getElementById('txModal').classList.remove('open');go('book')">Book Consultation</button>
+    </div>
+  </div>
+  <button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&uarr;</button>
+
+  <script>
+    const treatments = [
+      ['01. General Dentistry', 'Routine oral examinations, fillings, cleaning and preventive treatments to maintain healthy teeth and gums.'],
+      ['02. Teeth Cleaning & Scaling', 'Professional removal of plaque and hardened deposits to support gum health and oral hygiene.'],
+      ['03. Root Canal Treatment', 'A procedure used to treat infection or inflammation inside a tooth, helping preserve the natural tooth when possible.'],
+      ['04. Dental Implants', 'A treatment option for replacing missing teeth using dental implants and suitable restorations.'],
+      ['05. Braces & Aligners', 'Orthodontic solutions that help improve tooth alignment and bite relationships.'],
+      ['06. Teeth Whitening', 'Cosmetic dental procedures designed to reduce staining and improve tooth appearance.'],
+      ['07. Veneers & Smile Makeover', 'Customized cosmetic treatment options to improve the appearance of teeth and smiles.'],
+      ['08. Pediatric Dentistry', 'Dental examinations, preventive care and appropriate treatments for children\'s developing teeth.'],
+      ['09. Tooth Extraction', 'Removal of teeth when clinically necessary, with appropriate aftercare guidance.'],
+      ['10. Crowns & Bridges', 'Restorative solutions for damaged or missing teeth to improve function and appearance.']
+    ];
+    document.getElementById('txGrid').innerHTML = treatments.map((t, i) => `<div class="card" style="cursor:pointer;" onclick="openTx(${i})"><h4>${t[0]}</h4><p style="font-size:13.5px;color:var(--muted);margin:8px 0;">${t[1]}</p><span style="font-size:13px;font-weight:700;color:var(--green);">View Details &rarr;</span></div>`).join('');
+
+    const faqs = [
+      ['Q1. How often should I visit a dentist?', 'Many people benefit from a dental checkup every six months, although your dentist may recommend a different schedule depending on your oral health.'],
+      ['Q2. Is root canal treatment painful?', 'Root canal treatment is generally performed using local anesthesia. Some discomfort may occur during recovery.'],
+      ['Q3. How long does a dental cleaning take?', 'The duration depends on the amount of plaque and calculus and your individual oral health condition.'],
+      ['Q4. At what age should children visit a dentist?', 'Children should generally have their first dental visit by their first birthday or within six months after their first tooth appears.'],
+      ['Q5. Can missing teeth be replaced?', 'Yes. Depending on the patient\'s condition, options may include dental implants, bridges or dentures.'],
+      ['Q6. Are braces suitable for adults?', 'Yes. Adults can receive orthodontic treatment after a proper dental evaluation.'],
+      ['Q7. What should I do if I have a toothache?', 'Contact a dentist for an examination. Severe swelling, fever or difficulty swallowing requires urgent medical attention.'],
+      ['Q8. Do you accept online appointments?', 'Yes, you can submit an appointment request through our website or contact the clinic directly.'],
+      ['Q9. What payment methods are accepted?', 'Please contact our reception team to confirm available payment methods.'],
+      ['Q10. How can I cancel or reschedule my appointment?', 'Contact the clinic using the phone number provided in the Contact Us section.']
+    ];
+    document.getElementById('faqList').innerHTML = faqs.map((f, i) => `<div class="faq-item ${i===0?'open':''}" onclick="this.classList.toggle('open')"><strong>${f[0]}</strong><div class="faq-ans">${f[1]}</div></div>`).join('');
+
+    function go(v) {
+      document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+      document.getElementById('v-' + v).classList.add('active');
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+      document.getElementById('mobD').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openTx(i) {
+      document.getElementById('txMT').textContent = treatments[i][0];
+      document.getElementById('txMD').innerHTML = `${treatments[i][1]}<br><br><strong>Process &amp; Care:</strong> Includes clinical evaluation, clear explanation of options, comfortable execution, and personalized aftercare guidance.`;
+      document.getElementById('txModal').classList.add('open');
+    }
+    function galF(c, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#galG div').forEach(el => { el.style.display = (c==='all'||el.dataset.g===c) ? 'block' : 'none'; });
+    }
+    function subBook(e) {
+      e.preventDefault();
+      const err = document.getElementById('bErr'), ok = document.getElementById('bOk');
+      err.style.display = 'none'; ok.style.display = 'none';
+      const n = document.getElementById('bName').value.trim(), m = document.getElementById('bMob').value.trim();
+      if (!n || m.length < 7) { err.textContent = 'Please enter your full name and valid mobile number.'; err.style.display = 'block'; return; }
+      ok.innerHTML = `Thank you for choosing Lumière Dental Care, <strong>${n}</strong>. Your appointment request has been received. Our team will contact you to confirm.<br><em>Note: An appointment request is not a confirmed appointment until the clinic confirms the date and time.</em>`;
+      ok.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

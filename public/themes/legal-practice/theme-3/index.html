@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLACKWOOD &amp; THORNE — Strategic Legal Counsel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #101113;
+      --graphite: #24272B;
+      --graphite-2: #191B1E;
+      --orange: #C66B43;
+      --orange-bright: #DC7B50;
+      --white: #F5F2ED;
+      --muted: #A4A29D;
+      --line: rgba(245, 242, 237, 0.14);
+      --radius: 2px;
+      --ease: cubic-bezier(0.19, 1, 0.22, 1);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--black); color: var(--white); font-family: var(--font-body); }
+    body { background: var(--black); color: var(--white); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; color: var(--white); }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, select, textarea { font-family: inherit; }
+    img { display: block; max-width: 100%; object-fit: cover; }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0;
+      background: var(--orange); z-index: 999; transition: width 0.08s linear;
+    }
+
+    /* Compacting Header */
+    .header {
+      position: sticky; top: 0; z-index: 120;
+      background: rgba(16, 17, 19, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      transition: all 0.3s var(--ease);
+    }
+    .header.compact .nav-wrap { height: 64px; }
+    .nav-wrap { height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; transition: height 0.3s var(--ease); }
+    .brand { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .brand-bar { width: 14px; height: 14px; background: var(--orange); display: inline-block; }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-link { font-size: 0.82rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); transition: color 0.2s ease; }
+    .nav-link:hover, .nav-link.active { color: var(--white); }
+
+    .btn-orange {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 26px; background: var(--orange); color: var(--white);
+      font-family: var(--font-display); font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; border-radius: var(--radius);
+      transition: background 0.25s ease, transform 0.25s var(--ease);
+    }
+    .btn-orange:hover { background: var(--orange-bright); transform: translateY(-2px); }
+    .btn-line {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 26px; border: 1px solid var(--line); color: var(--white);
+      font-family: var(--font-display); font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; border-radius: var(--radius);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .btn-line:hover { border-color: var(--orange); background: rgba(198, 107, 67, 0.12); }
+
+    .mobile-toggle { display: none; padding: 8px 12px; border: 1px solid var(--line); font-size: 1.1rem; }
+    .mobile-drawer {
+      display: none; position: fixed; inset: 64px 0 0 0; background: var(--black); z-index: 115;
+      padding: 28px 24px; flex-direction: column; gap: 16px; overflow-y: auto; border-top: 1px solid var(--line);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer .nav-link { font-size: 1.4rem; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; }
+
+    .eyebrow {
+      font-family: var(--font-display); font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--orange);
+    }
+
+    .page-view { animation: pageIn 0.5s var(--ease) both; }
+    @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+    [data-reveal].revealed { opacity: 1; transform: translateY(0); }
+
+    /* Cinematic Hero */
+    .hero {
+      position: relative; min-height: calc(100vh - 84px); display: flex; align-items: center; overflow: hidden;
+      padding: clamp(64px, 9vw, 120px) 0;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; opacity: 0.34; filter: grayscale(40%) contrast(1.15);
+      animation: scaleSlow 22s ease-in-out infinite alternate;
+    }
+    @keyframes scaleSlow { from { transform: scale(1); } to { transform: scale(1.09); } }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(16,17,19,0.55) 0%, rgba(16,17,19,0.92) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 1040px; }
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 6.2rem); margin: 18px 0 24px; text-transform: uppercase;
+    }
+    .orange-sweep {
+      height: 2px; width: 0; background: var(--orange); margin-bottom: 26px;
+      animation: sweep 1s var(--ease) 0.2s forwards;
+    }
+    @keyframes sweep { to { width: 100%; max-width: 420px; } }
+    .hero-sub { font-size: 1.12rem; color: var(--muted); max-width: 620px; margin-bottom: 36px; }
+
+    .section { padding: clamp(72px, 9vw, 124px) 0; }
+    .section-graphite { background: var(--graphite); }
+    .section-dark { background: var(--graphite-2); }
+
+    /* Sequential Challenge Statements */
+    .challenge-grid {
+      margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); border: 1px solid var(--line);
+    }
+    .challenge-box {
+      background: var(--graphite); padding: clamp(28px, 4vw, 48px);
+    }
+    .challenge-box h3 { font-size: 1.9rem; margin: 12px 0 14px; }
+    .challenge-box p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Full-Width Numbered Practice Directory + Dynamic Image */
+    .dir-layout {
+      margin-top: 48px; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 36px; align-items: start;
+    }
+    .dir-row {
+      display: grid; grid-template-columns: 64px 1fr 40px; align-items: center; gap: 16px;
+      padding: 24px 16px; border-bottom: 1px solid var(--line); cursor: pointer;
+      transition: all 0.35s var(--ease);
+    }
+    .dir-row:first-child { border-top: 1px solid var(--line); }
+    .dir-row:hover, .dir-row.active {
+      background: var(--graphite); padding-left: 24px; padding-right: 24px;
+    }
+    .dir-num { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--muted); transition: color 0.25s ease; }
+    .dir-row:hover .dir-num, .dir-row.active .dir-num { color: var(--orange); }
+    .dir-title { font-family: var(--font-display); font-size: clamp(1.25rem, 2.2vw, 1.8rem); font-weight: 700; text-transform: uppercase; }
+    .dir-arrow { font-size: 1.2rem; color: var(--orange); transition: transform 0.3s var(--ease); text-align: right; }
+    .dir-row:hover .dir-arrow { transform: translateX(6px); }
+
+    .dir-preview {
+      position: sticky; top: 100px; background: var(--graphite); border: 1px solid var(--line); padding: 20px;
+    }
+    .dir-preview img { width: 100%; height: 320px; margin-bottom: 18px; }
+
+    /* 4-Step Strategic Diagram */
+    .diagram-grid {
+      margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    }
+    .diagram-step {
+      border-top: 2px solid var(--orange); padding-top: 22px;
+    }
+    .diagram-num { font-family: var(--font-display); font-size: 2.6rem; color: var(--orange); margin-bottom: 10px; }
+    .diagram-step h3 { font-size: 1.45rem; margin-bottom: 10px; text-transform: uppercase; }
+    .diagram-step p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Leadership Spotlight */
+    .leader-grid {
+      display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(28px, 5vw, 64px); align-items: center;
+    }
+    .leader-img { height: 480px; border: 1px solid var(--line); overflow: hidden; }
+    .leader-img img { width: 100%; height: 100%; object-position: top center; filter: contrast(1.06); }
+
+    /* Case Study Panels */
+    .cases-grid { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .case-panel {
+      background: var(--black); border: 1px solid var(--line); padding: 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.3s ease;
+    }
+    .case-panel:hover { border-color: var(--orange); }
+    .case-panel h3 { font-size: 1.5rem; margin: 12px 0 14px; }
+
+    /* Oversized Insights */
+    .insight-row {
+      padding: 26px 0; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; cursor: pointer;
+      transition: padding-left 0.3s var(--ease);
+    }
+    .insight-row:first-child { border-top: 1px solid var(--line); }
+    .insight-row:hover { padding-left: 14px; color: var(--orange-bright); }
+    .insight-row h3 { font-size: clamp(1.3rem, 2.4vw, 2rem); }
+
+    /* Forms */
+    .card-dark { background: var(--graphite); border: 1px solid var(--line); padding: clamp(24px, 4vw, 44px); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+    .input-dark {
+      padding: 13px 14px; background: var(--black); border: 1px solid var(--line);
+      color: var(--white); font-size: 0.94rem; outline: none;
+    }
+    .input-dark:focus { border-color: var(--orange); }
+
+    .footer {
+      background: #090A0B; border-top: 1px solid var(--line); padding: 64px 0 32px; font-size: 0.88rem; color: var(--muted);
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+    .footer h4 { font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; }
+    .footer ul { list-style: none; display: grid; gap: 8px; }
+    .footer li button { text-align: left; color: var(--muted); }
+    .footer li button:hover { color: var(--white); }
+
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--orange); color: var(--white); padding: 14px 22px; z-index: 500; display: none; font-weight: 600; }
+    .toast.show { display: block; }
+
+    .faq-item { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    .faq-q { width: 100%; display: flex; justify-content: space-between; text-align: left; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+    .faq-a { margin-top: 10px; color: var(--muted); display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    @media (max-width: 1024px) {
+      .challenge-grid, .dir-layout, .diagram-grid, .leader-grid, .cases-grid, .footer-grid { grid-template-columns: 1fr; }
+      .dir-preview { position: static; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta-desktop { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="header" id="siteHeader">
+    <div class="container nav-wrap">
+      <div class="brand" onclick="navigate('home')"><span class="brand-bar"></span>BLACKWOOD &amp; THORNE</div>
+      <ul class="nav-links">
+        <li><button class="nav-link active" data-page="home" onclick="navigate('home')">Home</button></li>
+        <li><button class="nav-link" data-page="about" onclick="navigate('about')">Manifesto</button></li>
+        <li><button class="nav-link" data-page="practices" onclick="navigate('practices')">Capabilities</button></li>
+        <li><button class="nav-link" data-page="team" onclick="navigate('team')">Leadership</button></li>
+        <li><button class="nav-link" data-page="cases" onclick="navigate('cases')">Matters</button></li>
+        <li><button class="nav-link" data-page="insights" onclick="navigate('insights')">Insights</button></li>
+        <li><button class="nav-link" data-page="contact" onclick="navigate('contact')">Contact</button></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="btn-orange nav-cta-desktop" onclick="navigate('consultation')">Consult Counsel</button>
+        <button class="mobile-toggle" onclick="toggleMobile()">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer">
+    <button class="nav-link" onclick="navigate('home');toggleMobile()">Home</button>
+    <button class="nav-link" onclick="navigate('about');toggleMobile()">Manifesto</button>
+    <button class="nav-link" onclick="navigate('practices');toggleMobile()">Capabilities</button>
+    <button class="nav-link" onclick="navigate('team');toggleMobile()">Leadership</button>
+    <button class="nav-link" onclick="navigate('cases');toggleMobile()">Matters</button>
+    <button class="nav-link" onclick="navigate('insights');toggleMobile()">Insights</button>
+    <button class="nav-link" onclick="navigate('faqs');toggleMobile()">FAQs</button>
+    <button class="nav-link" onclick="navigate('careers');toggleMobile()">Careers</button>
+    <button class="nav-link" onclick="navigate('portal');toggleMobile()">Client Portal</button>
+    <button class="nav-link" onclick="navigate('contact');toggleMobile()">Contact</button>
+    <button class="btn-orange" style="justify-content:center;" onclick="navigate('consultation');toggleMobile()">Consult Counsel</button>
+  </nav>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:var(--white);"><span class="brand-bar"></span>BLACKWOOD &amp; THORNE</div>
+          <p style="margin-top:14px;max-width:300px;">Strategic Legal Counsel. Decisive Preparation. Professional Accountability.</p>
+        </div>
+        <div>
+          <h4>Capabilities</h4>
+          <ul>
+            <li><button onclick="navigate('practices')">All Practice Areas</button></li>
+            <li><button onclick="navigate('cases')">Representative Matters</button></li>
+            <li><button onclick="navigate('team')">Leadership</button></li>
+            <li><button onclick="navigate('about')">Firm Manifesto</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><button onclick="navigate('insights')">Legal Insights</button></li>
+            <li><button onclick="navigate('faqs')">FAQs</button></li>
+            <li><button onclick="navigate('portal')">Client Portal</button></li>
+            <li><button onclick="navigate('careers')">Careers</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Chambers</h4>
+          <p>Level 22, Apex Tower<br />+1 (800) 555-0391<br />counsel@blackwoodthorne.example</p>
+        </div>
+      </div>
+      <div style="padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:0.78rem;">
+        <span>&copy; 2026 Blackwood &amp; Thorne LLP. All Rights Reserved.</span>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <button onclick="navigate('legal-privacy')" style="color:inherit;">Privacy</button>
+          <button onclick="navigate('legal-terms')" style="color:inherit;">Terms</button>
+          <button onclick="navigate('legal-disclaimer')" style="color:inherit;">Disclaimer</button>
+          <button onclick="navigate('legal-cookies')" style="color:inherit;">Cookies</button>
+          <button onclick="navigate('legal-confidentiality')" style="color:inherit;">Confidentiality</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const IMAGES = {
+      hero: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85',
+      corp: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85',
+      civil: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=85',
+      criminal: 'https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1000&q=85',
+      family: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=85',
+      property: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1000&q=85',
+      employ: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=85',
+      ip: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=85',
+      tax: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=85',
+      leader: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=85',
+      team2: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=85',
+      team3: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85'
+    };
+
+    const PRACTICES = [
+      { id: 'corporate', num: '01', name: 'CORPORATE & COMMERCIAL LAW', img: IMAGES.corp, desc: 'Structuring, governance, shareholder agreements, M&A and high-stakes commercial contracts.' },
+      { id: 'litigation', num: '02', name: 'CIVIL LITIGATION', img: IMAGES.civil, desc: 'Strategic courtroom advocacy, injunctions, contractual disputes, recovery suits and ADR.' },
+      { id: 'criminal', num: '03', name: 'CRIMINAL DEFENSE', img: IMAGES.criminal, desc: 'Bail applications, anticipatory bail, white-collar defense, appeals and trial representation.' },
+      { id: 'family', num: '04', name: 'FAMILY & MATRIMONIAL LAW', img: IMAGES.family, desc: 'Discreet representation in divorce, custody, maintenance and family settlement agreements.' },
+      { id: 'realestate', num: '05', name: 'PROPERTY & REAL ESTATE', img: IMAGES.property, desc: 'Title searches, property due diligence, sale deeds, leases and land dispute resolution.' },
+      { id: 'employment', num: '06', name: 'EMPLOYMENT & LABOUR', img: IMAGES.employ, desc: 'Employment contracts, HR policy compliance, workplace disputes and termination advisory.' },
+      { id: 'ip', num: '07', name: 'INTELLECTUAL PROPERTY', img: IMAGES.ip, desc: 'Trademarks, copyrights, patent advisory, IP licensing and infringement enforcement.' },
+      { id: 'tax', num: '08', name: 'TAX & REGULATORY LAW', img: IMAGES.tax, desc: 'GST advisory, tax disputes, regulatory compliance and statutory representation.' }
+    ];
+
+    const ARTICLES = [
+      { id: 'a1', cat: 'Corporate Law', title: '10 Important Clauses in a Business Contract', img: IMAGES.corp },
+      { id: 'a2', cat: 'Civil Litigation', title: 'What Happens During Civil Litigation?', img: IMAGES.civil },
+      { id: 'a3', cat: 'Criminal Law', title: 'What Is Anticipatory Bail?', img: IMAGES.criminal },
+      { id: 'a4', cat: 'Property Law', title: 'Property Due Diligence: A Practical Guide', img: IMAGES.property }
+    ];
+
+    const FAQS = [
+      ['What legal services do you provide?', 'Corporate, civil litigation, criminal defense, family, property, employment, intellectual property and tax & regulatory counsel.'],
+      ['How can I schedule a consultation?', 'Submit our online consultation form, call our chambers, or email our intake desk.'],
+      ['Do you represent businesses and individuals?', 'Yes, we advise corporate organizations as well as individual clients.'],
+      ['Can you guarantee a particular legal outcome?', 'No ethical legal professional can guarantee the outcome of a legal proceeding.']
+    ];
+
+    let currentPage = 'home';
+    let currentPractice = 'corporate';
+    let currentArticle = 'a1';
+    let hoveredPracticeIdx = 0;
+
+    function navigate(page, param) {
+      if (page === 'service' && param) currentPractice = param;
+      if (page === 'article' && param) currentArticle = param;
+      currentPage = page;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+    }
+    function toggleMobile() { document.getElementById('mobileDrawer').classList.toggle('open'); }
+    function showToast(msg) {
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3800);
+    }
+
+    function previewDir(idx) {
+      hoveredPracticeIdx = idx;
+      const p = PRACTICES[idx];
+      const img = document.getElementById('dirPreviewImg');
+      const title = document.getElementById('dirPreviewTitle');
+      const desc = document.getElementById('dirPreviewDesc');
+      if (img) img.src = p.img;
+      if (title) title.textContent = p.name;
+      if (desc) desc.textContent = p.desc;
+      document.querySelectorAll('.dir-row').forEach((r, i) => r.classList.toggle('active', i === idx));
+    }
+
+    function renderHome() {
+      const activeP = PRACTICES[hoveredPracticeIdx];
+      return `
+        <div class="page-view">
+          <section class="hero">
+            <div class="hero-bg"><img src="${IMAGES.hero}" alt="Monolithic legal architecture" /></div>
+            <div class="container hero-content">
+              <span class="eyebrow">STRATEGIC LEGAL COUNSEL</span>
+              <h1>When It Matters Most, Strategy Matters.</h1>
+              <div class="orange-sweep"></div>
+              <p class="hero-sub">We help individuals and organizations navigate complex legal challenges with preparation, professional judgment and focused representation.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:14px;">
+                <button class="btn-orange" onclick="navigate('practices')">Explore Our Capabilities &rarr;</button>
+                <button class="btn-line" onclick="navigate('consultation')">Speak With Our Team</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-graphite">
+            <div class="container">
+              <div data-reveal>
+                <span class="eyebrow">THE CHALLENGE</span>
+                <h2 style="font-size:clamp(2.1rem,3.8vw,3.4rem);margin-top:14px;">Complex Matters Demand Clear Strategy.</h2>
+              </div>
+              <div class="challenge-grid" data-reveal>
+                <div class="challenge-box">
+                  <span class="eyebrow">01</span>
+                  <h3>Legal Risk Is Real.</h3>
+                  <p>Contracts, disputes and regulatory decisions can create significant consequences.</p>
+                </div>
+                <div class="challenge-box">
+                  <span class="eyebrow">02</span>
+                  <h3>Preparation Changes the Approach.</h3>
+                  <p>Careful legal assessment and documentation help establish a structured position.</p>
+                </div>
+                <div class="challenge-box">
+                  <span class="eyebrow">03</span>
+                  <h3>Professional Judgment Matters.</h3>
+                  <p>Our role is to help clients understand their options and navigate their legal matters responsibly.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container">
+              <div data-reveal>
+                <span class="eyebrow">CAPABILITIES DIRECTORY</span>
+                <h2 style="font-size:clamp(2.1rem,3.8vw,3.4rem);margin-top:14px;">Eight Core Practice Areas.</h2>
+              </div>
+              <div class="dir-layout">
+                <div>
+                  ${PRACTICES.map((p, i) => `
+                    <div class="dir-row ${i===0?'active':''}" onmouseenter="previewDir(${i})" onclick="navigate('service','${p.id}')">
+                      <div class="dir-num">${p.num}</div>
+                      <div class="dir-title">${p.name}</div>
+                      <div class="dir-arrow">&rarr;</div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="dir-preview" data-reveal>
+                  <img id="dirPreviewImg" src="${activeP.img}" alt="${activeP.name}" />
+                  <h3 id="dirPreviewTitle" style="font-size:1.35rem;margin-bottom:8px;">${activeP.name}</h3>
+                  <p id="dirPreviewDesc" style="color:var(--muted);font-size:0.92rem;margin-bottom:16px;">${activeP.desc}</p>
+                  <button class="btn-orange" onclick="navigate('service',PRACTICES[hoveredPracticeIdx].id)">View Capability &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-dark">
+            <div class="container">
+              <div data-reveal>
+                <span class="eyebrow">STRATEGIC APPROACH</span>
+                <h2 style="font-size:clamp(2.1rem,3.8vw,3.4rem);margin-top:14px;">From Legal Complexity to a Structured Response.</h2>
+              </div>
+              <div class="diagram-grid">
+                <div class="diagram-step" data-reveal><div class="diagram-num">01</div><h3>Understand</h3><p>Understand the facts, objectives and relevant context.</p></div>
+                <div class="diagram-step" data-reveal><div class="diagram-num">02</div><h3>Investigate</h3><p>Review documents, identify issues and evaluate risks.</p></div>
+                <div class="diagram-step" data-reveal><div class="diagram-num">03</div><h3>Strategize</h3><p>Identify appropriate legal options and next steps.</p></div>
+                <div class="diagram-step" data-reveal><div class="diagram-num">04</div><h3>Represent</h3><p>Provide professional guidance and representation.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container leader-grid" data-reveal>
+              <div class="leader-img"><img src="${IMAGES.leader}" alt="Managing Partner Marcus Blackwood" /></div>
+              <div>
+                <span class="eyebrow">PROFESSIONAL LEADERSHIP</span>
+                <h2 style="font-size:clamp(2.2rem,3.8vw,3.4rem);margin:14px 0 18px;">Professional Judgment. Personal Accountability.</h2>
+                <p style="color:var(--muted);margin-bottom:16px;">Marcus Blackwood, Managing Partner (LL.B., LL.M., Bar Council Reg. BC/2001/0319), leads the firm's high-stakes commercial litigation, corporate governance, and regulatory defense engagements.</p>
+                <p style="color:var(--muted);margin-bottom:28px;">Every engagement is anchored by senior partner oversight, rigorous preparation, and direct accountability.</p>
+                <button class="btn-line" onclick="navigate('team')">Meet Leadership &amp; Team &rarr;</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-graphite">
+            <div class="container">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;" data-reveal>
+                <div>
+                  <span class="eyebrow">REPRESENTATIVE MATTERS</span>
+                  <h2 style="font-size:clamp(2rem,3.6vw,3.1rem);margin-top:14px;">Selected Anonymized Matters.</h2>
+                </div>
+                <button class="btn-line" onclick="navigate('cases')">All Case Studies &rarr;</button>
+              </div>
+              <div class="cases-grid">
+                <div class="case-panel" data-reveal>
+                  <div><span class="eyebrow">CASE 01</span><h3>Corporate Contractual Dispute</h3><p style="color:var(--muted);font-size:0.94rem;">Reviewed contractual obligations, evaluated documentation and supported the client through the agreed resolution process.</p></div>
+                </div>
+                <div class="case-panel" data-reveal>
+                  <div><span class="eyebrow">CASE 02</span><h3>Property Documentation &amp; Due Diligence</h3><p style="color:var(--muted);font-size:0.94rem;">Examined ownership records and provided a structured legal assessment for an informed transaction decision.</p></div>
+                </div>
+                <div class="case-panel" data-reveal>
+                  <div><span class="eyebrow">CASE 03</span><h3>Employment &amp; Regulatory Advisory</h3><p style="color:var(--muted);font-size:0.94rem;">Evaluated employment agreements, workplace policies and statutory obligations to advise on next steps.</p></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:32px;" data-reveal>
+                <div><span class="eyebrow">INSIGHTS</span><h2 style="font-size:clamp(2rem,3.5vw,3rem);margin-top:12px;">Editorial Perspectives.</h2></div>
+                <button class="btn-line" onclick="navigate('insights')">All Publications &rarr;</button>
+              </div>
+              <div>
+                ${ARTICLES.map(a => `
+                  <div class="insight-row" onclick="navigate('article','${a.id}')">
+                    <div>
+                      <span class="eyebrow">${a.cat}</span>
+                      <h3>${a.title}</h3>
+                    </div>
+                    <span style="font-size:1.4rem;color:var(--orange);">&rarr;</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-graphite" style="text-align:center;">
+            <div class="container" data-reveal>
+              <span class="eyebrow">NEXT STEP</span>
+              <h2 style="font-size:clamp(2.4rem,4.8vw,4.4rem);max-width:900px;margin:16px auto 20px;">Make Your Next Legal Decision With Clarity.</h2>
+              <p style="color:var(--muted);max-width:580px;margin:0 auto 32px;">Discuss your requirements with our professional team. All consultations are handled with strict confidentiality.</p>
+              <button class="btn-orange" onclick="navigate('consultation')">Request a Consultation &rarr;</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderSubpages() {
+      if (currentPage === 'about') {
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="eyebrow">MANIFESTO</span>
+          <h1 style="font-size:clamp(2.6rem,5vw,4.5rem);margin:16px 0 24px;">Built on Legal Knowledge. Guided by Integrity.</h1>
+          <p style="color:var(--muted);max-width:740px;font-size:1.1rem;margin-bottom:36px;">We established our practice around a direct principle: every client deserves rigorous preparation, honest communication, and decisive legal strategy.</p>
+          <div class="challenge-grid">
+            <div class="challenge-box"><h3>Mission</h3><p>Accessible, responsible and strategic legal services grounded in professional ethics.</p></div>
+            <div class="challenge-box"><h3>Vision</h3><p>Respected legal counsel recognized for clarity, discipline, and meaningful outcomes.</p></div>
+            <div class="challenge-box"><h3>Standards</h3><p>Continuing legal education, thorough research, and strict regulatory compliance.</p></div>
+          </div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'practices') {
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="eyebrow">CAPABILITIES</span>
+          <h1 style="font-size:clamp(2.4rem,4.5vw,4rem);margin:14px 0 32px;">Legal Solutions for Every Stage of Business &amp; Life.</h1>
+          <div>${PRACTICES.map(p=>`<div class="dir-row" onclick="navigate('service','${p.id}')"><div class="dir-num">${p.num}</div><div class="dir-title">${p.name}</div><div class="dir-arrow">&rarr;</div></div>`).join('')}</div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'service') {
+        const p = PRACTICES.find(x=>x.id===currentPractice) || PRACTICES[0];
+        return `<div class="page-view"><section class="section"><div class="container">
+          <button class="btn-line" onclick="navigate('practices')" style="margin-bottom:24px;">&larr; All Capabilities</button>
+          <div class="leader-grid">
+            <div>
+              <span class="eyebrow">CAPABILITY ${p.num}</span>
+              <h1 style="font-size:clamp(2.2rem,4vw,3.6rem);margin:14px 0 18px;">${p.name}</h1>
+              <p style="color:var(--muted);font-size:1.06rem;margin-bottom:28px;">${p.desc}</p>
+              <button class="btn-orange" onclick="navigate('consultation')">Discuss Your Requirements &rarr;</button>
+            </div>
+            <div><img src="${p.img}" style="width:100%;height:380px;border:1px solid var(--line);" /></div>
+          </div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'team') {
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="eyebrow">LEADERSHIP</span>
+          <h1 style="font-size:clamp(2.4rem,4.5vw,4rem);margin:14px 0 36px;">The Professionals Behind Your Representation.</h1>
+          <div class="cases-grid">
+            <div class="case-panel"><img src="${IMAGES.leader}" style="width:100%;height:300px;object-position:top;margin-bottom:18px;"/><h3>Marcus Blackwood</h3><p style="color:var(--muted);">Managing Partner · Corporate &amp; Litigation · Bar Council BC/2001/0319</p></div>
+            <div class="case-panel"><img src="${IMAGES.team2}" style="width:100%;height:300px;object-position:top;margin-bottom:18px;"/><h3>Victoria Thorne</h3><p style="color:var(--muted);">Senior Partner · Family &amp; Property Law · Bar Council BC/2007/1452</p></div>
+            <div class="case-panel"><img src="${IMAGES.team3}" style="width:100%;height:300px;object-position:top;margin-bottom:18px;"/><h3>Arjun Sen</h3><p style="color:var(--muted);">Partner · Criminal Defense &amp; Regulatory · Bar Council BC/2013/2918</p></div>
+          </div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'cases') {
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="eyebrow">MATTERS</span>
+          <h1 style="font-size:clamp(2.4rem,4.5vw,4rem);margin:14px 0 32px;">Representative Experience.</h1>
+          <div class="cases-grid">
+            <div class="case-panel"><div><span class="eyebrow">01 · CORPORATE</span><h3>Contractual Dispute</h3><p style="color:var(--muted);">Reviewed contractual provisions, evaluated available documentation and supported the client through the agreed legal process.</p></div></div>
+            <div class="case-panel"><div><span class="eyebrow">02 · PROPERTY</span><h3>Title &amp; Documentation</h3><p style="color:var(--muted);">Examined relevant records and provided a structured assessment to support an informed transaction decision.</p></div></div>
+            <div class="case-panel"><div><span class="eyebrow">03 · EMPLOYMENT</span><h3>Workplace Advisory</h3><p style="color:var(--muted);">Reviewed agreements, workplace policies and statutory obligations to advise on appropriate legal options.</p></div></div>
+          </div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'insights' || currentPage === 'article') {
+        const a = ARTICLES.find(x=>x.id===currentArticle) || ARTICLES[0];
+        if (currentPage === 'article') {
+          return `<div class="page-view"><section class="section"><div class="container" style="max-width:860px;">
+            <button class="btn-line" onclick="navigate('insights')" style="margin-bottom:24px;">&larr; Insights</button>
+            <span class="eyebrow">${a.cat}</span>
+            <h1 style="font-size:clamp(2.2rem,4vw,3.4rem);margin:14px 0 22px;">${a.title}</h1>
+            <img src="${a.img}" style="width:100%;height:320px;margin-bottom:24px;" />
+            <p style="color:var(--muted);margin-bottom:24px;">Articles are provided for general informational purposes only and do not constitute legal advice. Application of law depends on individual circumstances.</p>
+            <button class="btn-orange" onclick="navigate('consultation')">Consult Counsel &rarr;</button>
+          </div></section></div>`;
+        }
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="eyebrow">INSIGHTS</span>
+          <h1 style="font-size:clamp(2.4rem,4.5vw,4rem);margin:14px 0 32px;">Legal Perspectives.</h1>
+          ${ARTICLES.map(x=>`<div class="insight-row" onclick="navigate('article','${x.id}')"><div><span class="eyebrow">${x.cat}</span><h3>${x.title}</h3></div><span style="color:var(--orange);">&rarr;</span></div>`).join('')}
+        </div></section></div>`;
+      }
+      if (currentPage === 'consultation' || currentPage === 'contact') {
+        return `<div class="page-view"><section class="section"><div class="container" style="max-width:880px;">
+          <span class="eyebrow">${currentPage==='consultation'?'CONSULTATION':'CONTACT'}</span>
+          <h1 style="font-size:clamp(2.2rem,4vw,3.4rem);margin:14px 0 28px;">Let's Discuss Your Legal Requirements.</h1>
+          <form class="card-dark" onsubmit="event.preventDefault();showToast('Consultation request received.');this.reset();">
+            <div class="form-grid">
+              <div class="form-group"><label>Full Name</label><input class="input-dark" required /></div>
+              <div class="form-group"><label>Email</label><input type="email" class="input-dark" required /></div>
+              <div class="form-group"><label>Phone</label><input type="tel" class="input-dark" required /></div>
+              <div class="form-group"><label>Practice Area</label><select class="input-dark">${PRACTICES.map(p=>`<option>${p.name}</option>`).join('')}</select></div>
+              <div class="form-group full"><label>Matter Overview</label><textarea class="input-dark" rows="4" required></textarea></div>
+              <div class="form-group full"><label style="display:flex;gap:10px;text-transform:none;letter-spacing:0;font-weight:400;"><input type="checkbox" required /> Submitting this form does not establish an advocate-client relationship.</label></div>
+            </div>
+            <button type="submit" class="btn-orange" style="margin-top:20px;">Submit Request &rarr;</button>
+          </form>
+        </div></section></div>`;
+      }
+      if (currentPage === 'faqs') {
+        return `<div class="page-view"><section class="section"><div class="container" style="max-width:860px;">
+          <span class="eyebrow">FAQS</span>
+          <h1 style="font-size:2.8rem;margin:14px 0 28px;">Frequently Asked Questions</h1>
+          ${FAQS.map(([q,a],i)=>`<div class="faq-item ${i===0?'open':''}"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${q}</span><span>+</span></button><div class="faq-a">${a}</div></div>`).join('')}
+        </div></section></div>`;
+      }
+      if (currentPage === 'careers' || currentPage === 'portal') {
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="eyebrow">${currentPage.toUpperCase()}</span>
+          <h1 style="font-size:2.8rem;margin:14px 0 24px;">${currentPage==='careers'?'Build Your Career Around the Practice of Law.':'Secure Client Portal'}</h1>
+          <div class="card-dark"><p style="color:var(--muted);">${currentPage==='careers'?'Opportunities for Legal Associates, Junior Advocates, Legal Researchers, and Internships.':'Encrypted matter dashboard for active matters, documents, and scheduled meetings.'}</p></div>
+        </div></section></div>`;
+      }
+      return `<div class="page-view"><section class="section"><div class="container" style="max-width:820px;">
+        <span class="eyebrow">COMPLIANCE</span>
+        <h1 style="font-size:2.6rem;margin:14px 0 20px;">${currentPage.replace('legal-','').toUpperCase()}</h1>
+        <div class="card-dark"><p style="color:var(--muted);">Information on this website is for general informational purposes only and does not constitute legal advice or solicitation.</p></div>
+      </div></section></div>`;
+    }
+
+    function render() {
+      document.getElementById('app').innerHTML = currentPage === 'home' ? renderHome() : renderSubpages();
+      const els = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        els.forEach(el => obs.observe(el));
+      } else { els.forEach(el => el.classList.add('revealed')); }
+    }
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('progressBar').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+      document.getElementById('siteHeader').classList.toggle('compact', window.scrollY > 40);
+    }, { passive: true });
+
+    render();
+  </script>
+</body>
+</html>

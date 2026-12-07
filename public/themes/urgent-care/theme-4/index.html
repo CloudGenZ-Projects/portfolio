@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediNova Urgent Care | Next-Generation Digital Healthcare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #071F1C;
+      --slate: #172F32;
+      --mint: #65E0B6;
+      --aqua: #48B8C5;
+      --white: #F2FAF7;
+      --muted: #9DC1BC;
+      --glass: rgba(23, 47, 50, 0.58);
+      --glass-border: rgba(101, 224, 182, 0.22);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--emerald);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--white);
+    }
+    h1 { font-size: clamp(2.45rem, 5vw, 4.2rem); font-weight: 800; }
+    h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 700; }
+    h3 { font-size: 1.25rem; font-weight: 600; }
+    button { font-family: inherit; cursor: pointer; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Minimal Transparent Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      transition: background 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled {
+      background: rgba(7, 31, 28, 0.85);
+      backdrop-filter: blur(14px);
+      border-color: var(--glass-border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+    .brand-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--mint), var(--aqua));
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-link {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--mint); background: rgba(101, 224, 182, 0.1); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      transition: all 0.28s var(--ease);
+    }
+    .btn-luminous {
+      background: linear-gradient(135deg, var(--mint), var(--aqua));
+      color: var(--emerald);
+      box-shadow: 0 0 24px rgba(101, 224, 182, 0.28);
+    }
+    .btn-luminous:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(101, 224, 182, 0.45); }
+    .btn-glass {
+      background: var(--glass);
+      border-color: var(--glass-border);
+      color: var(--white);
+      backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover { border-color: var(--mint); color: var(--mint); }
+    .menu-btn {
+      display: none;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--mint);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Fullscreen Overlay */
+    .fs-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 31, 28, 0.98);
+      backdrop-filter: blur(16px);
+      z-index: 250;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 32px;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .fs-overlay.open { opacity: 1; pointer-events: auto; }
+    .fs-item {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 0;
+    }
+
+    /* Morph Page Transition */
+    .morph-view { animation: morphIn 0.42s var(--ease); padding-top: 76px; }
+    @keyframes morphIn {
+      from { opacity: 0; transform: scale(0.985) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Cinematic Hero with Animated Gradient & Parallax Layer */
+    .hero {
+      position: relative;
+      padding: 84px 0 92px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(101, 224, 182, 0.14), transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(72, 184, 197, 0.16), transparent 45%),
+        var(--emerald);
+    }
+    .parallax-glow {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(101,224,182,0.14), transparent 70%);
+      top: -120px;
+      right: -100px;
+      pointer-events: none;
+      transition: transform 0.1s linear;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
+
+    .glass-panel {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--ease);
+    }
+    .glass-panel:hover {
+      border-color: rgba(101, 224, 182, 0.55);
+      box-shadow: 0 12px 36px rgba(101, 224, 182, 0.1);
+      transform: translateY(-3px);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(101, 224, 182, 0.12);
+      border: 1px solid rgba(101, 224, 182, 0.26);
+      color: var(--mint);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .section { padding: 80px 0; }
+    .section-light {
+      background: var(--white);
+      color: var(--emerald);
+    }
+    .section-light h2, .section-light h3 { color: var(--emerald); }
+    .section-light p { color: #36524E; }
+    .light-card {
+      background: #FFFFFF;
+      border: 1px solid #D3EAE3;
+      border-radius: 20px;
+      padding: 26px;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+    }
+    .light-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(7, 31, 28, 0.08); }
+    .mn-img {
+      width: 100%;
+      height: 175px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: #102B28;
+    }
+    .mn-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s var(--ease);
+    }
+    .light-card:hover .mn-img img, .glass-panel:hover .mn-img img { transform: scale(1.05); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+    .input-dark {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(7, 31, 28, 0.7);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .faq-row {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      padding: 18px 22px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+    }
+    .faq-a { padding: 0 22px 18px; color: var(--muted); display: none; font-size: 0.94rem; }
+    .faq-row.open .faq-a { display: block; }
+
+    footer {
+      background: #041311;
+      border-top: 1px solid var(--glass-border);
+      padding: 64px 0 32px;
+      color: var(--muted);
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .f-btn { display: block; background: none; border: none; color: var(--muted); padding: 4px 0; font-size: 0.88rem; text-align: left; }
+    .f-btn:hover { color: var(--mint); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .footer-grid { grid-template-columns: 1fr; }
+      .nav-links, .nav-desktop-actions { display: none; }
+      .menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header id="mnHeader">
+    <div class="container nav">
+      <button class="brand" onclick="mnGo('home')">
+        <span class="brand-orb">M</span>
+        <span>MediNova</span>
+      </button>
+      <ul class="nav-links">
+        <li><button class="nav-link" data-m="home" onclick="mnGo('home')">Home</button></li>
+        <li><button class="nav-link" data-m="services" onclick="mnGo('services')">Services</button></li>
+        <li><button class="nav-link" data-m="telehealth" onclick="mnGo('telehealth')">Telehealth</button></li>
+        <li><button class="nav-link" data-m="providers" onclick="mnGo('providers')">Providers</button></li>
+        <li><button class="nav-link" data-m="portal" onclick="mnGo('portal')">Patient Portal</button></li>
+        <li><button class="nav-link" data-m="resources" onclick="mnGo('resources')">Resources</button></li>
+        <li><button class="nav-link" data-m="contact" onclick="mnGo('contact')">Contact</button></li>
+      </ul>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn btn-luminous nav-desktop-actions" style="padding:10px 18px;" onclick="mnGo('appointment')">Book Visit</button>
+        <button class="menu-btn" onclick="mnMenu(true)" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="fs-overlay" id="mnOverlay">
+    <button onclick="mnMenu(false)" style="position:absolute;top:24px;right:24px;background:var(--glass);color:var(--mint);border:1px solid var(--glass-border);width:44px;height:44px;border-radius:10px;">✕</button>
+    <button class="fs-item" onclick="mnGo('home')">Home</button>
+    <button class="fs-item" onclick="mnGo('services')">Modular Services</button>
+    <button class="fs-item" onclick="mnGo('telehealth')">Telehealth</button>
+    <button class="fs-item" onclick="mnGo('providers')">Providers</button>
+    <button class="fs-item" onclick="mnGo('portal')">Patient Portal</button>
+    <button class="fs-item" onclick="mnGo('insurance')">Insurance &amp; Billing</button>
+    <button class="fs-item" onclick="mnGo('resources')">Resources Hub</button>
+    <button class="fs-item" onclick="mnGo('faq')">FAQs</button>
+    <button class="fs-item" onclick="mnGo('contact')">Contact</button>
+    <button class="btn btn-luminous" style="margin-top:14px;" onclick="mnGo('appointment')">Book Appointment</button>
+  </div>
+
+  <main id="mnRoot"></main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="margin-bottom:10px;">MediNova [Clinic Name]</h3>
+          <p style="font-size:0.9rem;">Care When You Need It. Compassion When It Matters. Digital-first urgent care evaluations for non-life-threatening conditions.</p>
+        </div>
+        <div>
+          <h4 style="color:var(--mint);margin-bottom:12px;">Platform</h4>
+          <button class="f-btn" onclick="mnGo('home')">Home</button>
+          <button class="f-btn" onclick="mnGo('about')">About Us</button>
+          <button class="f-btn" onclick="mnGo('services')">Services</button>
+          <button class="f-btn" onclick="mnGo('telehealth')">Telehealth</button>
+          <button class="f-btn" onclick="mnGo('providers')">Providers</button>
+        </div>
+        <div>
+          <h4 style="color:var(--mint);margin-bottom:12px;">Patient Access</h4>
+          <button class="f-btn" onclick="mnGo('portal')">Patient Portal</button>
+          <button class="f-btn" onclick="mnGo('insurance')">Insurance &amp; Billing</button>
+          <button class="f-btn" onclick="mnGo('appointment')">Book Appointment</button>
+          <button class="f-btn" onclick="mnGo('resources')">Resource Hub</button>
+          <button class="f-btn" onclick="mnGo('faq')">FAQs</button>
+        </div>
+        <div>
+          <h4 style="color:var(--mint);margin-bottom:12px;">Contact &amp; Legal</h4>
+          <button class="f-btn" onclick="mnGo('contact')">Contact Clinic</button>
+          <button class="f-btn" onclick="mnGo('privacy')">Privacy Policy</button>
+          <button class="f-btn" onclick="mnGo('terms')">Terms &amp; Conditions</button>
+          <button class="f-btn" onclick="mnGo('terms')">Medical Disclaimer</button>
+        </div>
+      </div>
+      <div style="padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:0.82rem;">
+        <span>© 2026 [Clinic Name]. All Rights Reserved.</span>
+        <span>Medical services are subject to provider availability and clinical assessment. This clinic is not an emergency department.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let mnPage = 'home', mnStep = 1, mnResQuery = '';
+
+    function mnGo(p) {
+      mnPage = p;
+      mnMenu(false);
+      mnRender();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function mnMenu(open) {
+      document.getElementById('mnOverlay').classList.toggle('open', open);
+    }
+
+    function mnHome() {
+      return `
+      <div class="morph-view">
+        <section class="hero">
+          <div class="parallax-glow" id="mnParallax"></div>
+          <div class="container hero-grid">
+            <div>
+              <span class="chip">Next-Generation Urgent Care</span>
+              <h1>Quality Care When <span style="color:var(--mint);">You Need It Most.</span></h1>
+              <p style="color:var(--muted);font-size:1.08rem;margin:18px 0 10px;">Unexpected illnesses and minor injuries shouldn't have to wait. Get prompt, professional medical attention from experienced healthcare providers at our urgent care clinic.</p>
+              <p style="color:rgba(242,250,247,0.75);font-size:0.96rem;">Whether you're dealing with a sudden fever, minor injury, infection, or another non-life-threatening medical concern, our team is here to help you feel better with convenient, compassionate care.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;">
+                <button class="btn btn-luminous" onclick="mnGo('appointment')">Book an Appointment</button>
+                <button class="btn btn-glass" onclick="mnGo('telehealth')">Telehealth Consultations</button>
+                <button class="btn btn-glass" onclick="mnGo('services')">Explore Services</button>
+              </div>
+            </div>
+
+            <!-- Live-Style Clinic Information Panel -->
+            <div class="glass-panel">
+              <div class="mn-img" style="height:155px;border:1px solid var(--glass-border);">
+                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80" alt="MediNova Modern Urgent Care Clinic" onerror="this.style.display='none'" />
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <span class="chip" style="margin:0;">Clinic Status Interface</span>
+                <span style="font-size:0.8rem;color:var(--mint);font-weight:600;">● Verified Info Only</span>
+              </div>
+              <h3 style="margin-bottom:10px;">Care Access Overview</h3>
+              <div style="display:grid;gap:10px;margin:16px 0;">
+                <div style="padding:12px;border-radius:12px;background:rgba(7,31,28,0.65);border:1px solid var(--glass-border);display:flex;justify-content:space-between;">
+                  <span style="color:var(--muted);font-size:0.88rem;">Operating Hours</span>
+                  <strong style="color:var(--white);font-size:0.88rem;">[Operating Hours]</strong>
+                </div>
+                <div style="padding:12px;border-radius:12px;background:rgba(7,31,28,0.65);border:1px solid var(--glass-border);display:flex;justify-content:space-between;">
+                  <span style="color:var(--muted);font-size:0.88rem;">Walk-In Availability</span>
+                  <strong style="color:var(--mint);font-size:0.88rem;">Subject to Volume</strong>
+                </div>
+                <div style="padding:12px;border-radius:12px;background:rgba(7,31,28,0.65);border:1px solid var(--glass-border);display:flex;justify-content:space-between;">
+                  <span style="color:var(--muted);font-size:0.88rem;">Telehealth</span>
+                  <strong style="color:var(--aqua);font-size:0.88rem;">Where Permitted</strong>
+                </div>
+              </div>
+              <button class="btn btn-luminous" style="width:100%;" onclick="mnGo('appointment')">Launch Booking Stepper →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Modular Healthcare Service Grid (Light Contrast Section) -->
+        <section class="section section-light">
+          <div class="container">
+            <span class="chip" style="background:#E1F7EF;color:#0A3D33;border-color:#A8E5D0;">Modular Care System</span>
+            <h2>Comprehensive Care for Everyday Health Concerns.</h2>
+            <p style="margin-top:10px;max-width:640px;">From sudden illnesses to unexpected minor injuries and point-of-care diagnostics.</p>
+            <div class="grid-3" style="margin-top:34px;">
+              ${[
+                ['Illness Treatment', 'Fever, cold, flu, cough, sore throat, and common infections.', 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80'],
+                ['Minor Injury Treatment', 'Minor cuts, wounds, sprains, strains, and minor burns.', 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80'],
+                ['Diagnostic Testing', 'Rapid flu, COVID-19, strep, urine, pregnancy, and glucose tests.', 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80'],
+                ['Physical Examinations', 'General, school, sports, and employment physicals.', 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80'],
+                ['Allergy & Skin Care', 'Seasonal allergies, mild rashes, insect bites, and irritations.', 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80'],
+                ['Telehealth & Vaccines', 'Remote symptom consultations and selected immunizations.', 'https://images.unsplash.com/photo-1615631648086-325025c9e51e?auto=format&fit=crop&w=800&q=80']
+              ].map(([t, d, img]) => `
+                <div class="light-card">
+                  <div class="mn-img" style="background:#E3F4EE;"><img src="${img}" alt="${t}" loading="lazy" onerror="this.style.display='none'" /></div>
+                  <h3>${t}</h3>
+                  <p style="margin:10px 0 14px;font-size:0.93rem;">${d}</p>
+                  <button class="btn" style="padding:8px 14px;background:#EAF8F3;color:#071F1C;font-size:0.84rem;" onclick="mnGo('services')">Open Module →</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- Digital Patient Journey & Telehealth -->
+        <section class="section">
+          <div class="container grid-2" style="align-items:center;">
+            <div>
+              <span class="chip">Digital Patient Journey</span>
+              <h2>Getting the Care You Need Is Simple.</h2>
+              <div style="display:grid;gap:12px;margin-top:20px;">
+                ${['1. Visit or Book Online', '2. Digital Registration & History', '3. Provider Evaluation & Vitals', '4. Diagnostic Testing & Care Plan', '5. Follow-Up & Portal Access'].map(s => `
+                  <div class="glass-panel" style="padding:14px 18px;">${s}</div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="glass-panel">
+              <div class="mn-img"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80" alt="Telehealth Consultation" loading="lazy" onerror="this.style.display='none'" /></div>
+              <span class="chip">Telehealth Services</span>
+              <h3>Healthcare Guidance From Wherever You Are.</h3>
+              <p style="color:var(--muted);margin:12px 0;">Where legally permitted and clinically appropriate, telehealth consultations offer convenient access to healthcare professionals for initial symptom consultations, follow-ups, and medication reviews.</p>
+              <button class="btn btn-luminous" onclick="mnGo('telehealth')">Explore Telehealth</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Emergency Notice & Futuristic CTA -->
+        <section class="section" style="padding-top:0;">
+          <div class="container">
+            <div class="glass-panel" style="border-color:rgba(255,120,110,0.45);background:rgba(80,20,20,0.35);margin-bottom:36px;">
+              <h3 style="color:#FFB8B1;">Medical Emergency?</h3>
+              <p style="color:#FFDAD6;margin-top:8px;font-size:0.94rem;">Our urgent care clinic is not a substitute for emergency department services. If you are experiencing chest pain, severe difficulty breathing, signs of stroke, severe bleeding, loss of consciousness, or another potentially life-threatening condition, call your local emergency number or go to the nearest emergency department immediately.</p>
+            </div>
+            <div class="glass-panel" style="text-align:center;padding:48px 28px;">
+              <h2>Your Health Matters. We're Here to Help.</h2>
+              <p style="color:var(--muted);margin:12px auto 24px;max-width:600px;">Visit our clinic for convenient medical services, or request an appointment through our digital booking workflow.</p>
+              <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+                <button class="btn btn-luminous" onclick="mnGo('appointment')">Book an Appointment</button>
+                <button class="btn btn-glass" onclick="mnGo('contact')">Find Our Location</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function mnBooking() {
+      return `
+      <div class="morph-view section">
+        <div class="container" style="max-width:740px;">
+          <span class="chip">Animated Booking Stepper</span>
+          <h1>Get the Care You Need. Book Your Visit.</h1>
+          <div style="display:flex;gap:8px;margin:22px 0;">
+            ${[1,2,3].map(n => `<button class="btn ${mnStep===n?'btn-luminous':'btn-glass'}" style="padding:8px 16px;" onclick="mnStep=${n};mnRender()">Step ${n}</button>`).join('')}
+          </div>
+          <form class="glass-panel" onsubmit="event.preventDefault();document.getElementById('mnDone').style.display='block';">
+            ${mnStep === 1 ? `
+              <h3>Select Service &amp; Date</h3>
+              <div style="display:grid;gap:14px;margin-top:14px;">
+                <select class="input-dark"><option>General Urgent Care</option><option>Telehealth Consultation</option><option>Diagnostic Testing</option><option>Minor Injury Care</option></select>
+                <input type="date" class="input-dark" required />
+                <button type="button" class="btn btn-luminous" onclick="mnStep=2;mnRender()">Continue →</button>
+              </div>
+            ` : mnStep === 2 ? `
+              <h3>Patient Information</h3>
+              <div style="display:grid;gap:14px;margin-top:14px;">
+                <input class="input-dark" placeholder="Patient Full Name" required />
+                <input type="email" class="input-dark" placeholder="Email Address" required />
+                <input type="tel" class="input-dark" placeholder="Phone Number" required />
+                <button type="button" class="btn btn-luminous" onclick="mnStep=3;mnRender()">Review Request →</button>
+              </div>
+            ` : `
+              <h3>Review Appointment Request</h3>
+              <textarea class="input-dark" rows="3" style="margin-top:14px;" placeholder="Additional non-sensitive information"></textarea>
+              <p style="font-size:0.84rem;color:var(--muted);margin:12px 0;">Submitting an appointment request does not confirm a booking. Our team must confirm availability. Do not use this form for medical emergencies or sensitive medical information.</p>
+              <button type="submit" class="btn btn-luminous">Submit Request</button>
+              <p id="mnDone" style="display:none;color:var(--mint);font-weight:700;margin-top:12px;">Appointment request submitted for team review.</p>
+            `}
+          </form>
+        </div>
+      </div>`;
+    }
+
+    function mnSection(chip, title, body) {
+      return `<div class="morph-view section"><div class="container"><span class="chip">${chip}</span><h1>${title}</h1><div style="margin-top:26px;">${body}</div></div></div>`;
+    }
+
+    function mnRender() {
+      const r = document.getElementById('mnRoot');
+      if (mnPage === 'home') r.innerHTML = mnHome();
+      else if (mnPage === 'services') r.innerHTML = mnSection('Modular Explorer', 'Urgent Care Services.', `<div class="grid-3">${['Illness Treatment', 'Minor Injury Treatment', 'Diagnostic Testing', 'Physical Examinations', 'Vaccinations', 'Allergy Treatment', 'Skin Conditions', 'Pediatric Urgent Care', 'Occupational Health', 'Telehealth Services'].map(s => `<div class="glass-panel"><h3>${s}</h3><p style="color:var(--muted);margin-top:8px;">Clinical evaluation and tailored care recommendations.</p></div>`).join('')}</div>`);
+      else if (mnPage === 'telehealth') r.innerHTML = mnSection('Digital Care', 'Telehealth Services.', `<div class="glass-panel"><p style="color:var(--muted);">Where legally permitted and clinically appropriate: initial symptom consultations, follow-up consultations, medication reviews, general health guidance, and selected minor illness evaluations.</p><button class="btn btn-luminous" style="margin-top:18px;" onclick="mnGo('appointment')">Request Telehealth Visit</button></div>`);
+      else if (mnPage === 'providers') r.innerHTML = mnSection('Clinical Expertise', 'Meet the People Behind Your Care.', `<div class="grid-2">${[
+        ['Medical Director', 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80'],
+        ['Urgent Care Physicians & Providers', 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80'],
+        ['Nursing Team', 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80'],
+        ['Clinical Support Team', 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=800&q=80']
+      ].map(([p, img]) => `<div class="glass-panel"><div class="mn-img"><img src="${img}" alt="${p}" loading="lazy" onerror="this.style.display='none'"/></div><h3>${p}</h3><p style="color:var(--muted);margin-top:8px;">Experienced healthcare professionals committed to patient-centered care.</p></div>`).join('')}</div>`);
+      else if (mnPage === 'portal') r.innerHTML = mnSection('Patient Portal', 'Secure Patient Access.', `<div class="glass-panel" style="max-width:520px;"><h3>Portal Sign In</h3><p style="color:var(--muted);margin:8px 0 16px;">Access visit summaries, test results, and medical record requests.</p><div style="display:grid;gap:12px;"><input class="input-dark" placeholder="Patient Email or ID"/><input class="input-dark" type="password" placeholder="Passcode"/><button class="btn btn-luminous" onclick="alert('Portal integration placeholder.')">Access Portal</button></div></div>`);
+      else if (mnPage === 'insurance') r.innerHTML = mnSection('Transparent Costs', 'Insurance & Billing.', `<div class="glass-panel"><p style="color:var(--muted);">Accepted Commercial, Employer-Sponsored, and Government-Supported plans (where applicable), Self-Pay options, and Billing Support.</p></div>`);
+      else if (mnPage === 'resources') r.innerHTML = mnSection('Resource Hub', 'Health Information You Can Trust.', `<input class="input-dark" style="max-width:420px;margin-bottom:20px;" placeholder="Filter articles..." value="${mnResQuery}" oninput="mnResQuery=this.value;mnRender()"/><div class="grid-3">${['When Should You Visit an Urgent Care Clinic?', 'Urgent Care vs. Emergency Room', 'Understanding Fever & When to Seek Care', 'Common Signs of Seasonal Flu', 'How to Care for Minor Cuts & Wounds'].filter(t => t.toLowerCase().includes(mnResQuery.toLowerCase())).map(t => `<div class="glass-panel"><h3>${t}</h3></div>`).join('')}</div>`);
+      else if (mnPage === 'faq') r.innerHTML = mnSection('Interactive FAQ', 'Frequently Asked Questions.', `<div>${[['Q1. What is an urgent care clinic?', 'Medical evaluation and treatment for non-life-threatening illnesses and minor injuries.'], ['Q2. Do I need an appointment?', 'Walk-in patients are welcome, and appointments may be requested where offered.'], ['Q3. When should I go to the emergency room?', 'For chest pain, severe breathing difficulty, signs of stroke, severe bleeding, or loss of consciousness, call emergency services immediately.']].map(([q,a],i) => `<div class="faq-row ${i===0?'open':''}"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${q}</span><span>+</span></button><div class="faq-a">${a}</div></div>`).join('')}</div>`);
+      else if (mnPage === 'appointment') r.innerHTML = mnBooking();
+      else if (mnPage === 'about') r.innerHTML = mnSection('About MediNova', 'Making Quality Healthcare More Accessible.', `<div class="glass-panel"><p style="color:var(--muted);">[Clinic Name] combines clinical professionalism with modern digital convenience for unexpected illnesses and minor injuries.</p></div>`);
+      else if (mnPage === 'contact') r.innerHTML = mnSection('Interactive Contact', "We're Here When You Need Us.", `<div class="grid-2"><div class="glass-panel"><h3>Clinic Details</h3><p style="color:var(--muted);margin-top:8px;">[Clinic Name] • [Full Clinic Address] • [Clinic Phone Number] • [Official Email Address] • [Operating Hours]</p></div><form class="glass-panel" onsubmit="event.preventDefault();alert('Message sent.');"><div style="display:grid;gap:12px;"><input class="input-dark" placeholder="Full Name" required/><input class="input-dark" type="email" placeholder="Email Address" required/><textarea class="input-dark" rows="3" placeholder="Message"></textarea><button class="btn btn-luminous">Send Message</button></div></form></div>`);
+      else if (mnPage === 'privacy') r.innerHTML = mnSection('Privacy Policy', 'Your Privacy Is Important to Us.', `<div class="glass-panel"><p style="color:var(--muted);">[Clinic Name] protects personal and medical information in accordance with applicable healthcare privacy laws.</p></div>`);
+      else if (mnPage === 'terms') r.innerHTML = mnSection('Terms & Conditions', 'Website Terms & Medical Disclaimer.', `<div class="glass-panel"><p style="color:var(--muted);">Educational content only. Not a substitute for professional medical advice or emergency services.</p></div>`);
+      document.querySelectorAll('.nav-link[data-m]').forEach(b => b.classList.toggle('active', b.dataset.m === mnPage));
+    }
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('mnHeader').classList.toggle('scrolled', window.scrollY > 24);
+      const p = document.getElementById('mnParallax');
+      if (p) p.style.transform = `translateY(${window.scrollY * 0.14}px)`;
+    });
+
+    mnRender();
+  </script>
+</body>
+</html>

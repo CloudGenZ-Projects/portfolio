@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kestrel Legal Studio — Legal Thinking for a Changing World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --grey: #F2F3F1;
+      --grey-border: #E2E4E0;
+      --blue: #315BFF;
+      --blue-soft: rgba(49, 91, 255, 0.08);
+      --blue-hover: #2148E0;
+      --ink: #171A1E;
+      --muted: #5A606B;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: 'Manrope', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--white); color: var(--ink); font-family: var(--font-body); }
+    body { background: var(--white); color: var(--ink); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: var(--ink); }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, select, textarea { font-family: inherit; }
+    img { display: block; max-width: 100%; object-fit: cover; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: var(--blue); z-index: 999; transition: width 0.08s linear;
+    }
+
+    /* Sticky Swiss Header */
+    .header {
+      position: sticky; top: 0; z-index: 120;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--grey-border);
+    }
+    .nav-inner {
+      height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px; font-family: var(--font-display);
+      font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; cursor: pointer;
+    }
+    .logo-mark {
+      width: 30px; height: 30px; border-radius: 8px; background: var(--blue);
+      display: inline-flex; align-items: center; justify-content: center; color: var(--white);
+      font-size: 0.9rem; font-weight: 800;
+    }
+    .nav-list { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-btn {
+      font-size: 0.88rem; font-weight: 500; color: var(--muted);
+      padding: 6px 0; position: relative; transition: color 0.2s ease;
+    }
+    .nav-btn:hover, .nav-btn.active { color: var(--ink); }
+    .nav-btn.active::after {
+      content: ''; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px;
+      background: var(--blue); border-radius: 2px;
+    }
+    .btn-blue {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; background: var(--blue); color: var(--white);
+      border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+      transition: transform 0.25s var(--ease), background 0.25s ease;
+    }
+    .btn-blue:hover { background: var(--blue-hover); transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; background: var(--grey); color: var(--ink);
+      border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+      transition: background 0.25s ease, transform 0.25s var(--ease);
+    }
+    .btn-ghost:hover { background: var(--grey-border); transform: translateY(-2px); }
+
+    .mobile-toggle { display: none; padding: 8px 12px; border: 1px solid var(--grey-border); border-radius: 10px; font-size: 1.1rem; }
+    .mobile-menu {
+      display: none; position: fixed; inset: 76px 0 0 0; background: var(--white);
+      z-index: 115; padding: 24px; flex-direction: column; gap: 14px; overflow-y: auto;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu .nav-btn { font-size: 1.35rem; font-family: var(--font-display); font-weight: 700; text-align: left; padding: 10px 0; border-bottom: 1px solid var(--grey-border); }
+
+    .page-view { animation: fadeSlide 0.45s var(--ease) both; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+    [data-reveal].revealed { opacity: 1; transform: translateY(0); }
+
+    /* Split Hero with Animated Blue Lines */
+    .hero {
+      position: relative; overflow: hidden; padding: clamp(48px, 7vw, 96px) 0;
+      background: radial-gradient(circle at 85% 20%, rgba(49, 91, 255, 0.08), transparent 45%);
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.45;
+      background-image: linear-gradient(to right, rgba(49, 91, 255, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(49, 91, 255, 0.08) 1px, transparent 1px);
+      background-size: 72px 72px;
+      animation: gridDrift 24s linear infinite;
+    }
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to { background-position: 72px 72px; }
+    }
+    .hero-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 64px); align-items: center;
+    }
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; background: var(--blue-soft);
+      color: var(--blue); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 4.8vw, 4.2rem); margin: 20px 0 20px;
+    }
+    .hero-sub { font-size: 1.06rem; color: var(--muted); max-width: 540px; margin-bottom: 30px; }
+    .hero-img-wrap {
+      border-radius: 22px; overflow: hidden; height: 500px;
+      box-shadow: 0 24px 60px rgba(23, 26, 30, 0.12);
+      animation: maskIn 0.9s var(--ease) both;
+    }
+    @keyframes maskIn {
+      from { clip-path: inset(0 0 100% 0 round 22px); }
+      to { clip-path: inset(0 0 0 0 round 22px); }
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; }
+
+    .section { padding: clamp(64px, 8vw, 108px) 0; }
+    .section-grey { background: var(--grey); }
+
+    /* Interactive Assistance Finder */
+    .finder-box {
+      background: var(--grey); border-radius: 22px; padding: clamp(24px, 4vw, 48px);
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: stretch;
+    }
+    .finder-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 20px; }
+    .finder-pill {
+      text-align: left; padding: 14px 16px; border-radius: var(--radius-sm);
+      background: var(--white); border: 1.5px solid transparent;
+      font-family: var(--font-display); font-weight: 600; font-size: 0.92rem;
+      transition: all 0.25s var(--ease);
+    }
+    .finder-pill:hover { border-color: rgba(49, 91, 255, 0.35); }
+    .finder-pill.active {
+      background: var(--blue); color: var(--white);
+      box-shadow: 0 10px 24px rgba(49, 91, 255, 0.25);
+    }
+    .finder-preview {
+      background: var(--white); border-radius: var(--radius); padding: 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--grey-border);
+    }
+
+    /* 4-Column Swiss Services Grid */
+    .swiss-grid {
+      margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    }
+    .service-card {
+      background: var(--white); border: 1px solid var(--grey-border); border-radius: var(--radius);
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; position: relative; transition: all 0.3s var(--ease);
+    }
+    .service-card:hover {
+      border-color: var(--blue); transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(49, 91, 255, 0.08);
+    }
+    .service-icon {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--blue-soft);
+      color: var(--blue); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .service-card h3 { font-size: 1.18rem; margin-bottom: 10px; }
+    .service-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .service-more { font-size: 0.82rem; font-weight: 700; color: var(--blue); }
+
+    /* Interactive 5-Stage Timeline */
+    .timeline-tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 36px;
+    }
+    .timeline-step {
+      padding: 18px; border-radius: var(--radius-sm); background: var(--white);
+      border: 1.5px solid var(--grey-border); text-align: left; transition: all 0.3s var(--ease);
+    }
+    .timeline-step.active {
+      border-color: var(--blue); background: var(--blue); color: var(--white);
+    }
+    .timeline-step-num { font-size: 0.75rem; font-weight: 700; opacity: 0.7; }
+    .timeline-step-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-top: 4px; }
+    .timeline-panel {
+      margin-top: 20px; background: var(--white); border: 1px solid var(--grey-border);
+      border-radius: var(--radius); padding: 32px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center;
+    }
+
+    /* Team Grid */
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+    .team-card {
+      background: var(--white); border: 1px solid var(--grey-border); border-radius: var(--radius);
+      overflow: hidden; cursor: pointer; transition: transform 0.3s var(--ease);
+    }
+    .team-card:hover { transform: translateY(-4px); }
+    .team-img { height: 320px; overflow: hidden; }
+    .team-img img { width: 100%; height: 100%; object-position: top center; transition: transform 0.5s var(--ease); }
+    .team-card:hover .team-img img { transform: scale(1.05); }
+    .team-body { padding: 22px; }
+    .team-name { font-size: 1.3rem; padding-bottom: 6px; border-bottom: 2px solid var(--blue); display: inline-block; margin-bottom: 8px; }
+
+    /* Article Explorer */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 28px 0; }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-pill {
+      padding: 8px 16px; border-radius: 999px; background: var(--grey); font-size: 0.82rem; font-weight: 600; color: var(--muted);
+    }
+    .cat-pill.active { background: var(--blue); color: var(--white); }
+    .search-input {
+      padding: 10px 16px; border-radius: 999px; border: 1px solid var(--grey-border); min-width: 260px; outline: none;
+    }
+    .search-input:focus { border-color: var(--blue); }
+    .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .article-card {
+      background: var(--white); border: 1px solid var(--grey-border); border-radius: var(--radius);
+      overflow: hidden; cursor: pointer; transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .article-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+    .article-card img { width: 100%; height: 185px; }
+
+    /* Split Contact & Form */
+    .split-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: stretch;
+    }
+    .card {
+      background: var(--white); border: 1px solid var(--grey-border); border-radius: var(--radius); padding: clamp(24px, 3.5vw, 40px);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+    .input {
+      padding: 12px 14px; border: 1px solid var(--grey-border); border-radius: var(--radius-sm);
+      background: var(--grey); font-size: 0.92rem; outline: none;
+    }
+    .input:focus { border-color: var(--blue); background: var(--white); }
+
+    /* Footer */
+    .footer {
+      background: var(--ink); color: rgba(255, 255, 255, 0.78); padding: 64px 0 32px; font-size: 0.88rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .footer h4 { color: var(--white); font-size: 0.86rem; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .footer ul { list-style: none; display: grid; gap: 8px; }
+    .footer li button { color: rgba(255,255,255,0.72); text-align: left; }
+    .footer li button:hover { color: var(--white); }
+
+    /* Modal & Toast */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(23,26,30,0.65); backdrop-filter: blur(6px); z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--white); border-radius: 20px; max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 36px; position: relative; }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: var(--white); padding: 14px 22px; border-radius: 12px; z-index: 500; display: none; box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+    .toast.show { display: block; }
+
+    .faq-item { border-bottom: 1px solid var(--grey-border); padding: 18px 0; }
+    .faq-q { width: 100%; display: flex; justify-content: space-between; text-align: left; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; }
+    .faq-a { margin-top: 10px; color: var(--muted); display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .finder-box, .split-box, .timeline-panel, .footer-grid { grid-template-columns: 1fr; }
+      .swiss-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline-tabs { grid-template-columns: repeat(2, 1fr); }
+      .team-grid, .articles-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-list, .nav-cta-desktop { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .swiss-grid, .team-grid, .articles-grid, .finder-pills, .form-grid, .timeline-tabs { grid-template-columns: 1fr; }
+      .hero-img-wrap { height: 320px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="header">
+    <div class="container nav-inner">
+      <div class="logo" onclick="navigate('home')">
+        <span class="logo-mark">K</span>
+        <span>Kestrel Legal</span>
+      </div>
+      <ul class="nav-list">
+        <li><button class="nav-btn active" data-page="home" onclick="navigate('home')">Home</button></li>
+        <li><button class="nav-btn" data-page="about" onclick="navigate('about')">About</button></li>
+        <li><button class="nav-btn" data-page="practices" onclick="navigate('practices')">Services</button></li>
+        <li><button class="nav-btn" data-page="team" onclick="navigate('team')">People</button></li>
+        <li><button class="nav-btn" data-page="cases" onclick="navigate('cases')">Case Studies</button></li>
+        <li><button class="nav-btn" data-page="insights" onclick="navigate('insights')">Insights</button></li>
+        <li><button class="nav-btn" data-page="contact" onclick="navigate('contact')">Contact</button></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="btn-blue nav-cta-desktop" onclick="navigate('consultation')">Schedule Consultation</button>
+        <button class="mobile-toggle" onclick="toggleMobile()">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu">
+    <button class="nav-btn" onclick="navigate('home');toggleMobile()">Home</button>
+    <button class="nav-btn" onclick="navigate('about');toggleMobile()">About</button>
+    <button class="nav-btn" onclick="navigate('practices');toggleMobile()">Services</button>
+    <button class="nav-btn" onclick="navigate('team');toggleMobile()">People</button>
+    <button class="nav-btn" onclick="navigate('cases');toggleMobile()">Case Studies</button>
+    <button class="nav-btn" onclick="navigate('insights');toggleMobile()">Insights</button>
+    <button class="nav-btn" onclick="navigate('faqs');toggleMobile()">FAQs</button>
+    <button class="nav-btn" onclick="navigate('careers');toggleMobile()">Careers</button>
+    <button class="nav-btn" onclick="navigate('portal');toggleMobile()">Client Portal</button>
+    <button class="nav-btn" onclick="navigate('contact');toggleMobile()">Contact</button>
+    <button class="btn-blue" style="justify-content:center;margin-top:12px;" onclick="navigate('consultation');toggleMobile()">Schedule Consultation</button>
+  </nav>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color:#fff;"><span class="logo-mark">K</span><span>Kestrel Legal Studio</span></div>
+          <p style="margin-top:14px;max-width:300px;">Professional Legal Counsel. Trusted Representation. Informed Decisions.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><button onclick="navigate('home')">Home</button></li>
+            <li><button onclick="navigate('about')">About Us</button></li>
+            <li><button onclick="navigate('practices')">Practice Areas</button></li>
+            <li><button onclick="navigate('team')">Our Team</button></li>
+            <li><button onclick="navigate('cases')">Case Studies</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><button onclick="navigate('insights')">Legal Insights</button></li>
+            <li><button onclick="navigate('faqs')">FAQs</button></li>
+            <li><button onclick="navigate('portal')">Client Portal</button></li>
+            <li><button onclick="navigate('careers')">Careers</button></li>
+            <li><button onclick="navigate('consultation')">Book Consultation</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Suite 800, Meridian Square<br />+1 (800) 555-0248<br />hello@kestrellegal.example</p>
+          <p style="margin-top:10px;font-size:0.8rem;">Mon–Fri: 9:00 AM – 6:00 PM</p>
+        </div>
+      </div>
+      <div style="padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:0.8rem;color:rgba(255,255,255,0.55);">
+        <span>&copy; 2026 Kestrel Legal Studio. All Rights Reserved.</span>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <button onclick="navigate('legal-privacy')" style="color:inherit;">Privacy Policy</button>
+          <button onclick="navigate('legal-terms')" style="color:inherit;">Terms of Use</button>
+          <button onclick="navigate('legal-disclaimer')" style="color:inherit;">Legal Disclaimer</button>
+          <button onclick="navigate('legal-cookies')" style="color:inherit;">Cookie Policy</button>
+          <button onclick="navigate('legal-confidentiality')" style="color:inherit;">Confidentiality</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-card" id="modalBody"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const IMAGES = {
+      hero: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=85',
+      about: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=85',
+      corp: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85',
+      civil: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=85',
+      family: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=85',
+      criminal: 'https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1000&q=85',
+      property: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1000&q=85',
+      employ: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=85',
+      ip: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=85',
+      tax: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=85',
+      team1: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85',
+      team2: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=85',
+      team3: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=85',
+      contact: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85'
+    };
+
+    const PRACTICES = [
+      { id: 'corporate', label: 'Business & Corporate', title: 'Corporate & Business Law', img: IMAGES.corp, desc: 'Company formation, shareholder agreements, commercial contracts, governance and M&A.', items: ['Company Formation & Structuring', 'Corporate Governance', 'Shareholder Agreements', 'Commercial Contracts', 'Business Legal Advisory', 'Mergers & Acquisitions'] },
+      { id: 'family', label: 'Personal & Family', title: 'Family & Matrimonial Law', img: IMAGES.family, desc: 'Divorce, custody, maintenance and family settlements handled with discretion.', items: ['Divorce & Separation', 'Child Custody', 'Maintenance Matters', 'Mutual Consent Divorce', 'Family Settlements'] },
+      { id: 'realestate', label: 'Property & Real Estate', title: 'Real Estate & Property Law', img: IMAGES.property, desc: 'Property due diligence, title verification, sale deeds and lease agreements.', items: ['Property Due Diligence', 'Sale & Purchase Agreements', 'Title Verification', 'Lease & Rental Agreements', 'Land Disputes'] },
+      { id: 'criminal', label: 'Criminal Defense', title: 'Criminal Defense', img: IMAGES.criminal, desc: 'Protecting procedural rights, bail applications, appeals and trial representation.', items: ['Criminal Defense', 'Bail Applications', 'Anticipatory Bail', 'FIR-Related Assistance', 'White-Collar Crime Matters'] },
+      { id: 'employment', label: 'Employment & Labour', title: 'Employment & Labour Law', img: IMAGES.employ, desc: 'Employment contracts, HR policies, workplace disputes and labour compliance.', items: ['Employment Contracts', 'Workplace Disputes', 'Termination Matters', 'Labour Law Compliance', 'Workplace Policies'] },
+      { id: 'ip', label: 'Intellectual Property', title: 'Intellectual Property Law', img: IMAGES.ip, desc: 'Trademarks, copyrights, patent advisory, IP licensing and brand protection.', items: ['Trademark Registration', 'Copyright Protection', 'Patent Advisory', 'IP Licensing', 'Brand Protection'] },
+      { id: 'litigation', label: 'Civil Disputes', title: 'Civil Litigation & Dispute Resolution', img: IMAGES.civil, desc: 'Contractual disputes, recovery proceedings, injunctions and ADR.', items: ['Civil Litigation', 'Property Disputes', 'Contractual Disputes', 'Recovery Proceedings', 'Injunction Matters', 'ADR'] },
+      { id: 'tax', label: 'Tax & Compliance', title: 'Taxation & Regulatory Compliance', img: IMAGES.tax, desc: 'Tax dispute advisory, GST advisory, statutory documentation and regulatory representation.', items: ['Tax Dispute Advisory', 'Regulatory Compliance', 'Business Compliance', 'GST Legal Advisory', 'Statutory Documentation'] }
+    ];
+
+    const STAGES = [
+      { num: '01', title: 'Understand', desc: 'We listen to your concerns, understand the facts and identify your legal requirements.', detail: 'Initial consultation focused on clarity, conflict checks, and defining your core objectives.' },
+      { num: '02', title: 'Assess', desc: 'We review relevant documents, assess legal considerations and identify possible courses of action.', detail: 'Structured legal audit of contracts, notices, title records, or statutory filings.' },
+      { num: '03', title: 'Advise', desc: 'We develop a practical approach aligned with your objectives and applicable legal requirements.', detail: 'Clear, jargon-free explanation of options, risks, timelines, and fee structures.' },
+      { num: '04', title: 'Act', desc: 'We assist with negotiations, documentation, proceedings and other necessary legal processes.', detail: 'Execution of drafting, regulatory filings, dispute resolution, or courtroom representation.' },
+      { num: '05', title: 'Review', desc: 'We keep you informed about developments and provide guidance on the next steps.', detail: 'Ongoing compliance monitoring, post-resolution documentation, and long-term advisory.' }
+    ];
+
+    const TEAM = [
+      { id: 'nadia', name: 'Nadia Kapoor', role: 'Managing Partner', area: 'Corporate & IP Law', quals: 'B.A. LL.B. (Hons.), LL.M.', bar: 'Bar Council Reg. BC/2008/1904', exp: '16 Years', img: IMAGES.team1, bio: 'Advises technology-driven enterprises, founders, and boards on corporate structuring, commercial contracts, and intellectual property strategy.' },
+      { id: 'david', name: 'David Lin', role: 'Senior Partner', area: 'Civil Litigation & Regulatory', quals: 'LL.B., Accredited Arbitrator', bar: 'Bar Council Reg. BC/2005/0822', exp: '19 Years', img: IMAGES.team2, bio: 'Leads commercial litigation, arbitration, and regulatory defense matters with a focus on structured preparation.' },
+      { id: 'elena', name: 'Elena Rao', role: 'Partner', area: 'Family, Employment & Property', quals: 'LL.B., Diploma in Labour Law', bar: 'Bar Council Reg. BC/2014/3110', exp: '12 Years', img: IMAGES.team3, bio: 'Guides individuals and HR leaders through employment compliance, property transactions, and sensitive family settlements.' }
+    ];
+
+    const ARTICLES = [
+      { id: 'a1', title: '10 Important Clauses in a Business Contract', cat: 'Corporate Law', date: 'Nov 2026', read: '6 min', img: IMAGES.corp, desc: 'Key clauses to review before signing commercial agreements.' },
+      { id: 'a2', title: 'How Does the Divorce Process Work?', cat: 'Family Law', date: 'Nov 2026', read: '5 min', img: IMAGES.family, desc: 'Understanding mutual consent and contested procedural stages.' },
+      { id: 'a3', title: 'What Is Anticipatory Bail?', cat: 'Criminal Law', date: 'Oct 2026', read: '5 min', img: IMAGES.criminal, desc: 'Legal safeguards and court considerations explained clearly.' },
+      { id: 'a4', title: 'Property Due Diligence: A Practical Guide', cat: 'Property Law', date: 'Oct 2026', read: '6 min', img: IMAGES.property, desc: 'Title searches, encumbrances, and documentation checklists.' },
+      { id: 'a5', title: 'Understanding Employment Agreements', cat: 'Employment Law', date: 'Sep 2026', read: '4 min', img: IMAGES.employ, desc: 'Essential terms for employers and professionals.' },
+      { id: 'a6', title: 'Trademark vs Copyright: Key Differences', cat: 'IP Law', date: 'Sep 2026', read: '4 min', img: IMAGES.ip, desc: 'Choosing the right protection for your brand and creative work.' }
+    ];
+
+    const FAQS = [
+      ['What legal services do you provide?', 'We provide legal assistance across corporate, civil, criminal, family, property, employment, intellectual property and regulatory matters.'],
+      ['How can I schedule a consultation?', 'You can submit the online consultation form, call our office or email our team.'],
+      ['Do you provide online consultations?', 'Online consultations may be arranged through telephone or video conferencing, subject to availability.'],
+      ['How much do legal services cost?', 'Professional fees depend on the nature, complexity, scope and duration of the matter, and are communicated before engagement.'],
+      ['Is my information confidential?', 'We handle client information in accordance with applicable confidentiality obligations and professional ethics.'],
+      ['Can you guarantee a particular legal outcome?', 'No ethical legal professional can guarantee the outcome of a legal proceeding.']
+    ];
+
+    let currentPage = 'home';
+    let selectedFinder = 'corporate';
+    let selectedStage = 0;
+    let selectedPractice = 'corporate';
+    let selectedArticle = 'a1';
+    let articleCat = 'All';
+    let articleQuery = '';
+
+    function navigate(page, param) {
+      if (page === 'service' && param) selectedPractice = param;
+      if (page === 'article' && param) selectedArticle = param;
+      currentPage = page;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.page === page || (page === 'service' && b.dataset.page === 'practices') || (page === 'article' && b.dataset.page === 'insights'));
+      });
+    }
+
+    function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('open'); }
+    function showToast(msg) {
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3800);
+    }
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+    function openProfile(id) {
+      const m = TEAM.find(x => x.id === id); if (!m) return;
+      document.getElementById('modalBody').innerHTML = `
+        <button onclick="closeModal()" style="float:right;font-size:1.5rem;">&times;</button>
+        <div style="display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;">
+          <img src="${m.img}" alt="${m.name}" style="width:100%;height:240px;border-radius:14px;object-position:top center;" />
+          <div>
+            <span class="pill-tag">${m.role}</span>
+            <h2 style="margin:12px 0 6px;">${m.name}</h2>
+            <p style="color:var(--blue);font-weight:600;margin-bottom:12px;">${m.area} · ${m.exp}</p>
+            <p style="color:var(--muted);margin-bottom:14px;">${m.bio}</p>
+            <p style="font-size:0.88rem;"><strong>Qualifications:</strong> ${m.quals}</p>
+            <p style="font-size:0.88rem;margin-top:4px;"><strong>Bar Council:</strong> ${m.bar}</p>
+            <button class="btn-blue" style="margin-top:18px;" onclick="closeModal();navigate('consultation')">Book Consultation &rarr;</button>
+          </div>
+        </div>`;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function selectFinder(id) {
+      selectedFinder = id;
+      renderFinderOnly();
+    }
+
+    function renderFinderOnly() {
+      const box = document.getElementById('finderMount');
+      if (!box) return;
+      const active = PRACTICES.find(p => p.id === selectedFinder) || PRACTICES[0];
+      box.innerHTML = `
+        <div>
+          <span class="pill-tag">INTERACTIVE LEGAL FINDER</span>
+          <h2 style="font-size:clamp(1.8rem,3vw,2.5rem);margin:14px 0 10px;">What Can We Help You With?</h2>
+          <p style="color:var(--muted);font-size:0.95rem;">Choose the legal matter you need assistance with to preview our scope.</p>
+          <div class="finder-pills">
+            ${PRACTICES.map(p => `
+              <button class="finder-pill ${p.id===selectedFinder?'active':''}" onclick="selectFinder('${p.id}')">${p.label}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="finder-preview">
+          <div>
+            <img src="${active.img}" alt="${active.title}" style="width:100%;height:180px;border-radius:12px;margin-bottom:18px;" />
+            <h3 style="font-size:1.5rem;margin-bottom:8px;">${active.title}</h3>
+            <p style="color:var(--muted);font-size:0.94rem;margin-bottom:16px;">${active.desc}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
+              ${active.items.map(i => `<span style="font-size:0.78rem;padding:5px 12px;background:var(--grey);border-radius:999px;font-weight:500;">${i}</span>`).join('')}
+            </div>
+          </div>
+          <button class="btn-blue" style="align-self:flex-start;" onclick="navigate('service','${active.id}')">Explore ${active.label} &rarr;</button>
+        </div>
+      `;
+    }
+
+    function selectStage(idx) {
+      selectedStage = idx;
+      const mount = document.getElementById('timelineMount');
+      if (!mount) return;
+      const s = STAGES[idx];
+      mount.innerHTML = `
+        <div class="timeline-tabs">
+          ${STAGES.map((st, i) => `
+            <button class="timeline-step ${i===idx?'active':''}" onclick="selectStage(${i})">
+              <div class="timeline-step-num">${st.num}</div>
+              <div class="timeline-step-title">${st.title}</div>
+            </button>
+          `).join('')}
+        </div>
+        <div class="timeline-panel">
+          <div>
+            <span class="pill-tag">STAGE ${s.num} · ${s.title.toUpperCase()}</span>
+            <h3 style="font-size:1.7rem;margin:14px 0 10px;">${s.desc}</h3>
+            <p style="color:var(--muted);">${s.detail}</p>
+          </div>
+          <div style="text-align:right;">
+            <button class="btn-blue" onclick="navigate('consultation')">Start Stage 01 Consultation &rarr;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function filterArticles() {
+      const grid = document.getElementById('articlesMount');
+      if (!grid) return;
+      const list = ARTICLES.filter(a => {
+        const matchCat = articleCat === 'All' || a.cat === articleCat;
+        const q = articleQuery.trim().toLowerCase();
+        const matchQ = !q || a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      grid.innerHTML = list.map(a => `
+        <div class="article-card" onclick="navigate('article','${a.id}')">
+          <img src="${a.img}" alt="${a.title}" />
+          <div style="padding:20px;">
+            <span style="font-size:0.74rem;font-weight:700;color:var(--blue);text-transform:uppercase;">${a.cat} · ${a.read}</span>
+            <h3 style="font-size:1.15rem;margin:8px 0;">${a.title}</h3>
+            <p style="font-size:0.88rem;color:var(--muted);">${a.desc}</p>
+          </div>
+        </div>
+      `).join('') || `<p style="color:var(--muted);">No articles matched your filter.</p>`;
+    }
+
+    function renderHome() {
+      return `
+        <div class="page-view">
+          <section class="hero">
+            <div class="hero-grid-bg"></div>
+            <div class="container hero-grid">
+              <div>
+                <span class="pill-tag">LEGAL THINKING FOR A CHANGING WORLD</span>
+                <h1>Better Legal Decisions Start With Better Understanding.</h1>
+                <p class="hero-sub">Legal challenges deserve clear thinking, practical advice and a professional team that understands what matters to you.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                  <button class="btn-blue" onclick="navigate('practices')">Find Your Legal Solution &rarr;</button>
+                  <button class="btn-ghost" onclick="navigate('team')">Talk to Our Team</button>
+                </div>
+              </div>
+              <div class="hero-img-wrap">
+                <img src="${IMAGES.hero}" alt="Contemporary legal studio conference room" />
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container">
+              <div class="finder-box" id="finderMount" data-reveal></div>
+            </div>
+          </section>
+
+          <section class="section section-grey">
+            <div class="container">
+              <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;" data-reveal>
+                <div>
+                  <span class="pill-tag">ABOUT THE PRACTICE</span>
+                  <h2 style="font-size:clamp(2rem,3.4vw,2.9rem);margin-top:14px;">Law, Without Unnecessary Complexity.</h2>
+                </div>
+                <div>
+                  <p style="color:var(--muted);margin-bottom:16px;">We believe legal services should be built around understanding, communication and practical problem-solving. Our team works to simplify legal complexities, identify relevant considerations and help clients make informed decisions.</p>
+                  <button class="btn-blue" onclick="navigate('about')">Learn About Our Firm &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;" data-reveal>
+                <div>
+                  <span class="pill-tag">SERVICES DIRECTORY</span>
+                  <h2 style="font-size:clamp(1.9rem,3.2vw,2.7rem);margin-top:12px;">Eight Specialized Practice Areas</h2>
+                </div>
+                <button class="btn-ghost" onclick="navigate('practices')">View Full Directory &rarr;</button>
+              </div>
+              <div class="swiss-grid">
+                ${PRACTICES.map(p => `
+                  <div class="service-card" onclick="navigate('service','${p.id}')" data-reveal>
+                    <div>
+                      <div class="service-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+                      </div>
+                      <h3>${p.title}</h3>
+                      <p>${p.desc}</p>
+                    </div>
+                    <span class="service-more">Discover more &rarr;</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-grey">
+            <div class="container" data-reveal>
+              <span class="pill-tag">HOW WE WORK</span>
+              <h2 style="font-size:clamp(1.9rem,3.2vw,2.7rem);margin-top:12px;">A More Structured Way to Navigate Legal Matters.</h2>
+              <div id="timelineMount"></div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;" data-reveal>
+                <div>
+                  <span class="pill-tag">OUR TEAM</span>
+                  <h2 style="font-size:clamp(1.9rem,3.2vw,2.7rem);margin-top:12px;">Experienced Counsel. Transparent Communication.</h2>
+                </div>
+                <button class="btn-ghost" onclick="navigate('team')">Meet All Professionals &rarr;</button>
+              </div>
+              <div class="team-grid">
+                ${TEAM.map(m => `
+                  <div class="team-card" onclick="openProfile('${m.id}')" data-reveal>
+                    <div class="team-img"><img src="${m.img}" alt="${m.name}" /></div>
+                    <div class="team-body">
+                      <div class="team-name">${m.name}</div>
+                      <div style="font-size:0.86rem;color:var(--muted);">${m.role} · ${m.area}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-grey">
+            <div class="container" data-reveal>
+              <span class="pill-tag">LEGAL KNOWLEDGE</span>
+              <h2 style="font-size:clamp(1.9rem,3.2vw,2.7rem);margin-top:12px;">Insights &amp; Practical Guides</h2>
+              <div class="filter-bar">
+                <div class="cat-pills">
+                  ${['All', 'Corporate Law', 'Family Law', 'Property Law', 'Employment Law', 'IP Law'].map(c => `
+                    <button class="cat-pill ${articleCat===c?'active':''}" onclick="articleCat='${c}';document.querySelectorAll('.cat-pill').forEach(x=>x.classList.toggle('active',x.textContent==='${c}'));filterArticles();">${c}</button>
+                  `).join('')}
+                </div>
+                <input class="search-input" placeholder="Search legal articles..." oninput="articleQuery=this.value;filterArticles();" />
+              </div>
+              <div class="articles-grid" id="articlesMount"></div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container split-box" data-reveal>
+              <form class="card" onsubmit="event.preventDefault();showToast('Consultation request received.');this.reset();">
+                <span class="pill-tag">GET IN TOUCH</span>
+                <h2 style="font-size:2rem;margin:12px 0 20px;">Tell Us What You Need Help With.</h2>
+                <div class="form-grid">
+                  <div class="form-group"><label>Full Name</label><input class="input" required /></div>
+                  <div class="form-group"><label>Email</label><input type="email" class="input" required /></div>
+                  <div class="form-group full"><label>Practice Area</label><select class="input">${PRACTICES.map(p=>`<option>${p.title}</option>`).join('')}</select></div>
+                  <div class="form-group full"><label>Brief Overview</label><textarea class="input" rows="3" required></textarea></div>
+                </div>
+                <button type="submit" class="btn-blue" style="margin-top:18px;">Request Consultation &rarr;</button>
+              </form>
+              <div class="card" style="background:var(--grey);display:flex;flex-direction:column;justify-content:space-between;">
+                <img src="${IMAGES.contact}" alt="Studio office" style="width:100%;height:240px;border-radius:12px;margin-bottom:20px;" />
+                <div>
+                  <h3>Meridian Square Office</h3>
+                  <p style="color:var(--muted);margin-top:8px;">Suite 800, Meridian Square · +1 (800) 555-0248 · hello@kestrellegal.example</p>
+                  <p style="font-size:0.82rem;color:var(--muted);margin-top:12px;">All consultations are handled with professional confidentiality subject to applicable law.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderSubpages() {
+      if (currentPage === 'about') {
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="pill-tag">ABOUT US</span>
+          <h1 style="font-size:clamp(2.2rem,4vw,3.5rem);margin:14px 0 18px;">Built on Legal Knowledge. Guided by Integrity.</h1>
+          <p style="max-width:680px;color:var(--muted);margin-bottom:36px;">We established our practice around a simple principle: every client deserves careful attention, honest communication and a considered legal approach.</p>
+          <img src="${IMAGES.about}" alt="Legal team collaboration" style="width:100%;height:360px;border-radius:20px;margin-bottom:36px;" />
+          <div class="swiss-grid" style="grid-template-columns:repeat(3,1fr);">
+            <div class="card"><h3>Mission</h3><p style="color:var(--muted);margin-top:8px;">To provide accessible, responsible and strategic legal services with the highest ethical standards.</p></div>
+            <div class="card"><h3>Vision</h3><p style="color:var(--muted);margin-top:8px;">To build a respected practice recognized for excellence, clarity and meaningful client relationships.</p></div>
+            <div class="card"><h3>Standards</h3><p style="color:var(--muted);margin-top:8px;">Continuing legal education, careful research, transparent communication and regulatory compliance.</p></div>
+          </div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'practices') {
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="pill-tag">PRACTICE AREAS</span>
+          <h1 style="font-size:clamp(2.2rem,4vw,3.4rem);margin:14px 0 16px;">Legal Solutions for Every Stage of Life and Business.</h1>
+          <div class="swiss-grid">${PRACTICES.map(p=>`<div class="service-card" onclick="navigate('service','${p.id}')"><div><img src="${p.img}" style="width:100%;height:140px;border-radius:10px;margin-bottom:14px;"/><h3>${p.title}</h3><p>${p.desc}</p></div><span class="service-more">Explore &rarr;</span></div>`).join('')}</div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'service') {
+        const p = PRACTICES.find(x => x.id === selectedPractice) || PRACTICES[0];
+        return `<div class="page-view"><section class="section"><div class="container">
+          <button class="btn-ghost" onclick="navigate('practices')" style="margin-bottom:20px;">&larr; All Services</button>
+          <div class="split-box">
+            <div>
+              <span class="pill-tag">PRACTICE DETAIL</span>
+              <h1 style="font-size:clamp(2.2rem,4vw,3.3rem);margin:14px 0 16px;">${p.title}</h1>
+              <p style="color:var(--muted);margin-bottom:24px;">${p.desc}</p>
+              <h3 style="margin-bottom:12px;">What We Help With</h3>
+              <div style="display:grid;gap:10px;margin-bottom:28px;">${p.items.map(i=>`<div class="card" style="padding:14px 18px;">${i}</div>`).join('')}</div>
+              <button class="btn-blue" onclick="navigate('consultation')">Discuss Your Requirements &rarr;</button>
+            </div>
+            <div>
+              <img src="${p.img}" alt="${p.title}" style="width:100%;height:300px;border-radius:18px;margin-bottom:24px;" />
+              <div class="card" style="background:var(--grey);">
+                <h3>Our Process</h3>
+                <ol style="padding-left:18px;margin-top:12px;display:grid;gap:8px;color:var(--muted);">
+                  <li>Understand your business or personal requirements.</li>
+                  <li>Review existing legal documentation.</li>
+                  <li>Identify legal risks and obligations.</li>
+                  <li>Recommend an appropriate legal approach.</li>
+                  <li>Assist with documentation and implementation.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'team') {
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="pill-tag">OUR PEOPLE</span>
+          <h1 style="font-size:clamp(2.2rem,4vw,3.4rem);margin:14px 0 24px;">The Professionals Behind Your Legal Representation.</h1>
+          <div class="team-grid">${TEAM.map(m=>`<div class="team-card" onclick="openProfile('${m.id}')"><div class="team-img"><img src="${m.img}" alt="${m.name}"/></div><div class="team-body"><div class="team-name">${m.name}</div><div style="font-size:0.86rem;color:var(--muted);">${m.role} · ${m.quals}</div></div></div>`).join('')}</div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'cases') {
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="pill-tag">CASE STUDIES</span>
+          <h1 style="font-size:clamp(2.2rem,4vw,3.4rem);margin:14px 0 24px;">Thoughtful Strategy. Professional Execution.</h1>
+          <div style="display:grid;gap:20px;">
+            <div class="card"><h3>01 · Corporate Contract Dispute</h3><p style="color:var(--muted);margin-top:8px;">Reviewed contractual provisions, evaluated available documentation and supported the client through the agreed legal resolution process.</p></div>
+            <div class="card"><h3>02 · Property Documentation &amp; Due Diligence</h3><p style="color:var(--muted);margin-top:8px;">Examined ownership records and provided a structured due diligence assessment to support an informed transaction decision.</p></div>
+            <div class="card"><h3>03 · Employment &amp; Workplace Advisory</h3><p style="color:var(--muted);margin-top:8px;">Reviewed employment agreements, workplace policies and statutory obligations to advise on appropriate legal options.</p></div>
+          </div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'insights' || currentPage === 'article') {
+        const a = ARTICLES.find(x => x.id === selectedArticle) || ARTICLES[0];
+        if (currentPage === 'article') {
+          return `<div class="page-view"><section class="section"><div class="container" style="max-width:840px;">
+            <button class="btn-ghost" onclick="navigate('insights')" style="margin-bottom:20px;">&larr; All Insights</button>
+            <span class="pill-tag">${a.cat} · ${a.read}</span>
+            <h1 style="font-size:clamp(2rem,3.6vw,3rem);margin:14px 0 18px;">${a.title}</h1>
+            <img src="${a.img}" style="width:100%;height:320px;border-radius:16px;margin-bottom:24px;" />
+            <p style="font-size:1.08rem;margin-bottom:16px;">${a.desc}</p>
+            <p style="color:var(--muted);margin-bottom:24px;">This article is provided for general informational purposes only and should not be considered legal advice. Laws and regulations may change depending on individual circumstances.</p>
+            <button class="btn-blue" onclick="navigate('consultation')">Request Consultation &rarr;</button>
+          </div></section></div>`;
+        }
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="pill-tag">LEGAL INSIGHTS</span>
+          <h1 style="font-size:clamp(2.2rem,4vw,3.4rem);margin:14px 0 24px;">Knowledge Is the First Step Towards Informed Decisions.</h1>
+          <div class="articles-grid">${ARTICLES.map(x=>`<div class="article-card" onclick="navigate('article','${x.id}')"><img src="${x.img}"/><div style="padding:20px;"><span style="font-size:0.75rem;color:var(--blue);font-weight:700;">${x.cat}</span><h3 style="margin:6px 0;">${x.title}</h3><p style="font-size:0.88rem;color:var(--muted);">${x.desc}</p></div></div>`).join('')}</div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'consultation' || currentPage === 'contact') {
+        return `<div class="page-view"><section class="section"><div class="container split-box">
+          <form class="card" onsubmit="event.preventDefault();showToast('Request submitted. Our team will respond shortly.');this.reset();">
+            <span class="pill-tag">${currentPage==='consultation'?'BOOK CONSULTATION':'CONTACT US'}</span>
+            <h1 style="font-size:2.2rem;margin:12px 0 20px;">Let's Discuss Your Legal Requirements.</h1>
+            <div class="form-grid">
+              <div class="form-group"><label>Full Name</label><input class="input" required /></div>
+              <div class="form-group"><label>Email</label><input type="email" class="input" required /></div>
+              <div class="form-group"><label>Phone</label><input type="tel" class="input" required /></div>
+              <div class="form-group"><label>Practice Area</label><select class="input">${PRACTICES.map(p=>`<option>${p.title}</option>`).join('')}</select></div>
+              <div class="form-group full"><label>Brief Description</label><textarea class="input" rows="4" required></textarea></div>
+              <div class="form-group full"><label style="display:flex;gap:8px;font-weight:400;color:var(--muted);"><input type="checkbox" required /> Submitting this form does not establish an advocate-client relationship.</label></div>
+            </div>
+            <button type="submit" class="btn-blue" style="margin-top:18px;">Submit Request &rarr;</button>
+          </form>
+          <div class="card" style="background:var(--grey);">
+            <h3>What Happens Next?</h3>
+            <ol style="padding-left:18px;margin-top:14px;display:grid;gap:12px;color:var(--muted);">
+              <li>Your inquiry is received.</li><li>Our office reviews your request.</li><li>We contact you regarding availability and suitability.</li><li>Consultation details and fees are communicated.</li><li>Engagement is confirmed separately.</li>
+            </ol>
+          </div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'faqs') {
+        return `<div class="page-view"><section class="section"><div class="container" style="max-width:860px;">
+          <span class="pill-tag">FAQS</span>
+          <h1 style="font-size:2.4rem;margin:14px 0 24px;">Frequently Asked Questions</h1>
+          ${FAQS.map(([q,a],i)=>`<div class="faq-item ${i===0?'open':''}"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${q}</span><span>+</span></button><div class="faq-a">${a}</div></div>`).join('')}
+        </div></section></div>`;
+      }
+      if (currentPage === 'careers') {
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="pill-tag">CAREERS</span>
+          <h1 style="font-size:2.5rem;margin:14px 0 24px;">Build Your Career Around the Practice of Law.</h1>
+          <div class="swiss-grid" style="grid-template-columns:repeat(2,1fr);">
+            <div class="card"><h3>Legal Associates</h3><p style="color:var(--muted);margin-top:8px;">Legal research, drafting, case preparation and client work.</p></div>
+            <div class="card"><h3>Junior Advocates &amp; Internships</h3><p style="color:var(--muted);margin-top:8px;">Supervised assignments and practical legal research exposure.</p></div>
+          </div>
+        </div></section></div>`;
+      }
+      if (currentPage === 'portal') {
+        return `<div class="page-view"><section class="section"><div class="container">
+          <span class="pill-tag">CLIENT PORTAL</span>
+          <h1 style="font-size:2.5rem;margin:14px 0 24px;">Secure Matter Dashboard</h1>
+          <div class="swiss-grid" style="grid-template-columns:repeat(3,1fr);">
+            <div class="card"><h3>Active Matters</h3><p style="color:var(--muted);margin-top:8px;">Matter #KL-2026-08 · Assigned Counsel: Nadia Kapoor</p></div>
+            <div class="card"><h3>Document Repository</h3><p style="color:var(--muted);margin-top:8px;">Encrypted shared agreements &amp; filings.</p></div>
+            <div class="card"><h3>Invoices &amp; Meetings</h3><p style="color:var(--muted);margin-top:8px;">Upcoming review &amp; transparent billing records.</p></div>
+          </div>
+        </div></section></div>`;
+      }
+      return `<div class="page-view"><section class="section"><div class="container" style="max-width:820px;">
+        <span class="pill-tag">LEGAL &amp; COMPLIANCE</span>
+        <h1 style="font-size:2.3rem;margin:14px 0 18px;">${currentPage.replace('legal-','').toUpperCase()}</h1>
+        <div class="card"><p style="color:var(--muted);line-height:1.8;">This website is provided for general informational purposes only and does not constitute legal advice or solicitation. Communicating through this website does not create an advocate-client relationship.</p></div>
+      </div></section></div>`;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      app.innerHTML = currentPage === 'home' ? renderHome() : renderSubpages();
+      if (currentPage === 'home') {
+        renderFinderOnly();
+        selectStage(selectedStage);
+        filterArticles();
+      }
+      const els = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        els.forEach(el => obs.observe(el));
+      } else { els.forEach(el => el.classList.add('revealed')); }
+    }
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('progressBar').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    }, { passive: true });
+
+    render();
+  </script>
+</body>
+</html>

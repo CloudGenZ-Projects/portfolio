@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEARTH &amp; PAW — Neighborhood Veterinary Sanctuary</title>
+  <meta name="description" content="Warm, community-centered veterinary healthcare for dogs, cats, rabbits, and birds. Preventive wellness, diagnostics, surgery, and gentle care." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --oatmeal: #FAF6F0;
+      --linen: #F1EAE0;
+      --rust: #C86D51;
+      --rust-deep: #AC563B;
+      --sage: #6E8B74;
+      --sage-soft: #EBF1EC;
+      --honey: #E3B261;
+      --espresso: #2D2520;
+      --espresso-soft: #63554D;
+      --white: #FFFFFF;
+      --border: rgba(45, 37, 32, 0.12);
+      --alert: #A93226;
+
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --container: 1220px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--oatmeal); color: var(--espresso); font-family: var(--font-sans); }
+    body { background: var(--oatmeal); color: var(--espresso); line-height: 1.65; overflow-x: hidden; }
+    img { max-width: 100%; display: block; object-fit: cover; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, select, textarea { font-family: inherit; }
+
+    h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; line-height: 1.12; color: var(--espresso); }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+
+    /* Header */
+    .hp-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hp-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+
+    .hp-logo {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--rust);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hp-nav { display: flex; align-items: center; gap: 22px; }
+    .hp-nav-btn {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--espresso-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+    .hp-nav-btn:hover, .hp-nav-btn.active { background: var(--linen); color: var(--rust); }
+
+    .btn-warm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--rust);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.3s var(--ease);
+      white-space: nowrap;
+    }
+    .btn-warm:hover { background: var(--rust-deep); transform: translateY(-2px); }
+
+    .btn-warm-outline {
+      background: var(--white);
+      color: var(--espresso);
+      border: 1.5px solid var(--border);
+    }
+    .btn-warm-outline:hover { border-color: var(--rust); color: var(--rust); }
+
+    .hp-mobile-btn { display: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); font-weight: 700; }
+    .hp-drawer { display: none; position: fixed; inset: 76px 0 0 0; background: var(--oatmeal); z-index: 85; padding: 24px; flex-direction: column; gap: 12px; overflow-y: auto; }
+    .hp-drawer.open { display: flex; }
+    .hp-drawer .hp-nav-btn { text-align: left; font-size: 1.2rem; padding: 12px 16px; background: var(--white); }
+
+    .page-view { display: none; animation: warmIn 0.45s var(--ease) forwards; }
+    .page-view.active { display: block; }
+    @keyframes warmIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* Hero */
+    .hp-hero { padding: clamp(52px, 8vw, 96px) 0; }
+    .hp-hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    .hp-hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.4rem); margin-bottom: 18px; }
+
+    .collage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .collage-img {
+      border-radius: 28px;
+      overflow: hidden;
+      border: 4px solid var(--white);
+      box-shadow: 0 12px 30px rgba(45, 37, 32, 0.08);
+      height: 290px;
+    }
+    .collage-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Sections */
+    .section { padding: clamp(56px, 7vw, 96px) 0; }
+    .section-linen { background: var(--linen); }
+    .section-sage { background: var(--sage-soft); }
+
+    .sec-head { max-width: 680px; margin-bottom: 40px; }
+    .sec-head h2 { font-size: clamp(2rem, 3.8vw, 3rem); margin-bottom: 12px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    .craft-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+    }
+    .craft-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(45, 37, 32, 0.07); }
+
+    .craft-photo {
+      width: 100%;
+      height: 175px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .craft-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .craft-card:hover .craft-photo img { transform: scale(1.04); }
+
+    /* Conversational Booking */
+    .chat-book-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(26px, 4vw, 44px);
+      box-shadow: 0 16px 40px rgba(45, 37, 32, 0.06);
+    }
+
+    .hp-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--oatmeal);
+      font-size: 0.96rem;
+      outline: none;
+    }
+    .hp-input:focus { border-color: var(--rust); background: var(--white); }
+
+    .hp-footer { background: var(--espresso); color: var(--linen); padding: 60px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .footer-links { list-style: none; display: grid; gap: 8px; font-size: 0.9rem; color: rgba(241,234,224,0.75); }
+    .footer-links button:hover { color: var(--honey); }
+
+    @media (max-width: 1024px) {
+      .hp-nav, .hp-header-inner .btn-warm { display: none; }
+      .hp-mobile-btn { display: block; }
+      .hp-hero-grid, .footer-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-3, .grid-4, .collage-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hp-header">
+    <div class="container hp-header-inner">
+      <button class="hp-logo" onclick="hpNav('home')">HEARTH &amp; PAW</button>
+      <nav class="hp-nav" aria-label="Primary Navigation">
+        <button class="hp-nav-btn active" data-h="home" onclick="hpNav('home')">Home</button>
+        <button class="hp-nav-btn" data-h="services" onclick="hpNav('services')">Services</button>
+        <button class="hp-nav-btn" data-h="team" onclick="hpNav('team')">Our Vets</button>
+        <button class="hp-nav-btn" data-h="wellness" onclick="hpNav('wellness')">Wellness</button>
+        <button class="hp-nav-btn" data-h="pricing" onclick="hpNav('pricing')">Pricing</button>
+        <button class="hp-nav-btn" data-h="contact" onclick="hpNav('contact')">Contact</button>
+      </nav>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="btn-warm" onclick="hpNav('booking')">Book a Visit</button>
+        <button class="hp-mobile-btn" onclick="document.getElementById('hpDrawer').classList.toggle('open')">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hp-drawer" id="hpDrawer">
+    <button class="hp-nav-btn" onclick="hpNav('home')">Home</button>
+    <button class="hp-nav-btn" onclick="hpNav('services')">All 12 Services</button>
+    <button class="hp-nav-btn" onclick="hpNav('team')">Our Vets</button>
+    <button class="hp-nav-btn" onclick="hpNav('wellness')">Wellness &amp; Conditions</button>
+    <button class="hp-nav-btn" onclick="hpNav('pricing')">Transparent Pricing</button>
+    <button class="hp-nav-btn" onclick="hpNav('contact')">Contact Us</button>
+    <button class="btn-warm" onclick="hpNav('booking')">Book a Visit</button>
+  </div>
+
+  <!-- HOME -->
+  <main id="hp-home" class="page-view active">
+    <section class="hp-hero">
+      <div class="container hp-hero-grid">
+        <div>
+          <span class="badge-pill">NEIGHBORHOOD VETERINARY SANCTUARY</span>
+          <h1>Compassionate Care for Every Paw, Every Life.</h1>
+          <p style="font-size: 1.06rem; color: var(--espresso-soft); margin-bottom: 26px;">
+            Your pets are family. We combine experienced veterinary medicine, modern diagnostic facilities, and a warm, unhurried environment so every companion feels safe and cared for.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <button class="btn-warm" onclick="hpNav('booking')">Book a Veterinary Appointment</button>
+            <button class="btn-warm btn-warm-outline" onclick="hpNav('services')">Explore Our Services</button>
+          </div>
+        </div>
+        <div class="collage-grid">
+          <div class="collage-img"><img src="../assets/vet-hero.jpg" alt="Veterinarian caring for a golden retriever" /></div>
+          <div class="collage-img" style="margin-top: 28px;"><img src="../assets/vet-puppy-wellness.jpg" alt="Puppy and kitten wellness" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="section section-linen">
+      <div class="container">
+        <div class="sec-head">
+          <span class="badge-pill">OUR VETERINARY SERVICES</span>
+          <h2>Complete Veterinary Services Under One Roof.</h2>
+          <p style="color: var(--espresso-soft);">From preventive checkups to surgery and diagnostics, thoughtfully delivered for every life stage.</p>
+        </div>
+        <div class="grid-3">
+          <div class="craft-card" onclick="hpNav('services')"><div class="craft-photo"><img src="../assets/vet-cat-exam.jpg" alt="General Care" /></div><h3>General Veterinary Care</h3><p style="color:var(--espresso-soft); font-size:0.92rem;">Routine consultations, physical exams &amp; personalized care plans.</p></div>
+          <div class="craft-card" onclick="hpNav('services')"><div class="craft-photo"><img src="../assets/vet-puppy-wellness.jpg" alt="Vaccination" /></div><h3>Vaccination &amp; Preventive</h3><p style="color:var(--espresso-soft); font-size:0.92rem;">Age-appropriate immunization &amp; parasite prevention schedules.</p></div>
+          <div class="craft-card" onclick="hpNav('services')"><div class="craft-photo"><img src="../assets/vet-surgery.jpg" alt="Surgery" /></div><h3>Veterinary Surgery</h3><p style="color:var(--espresso-soft); font-size:0.92rem;">Soft-tissue procedures, spay/neuter &amp; attentive post-op recovery.</p></div>
+          <div class="craft-card" onclick="hpNav('services')"><div class="craft-photo"><img src="../assets/vet-diagnostics.jpg" alt="Diagnostics" /></div><h3>Diagnostic Services</h3><p style="color:var(--espresso-soft); font-size:0.92rem;">Blood panels, urinalysis, ultrasound &amp; X-ray investigations.</p></div>
+          <div class="craft-card" onclick="hpNav('services')"><div class="craft-photo"><img src="../assets/pet-dog.jpg" alt="Nutrition" /></div><h3>Pet Wellness &amp; Nutrition</h3><p style="color:var(--espresso-soft); font-size:0.92rem;">Life-stage diet planning, weight care &amp; dental hygiene.</p></div>
+          <div class="craft-card" onclick="hpNav('services')"><div class="craft-photo"><img src="../assets/vet-hero.jpg" alt="Emergency" /></div><h3>Emergency Veterinary Care</h3><p style="color:var(--espresso-soft); font-size:0.92rem;">Prompt stabilization for urgent conditions, subject to clinic hours.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Companion Species -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="badge-pill">ANIMALS WE CARE FOR</span>
+          <h2>Dedicated Healthcare for Every Companion.</h2>
+        </div>
+        <div class="grid-4">
+          <div class="craft-card"><div class="craft-photo"><img src="../assets/pet-dog.jpg" alt="Dogs" /></div><h3>Dogs</h3><p style="color:var(--espresso-soft); font-size:0.9rem;">Preventive care, vaccines, surgery &amp; senior wellness.</p></div>
+          <div class="craft-card"><div class="craft-photo"><img src="../assets/pet-cat.jpg" alt="Cats" /></div><h3>Cats</h3><p style="color:var(--espresso-soft); font-size:0.9rem;">Calm feline wellness, diagnostics &amp; gentle treatments.</p></div>
+          <div class="craft-card"><div class="craft-photo"><img src="../assets/pet-rabbit.jpg" alt="Rabbits" /></div><h3>Rabbits</h3><p style="color:var(--espresso-soft); font-size:0.9rem;">Nutritional, dental &amp; general health assessments.</p></div>
+          <div class="craft-card"><div class="craft-photo"><img src="../assets/pet-bird.jpg" alt="Birds" /></div><h3>Birds</h3><p style="color:var(--espresso-soft); font-size:0.9rem;">Species-appropriate consultations &amp; preventive tips.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team & Testimonials -->
+    <section class="section section-sage">
+      <div class="container hp-hero-grid">
+        <div class="craft-card" style="padding: 16px;">
+          <div class="craft-photo" style="height: 320px; margin-bottom: 0;"><img src="../assets/vet-cat-exam.jpg" alt="Dr. Veterinarian" /></div>
+        </div>
+        <div>
+          <span class="badge-pill" style="background: var(--white);">MEET OUR VETERINARIAN</span>
+          <h2 style="font-size: 2.3rem; margin-bottom: 12px;">Dr. [Veterinarian Name]</h2>
+          <p style="font-weight: 600; color: var(--rust); margin-bottom: 12px;">BVSc &amp; AH / MVSc · Reg: [Veterinary Council Registration Number]</p>
+          <p style="color: var(--espresso-soft); margin-bottom: 22px;">
+            Committed to evidence-informed medicine, clear communication of diagnoses and costs, and lasting relationships with neighborhood pet families.
+          </p>
+          <button class="btn-warm" onclick="hpNav('booking')">Schedule With Our Team</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SERVICES -->
+  <main id="hp-services" class="page-view">
+    <section class="section">
+      <div class="container">
+        <span class="badge-pill">ALL 12 SERVICES</span>
+        <h1 style="font-size: 2.8rem; margin-bottom: 28px;">Comprehensive Veterinary Services.</h1>
+        <div class="grid-3" id="hpServicesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TEAM -->
+  <main id="hp-team" class="page-view">
+    <section class="section">
+      <div class="container">
+        <span class="badge-pill">OUR TEAM</span>
+        <h1 style="font-size: 2.8rem; margin-bottom: 24px;">Meet the Experts Dedicated to Animal Healthcare.</h1>
+        <div class="craft-card" style="max-width: 780px;">
+          <div class="craft-photo" style="height: 280px;"><img src="../assets/vet-cat-exam.jpg" alt="Lead Veterinarian" /></div>
+          <h2>Dr. [Veterinarian Name]</h2>
+          <p style="color: var(--rust); font-weight: 600;">BVSc &amp; AH / MVSc · Reg: [Registration No.]</p>
+          <p style="color: var(--espresso-soft);">Specializing in preventive medicine, small animal practice, veterinary surgery, animal nutrition, and diagnostic medicine.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WELLNESS & CONDITIONS -->
+  <main id="hp-wellness" class="page-view">
+    <section class="section">
+      <div class="container">
+        <span class="badge-pill">WELLNESS &amp; CONDITIONS</span>
+        <h1 style="font-size: 2.8rem; margin-bottom: 24px;">Seasonal Care &amp; Common Conditions.</h1>
+        <div class="grid-3" style="margin-bottom: 36px;">
+          <div class="craft-card"><h3>Summer Care</h3><p style="color:var(--espresso-soft);">Fresh water, avoid peak heat walks, never leave pets in parked cars.</p></div>
+          <div class="craft-card"><h3>Monsoon Care</h3><p style="color:var(--espresso-soft);">Keep bedding dry, maintain flea/tick prevention, dry paws after walks.</p></div>
+          <div class="craft-card"><h3>Winter Care</h3><p style="color:var(--espresso-soft);">Warm bedding, senior joint monitoring, regular nutrition &amp; hydration.</p></div>
+        </div>
+        <div style="background: var(--white); border-left: 4px solid var(--alert); padding: 22px; border-radius: 14px;">
+          <strong style="color: var(--alert);">Emergency Notice:</strong> Difficulty breathing, collapse, uncontrolled bleeding, seizures, and suspected poisoning require immediate veterinary attention.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRICING -->
+  <main id="hp-pricing" class="page-view">
+    <section class="section">
+      <div class="container">
+        <span class="badge-pill">TRANSPARENT PRICING</span>
+        <h1 style="font-size: 2.8rem; margin-bottom: 24px;">Flexible Service Options.</h1>
+        <div class="grid-4">
+          <div class="craft-card"><h3>Basic Wellness Visit</h3><p style="color:var(--espresso-soft);">General health exam &amp; nutrition guidance. Contact clinic.</p></div>
+          <div class="craft-card"><h3>Preventive Package</h3><p style="color:var(--espresso-soft);">Wellness consult, vaccine &amp; deworming review. Contact clinic.</p></div>
+          <div class="craft-card"><h3>Diagnostic Assessment</h3><p style="color:var(--espresso-soft);">Consult, recommended tests &amp; report interpretation.</p></div>
+          <div class="craft-card"><h3>Surgical Consultation</h3><p style="color:var(--espresso-soft);">Pre-op &amp; anesthesia assessment; estimate after exam.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOOKING -->
+  <main id="hp-booking" class="page-view">
+    <section class="section section-linen">
+      <div class="container">
+        <div class="chat-book-box">
+          <span class="badge-pill">CONVERSATIONAL BOOKING</span>
+          <h1 style="font-size: 2.3rem; margin-bottom: 8px;">Schedule Your Pet's Visit.</h1>
+          <p style="color: var(--espresso-soft); margin-bottom: 22px;">Tell us who's coming in and how we can help.</p>
+          <form id="hpBookForm" onsubmit="event.preventDefault(); this.style.display='none'; document.getElementById('hpBookOk').style.display='block';" style="display:grid; gap:14px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              <input class="hp-input" required placeholder="Your Full Name" />
+              <input class="hp-input" type="tel" required placeholder="Phone Number" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              <select class="hp-input"><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Bird</option></select>
+              <input class="hp-input" required placeholder="Pet's Name" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              <select class="hp-input"><option>General Consultation</option><option>Vaccination &amp; Preventive</option><option>Dental Care</option><option>Diagnostics</option><option>Surgery Consult</option></select>
+              <input class="hp-input" type="datetime-local" required />
+            </div>
+            <textarea class="hp-input" rows="3" placeholder="Describe your pet's health concern..."></textarea>
+            <button type="submit" class="btn-warm">Confirm Appointment Request</button>
+          </form>
+          <div id="hpBookOk" style="display:none; padding: 18px; background: var(--sage-soft); border-radius: 16px;">
+            <h3>We're Excited to Meet Your Companion!</h3>
+            <p style="margin-top:6px;">Our clinic team will confirm your appointment shortly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT -->
+  <main id="hp-contact" class="page-view">
+    <section class="section">
+      <div class="container hp-hero-grid">
+        <div class="craft-card">
+          <span class="badge-pill">VISIT OUR CLINIC</span>
+          <h2>HEARTH &amp; PAW Veterinary Clinic</h2>
+          <p style="color:var(--espresso-soft);">Address: [Complete Clinic Address]<br />Phone: [Contact Number]<br />Email: [Official Email Address]</p>
+          <p style="color:var(--alert); font-weight:700;">Emergency: [Emergency Number, subject to clinic hours]</p>
+          <p style="color:var(--espresso-soft);">Mon–Fri: [Hours] · Sat: [Hours] · Sun: [Hours]</p>
+        </div>
+        <div class="craft-card">
+          <h3>Send a Message</h3>
+          <form onsubmit="event.preventDefault(); this.innerHTML='<p>Thank you! Our team will respond shortly.</p>';" style="display:grid; gap:12px;">
+            <input class="hp-input" required placeholder="Full Name" />
+            <input class="hp-input" type="email" required placeholder="Email Address" />
+            <textarea class="hp-input" rows="3" required placeholder="Message"></textarea>
+            <button type="submit" class="btn-warm">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hp-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="hp-logo" style="color:var(--linen); margin-bottom:10px;">HEARTH &amp; PAW</div><p style="font-size:0.88rem; color:rgba(241,234,224,0.75);">Warm, neighborhood veterinary care for healthier, happier animals.</p></div>
+        <div><strong style="display:block; margin-bottom:10px;">Explore</strong><ul class="footer-links"><li><button onclick="hpNav('home')">Home</button></li><li><button onclick="hpNav('services')">Services</button></li><li><button onclick="hpNav('team')">Our Vets</button></li></ul></div>
+        <div><strong style="display:block; margin-bottom:10px;">Care</strong><ul class="footer-links"><li><button onclick="hpNav('wellness')">Wellness</button></li><li><button onclick="hpNav('pricing')">Pricing</button></li><li><button onclick="hpNav('booking')">Book Visit</button></li></ul></div>
+        <div><strong style="display:block; margin-bottom:10px;">Contact</strong><ul class="footer-links"><li>[Clinic Address]</li><li>[Phone Number]</li><li>[Email Address]</li></ul></div>
+      </div>
+      <div style="padding-top:22px; font-size:0.82rem; color:rgba(241,234,224,0.6); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <span>&copy; 2026 HEARTH &amp; PAW Veterinary Clinic. All Rights Reserved.</span>
+        <span>Privacy Policy · Terms &amp; Conditions · Medical Disclaimer</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function hpNav(id) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const el = document.getElementById('hp-' + id);
+      if (el) el.classList.add('active');
+      document.querySelectorAll('.hp-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.h === id));
+      document.getElementById('hpDrawer').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const hpServices = [
+      ['General Consultation', '../assets/vet-cat-exam.jpg', 'Physical exams, diagnosis & personalized care plans.'],
+      ['Vaccination Services', '../assets/vet-puppy-wellness.jpg', 'Puppy, kitten, adult & rabies vaccination schedules.'],
+      ['Pet Surgery', '../assets/vet-surgery.jpg', 'Spaying/neutering, wound repair & soft-tissue procedures.'],
+      ['Diagnostic & Lab', '../assets/vet-diagnostics.jpg', 'CBC, blood chemistry, urinalysis, ultrasound & X-ray.'],
+      ['Dental Care', '../assets/pet-dog.jpg', 'Oral exams, tartar checks & professional cleaning.'],
+      ['Dermatology & Skin', '../assets/pet-cat.jpg', 'Relief for allergies, itching, ear & coat issues.'],
+      ['Nutrition & Weight', '../assets/vet-hero.jpg', 'Balanced life-stage diets & weight management.'],
+      ['Parasite Prevention', '../assets/pet-rabbit.jpg', 'Deworming, flea & tick preventive planning.'],
+      ['Emergency Care', '../assets/vet-diagnostics.jpg', 'Urgent assessment & stabilization, subject to hours.'],
+      ['Senior Pet Care', '../assets/pet-dog.jpg', 'Arthritis checks, blood work & quality of life.'],
+      ['Puppy & Kitten Care', '../assets/vet-puppy-wellness.jpg', 'First exams, growth tracking & socialization.'],
+      ['Pet Microchipping', '../assets/pet-bird.jpg', 'Permanent ID implantation & registration.']
+    ];
+    document.getElementById('hpServicesGrid').innerHTML = hpServices.map(([n, img, d]) => `
+      <div class="craft-card" onclick="hpNav('booking')">
+        <div class="craft-photo"><img src="${img}" alt="${n}" /></div>
+        <h3>${n}</h3>
+        <p style="color:var(--espresso-soft); font-size:0.9rem;">${d}</p>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE WILDHEART — Holistic Animal Wellness &amp; Veterinary Care</title>
+  <meta name="description" content="A Healthier World Begins With Them. Nature-led holistic animal wellness, preventive medicine, nutrition, and compassionate veterinary care." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --olive: #586B45;
+      --olive-deep: #435234;
+      --moss: #849477;
+      --sand: #EAE2D2;
+      --sand-dark: #DDD2BE;
+      --terracotta: #BC795B;
+      --cream: #F8F5ED;
+      --white: #FFFFFF;
+      --earth: #2A3024;
+      --earth-soft: #5A6252;
+      --border: rgba(88, 107, 69, 0.18);
+      --alert: #9B3A2E;
+
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body: 'DM Sans', -apple-system, sans-serif;
+      --container: 1220px;
+      --ease: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--cream);
+      color: var(--earth);
+      font-family: var(--font-body);
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--earth);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--earth);
+    }
+
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, select, textarea { font-family: inherit; }
+
+    img { max-width: 100%; display: block; object-fit: cover; }
+
+    .wh-hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .wh-arch-frame {
+      border-radius: 180px 180px 28px 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--sand);
+      height: 440px;
+    }
+
+    .wh-arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wh-card-photo {
+      width: 100%;
+      height: 160px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .wh-card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .care-tile:hover .wh-card-photo img,
+    .journal-tile:hover .wh-card-photo img,
+    .pillar-card:hover .wh-card-photo img {
+      transform: scale(1.04);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 44px);
+    }
+
+    /* Header */
+    .wh-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(248, 245, 237, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wh-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+      gap: 20px;
+    }
+
+    .wh-logo {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      color: var(--olive);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wh-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .wh-nav-btn {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--earth-soft);
+      padding: 6px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .wh-nav-btn:hover, .wh-nav-btn.active {
+      color: var(--olive);
+      border-bottom-color: var(--terracotta);
+    }
+
+    .btn-organic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--olive);
+      color: var(--cream);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.35s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn-organic:hover {
+      background: var(--olive-deep);
+      transform: translateY(-2px);
+    }
+
+    .btn-terra {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+
+    .btn-terra:hover {
+      background: #a56447;
+    }
+
+    .btn-outline-org {
+      background: transparent;
+      color: var(--olive);
+      border: 1.5px solid var(--olive);
+    }
+
+    .btn-outline-org:hover {
+      background: var(--olive);
+      color: var(--cream);
+    }
+
+    .wh-mobile-btn {
+      display: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--olive);
+      font-weight: 600;
+    }
+
+    .wh-drawer {
+      display: none;
+      position: fixed;
+      inset: 78px 0 0 0;
+      background: var(--cream);
+      z-index: 85;
+      padding: 24px;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .wh-drawer.open { display: flex; }
+
+    .wh-drawer .wh-nav-btn {
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Views */
+    .page-view { display: none; animation: organicFade 0.6s var(--ease) forwards; }
+    .page-view.active { display: block; }
+
+    @keyframes organicFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero with Morphing Organic Shape */
+    .wh-hero {
+      position: relative;
+      padding: clamp(64px, 9vw, 112px) 0;
+      overflow: hidden;
+    }
+
+    .organic-blob {
+      position: absolute;
+      right: -8%;
+      top: 8%;
+      width: clamp(320px, 42vw, 560px);
+      height: clamp(320px, 42vw, 560px);
+      background: linear-gradient(135deg, rgba(132, 148, 119, 0.22), rgba(188, 121, 91, 0.16));
+      border-radius: 48% 52% 44% 56% / 42% 46% 54% 58%;
+      animation: morphBlob 14s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes morphBlob {
+      0%, 100% { border-radius: 48% 52% 44% 56% / 42% 46% 54% 58%; transform: rotate(0deg); }
+      50% { border-radius: 56% 44% 58% 42% / 54% 38% 62% 46%; transform: rotate(12deg); }
+    }
+
+    .wh-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .wh-hero-title {
+      font-size: clamp(2.8rem, 5.8vw, 4.9rem);
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+
+    /* Sections */
+    .section { padding: clamp(60px, 8vw, 108px) 0; }
+    .section-sand { background: var(--sand); }
+    .section-olive { background: var(--olive); color: var(--cream); }
+    .section-olive h2, .section-olive h3 { color: var(--cream); }
+    .section-olive .wh-eyebrow { color: var(--sand); }
+
+    .sec-intro {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+
+    .sec-intro h2 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      margin-bottom: 14px;
+    }
+
+    /* 4 Pillars */
+    .pillars-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .pillar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 28px 28px 28px 8px;
+      padding: 30px 24px;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .pillar-card:hover { transform: translateY(-5px); }
+
+    .pillar-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--terracotta);
+      margin-bottom: 12px;
+    }
+
+    /* Life Stages Storytelling */
+    .stage-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .stage-btn {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 245, 237, 0.35);
+      color: var(--cream);
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .stage-btn.active {
+      background: var(--cream);
+      color: var(--olive);
+      font-weight: 700;
+    }
+
+    .stage-story-card {
+      background: rgba(248, 245, 237, 0.1);
+      border: 1px solid rgba(248, 245, 237, 0.22);
+      border-radius: 28px;
+      padding: clamp(28px, 4vw, 44px);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    /* Care Grid */
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .care-tile {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .care-tile:hover {
+      border-color: var(--terracotta);
+      transform: translateY(-4px);
+    }
+
+    /* Journal */
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .journal-tile {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      cursor: pointer;
+    }
+
+    /* Booking & Form */
+    .wh-form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(26px, 4vw, 44px);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .wh-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .wh-input:focus { border-color: var(--olive); background: var(--white); }
+
+    .wh-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--olive);
+      margin-bottom: 6px;
+    }
+
+    /* Modal */
+    .wh-modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(42, 48, 36, 0.58);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .wh-modal-bg.open { display: flex; }
+
+    .wh-modal {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 36px;
+      position: relative;
+    }
+
+    /* Footer */
+    .wh-footer {
+      background: var(--earth);
+      color: var(--sand);
+      padding: 64px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(234, 226, 210, 0.15);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: rgba(234, 226, 210, 0.78);
+    }
+
+    .footer-links button:hover { color: var(--terracotta); }
+
+    .sticky-cta { display: none; }
+
+    @media (max-width: 1024px) {
+      .wh-nav, .wh-header-inner .btn-organic { display: none; }
+      .wh-mobile-btn { display: block; }
+      .wh-hero-grid { grid-template-columns: 1fr; }
+      .pillars-4, .care-grid { grid-template-columns: 1fr 1fr; }
+      .stage-story-card, .footer-grid { grid-template-columns: 1fr; }
+      .journal-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .pillars-4, .care-grid, .journal-grid { grid-template-columns: 1fr; }
+      .sticky-cta {
+        display: block;
+        position: fixed;
+        bottom: 12px;
+        left: 16px;
+        right: 16px;
+        z-index: 80;
+      }
+      body { padding-bottom: 70px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="wh-header">
+    <div class="container wh-header-inner">
+      <button class="wh-logo" onclick="whNav('home')">THE WILDHEART</button>
+
+      <nav class="wh-nav" aria-label="Primary Navigation">
+        <button class="wh-nav-btn active" data-w="philosophy" onclick="whNav('philosophy')">Our Philosophy</button>
+        <button class="wh-nav-btn" data-w="care" onclick="whNav('care')">Animal Care</button>
+        <button class="wh-nav-btn" data-w="wellness" onclick="whNav('wellness')">Wellness</button>
+        <button class="wh-nav-btn" data-w="team" onclick="whNav('team')">Our Team</button>
+        <button class="wh-nav-btn" data-w="journal" onclick="whNav('journal')">Field Journal</button>
+        <button class="wh-nav-btn" data-w="contact" onclick="whNav('contact')">Contact</button>
+      </nav>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="btn-organic" onclick="whNav('appointment')">Begin Their Care Journey</button>
+        <button class="wh-mobile-btn" onclick="document.getElementById('whDrawer').classList.toggle('open')">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wh-drawer" id="whDrawer">
+    <button class="wh-nav-btn" onclick="whNav('home')">Home</button>
+    <button class="wh-nav-btn" onclick="whNav('philosophy')">Our Philosophy &amp; About</button>
+    <button class="wh-nav-btn" onclick="whNav('care')">Animal Care Services</button>
+    <button class="wh-nav-btn" onclick="whNav('wellness')">Wellness, Seasons &amp; Conditions</button>
+    <button class="wh-nav-btn" onclick="whNav('team')">Our Team</button>
+    <button class="wh-nav-btn" onclick="whNav('community')">Our Community</button>
+    <button class="wh-nav-btn" onclick="whNav('journal')">Field Journal</button>
+    <button class="wh-nav-btn" onclick="whNav('pricing')">Transparent Pricing</button>
+    <button class="wh-nav-btn" onclick="whNav('contact')">Contact Us</button>
+    <button class="btn-organic" onclick="whNav('appointment')">Begin Their Care Journey</button>
+  </div>
+
+  <!-- ==================== HOME ==================== -->
+  <main id="wh-home" class="page-view active">
+    <section class="wh-hero">
+      <div class="organic-blob"></div>
+      <div class="container wh-hero-grid" style="position:relative; z-index:2;">
+        <div>
+          <span class="wh-eyebrow">CARE FOR EVERY LIVING BEING</span>
+          <h1 class="wh-hero-title">A Healthier World Begins With Them.</h1>
+          <p style="font-size: 1.1rem; color: var(--earth-soft); max-width: 600px; margin-bottom: 32px;">
+            We believe animal healthcare is about more than treating illness. It is about nurturing well-being, understanding individual needs, preventing disease, and helping every companion live a healthier life.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+            <button class="btn-organic" onclick="whNav('appointment')">Schedule a Visit</button>
+            <button class="btn-organic btn-outline-org" onclick="whNav('philosophy')">Discover Our Philosophy</button>
+          </div>
+        </div>
+        <div class="wh-arch-frame">
+          <img src="../assets/pet-dog.jpg" alt="Healthy golden retriever companion in natural daylight" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Four Interconnected Pillars -->
+    <section class="section section-sand">
+      <div class="container">
+        <div class="sec-intro">
+          <span class="wh-eyebrow">OUR PHILOSOPHY</span>
+          <h2>Health Is Not Just the Absence of Illness.</h2>
+          <p style="color: var(--earth-soft);">True animal wellness involves the whole picture: nutrition, movement, preventive medicine, environment, emotional well-being, and regular veterinary attention.</p>
+        </div>
+        <div class="pillars-4">
+          <div class="pillar-card"><div class="pillar-num">01</div><h3>Physical Health</h3><p style="color:var(--earth-soft); font-size:0.94rem; margin-top:8px;">Thorough exams, diagnostics, dental, and surgical care focused on comfort.</p></div>
+          <div class="pillar-card"><div class="pillar-num">02</div><h3>Preventive Medicine</h3><p style="color:var(--earth-soft); font-size:0.94rem; margin-top:8px;">Age-appropriate vaccinations, parasite defense, and early risk screening.</p></div>
+          <div class="pillar-card"><div class="pillar-num">03</div><h3>Nutrition &amp; Lifestyle</h3><p style="color:var(--earth-soft); font-size:0.94rem; margin-top:8px;">Balanced species-specific diets, weight care, and seasonal routines.</p></div>
+          <div class="pillar-card"><div class="pillar-num">04</div><h3>Emotional Well-being</h3><p style="color:var(--earth-soft); font-size:0.94rem; margin-top:8px;">Calm clinic handling and enrichment guidance that respects animal behavior.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Life-Stage Storytelling -->
+    <section class="section section-olive">
+      <div class="container">
+        <div class="sec-intro">
+          <span class="wh-eyebrow">CARE THROUGH EVERY SEASON OF LIFE</span>
+          <h2>Different Stages. Different Needs. One Commitment to Care.</h2>
+        </div>
+
+        <div class="stage-buttons">
+          <button class="stage-btn active" onclick="selectWHStage(0, this)">The Beginning: Puppy &amp; Kitten</button>
+          <button class="stage-btn" onclick="selectWHStage(1, this)">The Growing Years</button>
+          <button class="stage-btn" onclick="selectWHStage(2, this)">The Active Years</button>
+          <button class="stage-btn" onclick="selectWHStage(3, this)">The Golden Years: Senior Care</button>
+        </div>
+
+        <div class="stage-story-card" id="whStageCard"></div>
+      </div>
+    </section>
+
+    <!-- Section 04: Our Veterinary Care -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-intro">
+          <span class="wh-eyebrow">OUR VETERINARY CARE</span>
+          <h2>Thoughtful Healthcare for Every Companion.</h2>
+          <p style="color: var(--earth-soft);">Dogs, cats, rabbits, and birds—supported with gentle preventive and clinical care.</p>
+        </div>
+        <div class="care-grid">
+          <div class="care-tile" onclick="openWHCare('Preventive Healthcare')"><div class="wh-card-photo"><img src="../assets/vet-puppy-wellness.jpg" alt="Preventive Healthcare" /></div><h3>Preventive Healthcare</h3><span style="color:var(--terracotta); font-weight:700; font-size:0.86rem;">Explore &rarr;</span></div>
+          <div class="care-tile" onclick="openWHCare('General Consultations')"><div class="wh-card-photo"><img src="../assets/vet-hero.jpg" alt="General Consultations" /></div><h3>General Consultations</h3><span style="color:var(--terracotta); font-weight:700; font-size:0.86rem;">Explore &rarr;</span></div>
+          <div class="care-tile" onclick="openWHCare('Nutrition & Wellness')"><div class="wh-card-photo"><img src="../assets/pet-dog.jpg" alt="Nutrition & Wellness" /></div><h3>Nutrition &amp; Wellness</h3><span style="color:var(--terracotta); font-weight:700; font-size:0.86rem;">Explore &rarr;</span></div>
+          <div class="care-tile" onclick="openWHCare('Skin & Coat Care')"><div class="wh-card-photo"><img src="../assets/pet-cat.jpg" alt="Skin & Coat Care" /></div><h3>Skin &amp; Coat Care</h3><span style="color:var(--terracotta); font-weight:700; font-size:0.86rem;">Explore &rarr;</span></div>
+          <div class="care-tile" onclick="openWHCare('Dental Health')"><div class="wh-card-photo"><img src="../assets/pet-rabbit.jpg" alt="Dental Health" /></div><h3>Dental Health</h3><span style="color:var(--terracotta); font-weight:700; font-size:0.86rem;">Explore &rarr;</span></div>
+          <div class="care-tile" onclick="openWHCare('Surgery & Recovery')"><div class="wh-card-photo"><img src="../assets/vet-surgery.jpg" alt="Surgery & Recovery" /></div><h3>Surgery &amp; Recovery</h3><span style="color:var(--terracotta); font-weight:700; font-size:0.86rem;">Explore &rarr;</span></div>
+          <div class="care-tile" onclick="openWHCare('Senior Animal Care')"><div class="wh-card-photo"><img src="../assets/vet-cat-exam.jpg" alt="Senior Animal Care" /></div><h3>Senior Animal Care</h3><span style="color:var(--terracotta); font-weight:700; font-size:0.86rem;">Explore &rarr;</span></div>
+          <div class="care-tile" onclick="openWHCare('Diagnostic Services')"><div class="wh-card-photo"><img src="../assets/vet-diagnostics.jpg" alt="Diagnostic Services" /></div><h3>Diagnostic Services</h3><span style="color:var(--terracotta); font-weight:700; font-size:0.86rem;">Explore &rarr;</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Wellness Journal -->
+    <section class="section section-sand">
+      <div class="container">
+        <div class="sec-intro">
+          <span class="wh-eyebrow">THE WELLNESS JOURNAL</span>
+          <h2>Small Habits. Healthier Lives.</h2>
+        </div>
+        <div class="journal-grid">
+          <div class="journal-tile" onclick="whNav('journal')"><div class="wh-card-photo"><img src="../assets/pet-dog.jpg" alt="Nutrition Notes" /></div><span class="wh-eyebrow">Nutrition Notes</span><h3>Best Feeding Practices for Healthy Companions</h3></div>
+          <div class="journal-tile" onclick="whNav('journal')"><div class="wh-card-photo"><img src="../assets/vet-puppy-wellness.jpg" alt="Seasonal Care" /></div><span class="wh-eyebrow">Seasonal Care</span><h3>Summer, Monsoon &amp; Winter Wellness Routines</h3></div>
+          <div class="journal-tile" onclick="whNav('journal')"><div class="wh-card-photo"><img src="../assets/vet-cat-exam.jpg" alt="Preventive Medicine" /></div><span class="wh-eyebrow">Preventive Medicine</span><h3>Recognizing Subtle Signs Before Illness Escalates</h3></div>
+          <div class="journal-tile" onclick="whNav('journal')"><div class="wh-card-photo"><img src="../assets/pet-rabbit.jpg" alt="Everyday Pet Wellness" /></div><span class="wh-eyebrow">Everyday Pet Wellness</span><h3>Why Oral Hygiene &amp; Weight Balance Matter</h3></div>
+          <div class="journal-tile" onclick="whNav('journal')"><div class="wh-card-photo"><img src="../assets/pet-bird.jpg" alt="Animal Behavior" /></div><span class="wh-eyebrow">Animal Behavior</span><h3>Supporting Calm Visits &amp; Emotional Comfort</h3></div>
+          <div class="journal-tile" onclick="whNav('journal')"><div class="wh-card-photo"><img src="../assets/pet-cat.jpg" alt="Senior Pet Stories" /></div><span class="wh-eyebrow">Senior Pet Stories</span><h3>Gentle Mobility &amp; Quality-of-Life Care</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06 & 07: People & Community -->
+    <section class="section">
+      <div class="container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;">
+        <div class="pillar-card" style="background: var(--sand);">
+          <span class="wh-eyebrow">THE PEOPLE BEHIND THE CARE</span>
+          <h2 style="font-size: 2rem; margin-bottom: 12px;">Guided by Knowledge. Grounded in Compassion.</h2>
+          <p style="color: var(--earth-soft); margin-bottom: 20px;">
+            Led by Dr. [Veterinarian Name] (BVSc &amp; AH / MVSc, Reg: [Registration No.]), our team practices ethical, evidence-informed veterinary medicine.
+          </p>
+          <button class="btn-organic" onclick="whNav('team')">Meet Our Team</button>
+        </div>
+        <div class="pillar-card" style="background: var(--sand);">
+          <span class="wh-eyebrow">OUR COMMUNITY</span>
+          <h2 style="font-size: 2rem; margin-bottom: 12px;">Better Animal Care Starts With Better Communities.</h2>
+          <p style="color: var(--earth-soft); margin-bottom: 20px;">
+            Championing responsible pet ownership, animal welfare awareness, preventive healthcare campaigns, and adoption guidance.
+          </p>
+          <button class="btn-organic btn-terra" onclick="whNav('community')">Explore Community</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 08: Closing CTA -->
+    <section class="section section-olive" style="text-align:center;">
+      <div class="container" style="max-width: 720px;">
+        <h2 style="font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin-bottom: 16px;">Every Life Deserves a Healthier Tomorrow.</h2>
+        <p style="color: var(--sand); margin-bottom: 28px;">Let's take the next step in your companion's wellness journey.</p>
+        <button class="btn-organic btn-terra" onclick="whNav('appointment')">Begin Their Care Journey</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PHILOSOPHY & ABOUT ==================== -->
+  <main id="wh-philosophy" class="page-view">
+    <section class="section section-sand">
+      <div class="container">
+        <span class="wh-eyebrow">WELLNESS MANIFESTO</span>
+        <h1 class="wh-hero-title">Veterinary Excellence Built on Compassion.</h1>
+        <p style="max-width: 680px; color: var(--earth-soft);">
+          Our clinic was established to make quality veterinary healthcare accessible, reliable, and deeply compassionate—treating every animal with dignity, patience, and ethical attention.
+        </p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container pillars-4">
+        <div class="pillar-card"><h3>Compassion &amp; Empathy</h3><p style="color:var(--earth-soft);">Gentle, low-stress visits.</p></div>
+        <div class="pillar-card"><h3>Ethical Practice</h3><p style="color:var(--earth-soft);">Honest, welfare-first care.</p></div>
+        <div class="pillar-card"><h3>Transparency</h3><p style="color:var(--earth-soft);">Clear diagnoses &amp; costs.</p></div>
+        <div class="pillar-card"><h3>Responsible Ownership</h3><p style="color:var(--earth-soft);">Lifelong pet parent education.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ANIMAL CARE (ALL 12 SERVICES) ==================== -->
+  <main id="wh-care" class="page-view">
+    <section class="section section-sand">
+      <div class="container">
+        <span class="wh-eyebrow">HOLISTIC &amp; CLINICAL DIRECTORY</span>
+        <h1 class="wh-hero-title">Comprehensive Veterinary Services.</h1>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container care-grid" id="whServicesGrid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== WELLNESS & CONDITIONS ==================== -->
+  <main id="wh-wellness" class="page-view">
+    <section class="section section-sand">
+      <div class="container">
+        <span class="wh-eyebrow">SEASONAL CARE &amp; CONDITIONS</span>
+        <h1 class="wh-hero-title">Better Preventive Care. Healthier Pets.</h1>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <h2 style="font-size:2rem; margin-bottom:20px;">Seasonal Animal Care</h2>
+        <div class="journal-grid" style="margin-bottom: 48px;">
+          <div class="pillar-card"><h3>Summer Care</h3><p style="color:var(--earth-soft);">Fresh water, avoid peak heat, never leave pets in parked cars, watch for heat stress.</p></div>
+          <div class="pillar-card"><h3>Monsoon Care</h3><p style="color:var(--earth-soft);">Dry bedding, parasite prevention, dry paws after walks, watch skin &amp; ears.</p></div>
+          <div class="pillar-card"><h3>Winter Care</h3><p style="color:var(--earth-soft);">Warm bedding, senior joint monitoring, weather-appropriate activity, steady hydration.</p></div>
+        </div>
+        <h2 style="font-size:2rem; margin-bottom:20px;">Conditions We Assess</h2>
+        <div class="care-grid">
+          <div class="care-tile"><h4>Digestive</h4><p style="color:var(--earth-soft); font-size:0.9rem;">Vomiting, diarrhea, constipation</p></div>
+          <div class="care-tile"><h4>Skin &amp; Ear</h4><p style="color:var(--earth-soft); font-size:0.9rem;">Allergies, dermatitis, ear infections</p></div>
+          <div class="care-tile"><h4>Respiratory</h4><p style="color:var(--earth-soft); font-size:0.9rem;">Coughing, sneezing, breathing concerns</p></div>
+          <div class="care-tile"><h4>Dental &amp; Joint</h4><p style="color:var(--earth-soft); font-size:0.9rem;">Tartar, gum pain, arthritis, limping</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== TEAM, COMMUNITY, JOURNAL, PRICING ==================== -->
+  <main id="wh-team" class="page-view">
+    <section class="section section-sand">
+      <div class="container">
+        <span class="wh-eyebrow">OUR TEAM</span>
+        <h1 class="wh-hero-title">Meet the Experts Dedicated to Animal Healthcare.</h1>
+        <div class="pillar-card" style="margin-top: 32px; max-width: 760px;">
+          <h2>Dr. [Veterinarian Name]</h2>
+          <p style="color:var(--terracotta); font-weight:700; margin: 8px 0;">BVSc &amp; AH / MVSc · Reg: [Veterinary Council Registration Number]</p>
+          <p style="color:var(--earth-soft);">Experienced in preventive medicine, small animal practice, veterinary surgery, animal nutrition, and diagnostic medicine for dogs, cats, rabbits, and birds.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="wh-community" class="page-view">
+    <section class="section section-sand">
+      <div class="container">
+        <span class="wh-eyebrow">COMMUNITY &amp; WELFARE</span>
+        <h1 class="wh-hero-title">Responsible Pet Ownership &amp; Adoption Guidance.</h1>
+        <p style="max-width:680px; color:var(--earth-soft);">We partner with pet families to support animal welfare awareness, preventive immunization drives, and first-time pet parent education.</p>
+      </div>
+    </section>
+  </main>
+
+  <main id="wh-journal" class="page-view">
+    <section class="section section-sand">
+      <div class="container">
+        <span class="wh-eyebrow">FIELD JOURNAL</span>
+        <h1 class="wh-hero-title">The Veterinary Knowledge Centre.</h1>
+        <div class="journal-grid" style="margin-top: 32px;">
+          <div class="journal-tile"><h3>Complete Puppy Vaccination Guide</h3><p style="color:var(--earth-soft); margin-top:8px;">Early-life immunization milestones for new pet parents.</p></div>
+          <div class="journal-tile"><h3>15 Warning Signs Your Cat May Be Sick</h3><p style="color:var(--earth-soft); margin-top:8px;">Recognizing quiet behavioral and appetite shifts.</p></div>
+          <div class="journal-tile"><h3>Understanding Pet Obesity &amp; Nutrition</h3><p style="color:var(--earth-soft); margin-top:8px;">Balanced feeding and healthy weight management.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="wh-pricing" class="page-view">
+    <section class="section section-sand">
+      <div class="container">
+        <span class="wh-eyebrow">CALM, TRANSPARENT PRICING</span>
+        <h1 class="wh-hero-title">Flexible Service Options.</h1>
+        <div class="pillars-4" style="margin-top: 32px;">
+          <div class="pillar-card"><h3>Basic Wellness Visit</h3><p style="color:var(--earth-soft);">General exam &amp; nutrition guidance. Contact clinic.</p></div>
+          <div class="pillar-card"><h3>Preventive Package</h3><p style="color:var(--earth-soft);">Wellness consult, vaccination &amp; deworming review.</p></div>
+          <div class="pillar-card"><h3>Diagnostic Assessment</h3><p style="color:var(--earth-soft);">Consult, tests &amp; report interpretation.</p></div>
+          <div class="pillar-card"><h3>Surgical Consultation</h3><p style="color:var(--earth-soft);">Pre-op &amp; anesthesia assessment with custom estimate.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== APPOINTMENT ==================== -->
+  <main id="wh-appointment" class="page-view">
+    <section class="section section-sand">
+      <div class="container">
+        <div class="wh-form-card">
+          <span class="wh-eyebrow">CALM GUIDED BOOKING</span>
+          <h1 style="font-size: 2.4rem; margin-bottom: 10px;">Schedule Your Pet's Visit.</h1>
+          <p style="color: var(--earth-soft); margin-bottom: 24px;">Share your companion's details and we will coordinate a unhurried, gentle appointment.</p>
+
+          <form id="whBookForm" onsubmit="event.preventDefault(); this.style.display='none'; document.getElementById('whBookOk').style.display='block';" style="display: grid; gap: 16px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div><label class="wh-label">Owner Full Name</label><input class="wh-input" required placeholder="Your name" /></div>
+              <div><label class="wh-label">Phone Number</label><input class="wh-input" type="tel" required placeholder="Phone number" /></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div><label class="wh-label">Animal Type</label><select class="wh-input"><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Bird</option></select></div>
+              <div><label class="wh-label">Pet's Name</label><input class="wh-input" required placeholder="Companion's name" /></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div><label class="wh-label">Care Focus</label><select class="wh-input"><option>General Consultation</option><option>Preventive Wellness &amp; Vaccines</option><option>Nutrition &amp; Weight</option><option>Dental Health</option><option>Skin &amp; Coat Care</option><option>Senior Pet Care</option></select></div>
+              <div><label class="wh-label">Preferred Date &amp; Time</label><input class="wh-input" type="datetime-local" required /></div>
+            </div>
+            <div><label class="wh-label">Notes or Health Concern</label><textarea class="wh-input" rows="3" placeholder="Tell us how your companion has been feeling..."></textarea></div>
+            <button type="submit" class="btn-organic btn-terra">Confirm Wellness Visit</button>
+          </form>
+          <div id="whBookOk" style="display:none; padding: 20px; background: var(--sand); border-radius: 18px;">
+            <h3>Thank You for Reaching Out</h3>
+            <p style="color:var(--earth-soft); margin-top:6px;">Our team will confirm your appointment shortly. For emergencies, please contact the clinic directly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CONTACT ==================== -->
+  <main id="wh-contact" class="page-view">
+    <section class="section section-sand">
+      <div class="container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;">
+        <div class="pillar-card">
+          <span class="wh-eyebrow">VISIT US</span>
+          <h1 style="font-size: 2.2rem; margin-bottom: 14px;">THE WILDHEART Clinic</h1>
+          <p style="color:var(--earth-soft);">Address: [Complete Clinic Address]<br />Phone: [Contact Number]<br />Email: [Official Email Address]</p>
+          <p style="color:var(--alert); font-weight:700; margin-top:10px;">Emergency: [Emergency Number, subject to availability]</p>
+          <p style="color:var(--earth-soft); margin-top:12px;">Mon–Fri: [Hours] · Sat: [Hours] · Sun: [Hours]</p>
+        </div>
+        <div class="pillar-card">
+          <h3 style="font-size:1.6rem; margin-bottom:14px;">Send a Message</h3>
+          <form onsubmit="event.preventDefault(); this.innerHTML='<p>Thank you. We will reply shortly.</p>';" style="display:grid; gap:12px;">
+            <input class="wh-input" required placeholder="Full Name" />
+            <input class="wh-input" type="email" required placeholder="Email Address" />
+            <textarea class="wh-input" rows="3" required placeholder="Message"></textarea>
+            <button type="submit" class="btn-organic">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="wh-modal-bg" id="whModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="wh-modal">
+      <button onclick="document.getElementById('whModal').classList.remove('open')" style="position:absolute; top:18px; right:22px; font-size:1.5rem;">&times;</button>
+      <div id="whModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="wh-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="wh-logo" style="color: var(--sand); margin-bottom: 12px;">THE WILDHEART</div>
+          <p style="font-size: 0.9rem; color: rgba(234,226,210,0.75);">Holistic animal wellness and compassionate veterinary care for healthier, happier lives.</p>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:10px; color:var(--terracotta);">Explore</strong>
+          <ul class="footer-links">
+            <li><button onclick="whNav('home')">Home</button></li>
+            <li><button onclick="whNav('philosophy')">Our Philosophy</button></li>
+            <li><button onclick="whNav('care')">Animal Care</button></li>
+            <li><button onclick="whNav('team')">Our Team</button></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:10px; color:var(--terracotta);">Wellness</strong>
+          <ul class="footer-links">
+            <li><button onclick="whNav('wellness')">Seasonal &amp; Conditions</button></li>
+            <li><button onclick="whNav('community')">Community</button></li>
+            <li><button onclick="whNav('journal')">Field Journal</button></li>
+            <li><button onclick="whNav('pricing')">Pricing</button></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:10px; color:var(--terracotta);">Clinic</strong>
+          <ul class="footer-links">
+            <li>[Clinic Address]</li>
+            <li>[Phone Number]</li>
+            <li>[Email Address]</li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding-top: 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:rgba(234,226,210,0.6);">
+        <span>&copy; 2026 THE WILDHEART Veterinary Wellness. All Rights Reserved.</span>
+        <span>Privacy Policy · Terms &amp; Conditions · Medical Disclaimer</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-cta">
+    <button class="btn-organic btn-terra" style="width: 100%;" onclick="whNav('appointment')">Begin Their Care Journey</button>
+  </div>
+
+  <script>
+    function whNav(id) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const el = document.getElementById('wh-' + id);
+      if (el) el.classList.add('active');
+      document.querySelectorAll('.wh-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.w === id));
+      document.getElementById('whDrawer').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const whStages = [
+      { title: 'The Beginning: Puppy & Kitten Care', text: 'Gentle first examinations, core immunization planning, deworming schedules, and early nutrition guidance to build lifelong resilience.' },
+      { title: 'The Growing Years: Development & Prevention', text: 'Booster vaccinations, parasite defense, dental hygiene habits, microchipping, and spay/neuter consultations.' },
+      { title: 'The Active Years: Adult Wellness', text: 'Annual holistic checkups, weight management, coat & skin vitality, and preventive diagnostic screenings.' },
+      { title: 'The Golden Years: Senior Pet Healthcare', text: 'Mobility and arthritis support, targeted blood work, gentle pain management, and compassionate quality-of-life care.' }
+    ];
+
+    function selectWHStage(idx, btn) {
+      document.querySelectorAll('.stage-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const s = whStages[idx];
+      document.getElementById('whStageCard').innerHTML = `
+        <div>
+          <span class="wh-eyebrow">STAGE 0${idx + 1}</span>
+          <h3 style="font-size: 2rem; margin-bottom: 12px;">${s.title}</h3>
+          <p style="color: var(--sand);">${s.text}</p>
+        </div>
+        <div style="justify-self: end;">
+          <button class="btn-organic btn-terra" onclick="whNav('appointment')">Book Stage Consultation</button>
+        </div>
+      `;
+    }
+    selectWHStage(0, document.querySelector('.stage-btn'));
+
+    const whCareList = [
+      ['Preventive Healthcare', 'Annual wellness, vaccinations & parasite prevention.'],
+      ['General Consultations', 'Unhurried physical exams & personalized care plans.'],
+      ['Nutrition & Wellness', 'Life-stage diets, weight balance & lifestyle tips.'],
+      ['Skin & Coat Care', 'Relief for allergies, itching, ear & coat issues.'],
+      ['Dental Health', 'Oral exams, tartar checks & dental hygiene.'],
+      ['Surgery & Recovery', 'Safe surgical planning & attentive post-op care.'],
+      ['Senior Animal Care', 'Mobility, arthritis & quality-of-life support.'],
+      ['Diagnostic Services', 'Blood, urine, fecal, ultrasound & X-ray checks.'],
+      ['Puppy & Kitten Care', 'First exams, vaccines & growth monitoring.'],
+      ['Parasite Prevention', 'Deworming, flea & tick protection plans.'],
+      ['Emergency Care', 'Urgent stabilization, subject to clinic hours.'],
+      ['Pet Microchipping', 'Permanent ID implantation & registration.']
+    ];
+
+    document.getElementById('whServicesGrid').innerHTML = whCareList.map(([n, d]) => `
+      <div class="care-tile" onclick="openWHCare('${n}')">
+        <div><h3>${n}</h3><p style="color:var(--earth-soft); font-size:0.9rem; margin-top:6px;">${d}</p></div>
+        <span style="color:var(--terracotta); font-weight:700; font-size:0.86rem;">Read Details &rarr;</span>
+      </div>
+    `).join('');
+
+    function openWHCare(name) {
+      const found = whCareList.find(x => x[0] === name) || whCareList[0];
+      document.getElementById('whModalBody').innerHTML = `
+        <span class="wh-eyebrow">HOLISTIC CARE</span>
+        <h2 style="font-size: 2rem; margin-bottom: 12px;">${found[0]}</h2>
+        <p style="color: var(--earth-soft); margin-bottom: 22px;">${found[1]}</p>
+        <button class="btn-organic btn-terra" onclick="document.getElementById('whModal').classList.remove('open'); whNav('appointment')">Schedule ${found[0]}</button>
+      `;
+      document.getElementById('whModal').classList.add('open');
+    }
+  </script>
+</body>
+</html>

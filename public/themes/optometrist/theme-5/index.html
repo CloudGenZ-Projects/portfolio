@@ -1,0 +1,3026 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumina Vision | Optometry Clinic & Eyewear Boutique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* =========================================
+       1. CSS VARIABLES & RESET
+       ========================================= */
+        :root {
+            --primary: #0f4c5c;
+            --primary-dark: #09323d;
+            --primary-light: #e6f4f1;
+            --accent: #d97706;
+            --accent-soft: #fef3c7;
+            --bg: #f8fafb;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #059669;
+            --danger: #dc2626;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --shadow-sm: 0 2px 8px rgba(15, 76, 92, 0.06);
+            --shadow-md: 0 10px 30px rgba(15, 76, 92, 0.09);
+            --shadow-lg: 0 20px 50px rgba(9, 50, 61, 0.16);
+            --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --header-height: 76px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* =========================================
+       2. BUTTONS & UTILITY CLASSES
+       ========================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 76, 92, 0.25);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-accent:hover {
+            background: #b45309;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-soft {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .btn-soft:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 48px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+            margin: 12px 0 14px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .section-pad {
+            padding: 76px 0;
+        }
+
+        /* =========================================
+       3. TOP BAR & HEADER NAVIGATION
+       ========================================= */
+        .top-bar {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.82rem;
+            padding: 8px 0;
+        }
+
+        .top-bar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .top-bar span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: #fff;
+            display: grid;
+            place-items: center;
+        }
+
+        .logo span small {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-top: -2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-link {
+            padding: 8px 14px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--primary-dark);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 50px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        .mobile-toggle {
+            display: none;
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 50, 61, 0.55);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 85vw;
+            height: 100%;
+            background: var(--surface);
+            z-index: 1001;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: right 0.32s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mobile-drawer.open {
+            right: 0;
+        }
+
+        .mobile-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-nav-list .nav-link {
+            display: block;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* =========================================
+       4. MULTI-PAGE ROUTER TRANSITIONS
+       ========================================= */
+        .page-view {
+            display: none;
+            animation: pageFade 0.4s ease forwards;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes pageFade {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-banner {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: #fff;
+            padding: 64px 0 56px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-banner::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.22), transparent 70%);
+            right: -100px;
+            top: -120px;
+            pointer-events: none;
+        }
+
+        .page-banner h1 {
+            color: #fff;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin: 10px 0 12px;
+        }
+
+        .page-banner p {
+            max-width: 620px;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 1.05rem;
+        }
+
+        /* =========================================
+       5. HOME PAGE: HERO & FEATURED SECTIONS
+       ========================================= */
+        .hero {
+            padding: 56px 0 76px;
+            background: radial-gradient(circle at top right, #e6f4f1 0%, var(--bg) 55%);
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 4.8vw, 3.7rem);
+            margin: 16px 0 20px;
+            line-height: 1.12;
+        }
+
+        .hero h1 em {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 540px;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 38px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding-top: 26px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 1.65rem;
+            color: var(--primary-dark);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-item span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-img-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            aspect-ratio: 4 / 4.6;
+            background: var(--primary-light);
+        }
+
+        .hero-img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .floating-card.top-left {
+            top: 24px;
+            left: -24px;
+        }
+
+        .floating-card.bottom-right {
+            bottom: 24px;
+            right: -20px;
+        }
+
+        .floating-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .floating-card strong {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--primary-dark);
+        }
+
+        .floating-card small {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        /* Trust Strip */
+        .trust-strip {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 24px 0;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--primary-dark);
+        }
+
+        .trust-item svg {
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* Cards Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        /* Service Card */
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(15, 76, 92, 0.25);
+        }
+
+        .service-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 1.32rem;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 14px;
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stars {
+            color: #f59e0b;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .testimonial-card p {
+            color: var(--text);
+            font-size: 0.96rem;
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .patient-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        /* CTA Banner */
+        .cta-box {
+            background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+            border-radius: var(--radius-lg);
+            padding: 52px 44px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .cta-box h2 {
+            color: #fff;
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            margin-bottom: 8px;
+        }
+
+        .cta-box p {
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 560px;
+        }
+
+        /* =========================================
+       6. EYEWEAR BOUTIQUE CATALOG
+       ========================================= */
+        .catalog-controls {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pill-btn {
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pill-btn.active,
+        .pill-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .catalog-search {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .input-control {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-control:focus {
+            border-color: var(--primary);
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-img-wrap {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: #f1f5f9;
+            overflow: hidden;
+        }
+
+        .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--primary-dark);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .product-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-cat {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin: 4px 0 6px;
+        }
+
+        .product-swatches {
+            display: flex;
+            gap: 6px;
+            margin: 8px 0 14px;
+        }
+
+        .swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px #cbd5e1;
+        }
+
+        .product-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            gap: 8px;
+        }
+
+        .product-price {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        /* =========================================
+       7. INTERACTIVE VISION CHECK TOOL
+       ========================================= */
+        .test-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-md);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .test-tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 18px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .test-panel {
+            display: none;
+        }
+
+        .test-panel.active {
+            display: block;
+        }
+
+        .disclaimer-box {
+            background: var(--accent-soft);
+            border-left: 4px solid var(--accent);
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            color: #78350f;
+            margin-bottom: 24px;
+        }
+
+        .snellen-stage {
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-md);
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .tumbling-e {
+            font-weight: 800;
+            font-family: monospace;
+            color: #0f172a;
+            line-height: 1;
+            transition: transform 0.25s ease, font-size 0.25s ease;
+            user-select: none;
+        }
+
+        .direction-pad {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 520px;
+            margin: 0 auto 20px;
+        }
+
+        .duochrome-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            min-height: 210px;
+            margin: 20px 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .duo-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            color: #000;
+            font-weight: 800;
+            font-size: 2.2rem;
+            letter-spacing: 6px;
+        }
+
+        .duo-red {
+            background: #ef4444;
+        }
+
+        .duo-green {
+            background: #22c55e;
+        }
+
+        /* =========================================
+       8. DOCTORS & FAQ ACCORDION
+       ========================================= */
+        .doctor-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .doctor-photo {
+            aspect-ratio: 4 / 3.8;
+            overflow: hidden;
+            background: var(--primary-light);
+        }
+
+        .doctor-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .doctor-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .doctor-role {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .doctor-body h3 {
+            margin: 6px 0 8px;
+            font-size: 1.3rem;
+        }
+
+        .doctor-body p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        /* FAQ Accordion */
+        .faq-list {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 20px 24px;
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: var(--primary-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-question svg {
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-question svg {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+       9. CONTACT & APPOINTMENT FORM
+       ========================================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 26px;
+            margin-bottom: 20px;
+        }
+
+        .hours-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 0.92rem;
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .receipt-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            color: #065f46;
+            display: none;
+        }
+
+        .receipt-box.show {
+            display: block;
+        }
+
+        /* =========================================
+       10. MODALS, CART DRAWER & TOASTS
+       ========================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 50, 61, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            animation: pageFade 0.25s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .quick-view-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        /* Cart Slide-over */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            max-width: 92vw;
+            height: 100%;
+            background: var(--surface);
+            z-index: 1150;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            transition: right 0.32s ease;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item img {
+            width: 68px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-qty {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 2px 8px;
+            margin-top: 6px;
+        }
+
+        .cart-qty button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            width: 20px;
+        }
+
+        .cart-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1300;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            animation: pageFade 0.25s ease;
+        }
+
+        /* =========================================
+       11. FOOTER
+       ========================================= */
+        .site-footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.82);
+            padding: 64px 0 28px;
+            margin-top: 64px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 36px;
+            padding-bottom: 42px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .site-footer h4 {
+            color: #fff;
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.92rem;
+        }
+
+        .footer-links a {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.86rem;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        /* =========================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================= */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: grid;
+            }
+
+            .hero-grid,
+            .contact-grid,
+            .quick-view-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .trust-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .floating-card.top-left {
+                left: 12px;
+            }
+
+            .floating-card.bottom-right {
+                right: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                display: none;
+            }
+
+            .header-cta-desktop {
+                display: none;
+            }
+
+            .section-pad {
+                padding: 52px 0;
+            }
+
+            .grid-3,
+            .grid-2,
+            .grid-4,
+            .form-row,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 12px;
+            }
+
+            .cta-box {
+                padding: 32px 24px;
+            }
+
+            .test-container,
+            .form-card {
+                padding: 22px;
+            }
+
+            .direction-pad {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .duochrome-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .trust-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+            }
+
+            .floating-card {
+                position: static;
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP INFO BAR -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-group">
+                <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    420 Clarity Blvd, Suite 200, Austin, TX
+                </span>
+                <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    Mon–Sat: 8:30 AM – 6:30 PM
+                </span>
+            </div>
+            <div class="top-bar-group">
+                <span>Same-Day Urgent Eye Care Available</span>
+                <span><strong>Call: (512) 555-0194</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- STICKY HEADER -->
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <div class="logo" onclick="navigateTo('home')" role="button" tabindex="0" aria-label="Lumina Vision Home">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </div>
+                <span>Lumina Vision <small>Optometry & Boutique</small></span>
+            </div>
+
+            <ul class="nav-links" id="desktopNav">
+                <li><a class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</a></li>
+                <li><a class="nav-link" data-page="services" onclick="navigateTo('services')">Services</a></li>
+                <li><a class="nav-link" data-page="eyewear" onclick="navigateTo('eyewear')">Eyewear</a></li>
+                <li><a class="nav-link" data-page="eyetest" onclick="navigateTo('eyetest')">Vision Check</a></li>
+                <li><a class="nav-link" data-page="doctors" onclick="navigateTo('doctors')">Doctors</a></li>
+                <li><a class="nav-link" data-page="contact" onclick="navigateTo('contact')">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" onclick="toggleCart(true)" aria-label="Open Eyewear Bag">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+
+                <button class="btn btn-primary btn-sm header-cta-desktop" onclick="navigateTo('contact')">
+                    Book Eye Exam
+                </button>
+
+                <button class="icon-btn mobile-toggle" onclick="toggleMobileMenu(true)" aria-label="Open Menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE SLIDE-OUT DRAWER -->
+    <div class="mobile-drawer-overlay" id="mobileOverlay" onclick="toggleMobileMenu(false)"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong class="serif" style="font-size:1.3rem;color:var(--primary-dark);">Lumina Vision</strong>
+            <button class="icon-btn" onclick="toggleMobileMenu(false)" aria-label="Close Menu">✕</button>
+        </div>
+        <ul class="mobile-nav-list" id="mobileNav">
+            <li><a class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</a></li>
+            <li><a class="nav-link" data-page="services" onclick="navigateTo('services')">Clinical Services</a></li>
+            <li><a class="nav-link" data-page="eyewear" onclick="navigateTo('eyewear')">Eyewear Boutique</a></li>
+            <li><a class="nav-link" data-page="eyetest" onclick="navigateTo('eyetest')">Interactive Vision Check</a>
+            </li>
+            <li><a class="nav-link" data-page="doctors" onclick="navigateTo('doctors')">Our Optometrists</a></li>
+            <li><a class="nav-link" data-page="contact" onclick="navigateTo('contact')">Contact & Booking</a></li>
+        </ul>
+        <button class="btn btn-primary" style="margin-top:auto;" onclick="navigateTo('contact')">Book Eye Exam</button>
+    </aside>
+
+    <!-- =========================================================
+       MAIN MULTI-PAGE CONTENT CONTAINER
+       ========================================================= -->
+    <main id="appMain">
+
+        <!-- ==================== PAGE 1: HOME ==================== -->
+        <section class="page-view active" id="page-home">
+            <!-- Hero -->
+            <div class="hero">
+                <div class="container hero-grid">
+                    <div>
+                        <span class="badge">Precision Clinical Optometry</span>
+                        <h1>See the World in <em>Crisp, Effortless</em> Clarity.</h1>
+                        <p class="hero-desc">
+                            Combining 3D retinal diagnostics with handcrafted boutique eyewear. Our board-certified
+                            optometrists deliver tailored vision care for adults, children, and complex prescriptions.
+                        </p>
+                        <div class="hero-btns">
+                            <button class="btn btn-primary" onclick="navigateTo('contact')">
+                                Schedule Comprehensive Exam
+                            </button>
+                            <button class="btn btn-outline" onclick="navigateTo('eyewear')">
+                                Explore Eyewear
+                            </button>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <strong>18k+</strong>
+                                <span>Happy Patients</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>4.9 ★</strong>
+                                <span>Verified Rating</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>450+</strong>
+                                <span>Curated Frames</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="hero-img-card">
+                            <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&q=80"
+                                alt="Boutique optometry eyeglasses display"
+                                onerror="handleImgError(this, 'Precision Eyewear')" />
+                        </div>
+                        <div class="floating-card top-left">
+                            <div class="floating-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
+                                </svg>
+                            </div>
+                            <div>
+                                <strong>3D OCT Retinal Scan</strong>
+                                <small>Included in adult exams</small>
+                            </div>
+                        </div>
+                        <div class="floating-card bottom-right">
+                            <div class="floating-icon" style="background:var(--accent-soft);color:var(--accent);">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
+                            </div>
+                            <div>
+                                <strong>Next Available Today</strong>
+                                <small>2:30 PM & 4:15 PM slots</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Strip -->
+            <div class="trust-strip">
+                <div class="container trust-grid">
+                    <div class="trust-item">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                        VSP, EyeMed & Major Plans Accepted
+                    </div>
+                    <div class="trust-item">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                        Same-Day Digital Lens Edging
+                    </div>
+                    <div class="trust-item">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        Zero-Dilation Optomap Imaging
+                    </div>
+                    <div class="trust-item">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                        2-Year Scratch & Frame Warranty
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Services Preview -->
+            <div class="section-pad">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="badge">Specialized Care</span>
+                        <h2>Comprehensive Vision Care Under One Roof</h2>
+                        <p>From routine prescriptions to advanced dry-eye therapy and pediatric myopia control, we
+                            tailor every visit to your lifestyle.</p>
+                    </div>
+                    <div class="grid-3">
+                        <article class="service-card">
+                            <div class="service-icon">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </div>
+                            <h3>Comprehensive Eye Exam</h3>
+                            <p>High-definition digital refraction, eye pressure check, and wide-field retinal screening
+                                to catch changes early.</p>
+                            <div class="service-meta"><span>45 mins</span><span>$125 / Insured</span></div>
+                            <button class="btn btn-soft btn-sm"
+                                onclick="bookWithPrefill('Comprehensive Eye Exam', '')">Book Exam</button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <circle cx="12" cy="12" r="4" />
+                                </svg>
+                            </div>
+                            <h3>Custom Contact Lenses</h3>
+                            <p>Corneal topography mapping for daily disposables, toric astigmatism lenses, multifocals,
+                                and scleral fittings.</p>
+                            <div class="service-meta"><span>60 mins</span><span>$165</span></div>
+                            <button class="btn btn-soft btn-sm"
+                                onclick="bookWithPrefill('Contact Lens Fitting', '')">Book Fitting</button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                                </svg>
+                            </div>
+                            <h3>Dry Eye & Screen Relief</h3>
+                            <p>Meibography tear-film diagnostics, thermal gland therapy, and custom blue-light optics
+                                for digital professionals.</p>
+                            <div class="service-meta"><span>40 mins</span><span>$140</span></div>
+                            <button class="btn btn-soft btn-sm" onclick="bookWithPrefill('Dry Eye Clinic', '')">Book
+                                Relief</button>
+                        </article>
+                    </div>
+                    <div style="text-align:center;margin-top:34px;">
+                        <button class="btn btn-outline" onclick="navigateTo('services')">View All 6 Clinical Services
+                            →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Eyewear Preview -->
+            <div class="section-pad"
+                style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="badge">Optical Gallery</span>
+                        <h2>Handcrafted Frames, Precision Lenses</h2>
+                        <p>Italian acetate, Japanese titanium, and polarized sunwear—styled by licensed opticians to
+                            match your bridge and face shape.</p>
+                    </div>
+                    <div class="grid-3" id="homeFeaturedFrames"></div>
+                    <div style="text-align:center;margin-top:34px;">
+                        <button class="btn btn-primary" onclick="navigateTo('eyewear')">Browse Full Eyewear
+                            Boutique</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="section-pad">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="badge">Patient Stories</span>
+                        <h2>Trusted by Thousands of Local Families</h2>
+                    </div>
+                    <div class="grid-3">
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Dr. Rostova explained my retinal scan image in plain English and fixed a nagging
+                                astigmatism headache I'd had for two years."</p>
+                            <div class="patient-info">
+                                <div class="patient-avatar">SM</div>
+                                <div><strong>Sarah Mitchell</strong><br><small style="color:var(--text-muted);">Software
+                                        Architect</small></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Best eyewear selection in town. The optician picked three frames that fit my narrow
+                                bridge immediately—my glasses arrived in 48 hours."</p>
+                            <div class="patient-info">
+                                <div class="patient-avatar">DK</div>
+                                <div><strong>David Kim</strong><br><small style="color:var(--text-muted);">Creative
+                                        Director</small></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"My 7-year-old was nervous about his first eye exam, and Dr. Nair turned the entire visit
+                                into a fun game. We're patients for life."</p>
+                            <div class="patient-info">
+                                <div class="patient-avatar">AL</div>
+                                <div><strong>Amanda Lopez</strong><br><small style="color:var(--text-muted);">Parent of
+                                        Two</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Banner -->
+            <div class="container" style="margin-bottom:24px;">
+                <div class="cta-box">
+                    <div>
+                        <h2>Curious About Your Vision Sharpness?</h2>
+                        <p>Try our quick 2-minute interactive Vision Wellness Check online, or book a complete clinical
+                            exam with our doctors today.</p>
+                    </div>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                        <button class="btn btn-accent" onclick="navigateTo('eyetest')">Try Online Vision Check</button>
+                        <button class="btn" style="background:#fff;color:var(--primary-dark);"
+                            onclick="navigateTo('contact')">Book Appointment</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: SERVICES ==================== -->
+        <section class="page-view" id="page-services">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">Clinical Excellence</span>
+                    <h1>Optometry Services & Diagnostics</h1>
+                    <p>Modern ocular health requires more than reading letters on a wall. We pair gentle clinical care
+                        with hospital-grade imaging.</p>
+                </div>
+            </div>
+
+            <div class="section-pad">
+                <div class="container">
+                    <div class="grid-3">
+                        <article class="service-card">
+                            <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg></div>
+                            <h3>Comprehensive Eye Exam</h3>
+                            <p>Complete visual acuity testing, digital refraction, binocular vision assessment, glaucoma
+                                tonometry, and wide-field retinal photography.</p>
+                            <div class="service-meta"><span>45 mins</span><span>$125</span></div>
+                            <button class="btn btn-primary btn-sm"
+                                onclick="bookWithPrefill('Comprehensive Eye Exam', '')">Book This Service</button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <circle cx="12" cy="12" r="4" />
+                                </svg></div>
+                            <h3>Contact Lens Fitting</h3>
+                            <p>Precision corneal mapping for soft daily, toric, multifocal, ortho-K, and custom scleral
+                                lenses for keratoconus or severe dryness.</p>
+                            <div class="service-meta"><span>60 mins</span><span>$165</span></div>
+                            <button class="btn btn-primary btn-sm"
+                                onclick="bookWithPrefill('Contact Lens Fitting', '')">Book This Service</button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg></div>
+                            <h3>Pediatric & Myopia Control</h3>
+                            <p>Kid-friendly exams starting at age 3, tracking school-age visual development and offering
+                                FDA-approved myopia management lenses.</p>
+                            <div class="service-meta"><span>40 mins</span><span>$110</span></div>
+                            <button class="btn btn-primary btn-sm"
+                                onclick="bookWithPrefill('Pediatric Optometry', '')">Book This Service</button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                                </svg></div>
+                            <h3>Dry Eye Spa & Therapy</h3>
+                            <p>Tear osmolarity testing, infrared meibomian gland imaging, IPL light therapy, and
+                                preservative-free treatment plans for lasting comfort.</p>
+                            <div class="service-meta"><span>40 mins</span><span>$140</span></div>
+                            <button class="btn btn-primary btn-sm" onclick="bookWithPrefill('Dry Eye Clinic', '')">Book
+                                This Service</button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg></div>
+                            <h3>Ocular Disease Management</h3>
+                            <p>Co-management and early monitoring for diabetic retinopathy, macular degeneration (AMD),
+                                cataracts, and glaucoma using 3D OCT.</p>
+                            <div class="service-meta"><span>50 mins</span><span>Medical Ins.</span></div>
+                            <button class="btn btn-primary btn-sm"
+                                onclick="bookWithPrefill('Ocular Disease Evaluation', '')">Book This Service</button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                </svg></div>
+                            <h3>LASIK & Urgent Eye Care</h3>
+                            <p>Pre- and post-operative refractive surgery consultations, plus same-day visits for red
+                                eye, flashes, floaters, or foreign body removal.</p>
+                            <div class="service-meta"><span>30 mins</span><span>$95 / Urgent</span></div>
+                            <button class="btn btn-primary btn-sm"
+                                onclick="bookWithPrefill('Urgent / LASIK Consult', '')">Book This Service</button>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagnostic Tech Highlight -->
+            <div class="section-pad"
+                style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+                <div class="container">
+                    <div class="grid-2" style="align-items:center;">
+                        <div>
+                            <span class="badge">Diagnostic Technology</span>
+                            <h2 style="font-size:2.2rem;margin:12px 0 16px;">Seeing Beneath the Surface Without
+                                Discomfort</h2>
+                            <p style="color:var(--text-muted);margin-bottom:20px;">
+                                Our clinic replaces uncomfortable air-puff pressure checks and routine dilation drops
+                                with ultra-widefield retinal imaging and cross-sectional 3D Optical Coherence Tomography
+                                (OCT).
+                            </p>
+                            <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
+                                <li><strong>✓ 200° Ultra-Wide Retinal Map:</strong> Captures over 80% of your retina in
+                                    under 2 seconds.</li>
+                                <li><strong>✓ Digital Wavefront Refraction:</strong> Precision to 0.05 diopters for
+                                    razor-sharp night driving.</li>
+                                <li><strong>✓ Automated Corneal Topographer:</strong> Maps 22,000 elevation points for
+                                    custom contact lenses.</li>
+                            </ul>
+                            <button class="btn btn-primary" onclick="navigateTo('contact')">Experience Modern Eye
+                                Care</button>
+                        </div>
+                        <div
+                            style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);aspect-ratio:16/11;">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80"
+                                alt="Modern clinical eye exam equipment"
+                                style="width:100%;height:100%;object-fit:cover;"
+                                onerror="handleImgError(this, '3D Retinal Imaging')" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="section-pad">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="badge">Common Questions</span>
+                        <h2>Frequently Asked Questions</h2>
+                    </div>
+                    <div class="faq-list" id="faqList">
+                        <div class="faq-item open">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                How often should I schedule a comprehensive eye exam?
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9" />
+                                </svg>
+                            </button>
+                            <div class="faq-answer" style="max-height:200px;">
+                                <div class="faq-answer-inner">We recommend an annual comprehensive eye exam for contact
+                                    lens wearers, children, adults over 50, and anyone with diabetes or a family history
+                                    of glaucoma. Healthy adults ages 18–49 without symptoms should be seen every 1–2
+                                    years.</div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                Which vision and medical insurance plans do you accept?
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9" />
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">We are in-network with VSP, EyeMed, Davis Vision,
+                                    Spectera, BlueCross BlueShield, Aetna, Cigna, and Medicare. HSA and FSA cards are
+                                    also welcome for exams, prescription glasses, and contact lenses.</div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                Will my eyes need to be dilated during my visit?
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9" />
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">In most routine exams, our high-resolution Optomap retinal
+                                    scan eliminates the need for dilating drops, meaning you can drive and return to
+                                    screen work immediately. Dilation is only used when medically necessary.</div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                Can I bring an outside prescription to buy frames from your boutique?
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9" />
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">Absolutely! Walk into our eyewear gallery anytime with a
+                                    valid prescription (within 1–2 years), and our licensed opticians will custom-fit
+                                    your lenses and frames.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: EYEWEAR BOUTIQUE ==================== -->
+        <section class="page-view" id="page-eyewear">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">Designer Optical
+                        Gallery</span>
+                    <h1>Curated Eyewear Boutique</h1>
+                    <p>Reserve frames online for in-clinic try-on or order complete prescription pairs with
+                        anti-reflective, blue-light, or polarized lenses.</p>
+                </div>
+            </div>
+
+            <div class="section-pad">
+                <div class="container">
+                    <div class="catalog-controls">
+                        <div class="filter-pills" id="categoryPills">
+                            <button class="pill-btn active" onclick="filterEyewear('all', this)">All Frames</button>
+                            <button class="pill-btn" onclick="filterEyewear('optical', this)">Optical</button>
+                            <button class="pill-btn" onclick="filterEyewear('sunglasses', this)">Sunglasses</button>
+                            <button class="pill-btn" onclick="filterEyewear('bluelight', this)">Blue-Light</button>
+                        </div>
+                        <div class="catalog-search">
+                            <select class="input-control" id="shapeFilter" onchange="renderEyewearGrid()"
+                                aria-label="Filter by face shape">
+                                <option value="all">All Shapes</option>
+                                <option value="Round">Round</option>
+                                <option value="Square">Square</option>
+                                <option value="Aviator">Aviator</option>
+                                <option value="Cat-Eye">Cat-Eye</option>
+                            </select>
+                            <input type="text" class="input-control" id="searchFrames"
+                                placeholder="Search frame name..." oninput="renderEyewearGrid()" />
+                        </div>
+                    </div>
+
+                    <div class="grid-3" id="eyewearGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 4: INTERACTIVE VISION CHECK ==================== -->
+        <section class="page-view" id="page-eyetest">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">Interactive Wellness
+                        Tool</span>
+                    <h1>Online Vision Self-Check</h1>
+                    <p>Explore three quick optometry screening concepts right from your screen. Great for checking
+                        visual comfort between annual exams.</p>
+                </div>
+            </div>
+
+            <div class="section-pad">
+                <div class="container">
+                    <div class="test-container">
+                        <div class="disclaimer-box">
+                            <strong>Medical Disclaimer:</strong> This interactive tool is for educational screening only
+                            and cannot replace a comprehensive medical eye examination by a licensed optometrist.
+                        </div>
+
+                        <div class="test-tabs">
+                            <button class="pill-btn active" onclick="switchTestTab('snellen', this)">1. Acuity (Tumbling
+                                E)</button>
+                            <button class="pill-btn" onclick="switchTestTab('astigmatism', this)">2. Astigmatism
+                                Dial</button>
+                            <button class="pill-btn" onclick="switchTestTab('duochrome', this)">3. Red/Green
+                                Balance</button>
+                        </div>
+
+                        <!-- Test 1: Snellen Tumbling E -->
+                        <div class="test-panel active" id="panel-snellen">
+                            <div
+                                style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                                <div>
+                                    <h3>Visual Acuity Challenge</h3>
+                                    <p style="color:var(--text-muted);font-size:0.92rem;">Sit at arm's length, cover one
+                                        eye, and select which way the prongs of the letter <strong>E</strong> point.</p>
+                                </div>
+                                <span class="badge" id="snellenLevelBadge">Level 1 / 6 (20/100)</span>
+                            </div>
+
+                            <div class="snellen-stage" id="snellenStage">
+                                <div class="tumbling-e" id="tumblingE" style="font-size:96px;">E</div>
+                                <small id="snellenHint" style="color:var(--text-muted);margin-top:18px;">Select the open
+                                    direction below</small>
+                            </div>
+
+                            <div class="direction-pad" id="snellenControls">
+                                <button class="btn btn-outline btn-sm" onclick="answerSnellen(0)">Right →</button>
+                                <button class="btn btn-outline btn-sm" onclick="answerSnellen(90)">Down ↓</button>
+                                <button class="btn btn-outline btn-sm" onclick="answerSnellen(180)">Left ←</button>
+                                <button class="btn btn-outline btn-sm" onclick="answerSnellen(270)">Up ↑</button>
+                            </div>
+
+                            <div id="snellenResult"
+                                style="display:none;text-align:center;padding:20px;background:var(--primary-light);border-radius:var(--radius-md);">
+                                <h3 id="snellenResultTitle"></h3>
+                                <p id="snellenResultText" style="margin:8px 0 16px;color:var(--text);"></p>
+                                <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+                                    <button class="btn btn-outline btn-sm" onclick="resetSnellen()">Restart
+                                        Test</button>
+                                    <button class="btn btn-primary btn-sm" onclick="navigateTo('contact')">Book Official
+                                        Exam</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Test 2: Astigmatism Dial -->
+                        <div class="test-panel" id="panel-astigmatism">
+                            <h3>Astigmatism Starburst Check</h3>
+                            <p style="color:var(--text-muted);margin:6px 0 18px;">
+                                Remove reading glasses (keep distance glasses on if worn). Cover one eye and stare at
+                                the center dot. Do all radiating lines appear equally dark and crisp, or do some look
+                                blurrier/darker?
+                            </p>
+                            <div
+                                style="display:flex;justify-content:center;padding:20px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:20px;">
+                                <svg width="280" height="280" viewBox="0 0 280 280"
+                                    aria-label="Astigmatism clock dial chart">
+                                    <g stroke="#0f172a" stroke-width="3" stroke-linecap="round">
+                                        <line x1="140" y1="20" x2="140" y2="260" />
+                                        <line x1="20" y1="140" x2="260" y2="140" />
+                                        <line x1="55" y1="55" x2="225" y2="225" />
+                                        <line x1="225" y1="55" x2="55" y2="225" />
+                                        <line x1="80" y1="36" x2="200" y2="244" />
+                                        <line x1="200" y1="36" x2="80" y2="244" />
+                                        <line x1="36" y1="80" x2="244" y2="200" />
+                                        <line x1="244" y1="80" x2="36" y2="200" />
+                                    </g>
+                                    <circle cx="140" cy="140" r="24" fill="#ffffff" />
+                                    <circle cx="140" cy="140" r="5" fill="#0f4c5c" />
+                                </svg>
+                            </div>
+                            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+                                <button class="btn btn-soft btn-sm" onclick="showAstigmatismFeedback('even')">All lines
+                                    look equally sharp</button>
+                                <button class="btn btn-outline btn-sm" onclick="showAstigmatismFeedback('uneven')">Some
+                                    lines look darker or blurry</button>
+                            </div>
+                            <p id="astigFeedback"
+                                style="margin-top:16px;text-align:center;font-weight:600;color:var(--primary-dark);">
+                            </p>
+                        </div>
+
+                        <!-- Test 3: Duochrome Balance -->
+                        <div class="test-panel" id="panel-duochrome">
+                            <h3>Duochrome (Red / Green) Focus Check</h3>
+                            <p style="color:var(--text-muted);margin:6px 0 12px;">
+                                Compare the black letters on the Red side vs. the Green side from 2–3 feet away.
+                                Optometrists use chromatic aberration to fine-tune lens prescriptions.
+                            </p>
+                            <div class="duochrome-box">
+                                <div class="duo-side duo-red">E F P<br>T O Z</div>
+                                <div class="duo-side duo-green">E F P<br>T O Z</div>
+                            </div>
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                                <button class="btn btn-soft btn-sm" onclick="showDuoFeedback('red')">Red side is
+                                    crisper</button>
+                                <button class="btn btn-soft btn-sm" onclick="showDuoFeedback('equal')">Both sides look
+                                    equal</button>
+                                <button class="btn btn-soft btn-sm" onclick="showDuoFeedback('green')">Green side is
+                                    crisper</button>
+                            </div>
+                            <p id="duoFeedback"
+                                style="margin-top:16px;text-align:center;font-weight:600;color:var(--primary-dark);">
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 5: DOCTORS & ABOUT ==================== -->
+        <section class="page-view" id="page-doctors">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">Board-Certified
+                        Specialists</span>
+                    <h1>Meet Our Optometrists</h1>
+                    <p>Dedicated clinicians combining academic precision, compassionate chairside care, and a genuine
+                        love for clear vision.</p>
+                </div>
+            </div>
+
+            <div class="section-pad">
+                <div class="container">
+                    <div class="grid-4">
+                        <article class="doctor-card">
+                            <div class="doctor-photo">
+                                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80"
+                                    alt="Dr. Elena Rostova" onerror="handleImgError(this, 'Dr. Elena Rostova')" />
+                            </div>
+                            <div class="doctor-body">
+                                <span class="doctor-role">Lead Optometrist, OD, FAAO</span>
+                                <h3>Dr. Elena Rostova</h3>
+                                <p>14+ years specializing in anterior segment disease, complex scleral contact lenses,
+                                    and dry eye therapeutics.</p>
+                                <button class="btn btn-soft btn-sm"
+                                    onclick="bookWithPrefill('Comprehensive Eye Exam', 'Dr. Elena Rostova')">Book with
+                                    Dr. Rostova</button>
+                            </div>
+                        </article>
+
+                        <article class="doctor-card">
+                            <div class="doctor-photo">
+                                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80"
+                                    alt="Dr. Marcus Vance" onerror="handleImgError(this, 'Dr. Marcus Vance')" />
+                            </div>
+                            <div class="doctor-body">
+                                <span class="doctor-role">Ocular Disease Specialist, OD</span>
+                                <h3>Dr. Marcus Vance</h3>
+                                <p>Residency-trained in glaucoma management, diabetic retinal care, and pre/post-op
+                                    LASIK & cataract co-management.</p>
+                                <button class="btn btn-soft btn-sm"
+                                    onclick="bookWithPrefill('Ocular Disease Evaluation', 'Dr. Marcus Vance')">Book with
+                                    Dr. Vance</button>
+                            </div>
+                        </article>
+
+                        <article class="doctor-card">
+                            <div class="doctor-photo">
+                                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80"
+                                    alt="Dr. Priya Nair" onerror="handleImgError(this, 'Dr. Priya Nair')" />
+                            </div>
+                            <div class="doctor-body">
+                                <span class="doctor-role">Pediatric & Myopia Lead, OD</span>
+                                <h3>Dr. Priya Nair</h3>
+                                <p>Passionate about children's vision, binocular vision therapy, and slowing childhood
+                                    nearsightedness progression.</p>
+                                <button class="btn btn-soft btn-sm"
+                                    onclick="bookWithPrefill('Pediatric Optometry', 'Dr. Priya Nair')">Book with Dr.
+                                    Nair</button>
+                            </div>
+                        </article>
+
+                        <article class="doctor-card">
+                            <div class="doctor-photo">
+                                <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80"
+                                    alt="Dr. Daniel Brooks" onerror="handleImgError(this, 'Dr. Daniel Brooks')" />
+                            </div>
+                            <div class="doctor-body">
+                                <span class="doctor-role">Sports & Digital Vision, OD</span>
+                                <h3>Dr. Daniel Brooks</h3>
+                                <p>Focuses on digital eye strain relief, high-definition prism optics, and performance
+                                    eyewear for athletes.</p>
+                                <button class="btn btn-soft btn-sm"
+                                    onclick="bookWithPrefill('Dry Eye Clinic', 'Dr. Daniel Brooks')">Book with Dr.
+                                    Brooks</button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 6: CONTACT & BOOKING ==================== -->
+        <section class="page-view" id="page-contact">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">Schedule Your Visit</span>
+                    <h1>Book an Appointment</h1>
+                    <p>Reserve your comprehensive eye exam, contact lens fitting, or personal frame styling session in
+                        under 60 seconds.</p>
+                </div>
+            </div>
+
+            <div class="section-pad">
+                <div class="container contact-grid">
+                    <div class="form-card">
+                        <h2 style="font-size:1.8rem;margin-bottom:6px;">Request Your Time Slot</h2>
+                        <p style="color:var(--text-muted);margin-bottom:24px;">Instant confirmation — no cancellation
+                            fees with 24 hours notice.</p>
+
+                        <div class="receipt-box" id="bookingReceipt">
+                            <h3 style="color:#065f46;margin-bottom:8px;">✓ Appointment Confirmed!</h3>
+                            <p id="receiptSummary" style="font-size:0.95rem;margin-bottom:14px;"></p>
+                            <button class="btn btn-outline btn-sm" onclick="resetBookingForm()">Book Another
+                                Visit</button>
+                        </div>
+
+                        <form id="appointmentForm" onsubmit="submitAppointment(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="patientName">Full Name *</label>
+                                    <input type="text" id="patientName" class="input-control" required
+                                        placeholder="e.g. Jordan Taylor" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="patientPhone">Phone Number *</label>
+                                    <input type="tel" id="patientPhone" class="input-control" required
+                                        placeholder="(512) 555-0199" />
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="patientEmail">Email Address *</label>
+                                    <input type="email" id="patientEmail" class="input-control" required
+                                        placeholder="jordan@example.com" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="patientInsurance">Vision Insurance (Optional)</label>
+                                    <select id="patientInsurance" class="input-control">
+                                        <option value="Self-Pay / HSA / FSA">Self-Pay / HSA / FSA</option>
+                                        <option value="VSP Vision Care">VSP Vision Care</option>
+                                        <option value="EyeMed">EyeMed</option>
+                                        <option value="Davis Vision">Davis Vision</option>
+                                        <option value="BlueCross BlueShield">BlueCross BlueShield</option>
+                                        <option value="Aetna / Cigna">Aetna / Cigna</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bookingService">Select Service *</label>
+                                    <select id="bookingService" class="input-control" required>
+                                        <option value="Comprehensive Eye Exam">Comprehensive Eye Exam ($125)</option>
+                                        <option value="Contact Lens Fitting">Contact Lens Fitting ($165)</option>
+                                        <option value="Pediatric Optometry">Pediatric & Myopia Exam ($110)</option>
+                                        <option value="Dry Eye Clinic">Dry Eye Spa & Relief ($140)</option>
+                                        <option value="Ocular Disease Evaluation">Ocular Disease Evaluation</option>
+                                        <option value="Urgent / LASIK Consult">Urgent Eye Care / LASIK Consult</option>
+                                        <option value="Boutique Frame Styling">Complimentary Frame Styling</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookingDoctor">Preferred Optometrist</label>
+                                    <select id="bookingDoctor" class="input-control">
+                                        <option value="First Available Doctor">First Available Doctor</option>
+                                        <option value="Dr. Elena Rostova">Dr. Elena Rostova</option>
+                                        <option value="Dr. Marcus Vance">Dr. Marcus Vance</option>
+                                        <option value="Dr. Priya Nair">Dr. Priya Nair</option>
+                                        <option value="Dr. Daniel Brooks">Dr. Daniel Brooks</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bookingDate">Preferred Date *</label>
+                                    <input type="date" id="bookingDate" class="input-control" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookingTime">Preferred Time *</label>
+                                    <select id="bookingTime" class="input-control" required>
+                                        <option value="09:00 AM">09:00 AM</option>
+                                        <option value="10:30 AM">10:30 AM</option>
+                                        <option value="01:15 PM">01:15 PM</option>
+                                        <option value="02:30 PM">02:30 PM</option>
+                                        <option value="04:15 PM">04:15 PM</option>
+                                        <option value="05:30 PM">05:30 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bookingNotes">Symptoms or Notes</label>
+                                <textarea id="bookingNotes" rows="3" class="input-control"
+                                    placeholder="e.g. Eye fatigue on screens, interested in daily contacts..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Confirm
+                                Appointment</button>
+                        </form>
+                    </div>
+
+                    <div>
+                        <div class="info-card">
+                            <h3 style="margin-bottom:10px;">Clinic Location</h3>
+                            <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:14px;">
+                                420 Clarity Blvd, Suite 200<br>Austin, TX 78701<br>Free validated garage parking behind
+                                building.
+                            </p>
+                            <p style="font-weight:600;color:var(--primary);">Phone: (512) 555-0194</p>
+                            <p style="font-weight:600;color:var(--primary);">Email: care@luminavision.example</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>Clinic Hours</h3>
+                            <ul class="hours-list">
+                                <li><span>Monday – Thursday</span><strong>8:30 AM – 6:30 PM</strong></li>
+                                <li><span>Friday</span><strong>8:30 AM – 5:30 PM</strong></li>
+                                <li><span>Saturday</span><strong>9:00 AM – 4:00 PM</strong></li>
+                                <li><span>Sunday</span><strong style="color:var(--danger);">Closed</strong></li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card" style="background:var(--primary-light);border-color:transparent;">
+                            <h3 style="margin-bottom:6px;">Sudden Flashes or Eye Injury?</h3>
+                            <p style="font-size:0.9rem;color:var(--primary-dark);">
+                                Call our urgent triage line at <strong>(512) 555-0194</strong> for same-day medical eye
+                                care appointments.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="color:#fff;margin-bottom:14px;" onclick="navigateTo('home')">
+                        <div class="logo-icon" style="background:var(--accent);">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2">
+                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </div>
+                        <span>Lumina Vision <small style="color:#fde68a;">Optometry & Boutique</small></span>
+                    </div>
+                    <p style="font-size:0.9rem;max-width:300px;">
+                        Elevating eye health through diagnostic precision and timeless independent eyewear.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a onclick="navigateTo('home')">Home</a></li>
+                        <li><a onclick="navigateTo('services')">Clinical Services</a></li>
+                        <li><a onclick="navigateTo('eyewear')">Eyewear Boutique</a></li>
+                        <li><a onclick="navigateTo('eyetest')">Vision Self-Check</a></li>
+                        <li><a onclick="navigateTo('doctors')">Our Doctors</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Patient Care</h4>
+                    <ul class="footer-links">
+                        <li><a onclick="navigateTo('contact')">Book Eye Exam</a></li>
+                        <li><a onclick="navigateTo('services')">Insurance Plans</a></li>
+                        <li><a onclick="navigateTo('services')">FAQ & Prep Guide</a></li>
+                        <li><a onclick="toggleCart(true)">Your Eyewear Bag</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Vision Wellness Newsletter</h4>
+                    <p style="font-size:0.88rem;margin-bottom:12px;">Seasonal frame drops and practical eye-health tips.
+                    </p>
+                    <form onsubmit="subscribeNewsletter(event)" style="display:flex;gap:8px;">
+                        <input type="email" required placeholder="Your email" class="input-control"
+                            style="flex:1;min-width:0;padding:10px 12px;" />
+                        <button type="submit" class="btn btn-accent btn-sm">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© <span id="yearSpan"></span> Lumina Vision Optometry. All rights reserved.</span>
+                <span>HIPAA Compliant Practice • Austin, TX</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- QUICK VIEW FRAME MODAL -->
+    <div class="modal-overlay" id="quickViewModal" onclick="if(event.target===this) closeQuickView()">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeQuickView()" aria-label="Close">✕</button>
+            <div class="quick-view-grid" id="quickViewContent"></div>
+        </div>
+    </div>
+
+    <!-- SLIDE-OUT SHOPPING BAG DRAWER -->
+    <div class="mobile-drawer-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Eyewear Shopping Bag">
+        <div class="cart-header">
+            <h3 style="font-size:1.3rem;">Eyewear Bag</h3>
+            <button class="icon-btn" onclick="toggleCart(false)" aria-label="Close Bag">✕</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+        <div class="cart-footer">
+            <div
+                style="display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin-bottom:14px;">
+                <span>Estimated Total</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="checkoutCart()">Reserve / Checkout</button>
+        </div>
+    </aside>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- =========================================================
+       APPLICATION JAVASCRIPT
+       ========================================================= -->
+    <script>
+        /* ---------- 1. DATA CATALOG ---------- */
+        const eyewearCatalog = [
+            {
+                id: 'lv-101',
+                name: 'Aurelia Tortoise',
+                category: 'optical',
+                shape: 'Round',
+                price: 215,
+                tag: 'Best Seller',
+                swatches: ['#6b3e26', '#1e293b', '#d4a373'],
+                material: 'Hand-polished Italian Acetate',
+                desc: 'Featherlight rounded silhouette with keyhole bridge. Ideal for square, oval, and heart face shapes.',
+                img: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'lv-102',
+                name: 'Kanso Titanium Gold',
+                category: 'optical',
+                shape: 'Round',
+                price: 265,
+                tag: 'Ultra-Light',
+                swatches: ['#d4af37', '#94a3b8', '#0f172a'],
+                material: 'Japanese Beta-Titanium',
+                desc: 'Hypoallergenic minimalist wireframe weighing just 11 grams, featuring adjustable silicone nose pads.',
+                img: 'https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'lv-103',
+                name: 'Solstice Polarized Aviator',
+                category: 'sunglasses',
+                shape: 'Aviator',
+                price: 240,
+                tag: 'UV400 Polarized',
+                swatches: ['#1e293b', '#78350f', '#0f4c5c'],
+                material: 'Brushed Stainless Steel',
+                desc: '100% UVA/UVB polarized sun lenses that cut highway and water glare. Prescription-ready.',
+                img: 'https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'lv-104',
+                name: 'Clarity Crystal Shield',
+                category: 'bluelight',
+                shape: 'Square',
+                price: 175,
+                tag: 'Digital Relief',
+                swatches: ['#e2e8f0', '#cbd5e1', '#1e293b'],
+                material: 'Bio-Based Translucent Acetate',
+                desc: 'Engineered with subtle blue-violet light filtering and anti-glare coating for 8+ hour screen days.',
+                img: 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'lv-105',
+                name: 'Riviera Sun Cat-Eye',
+                category: 'sunglasses',
+                shape: 'Cat-Eye',
+                price: 230,
+                tag: 'New Arrival',
+                swatches: ['#0f172a', '#991b1b', '#b45309'],
+                material: 'Sculpted Cellulose Acetate',
+                desc: 'Timeless upswept profile paired with high-contrast amber-tinted polarized lenses.',
+                img: 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 'lv-106',
+                name: 'Architect Matte Onyx',
+                category: 'bluelight',
+                shape: 'Square',
+                price: 195,
+                tag: 'Staff Pick',
+                swatches: ['#0f172a', '#334155', '#0f4c5c'],
+                material: 'Matte Milled Acetate & Spring Hinges',
+                desc: 'Structured geometric frame offering wide peripheral vision and zero-pinch comfort.',
+                img: 'https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=700&q=80'
+            }
+        ];
+
+        /* ---------- 2. STATE ---------- */
+        let currentCategory = 'all';
+        let cart = [];
+
+        // Safe fallback image generator (SVG Data URI) if offline
+        function handleImgError(imgEl, label) {
+            if (imgEl.dataset.fallbackApplied) return;
+            imgEl.dataset.fallbackApplied = '1';
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+        <rect width="600" height="450" fill="#e6f4f1"/>
+        <circle cx="300" cy="195" r="56" fill="none" stroke="#0f4c5c" stroke-width="5"/>
+        <circle cx="300" cy="195" r="18" fill="#0f4c5c"/>
+        <text x="300" y="300" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="600" fill="#09323d">${label}</text>
+      </svg>`;
+            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        /* ---------- 3. MULTI-PAGE ROUTER ---------- */
+        const validPages = ['home', 'services', 'eyewear', 'eyetest', 'doctors', 'contact'];
+
+        function navigateTo(pageId, updateHash = true) {
+            if (!validPages.includes(pageId)) pageId = 'home';
+
+            // Hide all pages, show target
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.add('active');
+
+            // Update active nav links (desktop & mobile)
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.toggle('active', link.dataset.page === pageId);
+            });
+
+            // Close mobile drawer if open
+            toggleMobileMenu(false);
+
+            // Update URL hash for Back/Forward browser history
+            if (updateHash && window.location.hash !== '#' + pageId) {
+                history.pushState(null, '', '#' + pageId);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('hashchange', () => {
+            const hashPage = window.location.hash.replace('#', '') || 'home';
+            navigateTo(hashPage, false);
+        });
+
+        /* ---------- 4. MOBILE MENU & TOAST ---------- */
+        function toggleMobileMenu(open) {
+            document.getElementById('mobileDrawer').classList.toggle('open', open);
+            document.getElementById('mobileOverlay').classList.toggle('open', open);
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            el.className = 'toast';
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 3200);
+        }
+
+        /* ---------- 5. EYEWEAR CATALOG & QUICK VIEW ---------- */
+        function createProductCardHTML(item) {
+            const swatchesHTML = item.swatches.map(c => `<span class="swatch" style="background:${c};"></span>`).join('');
+            return `
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="handleImgError(this, '${item.name}')" />
+            <span class="product-tag">${item.tag}</span>
+          </div>
+          <div class="product-body">
+            <span class="product-cat">${item.category} • ${item.shape}</span>
+            <h3 class="product-title">${item.name}</h3>
+            <div class="product-swatches">${swatchesHTML}</div>
+            <div class="product-footer">
+              <span class="product-price">$${item.price}</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-soft btn-sm" onclick="openQuickView('${item.id}')">View</button>
+                <button class="btn btn-primary btn-sm" onclick="addToCart('${item.id}')">+ Bag</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+        }
+
+        function filterEyewear(category, btn) {
+            currentCategory = category;
+            document.querySelectorAll('#categoryPills .pill-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderEyewearGrid();
+        }
+
+        function renderEyewearGrid() {
+            const grid = document.getElementById('eyewearGrid');
+            const shape = document.getElementById('shapeFilter').value;
+            const query = document.getElementById('searchFrames').value.trim().toLowerCase();
+
+            const filtered = eyewearCatalog.filter(item => {
+                const matchCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchShape = shape === 'all' || item.shape === shape;
+                const matchQuery = !query || item.name.toLowerCase().includes(query) || item.material.toLowerCase().includes(query);
+                return matchCat && matchShape && matchQuery;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--text-muted);">No frames match your filters. Try clearing your search.</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(createProductCardHTML).join('');
+        }
+
+        function renderHomeFeatured() {
+            const container = document.getElementById('homeFeaturedFrames');
+            container.innerHTML = eyewearCatalog.slice(0, 3).map(createProductCardHTML).join('');
+        }
+
+        function openQuickView(id) {
+            const item = eyewearCatalog.find(p => p.id === id);
+            if (!item) return;
+
+            document.getElementById('quickViewContent').innerHTML = `
+        <div style="border-radius:var(--radius-md);overflow:hidden;background:#f1f5f9;">
+          <img src="${item.img}" alt="${item.name}" style="width:100%;aspect-ratio:4/3;object-fit:cover;" onerror="handleImgError(this, '${item.name}')" />
+        </div>
+        <div>
+          <span class="badge">${item.category} • ${item.shape}</span>
+          <h2 style="margin:10px 0 6px;font-size:1.8rem;">${item.name}</h2>
+          <p style="font-size:1.3rem;font-weight:700;color:var(--primary);margin-bottom:12px;">$${item.price} <small style="font-size:0.8rem;color:var(--text-muted);font-weight:500;">(Includes Single-Vision Lenses)</small></p>
+          <p style="color:var(--text-muted);font-size:0.94rem;margin-bottom:12px;">${item.desc}</p>
+          <p style="font-size:0.88rem;margin-bottom:16px;"><strong>Craftsmanship:</strong> ${item.material}</p>
+          <div class="form-group">
+            <label for="qvLensOption">Lens Package</label>
+            <select id="qvLensOption" class="input-control">
+              <option value="0">Standard Anti-Reflective (+$0)</option>
+              <option value="45">Blue-Light Digital Filter (+$45)</option>
+              <option value="85">Transitions Light-Adaptive (+$85)</option>
+              <option value="120">High-Index Thin Lenses (+$120)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="addToCart('${item.id}', Number(document.getElementById('qvLensOption').value)); closeQuickView();">
+            Add to Eyewear Bag
+          </button>
+        </div>
+      `;
+            document.getElementById('quickViewModal').classList.add('open');
+        }
+
+        function closeQuickView() {
+            document.getElementById('quickViewModal').classList.remove('open');
+        }
+
+        /* ---------- 6. SHOPPING BAG DRAWER ---------- */
+        function addToCart(id, lensUpgrade = 0) {
+            const item = eyewearCatalog.find(p => p.id === id);
+            if (!item) return;
+
+            const key = `${id}-${lensUpgrade}`;
+            const existing = cart.find(c => c.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key,
+                    id: item.id,
+                    name: item.name,
+                    img: item.img,
+                    unitPrice: item.price + lensUpgrade,
+                    lensNote: lensUpgrade ? `+$${lensUpgrade} Lens Upgrade` : 'Standard Lenses',
+                    qty: 1
+                });
+            }
+            renderCart();
+            showToast(`Added "${item.name}" to your bag`);
+        }
+
+        function updateCartQty(key, delta) {
+            const idx = cart.findIndex(c => c.key === key);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+
+            document.getElementById('cartCount').textContent = totalCount;
+            document.getElementById('cartTotal').textContent = `$${totalPrice}`;
+
+            if (!cart.length) {
+                container.innerHTML = `<div style="text-align:center;color:var(--text-muted);margin-top:40px;">
+          <p style="margin-bottom:14px;">Your eyewear bag is empty.</p>
+          <button class="btn btn-soft btn-sm" onclick="toggleCart(false); navigateTo('eyewear');">Browse Frames</button>
+        </div>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}" onerror="handleImgError(this, '${item.name}')" />
+          <div style="flex:1;">
+            <strong style="display:block;font-size:0.95rem;">${item.name}</strong>
+            <small style="color:var(--text-muted);">${item.lensNote} • $${item.unitPrice}</small>
+            <div class="cart-qty">
+              <button onclick="updateCartQty('${item.key}', -1)" aria-label="Decrease">−</button>
+              <span>${item.qty}</span>
+              <button onclick="updateCartQty('${item.key}', 1)" aria-label="Increase">+</button>
+            </div>
+          </div>
+          <strong>$${item.unitPrice * item.qty}</strong>
+        </div>
+      `).join('');
+        }
+
+        function toggleCart(open) {
+            document.getElementById('cartDrawer').classList.toggle('open', open);
+            document.getElementById('cartOverlay').classList.toggle('open', open);
+        }
+
+        function checkoutCart() {
+            if (!cart.length) {
+                showToast('Add a frame before checking out.');
+                return;
+            }
+            const total = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+            cart = [];
+            renderCart();
+            toggleCart(false);
+            showToast(`Reservation confirmed ($${total})! Bring your Rx or book an exam.`);
+        }
+
+        /* ---------- 7. INTERACTIVE VISION CHECK ---------- */
+        const snellenLevels = [
+            { label: '20/100', size: 92 },
+            { label: '20/70', size: 68 },
+            { label: '20/50', size: 48 },
+            { label: '20/40', size: 34 },
+            { label: '20/30', size: 24 },
+            { label: '20/20', size: 16 }
+        ];
+        let snellenIdx = 0;
+        let snellenScore = 0;
+        let currentAngle = 0;
+
+        function switchTestTab(tabId, btn) {
+            document.querySelectorAll('.test-tabs .pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.test-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('panel-' + tabId).classList.add('active');
+        }
+
+        function loadSnellenStep() {
+            const angles = [0, 90, 180, 270];
+            currentAngle = angles[Math.floor(Math.random() * angles.length)];
+            const lvl = snellenLevels[snellenIdx];
+            const eEl = document.getElementById('tumblingE');
+            eEl.style.fontSize = lvl.size + 'px';
+            eEl.style.transform = `rotate(${currentAngle}deg)`;
+            document.getElementById('snellenLevelBadge').textContent = `Level ${snellenIdx + 1} / ${snellenLevels.length} (${lvl.label})`;
+        }
+
+        function answerSnellen(selectedAngle) {
+            if (selectedAngle === currentAngle) snellenScore++;
+            snellenIdx++;
+            if (snellenIdx >= snellenLevels.length) {
+                document.getElementById('snellenStage').style.display = 'none';
+                document.getElementById('snellenControls').style.display = 'none';
+                const resBox = document.getElementById('snellenResult');
+                resBox.style.display = 'block';
+                document.getElementById('snellenResultTitle').textContent = `Score: ${snellenScore} / ${snellenLevels.length}`;
+                document.getElementById('snellenResultText').textContent = snellenScore >= 5
+                    ? 'Great screen sharpness! Keep up with annual wellness exams to monitor retinal health.'
+                    : 'You missed a few smaller lines. We recommend scheduling a comprehensive digital refraction exam.';
+            } else {
+                loadSnellenStep();
+            }
+        }
+
+        function resetSnellen() {
+            snellenIdx = 0;
+            snellenScore = 0;
+            document.getElementById('snellenStage').style.display = 'flex';
+            document.getElementById('snellenControls').style.display = 'grid';
+            document.getElementById('snellenResult').style.display = 'none';
+            loadSnellenStep();
+        }
+
+        function showAstigmatismFeedback(type) {
+            const el = document.getElementById('astigFeedback');
+            el.textContent = type === 'even'
+                ? 'Lines appearing uniform suggests minimal uncorrected astigmatism. Always confirm during an in-clinic exam.'
+                : 'Seeing certain meridians darker or blurrier can be a classic sign of astigmatism. Our doctors can easily correct this with crisp toric lenses.';
+        }
+
+        function showDuoFeedback(side) {
+            const el = document.getElementById('duoFeedback');
+            if (side === 'equal') {
+                el.textContent = 'Balanced focus! Your eyes are focusing red and green wavelengths evenly at this distance.';
+            } else if (side === 'red') {
+                el.textContent = 'Red looking crisper can sometimes indicate slight under-correction for myopia (nearsightedness). Consider a prescription check.';
+            } else {
+                el.textContent = 'Green looking crisper can sometimes indicate mild over-correction or farsightedness. Book an exam to fine-tune your prescription.';
+            }
+        }
+
+        /* ---------- 8. FAQ ACCORDION ---------- */
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const answer = item.querySelector('.faq-answer');
+            const isOpen = item.classList.contains('open');
+
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('open');
+                i.querySelector('.faq-answer').style.maxHeight = null;
+            });
+
+            if (!isOpen) {
+                item.classList.add('open');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+        }
+
+        /* ---------- 9. APPOINTMENT BOOKING ---------- */
+        function bookWithPrefill(service, doctor) {
+            navigateTo('contact');
+            if (service) document.getElementById('bookingService').value = service;
+            if (doctor) document.getElementById('bookingDoctor').value = doctor;
+            showToast('Pre-filled your appointment details below');
+        }
+
+        function submitAppointment(e) {
+            e.preventDefault();
+            const name = document.getElementById('patientName').value.trim();
+            const service = document.getElementById('bookingService').value;
+            const doctor = document.getElementById('bookingDoctor').value;
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+
+            document.getElementById('appointmentForm').style.display = 'none';
+            const receipt = document.getElementById('bookingReceipt');
+            document.getElementById('receiptSummary').innerHTML =
+                `Thank you, <strong>${name}</strong>! Your <strong>${service}</strong> with <strong>${doctor}</strong> is reserved for <strong>${date}</strong> at <strong>${time}</strong>. A confirmation SMS & email has been sent.`;
+            receipt.classList.add('show');
+            showToast('Appointment booked successfully!');
+        }
+
+        function resetBookingForm() {
+            document.getElementById('appointmentForm').reset();
+            setDefaultBookingDate();
+            document.getElementById('appointmentForm').style.display = 'block';
+            document.getElementById('bookingReceipt').classList.remove('show');
+        }
+
+        function subscribeNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Welcome to the Lumina Vision newsletter!');
+        }
+
+        function setDefaultBookingDate() {
+            const dateInput = document.getElementById('bookingDate');
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const iso = tomorrow.toISOString().split('T')[0];
+            dateInput.min = iso;
+            dateInput.value = iso;
+        }
+
+        /* ---------- 10. INITIALIZATION & KEYBOARD ACCESSIBILITY ---------- */
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeQuickView();
+                toggleCart(false);
+                toggleMobileMenu(false);
+            }
+        });
+
+        (function init() {
+            document.getElementById('yearSpan').textContent = new Date().getFullYear();
+            setDefaultBookingDate();
+            renderHomeFeatured();
+            renderEyewearGrid();
+            renderCart();
+            loadSnellenStep();
+
+            // Load initial page from URL hash if present
+            const initialHash = window.location.hash.replace('#', '');
+            if (validPages.includes(initialHash)) {
+                navigateTo(initialHash, false);
+            }
+        })();
+    </script>
+</body>
+
+</html>

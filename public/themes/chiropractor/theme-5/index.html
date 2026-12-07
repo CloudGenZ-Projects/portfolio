@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Spine &amp; Rehabilitation | Modern Carousel Storytelling UI</title>
+  <meta name="description" content="Move Better. Recover Stronger. Live Without Limits. Personalized physical therapy and rehabilitation programs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F1E2E;
+      --navy-soft: #182C42;
+      --alabaster: #F8F7F4;
+      --stone: #EFECE6;
+      --teal: #2A7B76;
+      --teal-soft: #E4F1F0;
+      --copper: #C86D51;
+      --copper-soft: #F9ECE7;
+      --ink: #1E242B;
+      --muted: #5A6570;
+      --white: #FFFFFF;
+      --border: rgba(15, 30, 46, 0.12);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--alabaster);
+      color: var(--ink);
+      line-height: 1.68;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.14;
+      color: var(--ink);
+    }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1248px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 84px 0; }
+    .section-stone { background: var(--stone); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-navy { background: var(--navy); color: var(--alabaster); }
+    .section-navy h2, .section-navy h3, .section-navy h4 { color: var(--alabaster); }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 120;
+      background: rgba(248, 247, 244, 0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-in { display: flex; justify-content: space-between; align-items: center; height: 74px; gap: 14px; }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px;
+      color: var(--navy); background: none; border: none; cursor: pointer;
+    }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      color: var(--white); display: grid; place-items: center; font-size: 14px; font-weight: 800;
+    }
+    .nav-links { display: flex; gap: 4px; list-style: none; }
+    .nav-links button {
+      background: none; border: none; padding: 8px 13px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: 0.2s;
+    }
+    .nav-links button:hover, .nav-links button.active { background: var(--teal-soft); color: var(--teal); }
+    .mob-btn { display: none; background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+    .mob-menu { display: none; padding: 12px 24px 20px; background: var(--white); border-bottom: 1px solid var(--border); }
+    .mob-menu.open { display: grid; gap: 6px; }
+    .mob-menu button { text-align: left; padding: 10px 14px; border-radius: 10px; border: none; background: transparent; font-weight: 600; cursor: pointer; }
+
+    /* Buttons & Chapter Labels */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 26px; border-radius: 999px; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 14px; border: 1.5px solid transparent; cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s ease;
+    }
+    .btn-copper { background: var(--copper); color: var(--white); }
+    .btn-copper:hover { background: #b55d42; transform: translateY(-2px); }
+    .btn-teal { background: var(--teal); color: var(--white); }
+    .btn-teal:hover { background: #21635f; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--navy); border-color: var(--navy); }
+    .btn-outline:hover { background: var(--navy); color: var(--white); }
+    .btn-sm { padding: 9px 18px; font-size: 12.5px; }
+
+    .chapter {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--copper); margin-bottom: 12px;
+    }
+    .section-navy .chapter { color: #E89980; }
+    .chapter::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+
+    .h1 { font-size: clamp(2.2rem, 4.3vw, 3.6rem); font-weight: 800; margin-bottom: 16px; }
+    .h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; margin-bottom: 12px; }
+    .muted { color: var(--muted); font-size: 14.8px; }
+    .section-navy .muted { color: rgba(248, 247, 244, 0.78); }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.35s var(--ease); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Story Hero Carousel */
+    .story-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: var(--alabaster);
+      padding: 68px 0 80px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center; }
+    .hero-carousel {
+      position: relative; border-radius: 28px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+    }
+    .hero-track { display: flex; transition: transform 0.65s var(--ease); }
+    .hero-slide { min-width: 100%; position: relative; }
+    .hero-slide img { width: 100%; height: 480px; object-fit: cover; }
+    .hero-story-card {
+      position: absolute; bottom: 18px; left: 18px; right: 18px;
+      background: rgba(15, 30, 46, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; padding: 16px 20px;
+    }
+    .hero-ctrls { position: absolute; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 4; }
+
+    /* Sticky Story Column */
+    .story-split { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 42px; align-items: start; }
+    .story-sticky { position: sticky; top: 100px; }
+    .story-step {
+      background: var(--white); border: 1px solid var(--border); border-radius: 20px;
+      padding: 20px 24px; margin-bottom: 14px; display: flex; gap: 16px; align-items: flex-start;
+      transition: transform 0.25s var(--ease), border-color 0.25s ease;
+    }
+    .story-step:hover { transform: translateX(6px); border-color: var(--teal); }
+    .step-badge {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--teal-soft); color: var(--teal);
+      font-weight: 800; font-size: 13px; display: grid; place-items: center; flex-shrink: 0;
+    }
+
+    /* Carousel System */
+    .car-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+    .car-viewport { overflow: hidden; border-radius: 22px; }
+    .car-track { display: flex; gap: 18px; transition: transform 0.55s var(--ease); }
+    .car-card {
+      flex: 0 0 calc((100% - 54px) / 4);
+      background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 18px;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+    }
+    .car-card:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(15, 30, 46, 0.08); }
+    .car-card img { width: 100%; height: 175px; object-fit: cover; border-radius: 14px; margin-bottom: 14px; }
+    .c-btn {
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--white); color: var(--navy); font-size: 18px; cursor: pointer;
+      display: grid; place-items: center; transition: 0.2s;
+    }
+    .c-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; border: none; background: rgba(15, 30, 46, 0.2); cursor: pointer; transition: 0.25s; }
+    .dot.active { width: 28px; background: var(--copper); }
+
+    .progress-bar { height: 4px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; margin: 14px 0 18px; }
+    .progress-fill { height: 100%; background: var(--copper); transition: width 0.45s var(--ease); }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+    .pill { background: var(--white); border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .pill.active, .pill:hover { background: var(--teal); color: var(--white); border-color: var(--teal); }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* FAQ & Forms */
+    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; margin-bottom: 10px; cursor: pointer; }
+    .faq-item.open { border-color: var(--teal); background: var(--teal-soft); }
+    .faq-a { display: none; margin-top: 8px; font-size: 14px; color: var(--muted); }
+    .faq-item.open .faq-a { display: block; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 12.5px; font-weight: 700; }
+    .input { width: 100%; padding: 11px 14px; border: 1px solid rgba(15, 30, 46, 0.22); border-radius: 12px; background: var(--alabaster); font-family: inherit; font-size: 14px; }
+    .note { background: var(--copper-soft); border-left: 4px solid var(--copper); padding: 12px 16px; border-radius: 0 12px 12px 0; font-size: 13px; margin-top: 14px; color: var(--ink); }
+
+    /* Modal */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 30, 46, 0.68); backdrop-filter: blur(5px); z-index: 200; padding: 24px; align-items: center; justify-content: center; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--white); border-radius: 24px; max-width: 760px; width: 100%; padding: 32px; position: relative; max-height: 88vh; overflow-y: auto; }
+    .modal-close { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--alabaster); font-size: 18px; cursor: pointer; }
+
+    .sticky-cta {
+      position: fixed; right: 20px; bottom: 20px; z-index: 95;
+      background: var(--copper); color: var(--white); border: none; border-radius: 999px;
+      padding: 13px 22px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 13.5px;
+      box-shadow: 0 12px 26px rgba(200, 109, 81, 0.35); cursor: pointer;
+    }
+
+    footer { background: var(--navy); color: var(--alabaster); padding: 56px 0 28px; }
+    .f-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; padding-bottom: 28px; border-bottom: 1px solid rgba(248, 247, 244, 0.14); }
+    .f-btn { display: block; background: none; border: none; color: rgba(248, 247, 244, 0.78); font-size: 13px; padding: 3px 0; cursor: pointer; text-align: left; }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .story-split, .f-grid { grid-template-columns: 1fr; }
+      .story-sticky { position: static; }
+      .car-card { flex: 0 0 calc((100% - 18px) / 2); }
+      .nav-links { display: none; }
+      .mob-btn { display: inline-flex; }
+    }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .car-card { flex: 0 0 100%; }
+      .hero-slide img { height: 340px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-in">
+      <button class="brand" onclick="go('home')">
+        <span class="brand-badge">A</span>
+        <span>Apex Spine &amp; Rehab</span>
+      </button>
+      <ul class="nav-links">
+        <li><button class="active" data-v="home" onclick="go('home')">Home</button></li>
+        <li><button data-v="about" onclick="go('about')">About Us</button></li>
+        <li><button data-v="treatments" onclick="go('treatments')">Treatments</button></li>
+        <li><button data-v="conditions" onclick="go('conditions')">Conditions</button></li>
+        <li><button data-v="team" onclick="go('team')">Our Team</button></li>
+        <li><button data-v="resources" onclick="go('resources')">Resources</button></li>
+        <li><button data-v="contact" onclick="go('contact')">Contact</button></li>
+      </ul>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn btn-copper btn-sm" onclick="go('book')">Book Assessment</button>
+        <button class="mob-btn" onclick="document.getElementById('mob-menu').classList.toggle('open')">Menu</button>
+      </div>
+    </div>
+    <nav id="mob-menu" class="mob-menu">
+      <button data-v="home" onclick="go('home')">Home</button>
+      <button data-v="about" onclick="go('about')">About Us</button>
+      <button data-v="treatments" onclick="go('treatments')">Treatments &amp; Services</button>
+      <button data-v="conditions" onclick="go('conditions')">Conditions We Treat</button>
+      <button data-v="team" onclick="go('team')">Our Therapists</button>
+      <button data-v="resources" onclick="go('resources')">Patient Resources</button>
+      <button data-v="book" onclick="go('book')">Book an Appointment</button>
+      <button data-v="contact" onclick="go('contact')">Contact Us</button>
+    </nav>
+  </header>
+
+  <!-- ==================== HOME (12-CHAPTER STORY) ==================== -->
+  <main id="v-home" class="view active">
+    <!-- CHAPTER 01: Hero Carousel -->
+    <section class="story-hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="chapter">Chapter 01 · Personalized Physical Therapy &amp; Rehabilitation</span>
+          <h1 class="h1" style="color:var(--alabaster);">Move Better. Recover Stronger. Live Without Limits.</h1>
+          <p style="color:rgba(248,247,244,0.88);font-size:16px;margin-bottom:10px;">
+            Expert physical therapy and personalized rehabilitation programs designed to restore movement, improve physical function, manage pain, and help you return to the activities you love.
+          </p>
+          <p style="color:rgba(248,247,244,0.74);font-size:14.5px;margin-bottom:24px;">
+            Whether you're recovering from an injury, managing chronic pain, preparing for surgery recovery, or looking to improve your mobility, our experienced physical therapy team is here to support every step of your journey.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px;">
+            <button class="btn btn-copper" onclick="go('book')">Book Your Assessment</button>
+            <button class="btn" style="border:1.5px solid rgba(248,247,244,0.4);color:var(--alabaster);background:transparent;" onclick="go('treatments')">Explore Our Treatments</button>
+          </div>
+          <div class="grid-2" style="gap:10px;font-size:13px;font-weight:600;color:#B8E1DE;">
+            <div>✓ Individualized Treatment Plans</div>
+            <div>✓ Experienced Physical Therapists</div>
+            <div>✓ Modern Rehabilitation Equipment</div>
+            <div>✓ Patient-Centered Care</div>
+          </div>
+        </div>
+        <div class="hero-carousel">
+          <div class="hero-ctrls">
+            <button class="c-btn" onclick="moveHero(-1)" aria-label="Previous slide">‹</button>
+            <button class="c-btn" onclick="moveHero(1)" aria-label="Next slide">›</button>
+          </div>
+          <div class="hero-track" id="hero-track">
+            <div class="hero-slide">
+              <img src="https://images.openai.com/static-rsc-4/CJDVRIAU42jeMSO8XLXbPWNZgOcuEoTVCaGCfbJG1u_wgo1xGcQeR6TYka8fci3woks0UlSXl5zeNKPN542uGfcK-XJw17gFO7z4pwmI908XJgXWI-2kO0ESC4DwdGH-hWbkX3bYAZNm7ZxgwHEBKyUbJ32JInMNeQGHvyXbfPo?purpose=inline" alt="Physiotherapy & Sports Rehabilitation" onerror="safeImg(this)" />
+              <div class="hero-story-card"><strong style="font-size:14px;color:#E89980;display:block;">01 / 03 · Every Recovery Has a Beginning</strong><span style="font-size:13px;color:rgba(248,247,244,0.85);">Comprehensive clinical assessment, hands-on techniques, and guided functional progression.</span></div>
+            </div>
+            <div class="hero-slide">
+              <img src="https://images.openai.com/static-rsc-4/6uMFu94AbpbHR_LRJh8Fjp8eqFot5Un7SBO_GJvthDsfTBcZeP4H23CJXNc52-uc5HhJU7EIDtLVRF6vWJLR5Xsvev6JMll6IbDcG8XkYI0MTL7JEeKwR3Wt6wsbyL7PsmeHDXNMKVT098IKJFdN8h5zJqmWEQh80_E4Tl9i0jU?purpose=inline" alt="Plan of Care" onerror="safeImg(this)" />
+              <div class="hero-story-card"><strong style="font-size:14px;color:#E89980;display:block;">02 / 03 · Structured Plan of Care</strong><span style="font-size:13px;color:rgba(248,247,244,0.85);">Individualized rehabilitation programs tailored to your movement goals.</span></div>
+            </div>
+            <div class="hero-slide">
+              <img src="https://images.openai.com/static-rsc-4/rQgEUyJZ48ebFrcR_yBJKbrH73b1JIJMr-2F7FHYhxNnu5ZpDYeP_yfveJf7_uMlQlsubPWfYwVvV_lZfK9bpJAjQVuMEr5nGRnBZdQroQaVu0Yj7u-zPOQWrLzUDPsiEKwJcBi31_CCpFH_xROK7DHlfGhqR_hn24QdQp_VgMo?purpose=inline" alt="Therapeutic Exercise" onerror="safeImg(this)" />
+              <div class="hero-story-card"><strong style="font-size:14px;color:#E89980;display:block;">03 / 03 · Active Long-Term Wellness</strong><span style="font-size:13px;color:rgba(248,247,244,0.85);">Building strength, mobility, and confidence for everyday life.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: Sticky Narrative — Welcome & Approach -->
+    <section class="section reveal">
+      <div class="container story-split">
+        <div class="story-sticky">
+          <span class="chapter">Chapter 02 · Welcome to Apex Spine &amp; Rehab</span>
+          <h2 class="h2">Your Recovery Is Our Priority.</h2>
+          <p class="muted" style="margin-bottom:12px;">Movement is an essential part of everyday life. From walking and working to exercising and enjoying time with family, physical discomfort and movement limitations can affect almost everything you do.</p>
+          <p class="muted" style="margin-bottom:12px;">At Apex Spine &amp; Rehab, we believe rehabilitation should be more than just treating symptoms. It should focus on understanding the underlying movement challenges, improving physical capabilities, and helping patients regain confidence in their bodies.</p>
+          <p class="muted" style="margin-bottom:20px;">Our physical therapy approach combines comprehensive assessments, hands-on techniques, therapeutic exercises, functional training, and personalized rehabilitation strategies.</p>
+          <button class="btn btn-teal" onclick="go('about')">Discover Our Approach</button>
+        </div>
+        <div id="story-approach"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: Conditions We Treat Carousel -->
+    <section class="section section-stone reveal">
+      <div class="container">
+        <div class="car-head">
+          <div>
+            <span class="chapter">Chapter 03 · Comprehensive Rehabilitation</span>
+            <h2 class="h2">Specialized Care for Every Stage of Recovery.</h2>
+            <p class="muted">We provide assessment and rehabilitation services for musculoskeletal, neurological, sports-related, and post-surgical conditions.</p>
+            <div class="pill-row" id="cond-pills"></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="c-btn" onclick="slideCar('cond', -1)" aria-label="Previous conditions">‹</button>
+            <button class="c-btn" onclick="slideCar('cond', 1)" aria-label="Next conditions">›</button>
+            <button class="btn btn-outline btn-sm" onclick="go('conditions')">View All Conditions</button>
+          </div>
+        </div>
+        <div class="car-viewport"><div class="car-track" id="cond-track"></div></div>
+        <div class="dots" id="cond-dots"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: Physical Therapy Services Carousel -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="car-head">
+          <div>
+            <span class="chapter">Chapter 04 · What We Offer</span>
+            <h2 class="h2">Complete Rehabilitation. Personalized Treatment.</h2>
+            <p class="muted">Every patient has unique rehabilitation needs. We offer different physical therapy services based on clinical assessment, treatment goals, and functional requirements.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="c-btn" onclick="slideCar('svc', -1)" aria-label="Previous services">‹</button>
+            <button class="c-btn" onclick="slideCar('svc', 1)" aria-label="Next services">›</button>
+            <button class="btn btn-teal btn-sm" onclick="go('treatments')">Explore All Services</button>
+          </div>
+        </div>
+        <div class="car-viewport"><div class="car-track" id="svc-track"></div></div>
+        <div class="dots" id="svc-dots"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05 & 06: Why Choose Us + 6-Stage Recovery Arc -->
+    <section class="section section-navy reveal">
+      <div class="container">
+        <span class="chapter">Chapter 05 · The Apex Difference</span>
+        <h2 class="h2">Rehabilitation Built Around You.</h2>
+        <p class="muted" style="margin-bottom:24px;">Your recovery journey deserves individual attention, professional guidance, and a treatment strategy that evolves with your progress.</p>
+        <div class="grid-3" style="margin-bottom:64px;" id="why-6"></div>
+
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span class="chapter">Chapter 06 · Your Recovery Journey</span>
+            <h2 class="h2">A Clear Path From Assessment to Recovery.</h2>
+            <div class="progress-bar"><div class="progress-fill" id="proc-fill" style="width:16.6%;"></div></div>
+            <div class="pill-row" id="proc-pills"></div>
+            <div style="background:rgba(248,247,244,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:20px;padding:24px;" id="proc-stage"></div>
+          </div>
+          <img src="https://images.openai.com/static-rsc-4/ooePp07o2sFtf-l9XjeyQv59Dki5yyLC-Jj1zfvr1rH-n4yQyKjoY61SMB90sZ808x-UoIxEGyL-7QgKv8kVpHjAflFgokC7lUMHojOBZkkzpkW_zAelJV9YieiZdARiJ0NfNscAUjkpb6vKCO55zfo9LUgzFdRL6aiElG6Ds8g?purpose=inline" alt="Patient Consultation and Treatment Journey" style="width:100%;height:340px;object-fit:cover;border-radius:22px;" onerror="safeImg(this)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 07 & 08: Specialists & Clinical Environment -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="car-head">
+          <div>
+            <span class="chapter">Chapter 07 · Expertise You Can Trust</span>
+            <h2 class="h2">Meet the Professionals Behind Your Recovery.</h2>
+            <p class="muted">Our physical therapy team is committed to helping patients achieve meaningful improvements in movement, physical function, and quality of life.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="go('team')">Meet Our Full Team</button>
+        </div>
+        <div class="grid-3" id="home-team"></div>
+        <p class="note">Use only verified qualifications, registration details, and experience.</p>
+
+        <div style="margin-top:64px;">
+          <div class="car-head">
+            <div>
+              <span class="chapter">Chapter 08 · Our Clinical Environment</span>
+              <h2 class="h2">The Right Environment for Better Recovery.</h2>
+              <p class="muted">Our rehabilitation space is designed to support individualized assessment, therapeutic exercise, and functional movement training.</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="c-btn" onclick="slideCar('fac', -1)" aria-label="Previous facility">‹</button>
+              <button class="c-btn" onclick="slideCar('fac', 1)" aria-label="Next facility">›</button>
+            </div>
+          </div>
+          <div class="car-viewport"><div class="car-track" id="fac-track"></div></div>
+          <p class="note">Display only equipment and facilities actually available at the clinic.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 09: Patient Experiences Carousel -->
+    <section class="section section-stone reveal">
+      <div class="container">
+        <div class="car-head">
+          <div>
+            <span class="chapter">Chapter 09 · Patient Experiences</span>
+            <h2 class="h2">Every Step Forward Matters.</h2>
+            <p class="muted">Hear from individuals who have experienced our care and rehabilitation services.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="c-btn" onclick="moveTest(-1)" aria-label="Previous quote">‹</button>
+            <button class="c-btn" onclick="moveTest(1)" aria-label="Next quote">›</button>
+          </div>
+        </div>
+        <div class="card" style="padding:36px;text-align:center;" id="test-stage"></div>
+        <div class="dots" id="test-dots"></div>
+        <p class="note">Use genuine, consented patient reviews rather than presenting sample quotes as real testimonials.</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 & 11: Blog Carousel & FAQ -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="car-head">
+          <div>
+            <span class="chapter">Chapter 10 · Learn. Move. Recover.</span>
+            <h2 class="h2">Practical Knowledge for Better Physical Health.</h2>
+            <p class="muted">Explore expert educational content, rehabilitation advice, exercise guidance, and practical information to help you understand your body.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="c-btn" onclick="slideCar('blog', -1)" aria-label="Previous articles">‹</button>
+            <button class="c-btn" onclick="slideCar('blog', 1)" aria-label="Next articles">›</button>
+            <button class="btn btn-outline btn-sm" onclick="go('resources')">Patient Resources</button>
+          </div>
+        </div>
+        <div class="car-viewport"><div class="car-track" id="blog-track"></div></div>
+        <div class="dots" id="blog-dots" style="margin-bottom:56px;"></div>
+
+        <span class="chapter">Chapter 11 · Frequently Asked Questions</span>
+        <h2 class="h2" style="margin-bottom:18px;">Clear Answers Before You Begin</h2>
+        <div class="grid-2" id="home-faq"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 12: Final CTA -->
+    <section class="section section-navy" style="text-align:center;">
+      <div class="container" style="max-width:760px;">
+        <span class="chapter" style="justify-content:center;">Chapter 12 · Start Your Recovery Journey</span>
+        <h2 class="h2">Take the First Step Towards Better Movement.</h2>
+        <p class="muted" style="margin:0 auto 24px;">You don't have to navigate your recovery alone. Let our physical therapy team help you work towards better mobility, strength, and everyday function.</p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-copper" onclick="go('book')">Schedule Your Assessment</button>
+          <button class="btn" style="border:1.5px solid rgba(248,247,244,0.45);color:var(--alabaster);background:transparent;" onclick="go('contact')">Have questions? Call [Phone Number]</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ABOUT ==================== -->
+  <main id="v-about" class="view container section">
+    <div class="grid-2" style="align-items:center;margin-bottom:36px;">
+      <div>
+        <span class="chapter">About Us</span>
+        <h1 class="h1">Better Movement Begins With Better Care.</h1>
+        <p class="muted">At Apex Spine &amp; Rehab, we combine professional physical therapy, personalized rehabilitation, and patient education to help individuals improve physical function and regain confidence in their movement.</p>
+      </div>
+      <img src="https://images.openai.com/static-rsc-4/_PVVYjm0ER24jw3HTBzCE8H3WWLJQCw1dxBGXFpOuXQd_fQZpRxNhV3XpNRrR3nTV3Q5Iq7aGEf51PnZGNjp4GvmetqZ2Cn4mnhbq6C5qSWaUVt7WkxXwwo4IEZjKcaNQ_MNi_1uT1DXccLREJspn42caWTeYJx9ElRXp14Cclc?purpose=inline" alt="About clinic" style="width:100%;height:340px;object-fit:cover;border-radius:22px;" onerror="safeImg(this)" />
+    </div>
+    <div class="grid-3" style="margin-bottom:36px;">
+      <div class="card"><span class="chapter">Our Story</span><p class="muted">Physical discomfort, injuries, surgeries, and movement limitations can significantly affect independence and quality of life. We established our clinic with a vision of making professional rehabilitation more accessible, personalized, and focused on meaningful outcomes.</p></div>
+      <div class="card"><span class="chapter">Our Mission</span><p class="muted">To empower individuals through professional physical therapy and rehabilitation services that improve movement, physical function, and overall well-being.</p></div>
+      <div class="card"><span class="chapter">Our Vision</span><p class="muted">To become a trusted center for comprehensive physical rehabilitation, recognized for clinical excellence, patient-centered care, and positive contributions to community health.</p></div>
+    </div>
+    <div class="card" style="margin-bottom:28px;background:var(--teal-soft);">
+      <span class="chapter">Our Philosophy</span>
+      <h2 class="h2" style="margin-bottom:12px;">Movement is more than physical activity. It is independence, confidence, and quality of life.</h2>
+      <ul style="padding-left:20px;display:grid;gap:6px;font-size:14.5px;">
+        <li>Understanding the person, not just the condition.</li>
+        <li>Setting realistic and measurable rehabilitation goals.</li>
+        <li>Encouraging active participation in recovery.</li>
+        <li>Using evidence-informed clinical approaches.</li>
+        <li>Promoting sustainable movement and exercise habits.</li>
+      </ul>
+    </div>
+    <h2 class="h2" style="margin-bottom:16px;">Our Core Values</h2>
+    <div class="grid-3" id="about-values"></div>
+  </main>
+
+  <!-- ==================== TREATMENTS (FULL A-J) ==================== -->
+  <main id="v-treatments" class="view container section">
+    <span class="chapter">Treatments &amp; Services (A–J)</span>
+    <h1 class="h1">Comprehensive Rehabilitation Programs</h1>
+    <p class="muted" style="margin-bottom:24px;">Explore each specialized physical therapy program with conditions addressed, treatment approaches, and clinical goals.</p>
+    <div class="grid-2" id="all-treatments"></div>
+  </main>
+
+  <!-- ==================== CONDITIONS ==================== -->
+  <main id="v-conditions" class="view container section">
+    <span class="chapter">Conditions We Treat</span>
+    <h1 class="h1">Expert Rehabilitation for the Conditions That Affect Your Life.</h1>
+    <p class="muted" style="margin-bottom:20px;">Pain, injuries, weakness, and mobility limitations can make everyday activities challenging. Our physical therapy services focus on understanding these conditions and developing appropriate rehabilitation strategies.</p>
+    <div class="grid-3" style="margin-top:20px;" id="all-cond-cats"></div>
+    <div class="note" style="margin-bottom:36px;"><strong>Important:</strong> Physical therapists assess and manage conditions within their professional scope. New or unexplained symptoms, suspected fractures, serious neurological symptoms, or other red flags require appropriate medical evaluation.</div>
+    <h2 class="h2">Individual Condition Detail Pages</h2>
+    <div class="pill-row" id="guide-tabs"></div>
+    <div class="card" id="guide-panel"></div>
+  </main>
+
+  <!-- ==================== TEAM ==================== -->
+  <main id="v-team" class="view container section">
+    <span class="chapter">Our Team</span>
+    <h1 class="h1">Meet Our Physical Therapy Specialists.</h1>
+    <p class="muted" style="margin-bottom:24px;">Our team combines clinical knowledge, practical rehabilitation experience, and a patient-first approach to deliver personalized physical therapy services.</p>
+    <div class="grid-3" id="full-team"></div>
+  </main>
+
+  <!-- ==================== RESOURCES ==================== -->
+  <main id="v-resources" class="view container section">
+    <span class="chapter">Patient Resources</span>
+    <h1 class="h1">Your Guide to Better Movement and Recovery.</h1>
+    <div class="grid-3" style="margin:24px 0 40px;" id="all-resources"></div>
+    <h2 class="h2" style="margin-bottom:16px;">Featured Educational Articles</h2>
+    <div class="grid-2" id="all-blog"></div>
+  </main>
+
+  <!-- ==================== BOOK ==================== -->
+  <main id="v-book" class="view container section">
+    <div class="grid-2" style="align-items:start;">
+      <div>
+        <span class="chapter">Appointment Booking</span>
+        <h1 class="h1">Schedule Your Physical Therapy Appointment.</h1>
+        <p class="muted" style="margin-bottom:20px;">Whether you're dealing with pain, recovering from an injury, or looking to improve your mobility, our team is ready to help you take the next step.</p>
+        <img src="https://images.openai.com/static-rsc-4/j4j6gQ82MKZn052iZdW30I6spq3H9a5VuaQkWWq9DDg7b_dFfA8Zr5GnGHGv2hQkGnSN7aNb90JryaXD0LPptryc6ZIpD8DrTUlk9tP6gAyA4FG7PBSAPF4oydT5Veb6_mWf1r-FhEOCc1kmb2zQH_Hs9S6KLmYo9G4CRflAGyc?purpose=inline" alt="Booking" style="width:100%;height:300px;object-fit:cover;border-radius:20px;" onerror="safeImg(this)" />
+      </div>
+      <div class="card">
+        <form onsubmit="event.preventDefault();document.getElementById('b5-ok').style.display='block';this.reset();">
+          <h3 style="margin-bottom:10px;">Personal Information</h3>
+          <div class="grid-2" style="gap:12px;">
+            <div class="field"><label>Full Name</label><input class="input" required /></div>
+            <div class="field"><label>Phone Number</label><input class="input" required /></div>
+            <div class="field"><label>Email Address</label><input class="input" type="email" required /></div>
+            <div class="field"><label>Age</label><input class="input" type="number" /></div>
+          </div>
+          <h3 style="margin:10px 0;">Appointment Details</h3>
+          <div class="grid-2" style="gap:12px;">
+            <div class="field"><label>Preferred Date</label><input class="input" type="date" required /></div>
+            <div class="field"><label>Preferred Time</label><select class="input"><option>Morning (9:00 AM – 12:00 PM)</option><option>Afternoon (12:00 PM – 4:00 PM)</option><option>Evening (4:00 PM – 7:00 PM)</option></select></div>
+            <div class="field"><label>Preferred Physical Therapist</label><select class="input"><option>Any Available</option><option>Orthopedics</option><option>Neurology</option><option>Sports</option></select></div>
+            <div class="field"><label>First-Time Visit?</label><select class="input"><option>Yes</option><option>No</option></select></div>
+          </div>
+          <h3 style="margin:10px 0;">Treatment Information</h3>
+          <div class="grid-2" style="gap:12px;">
+            <div class="field"><label>Primary Area of Concern</label><input class="input" /></div>
+            <div class="field"><label>Condition or Injury</label><input class="input" /></div>
+            <div class="field"><label>How Long Have You Experienced Symptoms?</label><input class="input" /></div>
+            <div class="field"><label>Have You Had Previous Treatment?</label><input class="input" /></div>
+          </div>
+          <div class="field"><label>Have You Undergone Surgery?</label><select class="input"><option>No</option><option>Yes</option></select></div>
+          <div class="field"><label>Additional Medical Information</label><textarea class="input" rows="3"></textarea></div>
+          <label style="display:flex;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:14px;"><input type="checkbox" required /> I understand that submitting this form is a request for an appointment and does not establish a confirmed booking or replace a clinical assessment.</label>
+          <button class="btn btn-copper" style="width:100%;">Submit Appointment Request</button>
+        </form>
+        <div id="b5-ok" class="note" style="display:none;">Thank you for contacting Apex Spine &amp; Rehab. Your appointment request has been submitted. Our team will contact you to confirm your preferred schedule.</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== CONTACT ==================== -->
+  <main id="v-contact" class="view container section">
+    <div class="grid-2" style="align-items:start;">
+      <div class="card">
+        <span class="chapter">Contact Us</span>
+        <h1 class="h1">Let's Take the Next Step Together.</h1>
+        <p class="muted" style="margin-bottom:14px;">Clinic Name: Apex Spine &amp; Rehab · Address: [Full Address] · Phone: [Phone Number] · Email: [Email Address] · WhatsApp: [WhatsApp Number]</p>
+        <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:14px;">
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;">Monday – Friday</td><td style="text-align:right;font-weight:700;">9:00 AM – 7:00 PM</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;">Saturday</td><td style="text-align:right;font-weight:700;">9:00 AM – 4:00 PM</td></tr>
+            <tr><td style="padding:7px 0;">Sunday</td><td style="text-align:right;font-weight:700;">Closed</td></tr>
+          </tbody>
+        </table>
+        <div class="note">Directions &amp; Parking: Ground-level accessible entrance with dedicated patient parking adjacent to the clinic.</div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px;">Send Us a Message</h3>
+        <form onsubmit="event.preventDefault();document.getElementById('c5-ok').style.display='block';">
+          <div class="field"><label>Your Name</label><input class="input" required /></div>
+          <div class="field"><label>Email or Phone</label><input class="input" required /></div>
+          <div class="field"><label>Message</label><textarea class="input" rows="4" required></textarea></div>
+          <button class="btn btn-teal" style="width:100%;">Send Message</button>
+        </form>
+        <div id="c5-ok" class="note" style="display:none;">Thank you! Our team will be in touch shortly.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="f-grid">
+        <div><strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;display:block;margin-bottom:8px;">Apex Spine &amp; Rehab</strong><p style="font-size:13px;color:rgba(248,247,244,0.78);">Helping individuals move better, recover stronger, and improve their physical function through personalized physical therapy and rehabilitation.</p></div>
+        <div><strong style="font-size:12px;text-transform:uppercase;color:#E89980;display:block;margin-bottom:8px;">Explore</strong><button class="f-btn" onclick="go('home')">Home</button><button class="f-btn" onclick="go('about')">About Us</button><button class="f-btn" onclick="go('team')">Our Team</button><button class="f-btn" onclick="go('treatments')">Treatments</button><button class="f-btn" onclick="go('conditions')">Conditions</button><button class="f-btn" onclick="go('resources')">Patient Resources</button><button class="f-btn" onclick="go('contact')">Contact</button></div>
+        <div><strong style="font-size:12px;text-transform:uppercase;color:#E89980;display:block;margin-bottom:8px;">Our Services</strong><button class="f-btn" onclick="go('treatments')">Orthopedic Therapy</button><button class="f-btn" onclick="go('treatments')">Sports Rehabilitation</button><button class="f-btn" onclick="go('treatments')">Neurological Therapy</button><button class="f-btn" onclick="go('treatments')">Post-Surgical Rehabilitation</button><button class="f-btn" onclick="go('treatments')">Pediatric Therapy</button><button class="f-btn" onclick="go('treatments')">Geriatric Therapy</button></div>
+        <div><strong style="font-size:12px;text-transform:uppercase;color:#E89980;display:block;margin-bottom:8px;">Get in Touch</strong><p style="font-size:13px;color:rgba(248,247,244,0.78);">[Phone Number]<br />[Email Address]<br />[Clinic Address]</p></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:18px;font-size:12px;color:rgba(248,247,244,0.65);">
+        <span>© 2026 Apex Spine &amp; Rehab. All Rights Reserved.</span><span>Privacy Policy · Terms of Service · Medical Disclaimer</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="sticky-cta" onclick="go('book')">Book Assessment</button>
+
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box"><button class="modal-close" onclick="closeModal()">×</button><div id="modal-body"></div></div>
+  </div>
+
+  <script>
+    const FB = 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80';
+    function safeImg(el) { el.onerror = null; el.src = FB; }
+
+    let heroIdx = 0;
+    function moveHero(d) {
+      heroIdx = (heroIdx + d + 3) % 3;
+      document.getElementById('hero-track').style.transform = `translateX(-${heroIdx * 100}%)`;
+    }
+    setInterval(() => moveHero(1), 5000);
+
+    document.getElementById('story-approach').innerHTML = [
+      ['01', 'Understand your condition and medical history.', 'We listen closely to your symptoms, daily demands, and health background before any intervention.'],
+      ['02', 'Identify movement limitations and functional challenges.', 'We pinpoint joint restrictions, muscular imbalances, and movement compensations.'],
+      ['03', 'Develop a personalized rehabilitation program.', 'Your plan combines manual techniques, targeted exercise, and practical education.'],
+      ['04', 'Monitor your progress and adapt your treatment.', 'As strength and mobility improve, your program evolves with your capabilities.'],
+      ['05', 'Help you maintain long-term physical wellness.', 'You leave with sustainable movement habits and confidence in your body.']
+    ].map(([n, t, d]) => `<div class="story-step"><span class="step-badge">${n}</span><div><h3 style="font-size:16.5px;margin-bottom:4px;">${t}</h3><p class="muted" style="font-size:13.5px;">${d}</p></div></div>`).join('');
+
+    const carState = { cond: { idx: 0, len: 8 }, svc: { idx: 0, len: 8 }, fac: { idx: 0, len: 4 }, blog: { idx: 0, len: 10 } };
+    function perView() { return window.innerWidth <= 680 ? 1 : window.innerWidth <= 1024 ? 2 : 4; }
+    function slideCar(key, dir) {
+      const s = carState[key];
+      const max = Math.max(0, s.len - perView());
+      s.idx = s.idx + dir;
+      if (s.idx < 0) s.idx = max;
+      if (s.idx > max) s.idx = 0;
+      const track = document.getElementById(key + '-track');
+      const card = track.children[0];
+      if (card) track.style.transform = `translateX(-${s.idx * (card.offsetWidth + 18)}px)`;
+      updateDots(key);
+    }
+    function updateDots(key) {
+      const dots = document.getElementById(key + '-dots');
+      if (!dots) return;
+      const max = Math.max(1, carState[key].len - perView() + 1);
+      dots.innerHTML = Array.from({ length: max }, (_, i) => `<button class="dot ${i === carState[key].idx ? 'active' : ''}" onclick="carState['${key}'].idx=${i};slideCar('${key}',0)"></button>`).join('');
+    }
+
+    const CONDS = [
+      { cat: 'ortho', title: 'Back & Spine Pain', desc: 'Rehabilitation for lower back pain, upper back discomfort, spinal stiffness, and movement-related limitations.', img: 'https://images.openai.com/static-rsc-4/2_gDMH0O5NHSuxfTlwBTwPv8T7j-jbBpmpAl16QUNW9-oUNsBXL7ha484EgtopsLOyxiebq-oHJkHeaJAB0DqvqTQGs4UwjV4GDTKLl8XhNKvxPh0GzTABEGcXX8GkL1uRd_bHjSclnE45Ov6BTcBtUkADSujP48RdHtnf9YP5Q?purpose=inline' },
+      { cat: 'ortho', title: 'Neck Pain', desc: 'Treatment approaches for neck stiffness, restricted mobility, and selected cervical musculoskeletal conditions.', img: 'https://images.openai.com/static-rsc-4/BJ50jdqQxu0OG4kMMtIJXxO-jshQVPPCYfv1fe0oU63IU0Tge8fYJ0ObJVkhC2MUD2kpH1vifBNE2kH5iD30Wag6z6GG5CFK0mQvb_NgmKq9T-Y35yd2xaYX74N9k0NWyq_gBfPlppMqlafkUsmjbFxAaHFzQIjdrdk5HCCe4kI?purpose=inline' },
+      { cat: 'ortho', title: 'Shoulder Injuries', desc: 'Rehabilitation for shoulder stiffness, rotator cuff conditions, and movement limitations.', img: 'https://images.openai.com/static-rsc-4/OIPZeiSz1KMWRToyisABEuigHShTzVSVRWZSDfBJIgijTinuRd8ACKK69oU43qLL-q8a-cLDw2P3y4JFUKhs2N_5X6QoREfBRsae6XRjngq0MmJy85FRL2W88hKu69BwRS7-RGG257cwP1xIfOak_hW2Vx0pRAjDbr0juQ9M0Es?purpose=inline' },
+      { cat: 'ortho', title: 'Knee Pain', desc: 'Strengthening and mobility programs for knee injuries, arthritis-related limitations, and post-operative rehabilitation.', img: 'https://images.openai.com/static-rsc-4/vZRIPqdRNZkOKTJZeA9elgedgf2MqyUwm7bMcaVzitykdA08nVEuU6pzFC0hZyUPLkNFDpqB8STro0W-QaF7xN5MXCPsj27zZPtUxTEH8Cb-NlLnEy37eF3upcZLFBT-UD002L1Rfo4v5GppRLOmqS51yVenAcDXSir3JZOrx6U?purpose=inline' },
+      { cat: 'sports', title: 'Sports Injuries', desc: 'Structured rehabilitation for sprains, strains, muscle injuries, and sports-related movement problems.', img: 'https://images.openai.com/static-rsc-4/XpbYerqUcjKEPasz8qxOFAI4ViorB2cGAR-BMkMtooWzDhOEuL610b7RvyEuT1cfkRejy3fTH8U-YjZKMUKWCufMO1E1EYdvYPOXaxKVhdY8ZxAKE8NbYppUtoroDOWpzgGsDm6vdCraYTMC_xcxslHfcAt0MlD4RIi4XreEr1k?purpose=inline' },
+      { cat: 'neuro', title: 'Neurological Conditions', desc: 'Movement, balance, coordination, and functional rehabilitation for selected neurological conditions.', img: 'https://images.openai.com/static-rsc-4/VDMHLrlqYHrWVqcDdYjeBb4NfynSSfQRXT8ffJv3g65a30Kl1ZEmBHYR27GaLFjKmZd4h5KwUTtObnCilDwFjEPQTwAlr_k2OmUPsnvxckZEvJrtQyrURhFaybZJAEO7pb6wZpUFSFw36h2UoQ_AsS78xEewHOPx8PSJNQa4WXc?purpose=inline' },
+      { cat: 'aging', title: 'Age-Related Mobility', desc: 'Programs designed to support balance, strength, mobility, and everyday independence.', img: 'https://images.openai.com/static-rsc-4/z5aLF-YBupDUy8BZF17dB3pp1c5bFI3fIlDtFWZUhLPdTKjXyJo6P97Y5JXvCgqHLQJdNiPGOojsb11WopO5yvS00yZPJU6TAstIaQCFntNwrdis65TO4zZwtfu0WA6JYQzjE78rVXWfNJP27qPKMdZC5kvECPvZabsGt1lNIO62JzfZG3ytFq1Hqys_-2jx?purpose=inline' },
+      { cat: 'surgical', title: 'Post-Surgical Recovery', desc: 'Rehabilitation following orthopedic procedures, guided by surgical precautions and individual recovery needs.', img: 'https://images.openai.com/static-rsc-4/UFO5BnDjbUNz9jeLWaSmypbzy4EwEqq6zdFR0Y2B89OCLZKEXABd7TmtlD_s95_Ksk-OFKQeJCSs-Ar0L76ZpxN6HSp5hpcFsR2Prjs6QaUv21LwQo-LwtogU1AQ9tNMKkdHNBUT-lBKshNCOkzukRl_85B5HmX5g7lEhV0hvdU?purpose=inline' }
+    ];
+    document.getElementById('cond-pills').innerHTML = [['all', 'All'], ['ortho', 'Spine & Joints'], ['sports', 'Sports'], ['neuro', 'Neurological'], ['surgical', 'Post-Surgical'], ['aging', 'Aging']].map(([k, l], i) => `<button class="pill ${i===0?'active':''}" onclick="filterConds('${k}',this)">${l}</button>`).join('');
+    function filterConds(cat, btn) {
+      document.querySelectorAll('#cond-pills .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const list = cat === 'all' ? CONDS : CONDS.filter(c => c.cat === cat);
+      carState.cond.len = list.length;
+      carState.cond.idx = 0;
+      document.getElementById('cond-track').innerHTML = list.map(c => `<article class="car-card"><img src="${c.img}" alt="${c.title}" onerror="safeImg(this)" /><h3 style="font-size:16.5px;margin-bottom:5px;">${c.title}</h3><p class="muted" style="font-size:13px;">${c.desc}</p></article>`).join('');
+      slideCar('cond', 0);
+    }
+    filterConds('all');
+
+    const SVCS = [
+      ['01. Manual Therapy', 'Hands-on treatment techniques including joint mobilization and soft tissue techniques to support movement and reduce musculoskeletal discomfort.', 'https://images.openai.com/static-rsc-4/3xAUwQqZa7YqMioHTXq9EVnsiFgPNli1X5UbWCcXamsV0ieBYWhFg20DAGkaxga_-iDZIoZSPf9Ul5J60rVEealjphkBMxeu0cL6na0aHiKtSFAa7AHvUgkY5jBm0ksUqzcjUutQMMx2Df6xFB9HOK64fcyPgsKtdfepcFOe_jI?purpose=inline'],
+      ['02. Therapeutic Exercise', 'Personalized exercise programs focused on strength, flexibility, endurance, balance, and functional movement.', 'https://images.openai.com/static-rsc-4/aTtMhdNWlZ42YNRcxsmBF71fGhymd4ye-my9V2Cx4iDEBYi4juJniLK39GvkSWmbAA6bvfWkFJB6uPoHzcVbIAfZo4t_3baJV6vulHaP-uaA3Qqn_hhIkRmUXGdv7PljS5MtYZGKLyRLoCk-97htQYw94mMY7P8j0wnqdL8tJiM?purpose=inline'],
+      ['03. Electrotherapy', 'Selected electrical stimulation modalities used as an adjunct to rehabilitation when clinically appropriate.', 'https://images.openai.com/static-rsc-4/xb83Vbz-MJuDw9bqO9o7RAD8L0UhAKb7ZMlu9beacgVQa4lo9e9U83MW03AM7v2_ntejxGZC1P_s7Al2c24ghBM3vdoSzGW3DtFP3w265t1aqB5lEVTcaO7mVISlBCfRrSMzmHiCHZBeFikktRGUHWHU7Rm-mFOh_HKPDr0UqEI?purpose=inline'],
+      ['04. Sports Rehabilitation', 'Progressive rehabilitation programs to restore strength, movement, and sport-specific functional capacity.', 'https://images.openai.com/static-rsc-4/1WsNkzqlphQKMj_Hecrp9QEJZP3o5-tzcWUhJdHDUqAV7e2rs2SnruJnzX6WmE5mwVJwaFCYx5Hvkcc-9KTEi1TbeSlDAovygNiwd7KlbzkhvUQFVOhxdLldv-oC0GAnglm-gwrj7tYschAKyCUzKB6YfS5Tk6b4Q3cQpUaULPc?purpose=inline'],
+      ['05. Neurological Rehabilitation', 'Structured therapy to improve movement control, coordination, walking ability, and functional independence.', 'https://images.openai.com/static-rsc-4/M6u3ugzhsWjGUgh4nFgzVRaPciwDCziJK48O0cRHIUP7vChbzNFfjDAHPo5A1IhOi3cAEHLMPSn05DLJ0qSUT4lpKILa4HKaMYYfxCIGK9BoRIdJqlxVSnn5J8phkMiB2NqZZutd2qlrfVewZdAyx6yljKT2mZPhWOCUj0plMUI?purpose=inline'],
+      ['06. Post-Operative Rehabilitation', 'Guided recovery programs following orthopedic surgeries, with exercises adjusted to healing stages and medical instructions.', 'https://images.openai.com/static-rsc-4/yPSc_HJZ5gOkNL0RipAZo5-KKELA9XLpTKI3Kwtgw2NBYw-NCOIJEVnHgsl46svaaC343amQW01WHpVwD9C6pxj2Q1ML2DBU983UATQarKy1cI2QY64DE8SBSvmXTJDykQ2EpSFHoWKrRPf0rUDw2sc3sufBis9Na93yeXIfdmk?purpose=inline'],
+      ['07. Balance & Mobility Training', 'Exercises designed to improve stability, coordination, walking confidence, and fall-risk management.', 'https://images.openai.com/static-rsc-4/Olt0yRQmN39XkRmiekKLs56zjdThFCz-rXgcneCpvyYT5Ucgdg-j-dEDt7_yxbf_r9TlMXZ1pmJqSUqiYALV-TZ-cIMGZdPxEpNyilsVfyUMY4vKv3BGRC4VmGa3j-kCd7kCjqk5NmeWoUtBG_D59pGXNQjxBn3CR4hK5nGhzHQ?purpose=inline'],
+      ['08. Posture & Ergonomic Training', 'Movement assessment, strengthening, and practical recommendations for healthier workplace and daily movement habits.', 'https://images.openai.com/static-rsc-4/DBpxWGDtivpFLCzgJf7ccaxh6b2G5w4ap-dbR4Avf74_xi9T37lBf3jshyq_Xu4DXRYgYcXfsHfS5mEpdY3FGYkl7FaUZsCdjhahurOLWCGZD7qbNhril-aeg8bYzpWYAy3QV_lFLnzO97Vsl05nTn_irk21ijCOlmLnorFPtX0?purpose=inline']
+    ];
+    document.getElementById('svc-track').innerHTML = SVCS.map(([t, d, img]) => `<article class="car-card"><img src="${img}" alt="${t}" onerror="safeImg(this)" /><h3 style="font-size:16.5px;margin-bottom:5px;">${t}</h3><p class="muted" style="font-size:13px;">${d}</p></article>`).join('');
+    updateDots('svc');
+
+    document.getElementById('why-6').innerHTML = [
+      ['1. Comprehensive Assessment', 'We evaluate symptoms, medical history, physical function, movement patterns, strength, and mobility.'],
+      ['2. Personalized Rehabilitation', 'Every rehabilitation plan is designed around your condition, goals, abilities, and recovery requirements.'],
+      ['3. Skilled Physical Therapists', 'Our team focuses on professional assessment, evidence-informed treatment, and ongoing clinical development.'],
+      ['4. Active Recovery Approach', 'We emphasize therapeutic exercise, functional movement, and patient participation.'],
+      ['5. Progress Monitoring', 'We regularly review improvements in strength, mobility, function, and other clinical measures.'],
+      ['6. Patient Education', 'We help you understand your condition and provide practical guidance outside the clinic.']
+    ].map(([t, d]) => `<div style="background:rgba(248,247,244,0.07);border:1px solid rgba(255,255,255,0.14);border-radius:16px;padding:18px;"><h3 style="font-size:16.5px;margin-bottom:6px;">${t}</h3><p class="muted" style="font-size:13.5px;">${d}</p></div>`).join('');
+
+    const PROC = [
+      ['01 — Initial Consultation', 'We listen to your concerns, understand your symptoms, review your medical history, and discuss your recovery goals.'],
+      ['02 — Physical Assessment', 'We assess relevant aspects of movement, strength, flexibility, balance, posture, and functional ability.'],
+      ['03 — Personalized Treatment Plan', 'Your physical therapist develops an individualized program based on the assessment findings.'],
+      ['04 — Guided Rehabilitation', 'You begin appropriate treatment, therapeutic exercises, functional training, and home exercise activities.'],
+      ['05 — Progress Evaluation', 'We review your response to treatment and update your program as your abilities change.'],
+      ['06 — Long-Term Movement Health', 'We provide guidance for maintaining strength, mobility, physical activity, and healthy movement habits.']
+    ];
+    document.getElementById('proc-pills').innerHTML = PROC.map((_, i) => `<button class="pill ${i===0?'active':''}" onclick="setProc(${i},this)">0${i+1}</button>`).join('');
+    function setProc(i, btn) {
+      document.querySelectorAll('#proc-pills .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('proc-fill').style.width = ((i + 1) / PROC.length * 100) + '%';
+      document.getElementById('proc-stage').innerHTML = `<h3 style="font-size:20px;margin-bottom:8px;color:#E89980;">${PROC[i][0]}</h3><p class="muted">${PROC[i][1]}</p>`;
+    }
+    setProc(0);
+
+    const TEAM = [
+      { name: 'Dr. [Full Name]', role: 'Chief Physical Therapist', cred: 'BPT, MPT – Orthopedics · [X] Years Experience', focus: 'Musculoskeletal rehabilitation and orthopedic conditions.', bio: 'Specializes in spinal mechanics, orthopedic joint rehabilitation, and evidence-informed recovery.', img: 'https://images.openai.com/static-rsc-4/MA8OgKPaezSDb5Vf-8j3LHyaLTMvdjLTGPmmurJFM9iBB-_TmLmWnYtMeusSajpIBD02RuvAX2DRHO_c1SfiqcLpwiBBg3ewvIZh_0kmwBAVkOwtS7ItDtgDHi-T8nVbz2qSo5Im7uKlfF2fDMAzNbYgS8cHzcDje3D7eUVGWqw?purpose=inline' },
+      { name: 'Dr. [Full Name]', role: 'Senior Physical Therapist', cred: 'BPT, MPT – Neurology · [X] Years Experience', focus: 'Neurological and functional rehabilitation.', bio: 'Dedicated to gait retraining, balance restoration, and task-specific neurological rehabilitation.', img: 'https://images.openai.com/static-rsc-4/nxHAz2BEv1pcz5Ld8JalEDejgQzh-QTtc2dcPbh7Y3jQmvG6s3Es_WFg3DGPe76j8lsA0bx_3s9cpGgZZuMo9qrkeU5wSgbiWi3HO3YmpN3MvDp6bfvRLA4z8cXU5GXpr794IZ3JAIltp0hBIM2h7G7XKvwHH_tyD8rG7cKmsPg?purpose=inline' },
+      { name: 'Dr. [Full Name]', role: 'Sports Rehabilitation Specialist', cred: 'BPT, Sports Rehabilitation Certification · [X] Years Experience', focus: 'Sports injury rehabilitation and return-to-sport training.', bio: 'Guides athletes through progressive strength, agility, and movement-control progressions.', img: 'https://images.openai.com/static-rsc-4/RmQsr88cIGqEP8-Lary-b8xy02-I8XbPGShRdYZMArHDTd_RxlRZ_z-9EfnYoBGovDLPvV-3ppQQTHmxsQZih44t2VZdyA2LBcPCDFsNvORynur8-NchMbJiVPlI4pAI_6W8TZaW3CvsNfZZb7egCu_PWFWY-Ioq9jPwjzTV0Zo?purpose=inline' }
+    ];
+    const teamHtml = TEAM.map((m, i) => `<article class="card"><img src="${m.img}" alt="${m.role}" style="width:100%;height:220px;object-fit:cover;border-radius:14px;margin-bottom:14px;" onerror="safeImg(this)" /><h3>${m.name}</h3><p style="font-size:13px;font-weight:700;color:var(--teal);margin:4px 0;">${m.role}</p><p class="muted" style="font-size:12.5px;margin-bottom:10px;">${m.cred}</p><p class="muted" style="font-size:13px;margin-bottom:12px;"><strong>Focus:</strong> ${m.focus}</p><button class="btn btn-outline btn-sm" onclick="openTeamModal(${i})">View Profile</button></article>`).join('');
+    document.getElementById('home-team').innerHTML = teamHtml;
+    document.getElementById('full-team').innerHTML = teamHtml;
+
+    const FAC = [
+      ['Therapeutic Exercise Area', 'https://images.openai.com/static-rsc-4/WjAXFEyJQeTbd_RgWx5x9L5IzgBY3Tp9BJCGeJZ8VUDgh57hc7DLrvX5J1L9Vudi-jKijI4lyffmc5wMof9H9zRuD7bWudPWnK_VHw2SB_XPlyiN8CLjR99v09Pfb5mhBBr5rhWxeH09vc5JxiteRDApMbug12sCaA2ZMy1I8Ds?purpose=inline'],
+      ['Treatment Rooms', 'https://images.openai.com/static-rsc-4/WQrXFD2sxvRXzktWzysidbk-HtuQ226dzoGftpWpgfVTuUonKoMvMCYnYDk-BE7JEZT4O1Pe9kXmPacc5dXt9qm1UETQOuTe4sLfTIWW5ITCP4hC6Dl8fDzO9LarMWP_63Sup_UZeBHeF9Tr6g5wCjjr8DLWBIXAPS1G6S5Jbo8?purpose=inline'],
+      ['Gait Training Equipment', 'https://images.openai.com/static-rsc-4/-t7D-r8UQjU6ReXIkR-xgkQV0u68tu1MQWa3kCEae19MFzu7kzzeiTmMYHOJrRq-MLpTFIWX9bRJwwP2l2ObVAHwao7zbGa_5A5HWSCqeF3_0ibHUwy2w-nzRiK4AruEAUdSddN5T0GPBe9KuKahdfpYZoC_Ft-8nhgkB_a02aU?purpose=inline'],
+      ['Strength & Balance Equipment', 'https://images.openai.com/static-rsc-4/nA4SuMNVuAEh1HxHLlo_IXXa_bFkZ8SLE7bonN7pZpCThyAjQ_cX9nhNhnrkt7Y1Z-Zb7riZYdxEHAQTY8b7J00325TNuRU9K1175DcfSTOK1EN_RTD2sYb8imEG3oFQ5chcXo7AULHHXD_EeaRIuflxvJGT8aDK7YOpF0JGxAE?purpose=inline']
+    ];
+    document.getElementById('fac-track').innerHTML = FAC.map(([t, img]) => `<article class="car-card"><img src="${img}" alt="${t}" onerror="safeImg(this)" /><h3 style="font-size:16px;">${t}</h3></article>`).join('');
+
+    const TESTS = [
+      ['"After my knee surgery, I needed structured rehabilitation. The therapist explained every exercise and helped me understand my progress throughout recovery."', '— [Patient Name]'],
+      ['"I had been struggling with back discomfort for months. The assessment and personalized exercise program helped me manage my symptoms and improve my daily activities."', '— [Patient Name]'],
+      ['"The team was professional, patient, and supportive. I especially appreciated how they explained the purpose of each exercise."', '— [Patient Name]']
+    ];
+    let tIdx = 0;
+    function moveTest(d) {
+      tIdx = (tIdx + d + TESTS.length) % TESTS.length;
+      document.getElementById('test-stage').innerHTML = `<p style="font-size:1.15rem;max-width:60ch;margin:0 auto 12px;">${TESTS[tIdx][0]}</p><strong style="color:var(--teal);">${TESTS[tIdx][1]}</strong>`;
+      document.getElementById('test-dots').innerHTML = TESTS.map((_, i) => `<button class="dot ${i===tIdx?'active':''}" onclick="tIdx=${i};moveTest(0)"></button>`).join('');
+    }
+    moveTest(0);
+    setInterval(() => moveTest(1), 6000);
+
+    const BLOGS = ['Understanding Physical Therapy: What Happens During Your First Session?', '10 Exercises to Improve Everyday Mobility', 'Why Does Your Lower Back Hurt After Sitting?', 'Understanding Knee Pain and Common Causes', 'The Importance of Rehabilitation After Surgery', 'How Physical Therapy Helps Athletes Recover', 'Simple Exercises to Improve Balance', 'Understanding Frozen Shoulder', 'How to Maintain Mobility as You Age', 'The Role of Strength Training in Injury Prevention'];
+    document.getElementById('blog-track').innerHTML = BLOGS.map((b, i) => `<article class="car-card" style="display:flex;flex-direction:column;justify-content:space-between;"><div><span class="chapter" style="margin-bottom:8px;">Article ${String(i+1).padStart(2,'0')}</span><h3 style="font-size:16px;margin-bottom:10px;">${b}</h3></div><button class="btn btn-outline btn-sm" onclick="go('resources')">Read Guide</button></article>`).join('');
+    updateDots('blog');
+    document.getElementById('all-blog').innerHTML = BLOGS.map((b, i) => `<div class="card" style="padding:16px 20px;font-size:14px;"><strong>${String(i+1).padStart(2,'0')} ·</strong> ${b}</div>`).join('');
+
+    const FAQS = [
+      ['Q1. What is physical therapy?', 'Physical therapy is a healthcare profession focused on assessing, treating, and preventing movement-related problems and physical functional limitations through exercise, manual techniques, education, and other appropriate interventions.'],
+      ['Q2. What conditions can physical therapy help with?', 'Physical therapy can help manage various musculoskeletal, neurological, sports-related, and post-surgical conditions. Treatment suitability depends on individual clinical assessment.'],
+      ['Q3. Do I need a doctor\'s referral?', 'Referral requirements depend on local regulations, the type of condition, and the clinic\'s policies. Contact our team to understand the requirements before your appointment.'],
+      ['Q4. How long does a physical therapy session take?', 'Session duration varies depending on the assessment or treatment required. Initial evaluations may take longer than follow-up sessions.'],
+      ['Q5. Will physical therapy be painful?', 'Some exercises or treatment techniques may cause temporary discomfort, especially during rehabilitation. Your therapist should adjust the intensity according to your condition and tolerance.'],
+      ['Q6. How many sessions will I need?', 'The number of sessions depends on your diagnosis, physical condition, goals, progress, and response to treatment.'],
+      ['Q7. Can physical therapy help after surgery?', 'Yes. Physical therapy is frequently an important part of orthopedic post-operative rehabilitation. The program must follow the surgeon\'s instructions and applicable healing precautions.'],
+      ['Q8. Can older adults benefit from physical therapy?', 'Yes. Physical therapy can help older adults work on strength, balance, walking, mobility, and functional independence.'],
+      ['Q9. Do you provide home exercise programs?', 'Yes, where appropriate, your therapist can recommend exercises and movement activities to perform safely at home.'],
+      ['Q10. Should I wear special clothing?', 'Comfortable clothing that allows free movement is recommended. Depending on the assessment, your therapist may need to observe the relevant joint or body area.']
+    ];
+    document.getElementById('home-faq').innerHTML = FAQS.map(([q, a], i) => `<div class="faq-item ${i===0?'open':''}" onclick="this.classList.toggle('open')"><div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;"><span>${q}</span><span>+</span></div><div class="faq-a">${a}</div></div>`).join('');
+
+    document.getElementById('about-values').innerHTML = [['Compassion', 'Respectful and empathetic patient care'], ['Excellence', 'Commitment to professional clinical standards'], ['Integrity', 'Honest and transparent communication'], ['Individuality', 'Treatment plans based on individual needs'], ['Education', 'Empowering patients with knowledge'], ['Innovation', 'Continuous learning and improvement']].map(([v, d]) => `<div class="card"><h3>${v}</h3><p class="muted" style="margin-top:4px;">${d}</p></div>`).join('');
+
+    const TREATMENTS_FULL = [
+      ['A. Orthopedic Physical Therapy', 'Restore Strength. Rebuild Movement.', 'Focuses on musculoskeletal conditions involving muscles, bones, joints, ligaments, and tendons.', ['Back & neck pain', 'Shoulder, knee, hip & ankle injuries', 'Muscle strains & joint stiffness', 'Tendon-related conditions'], ['Manual therapy & joint mobility', 'Progressive strengthening & flexibility', 'Functional movement & education'], 'Improve joint mobility, muscular strength, and physical function.'],
+      ['B. Sports Physical Therapy', 'Recover Stronger. Return With Confidence.', 'Helps athletes and active individuals recover from injuries and improve physical performance.', ['ACL injuries & hamstring strains', 'Ankle sprains & tennis elbow', 'Rotator cuff, running & overuse injuries'], ['Sport-specific rehab & conditioning', 'Balance, agility & movement analysis', 'Return-to-sport progression'], 'Restore functional strength, rebuild athletic capacity, and reduce re-injury risk.'],
+      ['C. Neurological Physical Therapy', 'Supporting Movement. Building Independence.', 'Focuses on movement and functional limitations associated with neurological conditions.', ['Stroke & Parkinson\'s disease', 'Multiple sclerosis', 'Spinal cord & brain injuries', 'Balance & coordination difficulties'], ['Gait training & balance exercises', 'Coordination & task-specific rehab', 'Functional movement practice'], 'Improve movement control, balance, walking ability, and independence.'],
+      ['D. Post-Surgical Rehabilitation', 'Guided Recovery After Surgery.', 'Rehabilitation following orthopedic surgical procedures, aligned with healing stages.', ['Knee & hip replacement', 'ACL reconstruction & rotator cuff repair', 'Spinal surgery & fracture fixation'], ['Early-stage mobility & range-of-motion', 'Progressive strengthening & gait training', 'Home exercise programs'], 'Restore movement safely and support return to daily activities.'],
+      ['E. Geriatric Physical Therapy', 'Stay Active. Stay Independent.', 'Focuses on maintaining mobility, balance, strength, and independence among older adults.', ['Age-related weakness & fall risk', 'Balance difficulties & osteoarthritis', 'Post-hospitalization mobility'], ['Balance & walking exercises', 'Strength & flexibility training', 'Fall-prevention education'], 'Maintain everyday independence and walking confidence.'],
+      ['F. Pediatric Physical Therapy', 'Helping Children Move, Grow, and Develop.', 'Supports children experiencing developmental, neurological, or musculoskeletal movement challenges.', ['Developmental delays & cerebral palsy', 'Motor coordination difficulties', 'Pediatric orthopedic injuries'], ['Age-appropriate movement activities', 'Functional play-based therapy', 'Parent and caregiver education'], 'Support motor skill development and caregiver confidence.'],
+      ['G. Women\'s Health Physical Therapy', 'Specialized Care for Women\'s Movement and Health.', 'Focuses on selected musculoskeletal and pelvic health concerns across life stages.', ['Pregnancy-related discomfort', 'Postpartum rehabilitation & diastasis recti', 'Pelvic floor dysfunction & pelvic pain'], ['Pelvic floor assessment & rehab', 'Breathing & core strengthening', 'Postural education'], 'Requires appropriately trained practitioners, suitable facilities, informed consent, and privacy-sensitive clinical procedures.'],
+      ['H. Manual Therapy', 'Hands-On Care for Better Movement.', 'Specialized hands-on techniques used as part of a comprehensive rehabilitation program.', ['Joint stiffness', 'Soft tissue restrictions', 'Myofascial tension'], ['Joint & soft tissue mobilization', 'Myofascial techniques & therapeutic massage', 'Selected manual stretching'], 'Complement active rehabilitation to support movement.'],
+      ['I. Electrotherapy', 'Therapeutic Modalities to Support Rehabilitation.', 'Use of selected electrical modalities as an adjunct to physical rehabilitation.', ['Adjunct pain management', 'Neuromuscular support'], ['TENS & NMES', 'Interferential therapy', 'Therapeutic ultrasound'], 'List only modalities actually offered by the clinic. Not substitutes for active rehabilitation.'],
+      ['J. Pulmonary Rehabilitation', 'Breathe Better. Build Your Physical Capacity.', 'Supports individuals with selected respiratory conditions through supervised exercise and education.', ['COPD & reduced exercise tolerance', 'Respiratory deconditioning', 'Post-hospitalization recovery'], ['Breathing & pacing techniques', 'Exercise conditioning & energy conservation', 'Respiratory muscle training'], 'Improve exercise tolerance and daily respiratory pacing.']
+    ];
+    document.getElementById('all-treatments').innerHTML = TREATMENTS_FULL.map(([t, h, d, conds, apps, goal]) => `
+      <div class="card">
+        <span class="chapter">${h}</span>
+        <h3 style="font-size:20px;margin-bottom:6px;">${t}</h3>
+        <p class="muted" style="margin-bottom:12px;">${d}</p>
+        <div class="grid-2" style="gap:12px;font-size:13px;margin-bottom:12px;">
+          <div style="background:var(--alabaster);padding:12px;border-radius:12px;"><strong>Conditions / Areas:</strong><ul style="padding-left:16px;margin-top:4px;color:var(--muted);">${conds.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+          <div style="background:var(--alabaster);padding:12px;border-radius:12px;"><strong>Approaches:</strong><ul style="padding-left:16px;margin-top:4px;color:var(--muted);">${apps.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+        </div>
+        <div style="font-size:13px;color:var(--teal);font-weight:600;">Goal / Note: ${goal}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('all-cond-cats').innerHTML = [['Spine', 'Lower back pain, neck pain, sciatica symptoms, spinal stiffness'], ['Shoulder', 'Frozen shoulder, rotator cuff conditions, shoulder stiffness'], ['Elbow & Wrist', 'Tennis elbow, golfer\'s elbow, wrist pain'], ['Hip', 'Hip pain, hip mobility limitations, post-operative recovery'], ['Knee', 'ACL injuries, meniscus injuries, knee osteoarthritis'], ['Ankle & Foot', 'Ankle sprains, plantar heel pain, Achilles tendon conditions'], ['Sports', 'Muscle strains, ligament injuries, overuse injuries'], ['Neurological', 'Stroke, Parkinson\'s disease, multiple sclerosis'], ['Post-Surgical', 'Joint replacement, fracture fixation, ligament reconstruction'], ['Geriatric', 'Balance difficulties, falls, reduced mobility'], ['Pediatric', 'Motor development challenges, cerebral palsy']].map(([c, l]) => `<div class="card"><h3>${c}</h3><p class="muted" style="margin-top:4px;">${l}</p></div>`).join('');
+
+    const GUIDES = {
+      'Lower Back Pain': ['Personalized rehabilitation to improve lower back mobility, strength, and everyday function.', ['Pain in the lower back', 'Stiffness after prolonged sitting', 'Discomfort while bending', 'Difficulty standing for extended periods', 'Reduced mobility', 'Pain extending into the buttock or leg'], ['Mobility exercises', 'Core strengthening', 'Progressive resistance training', 'Movement retraining', 'Manual therapy when appropriate', 'Ergonomic education', 'Home exercise programs'], 'Book a Back Pain Assessment'],
+      'Neck Pain': ['Targeted cervical mobility and postural conditioning.', ['Neck stiffness', 'Upper shoulder tightness', 'Desk discomfort'], ['Cervical mobility', 'Deep neck flexor strengthening', 'Postural training'], 'Book a Neck Assessment'],
+      'Shoulder & Frozen Shoulder': ['Restoring overhead reach and scapular control.', ['Restricted overhead reach', 'Pain lying on affected side'], ['Range-of-motion progressions', 'Rotator cuff strengthening'], 'Book a Shoulder Assessment'],
+      'Knee Pain & ACL': ['Progressive joint loading and neuromuscular control.', ['Pain on stairs', 'Knee instability'], ['Quadriceps & hip strengthening', 'Balance & landing mechanics'], 'Book a Knee Assessment']
+    };
+    const gk = Object.keys(GUIDES);
+    document.getElementById('guide-tabs').innerHTML = gk.map((k, i) => `<button class="pill ${i===0?'active':''}" onclick="pickGuide('${k}',this)">${k}</button>`).join('');
+    function pickGuide(k, btn) {
+      document.querySelectorAll('#guide-tabs .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const [sub, sym, app, cta] = GUIDES[k];
+      document.getElementById('guide-panel').innerHTML = `<h3 style="font-size:22px;margin-bottom:6px;">${k} Physical Therapy</h3><p class="muted" style="margin-bottom:14px;">${sub}</p><div class="grid-2"><div><h4>Common Symptoms</h4><ul style="padding-left:18px;font-size:13.5px;color:var(--muted);">${sym.map(s=>`<li>${s}</li>`).join('')}</ul></div><div><h4>Treatment Approaches</h4><ul style="padding-left:18px;font-size:13.5px;color:var(--muted);">${app.map(a=>`<li>${a}</li>`).join('')}</ul></div></div><button class="btn btn-copper btn-sm" style="margin-top:16px;" onclick="go('book')">${cta}</button>`;
+    }
+    pickGuide(gk[0]);
+
+    document.getElementById('all-resources').innerHTML = [['1. Exercise & Mobility', ['Morning mobility routine', 'Beginner stretching guide', 'Strengthening exercises', 'Balance improvement exercises']], ['2. Pain Education', ['Understanding chronic pain', 'Common causes of neck pain', 'Understanding back pain', 'Knee pain and joint health']], ['3. Injury Prevention', ['Warm-up and cool-down basics', 'Sports injury prevention', 'Workplace ergonomics', 'Safe lifting techniques']], ['4. Recovery & Rehabilitation', ['What to expect after surgery', 'Understanding rehabilitation timelines', 'Importance of home exercises', 'How to track recovery progress']], ['5. Healthy Aging', ['Maintaining strength after 60', 'Fall prevention', 'Walking and mobility', 'Joint health and physical activity']]].map(([t, items]) => `<div class="card"><h3>${t}</h3><ul style="padding-left:18px;margin-top:8px;font-size:13.5px;color:var(--muted);">${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+    function openTeamModal(i) {
+      const m = TEAM[i];
+      document.getElementById('modal-body').innerHTML = `<span class="chapter">Practitioner Profile</span><h2 style="font-size:24px;margin-bottom:4px;">${m.name}</h2><p style="font-weight:700;color:var(--teal);margin-bottom:6px;">${m.role}</p><p class="muted" style="margin-bottom:12px;">${m.cred}</p><p style="margin-bottom:8px;"><strong>Specialization:</strong> ${m.focus}</p><p class="muted" style="margin-bottom:12px;">${m.bio}</p><div class="note">Verified qualifications, registration details, professional memberships, and appointment availability are displayed per practitioner.</div><button class="btn btn-copper btn-sm" style="margin-top:16px;" onclick="closeModal();go('book')">Request Appointment</button>`;
+      document.getElementById('detail-modal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('detail-modal').classList.remove('open'); }
+
+    function go(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const el = document.getElementById('v-' + id);
+      if (el) el.classList.add('active');
+      document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('active', b.dataset.v === id));
+      document.getElementById('mob-menu').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      observeReveals();
+    }
+
+    function observeReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+      const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.08 });
+      els.forEach(e => io.observe(e));
+    }
+    observeReveals();
+    window.addEventListener('resize', () => { updateDots('cond'); updateDots('svc'); updateDots('blog'); });
+  </script>
+</body>
+</html>

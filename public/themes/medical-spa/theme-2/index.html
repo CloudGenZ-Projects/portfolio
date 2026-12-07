@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKINLAB MEDICAL AESTHETICS — Understand Your Skin. Transform Your Approach.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --ice: #EAF3F7;
+      --ice-soft: #F4F9FB;
+      --teal: #24B6A5;
+      --teal-dark: #1A8F82;
+      --navy: #172B3A;
+      --slate: #4D6273;
+      --border: rgba(23, 43, 58, 0.12);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--navy);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .display { font-family: var(--font-display); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .tech-media { overflow: hidden; border-radius: 10px; border: 1px solid var(--border); background: var(--ice-soft); }
+    .tech-media img { transition: transform 450ms var(--ease); }
+    .module-card:hover .tech-media img { transform: scale(1.04); }
+
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 clamp(18px, 3.5vw, 48px); }
+    .section { padding: clamp(56px, 7vw, 96px) 0; }
+    .mono-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      background: var(--ice);
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: all 240ms var(--ease);
+    }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(36, 182, 165, 0.25); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: #0f1e29; }
+    .btn-outline { border: 1px solid var(--border); color: var(--navy); background: #fff; }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal-dark); }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: 0.06em; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 7px;
+      background: var(--navy); color: var(--teal);
+      display: grid; place-items: center; font-family: var(--font-mono); font-size: 13px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-item { position: relative; }
+    .nav-link { font-size: 13.5px; font-weight: 500; color: var(--slate); padding: 10px 0; transition: color 200ms; }
+    .nav-link:hover, .nav-link.active { color: var(--teal-dark); }
+
+    .mega-trigger:hover .mega-menu, .mega-trigger:focus-within .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .mega-menu {
+      position: fixed; left: 0; right: 0; top: 72px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(23, 43, 58, 0.08);
+      padding: 32px 0;
+      opacity: 0; visibility: hidden; transform: translateY(-6px);
+      transition: all 240ms var(--ease);
+      z-index: 55;
+    }
+    .mega-grid { display: grid; grid-template-columns: repeat(3, 1fr) 260px; gap: 24px; }
+    .mega-title { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal-dark); margin-bottom: 10px; }
+    .mega-list { list-style: none; display: grid; gap: 6px; }
+    .mega-list button { font-size: 13px; color: var(--slate); text-align: left; }
+    .mega-list button:hover { color: var(--navy); font-weight: 500; }
+
+    .mobile-toggle { display: none; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; font-weight: 600; }
+    .mobile-drawer { display: none; position: fixed; inset: 72px 0 0 0; background: #fff; z-index: 58; padding: 24px; overflow-y: auto; flex-direction: column; gap: 10px; }
+    .mobile-drawer.open { display: flex; }
+
+    /* Scientific Grid Hero */
+    .hero-tech {
+      position: relative;
+      background-color: var(--ice-soft);
+      background-image: linear-gradient(to right, rgba(23,43,58,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(23,43,58,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      border-bottom: 1px solid var(--border);
+      padding: clamp(56px, 8vw, 108px) 0;
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .hero-title { font-size: clamp(38px, 5vw, 66px); margin-bottom: 20px; animation: slideUp 600ms var(--ease) both; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .telemetry-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(23, 43, 58, 0.06);
+      position: relative;
+    }
+    .floating-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 11px;
+      padding: 6px 10px; border-radius: 999px;
+      background: var(--ice); color: var(--navy); border: 1px solid rgba(36, 182, 165, 0.35);
+      animation: floatY 4.5s ease-in-out infinite;
+    }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+
+    /* Modular Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .module-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      transition: all 240ms var(--ease);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .module-card:hover { border-color: var(--teal); box-shadow: 0 12px 30px rgba(23, 43, 58, 0.06); transform: translateY(-2px); }
+    .concern-code { font-family: var(--font-mono); font-size: 12px; color: var(--teal-dark); font-weight: 500; }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: var(--ice); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--navy); }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-pill {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 500; color: var(--slate); background: #fff;
+    }
+    .filter-pill.active, .filter-pill:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .accordion-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; background: #fff; padding: 0 20px; }
+    .accordion-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 16px 0; font-weight: 600; text-align: left; font-size: 15px; }
+    .accordion-body { display: none; padding-bottom: 16px; color: var(--slate); font-size: 14px; }
+    .accordion-item.open .accordion-body { display: block; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--slate); }
+    .field input, .field select, .field textarea { padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 14px; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--teal); }
+    .notice-box { background: var(--ice); border-left: 3px solid var(--teal); padding: 14px 18px; border-radius: 6px; font-size: 13px; color: var(--navy); margin-top: 16px; }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 550ms var(--ease), transform 550ms var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .site-footer { background: var(--navy); color: #fff; padding: 64px 0 32px; margin-top: 40px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .footer-links { list-style: none; display: grid; gap: 8px; }
+    .footer-links button { font-size: 13.5px; color: rgba(255,255,255,0.75); text-align: left; }
+    .footer-links button:hover { color: var(--teal); }
+
+    @media (max-width: 1024px) {
+      .nav-links, .header-cta { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .hero-grid, .grid-3, .grid-2, .mega-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="brand" onclick="navigate('home')">
+        <span class="brand-mark">SL</span>
+        <span>SKINLAB</span>
+      </button>
+
+      <nav class="nav-links">
+        <div class="nav-item mega-trigger">
+          <button class="nav-link" data-nav="solutions" onclick="navigate('solutions')">Skin Solutions</button>
+          <div class="mega-menu">
+            <div class="container mega-grid" id="mega-menu"></div>
+          </div>
+        </div>
+        <button class="nav-link" data-nav="technology" onclick="navigate('technology')">Technology</button>
+        <button class="nav-link" data-nav="specialists" onclick="navigate('specialists')">Specialists</button>
+        <button class="nav-link" data-nav="comparison" onclick="navigate('comparison')">Compare</button>
+        <button class="nav-link" data-nav="education" onclick="navigate('education')">Education</button>
+        <button class="nav-link" data-nav="pricing" onclick="navigate('pricing')">Pricing</button>
+        <button class="nav-link" data-nav="contact" onclick="navigate('contact')">Contact</button>
+      </nav>
+
+      <div class="header-cta">
+        <button class="btn btn-teal" onclick="navigate('booking')">Get Started</button>
+      </div>
+      <button class="mobile-toggle" onclick="toggleMobile()">Menu</button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <button class="btn btn-outline" onclick="navigate('home'); toggleMobile()">Home</button>
+    <button class="btn btn-outline" onclick="navigate('solutions'); toggleMobile()">Skin Solutions (23 Treatments)</button>
+    <button class="btn btn-outline" onclick="navigate('technology'); toggleMobile()">Technology</button>
+    <button class="btn btn-outline" onclick="navigate('specialists'); toggleMobile()">Our Specialists</button>
+    <button class="btn btn-outline" onclick="navigate('comparison'); toggleMobile()">Treatment Comparison</button>
+    <button class="btn btn-outline" onclick="navigate('results'); toggleMobile()">Clinical Results</button>
+    <button class="btn btn-outline" onclick="navigate('assessment'); toggleMobile()">Skin Assessment (New Patients)</button>
+    <button class="btn btn-outline" onclick="navigate('education'); toggleMobile()">Research Center</button>
+    <button class="btn btn-outline" onclick="navigate('pricing'); toggleMobile()">Pricing &amp; Packages</button>
+    <button class="btn btn-outline" onclick="navigate('memberships'); toggleMobile()">Memberships</button>
+    <button class="btn btn-outline" onclick="navigate('portal'); toggleMobile()">Patient Portal &amp; Resources</button>
+    <button class="btn btn-outline" onclick="navigate('faqs'); toggleMobile()">FAQs</button>
+    <button class="btn btn-outline" onclick="navigate('contact'); toggleMobile()">Contact</button>
+    <button class="btn btn-teal" onclick="navigate('booking'); toggleMobile()">Book Skin Consultation</button>
+  </div>
+
+  <main id="app-root"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#fff;"><span class="brand-mark">SL</span><span>SKINLAB</span></div>
+          <p style="margin-top:14px; font-size:13.5px; color:rgba(255,255,255,0.75);">Understand Your Skin. Transform Your Approach. Evidence-informed medical aesthetics and clinical skincare.</p>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--teal); text-transform:uppercase; margin-bottom:12px;">Navigation</div>
+          <ul class="footer-links">
+            <li><button onclick="navigate('home')">Home</button></li>
+            <li><button onclick="navigate('solutions')">Skin Solutions</button></li>
+            <li><button onclick="navigate('technology')">Technology</button></li>
+            <li><button onclick="navigate('specialists')">Specialists</button></li>
+            <li><button onclick="navigate('comparison')">Treatment Comparison</button></li>
+            <li><button onclick="navigate('assessment')">New Patient Assessment</button></li>
+            <li><button onclick="navigate('portal')">Patient Resources &amp; Financing</button></li>
+            <li><button onclick="navigate('legal')">Legal &amp; Compliance</button></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--teal); text-transform:uppercase; margin-bottom:12px;">Core Protocols</div>
+          <ul class="footer-links">
+            <li><button onclick="openTreatment('botox')">Botox / Neuromodulators</button></li>
+            <li><button onclick="openTreatment('microneedling')">Microneedling</button></li>
+            <li><button onclick="openTreatment('laser-skin-resurfacing')">Laser Resurfacing</button></li>
+            <li><button onclick="openTreatment('chemical-peels')">Chemical Peels</button></li>
+            <li><button onclick="openTreatment('hydrafacial')">HydraFacial</button></li>
+            <li><button onclick="openTreatment('rf-skin-tightening')">RF Skin Tightening</button></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--teal); text-transform:uppercase; margin-bottom:12px;">Clinic Telemetry</div>
+          <p style="font-size:13.5px; color:rgba(255,255,255,0.75);" id="footer-contact"></p>
+        </div>
+      </div>
+      <div style="padding-top:24px; font-size:12px; color:rgba(255,255,255,0.6); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+        <span>© 2026 SKINLAB Medical Aesthetics. All Rights Reserved.</span>
+        <span id="footer-disclaimer"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../shared-data.js"></script>
+  <script>
+    const D = window.MEDSPA_DATA;
+    let route = 'home';
+    let treatmentId = 'microneedling';
+    let catFilter = 'all';
+    let compareIds = ['botox', 'dermal-fillers', 'microneedling', 'hydrafacial', 'laser-hair-removal'];
+
+    function toggleMobile() { document.getElementById('mobile-drawer').classList.toggle('open'); }
+    function navigate(r) {
+      route = r;
+      document.querySelectorAll('.nav-link').forEach(n => n.classList.toggle('active', n.dataset.nav === r));
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openTreatment(id) {
+      treatmentId = id;
+      route = 'treatment-detail';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildMega() {
+      const el = document.getElementById('mega-menu');
+      el.innerHTML = D.categories.slice(0, 3).map(c => `
+        <div>
+          <div class="mega-title">${c.name}</div>
+          <ul class="mega-list">
+            ${D.treatments.filter(t => t.categoryId === c.id).map(t => `<li><button onclick="openTreatment('${t.id}')">${t.number}. ${t.name}</button></li>`).join('')}
+          </ul>
+        </div>
+      `).join('') + `
+        <div style="background:var(--ice); padding:20px; border-radius:10px;">
+          <div class="mega-title">Concern Explorer</div>
+          <p style="font-size:13px; color:var(--slate); margin-bottom:14px;">Match clinical modalities to acne, pigment, laxity, or fine lines.</p>
+          <button class="btn btn-teal" onclick="navigate('solutions')">Launch Explorer</button>
+        </div>
+      `;
+    }
+
+    function observe() {
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      els.forEach(e => io.observe(e));
+    }
+
+    function renderHome() {
+      const concerns = [
+        { code: '01', name: 'Acne & Scarring', target: 'acne-treatment', note: 'Targeted peels, microneedling & barrier plans' },
+        { code: '02', name: 'Pigmentation', target: 'hyperpigmentation', note: 'Diagnostic-first sun spot & melasma care' },
+        { code: '03', name: 'Fine Lines', target: 'botox', note: 'Neuromodulators, skin boosters & resurfacing' },
+        { code: '04', name: 'Skin Texture', target: 'microneedling', note: 'Collagen induction & medical exfoliation' },
+        { code: '05', name: 'Unwanted Hair', target: 'laser-hair-removal', note: 'Multi-wavelength follicular reduction' },
+        { code: '06', name: 'Skin Laxity', target: 'rf-skin-tightening', note: 'Controlled radiofrequency remodeling' }
+      ];
+      const techModules = [
+        { name: 'Laser Technology', desc: 'Selective wavelengths for hair reduction, resurfacing, and pigment.', id: 'laser-skin-resurfacing', img: D.images.categories['laser-treatments'] },
+        { name: 'Radiofrequency', desc: 'Controlled thermal heating for dermal collagen remodeling.', id: 'rf-skin-tightening', img: D.images.categories['body-contouring'] },
+        { name: 'Microneedling', desc: 'Precision mechanical micro-channels to activate natural repair.', id: 'microneedling', img: D.images.categories['skin-rejuvenation'] },
+        { name: 'Chemical Exfoliation', desc: 'Calibrated superficial and medium-depth acid formulations.', id: 'chemical-peels', img: D.images.journal[5] },
+        { name: 'Injectable Aesthetics', desc: 'Anatomy-guided neuromodulators, fillers, and skin boosters.', id: 'botox', img: D.images.categories.injectables },
+        { name: 'Professional Skin Therapy', desc: 'HydraFacial vortex hydration and medical-grade skincare.', id: 'hydrafacial', img: D.images.categories['medical-facials'] }
+      ];
+
+      return `
+        <section class="hero-tech">
+          <div class="container hero-grid">
+            <div>
+              <span class="mono-tag"><span class="pulse-dot"></span> Personalized Medical Aesthetics</span>
+              <h1 class="hero-title">Your Skin.<br>Scientifically Understood.</h1>
+              <p style="font-size:17px; color:var(--slate); max-width:580px; margin-bottom:26px;">
+                A more informed approach to aesthetic care. Explore advanced skin treatments, personalized consultations, and evidence-informed solutions designed around your individual skin needs.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                <button class="btn btn-teal" onclick="navigate('solutions')">Explore Skin Solutions</button>
+                <button class="btn btn-outline" onclick="navigate('booking')">Schedule Assessment</button>
+              </div>
+            </div>
+            <div class="telemetry-panel">
+              <div class="tech-media" style="height:210px; margin-bottom:18px;">
+                ${window.medspaImg(D.images.heroClinical, 'SKINLAB Clinical Aesthetic Technology')}
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                <span class="floating-chip"><span class="pulse-dot"></span> Diagnostic-First</span>
+                <span class="floating-chip" style="animation-delay:0.8s">23 Clinical Protocols</span>
+                <span class="floating-chip" style="animation-delay:1.5s">MD Supervised</span>
+              </div>
+              <h3 style="font-size:22px; margin-bottom:10px;">Clinical Intake &amp; Suitability</h3>
+              <p style="font-size:14px; color:var(--slate); margin-bottom:16px;">${D.homepage.hero.supporting}</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                ${D.homepage.hero.trustIndicators.map(t => `<div style="background:var(--ice-soft); padding:10px 12px; border-radius:8px; font-size:12.5px; font-weight:500;">✓ ${t}</div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container grid-2 reveal" style="align-items:center;">
+            <div>
+              <span class="mono-tag">Problem / Solution</span>
+              <h2 style="font-size:clamp(28px, 3.6vw, 42px);">Skin Concerns Are Complex. Your Care Should Be Personal.</h2>
+            </div>
+            <div style="background:var(--ice-soft); border:1px solid var(--border); padding:28px; border-radius:12px;">
+              <p style="margin-bottom:12px;">Every skin concern has its own characteristics. Acne, pigmentation, uneven texture, fine lines, and loss of skin elasticity may require different approaches.</p>
+              <p style="color:var(--slate);">We begin with understanding your skin—medical history, phototype, and barrier health—before recommending a treatment.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="background:var(--ice-soft); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+          <div class="container reveal">
+            <span class="mono-tag">Concern-Based Selection</span>
+            <h2 style="font-size:clamp(28px, 3.6vw, 42px); margin-bottom:28px;">What Would You Like to Address?</h2>
+            <div class="grid-3">
+              ${concerns.map(c => `
+                <div class="module-card">
+                  <div>
+                    <div class="concern-code">${c.code}</div>
+                    <h3 style="font-size:22px; margin:8px 0;">${c.name}</h3>
+                    <p style="font-size:14px; color:var(--slate);">${c.note}</p>
+                  </div>
+                  <button class="btn btn-outline" onclick="openTreatment('${c.target}')">Explore Suitable Options →</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container reveal">
+            <span class="mono-tag">Treatment Technology</span>
+            <h2 style="font-size:clamp(28px, 3.6vw, 42px); margin-bottom:28px;">Precision in Every Treatment Decision.</h2>
+            <div class="grid-3">
+              ${techModules.map(m => `
+                <div class="module-card">
+                  <div>
+                    <div class="tech-media" style="height:150px; margin-bottom:14px;">
+                      ${window.medspaImg(m.img, m.name)}
+                    </div>
+                    <h4 style="font-size:20px; margin-bottom:8px;">${m.name}</h4>
+                    <p style="font-size:14px; color:var(--slate);">${m.desc}</p>
+                  </div>
+                  <button class="nav-link" style="text-align:left;" onclick="openTreatment('${m.id}')">Explore Details →</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="background:var(--navy); color:#fff;">
+          <div class="container reveal">
+            <span class="mono-tag" style="background:rgba(36,182,165,0.16); color:var(--teal);">Assessment Journey</span>
+            <h2 style="font-size:clamp(28px, 3.6vw, 42px); margin-bottom:30px;">Start With Understanding. Continue With Confidence.</h2>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px;">
+              ${D.homepage.journey.steps.map(s => `
+                <div style="border:1px solid rgba(255,255,255,0.14); border-radius:10px; padding:20px;">
+                  <div style="font-family:var(--font-mono); color:var(--teal); font-size:13px; margin-bottom:8px;">STEP ${s.step}</div>
+                  <h4 style="font-size:17px; margin-bottom:6px;">${s.title}</h4>
+                  <p style="font-size:13.5px; color:rgba(255,255,255,0.75);">${s.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container reveal">
+            <span class="mono-tag">Treatment Comparison</span>
+            <h2 style="font-size:clamp(28px, 3.6vw, 42px); margin-bottom:20px;">Understand Your Options.</h2>
+            ${renderComparisonTable(compareIds)}
+          </div>
+        </section>
+
+        <section class="section" style="background:var(--ice-soft); border-top:1px solid var(--border);">
+          <div class="container reveal">
+            <span class="mono-tag">Research &amp; Education</span>
+            <h2 style="font-size:clamp(28px, 3.6vw, 42px); margin-bottom:26px;">The Skin Knowledge Center.</h2>
+            <div class="grid-3">
+              ${D.blog.articles.slice(0, 6).map(a => `
+                <div class="module-card">
+                  <div>
+                    <div class="tech-media" style="height:140px; margin-bottom:12px;">
+                      ${window.medspaImg(a.image, a.title)}
+                    </div>
+                    <div class="concern-code">${a.category}</div>
+                    <h4 style="font-size:19px; margin:8px 0;">${a.title}</h4>
+                    <p style="font-size:13.5px; color:var(--slate);">${a.summary}</p>
+                  </div>
+                  <button class="nav-link" style="text-align:left;" onclick="navigate('education')">Read Guide →</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="text-align:center;">
+          <div class="container reveal" style="max-width:720px;">
+            <span class="mono-tag">Clinical Consultation</span>
+            <h2 style="font-size:clamp(30px, 4vw, 48px); margin-bottom:14px;">Better Decisions Begin With Better Understanding.</h2>
+            <p style="color:var(--slate); margin-bottom:26px;">Book a professional consultation and discover which options may be appropriate for you.</p>
+            <button class="btn btn-teal" onclick="navigate('booking')">Book Skin Consultation</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderComparisonTable(ids) {
+      const rows = ids.map(id => D.treatments.find(t => t.id === id)).filter(Boolean);
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Treatment</th>
+                <th>Purpose</th>
+                <th>Downtime</th>
+                <th>Typical Sessions</th>
+                <th>Starting Cost</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(t => `
+                <tr>
+                  <td><strong>${t.name}</strong></td>
+                  <td>${t.categoryName}</td>
+                  <td>${t.downtime}</td>
+                  <td>${t.sessions}</td>
+                  <td>${t.startingPrice}</td>
+                  <td><button class="btn btn-outline" style="padding:6px 12px; font-size:12px;" onclick="openTreatment('${t.id}')">Inspect</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderSolutions() {
+      const list = catFilter === 'all' ? D.treatments : D.treatments.filter(t => t.categoryId === catFilter);
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="mono-tag">Complete Clinical Directory</span>
+            <h1 style="font-size:clamp(32px, 4vw, 48px); margin-bottom:12px;">Explore All 23 Skin &amp; Aesthetic Solutions.</h1>
+            <div class="filter-row">
+              <button class="filter-pill ${catFilter === 'all' ? 'active' : ''}" onclick="catFilter='all'; render()">All (23)</button>
+              ${D.categories.map(c => `<button class="filter-pill ${catFilter === c.id ? 'active' : ''}" onclick="catFilter='${c.id}'; render()">${c.name}</button>`).join('')}
+            </div>
+            <div class="grid-3">
+              ${list.map(t => `
+                <div class="module-card">
+                  <div>
+                    <div class="tech-media" style="height:155px; margin-bottom:14px;">
+                      ${window.medspaImg(t.image, t.name)}
+                    </div>
+                    <div class="concern-code">${t.number} · ${t.categoryName}</div>
+                    <h4 style="font-size:20px; margin:8px 0;">${t.name}</h4>
+                    <p style="font-size:13.5px; color:var(--slate);">${t.shortDesc}</p>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:12px;">
+                    <span style="font-family:var(--font-mono); font-size:12px;">${t.startingPrice}</span>
+                    <button class="btn btn-teal" style="padding:8px 14px; font-size:12px;" onclick="openTreatment('${t.id}')">Protocol →</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTreatmentDetail() {
+      const t = D.treatments.find(x => x.id === treatmentId) || D.treatments[0];
+      return `
+        <section class="section">
+          <div class="container">
+            <button class="nav-link" style="margin-bottom:18px;" onclick="navigate('solutions')">← Back to Skin Solutions</button>
+            <div class="telemetry-panel grid-2" style="margin-bottom:32px; align-items:center;">
+              <div>
+                <span class="mono-tag">${t.number} · ${t.categoryName}</span>
+                <h1 style="font-size:clamp(30px, 4vw, 48px); margin-bottom:10px;">${t.name}</h1>
+                <p style="color:var(--teal-dark); font-weight:600; margin-bottom:8px;">${t.heroHeadline}</p>
+                <p style="color:var(--slate); margin-bottom:20px;">${t.heroDesc}</p>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <button class="btn btn-teal" onclick="navigate('booking')">Book Consultation</button>
+                  <span class="floating-chip">Duration: ${t.duration}</span>
+                  <span class="floating-chip">Downtime: ${t.downtime}</span>
+                </div>
+              </div>
+              <div class="tech-media" style="height:280px;">
+                ${window.medspaImg(t.image, t.name)}
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:32px;">
+              <div class="module-card">
+                <h3>About &amp; Mechanism</h3>
+                <p style="color:var(--slate);">${t.about}</p>
+                <h4>Clinical Benefits</h4>
+                <ul style="padding-left:18px; color:var(--slate);">${t.benefits.map(b => `<li>${b}</li>`).join('')}</ul>
+              </div>
+              <div class="module-card">
+                <h3>Candidacy &amp; Areas</h3>
+                <p style="color:var(--slate);">${t.candidacy}</p>
+                <p><strong>Treatment Areas:</strong> ${t.areas.join(', ')}</p>
+                <p><strong>Results &amp; Duration:</strong> ${t.resultsDuration}</p>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:28px;">
+              <div class="module-card"><h4>Before &amp; During</h4><p style="font-size:14px; color:var(--slate);"><strong>Before:</strong> ${t.expect.before}<br><strong>During:</strong> ${t.expect.during}</p></div>
+              <div class="module-card"><h4>Aftercare &amp; Recovery</h4><p style="font-size:14px; color:var(--slate);"><strong>After:</strong> ${t.expect.after}<br><strong>Recovery:</strong> ${t.expect.recovery}</p></div>
+            </div>
+
+            <div class="notice-box" style="margin-bottom:32px;"><strong>Risks &amp; Side Effects:</strong> ${t.risks}</div>
+
+            <h3 style="margin-bottom:14px;">Frequently Asked Questions</h3>
+            ${t.faqs.map(f => `
+              <div class="accordion-item">
+                <button class="accordion-btn" onclick="this.parentElement.classList.toggle('open')"><span>${f.q}</span><span>+</span></button>
+                <div class="accordion-body">${f.a}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTechnology() {
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="mono-tag">Clinical Modalities</span>
+            <h1 style="font-size:clamp(32px, 4vw, 48px); margin-bottom:14px;">${D.about.heroHeadline}</h1>
+            <p style="color:var(--slate); max-width:740px; margin-bottom:32px;">${D.about.heroDesc}</p>
+            <div class="grid-3">
+              ${D.categories.map(c => `
+                <div class="module-card">
+                  <div>
+                    <div class="concern-code">MODULE ${c.code}</div>
+                    <h3 style="font-size:22px; margin:8px 0;">${c.name}</h3>
+                    <p style="font-size:14px; color:var(--slate); margin-bottom:10px;">${c.summary}</p>
+                    <p style="font-size:12.5px; font-family:var(--font-mono); color:var(--teal-dark);">${c.highlights}</p>
+                  </div>
+                  <button class="btn btn-outline" onclick="catFilter='${c.id}'; navigate('solutions')">View Protocols</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSpecialists() {
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="mono-tag">Clinical Team</span>
+            <h1 style="font-size:clamp(32px, 4vw, 48px); margin-bottom:28px;">Professional Care. Informed Decisions.</h1>
+            <div class="grid-2">
+              ${D.team.map(m => `
+                <div class="module-card">
+                  <div style="display:grid; grid-template-columns:96px 1fr; gap:18px; align-items:start;">
+                    <div class="tech-media" style="height:118px;">
+                      ${window.medspaImg(m.image, m.name, '', 'object-position: top center;')}
+                    </div>
+                    <div>
+                      <div class="concern-code">${m.license}</div>
+                      <h3 style="font-size:22px; margin:6px 0;">${m.name}</h3>
+                      <div style="color:var(--teal-dark); font-weight:600; font-size:13px; margin-bottom:8px;">${m.title} · ${m.experience}</div>
+                      <p style="font-size:14px; color:var(--slate); margin-bottom:8px;">${m.bio}</p>
+                      <p style="font-size:13px;"><strong>Qualifications:</strong> ${m.qualifications}</p>
+                      <p style="font-size:13px;"><strong>Expertise:</strong> ${m.expertise.join(' · ')}</p>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderComparisonPage() {
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="mono-tag">Interactive Matrix</span>
+            <h1 style="font-size:clamp(32px, 4vw, 48px); margin-bottom:14px;">Treatment Comparison Matrix</h1>
+            <p style="color:var(--slate); margin-bottom:24px;">Compare clinical purpose, downtime, session frequency, and starting investment across all 23 treatments.</p>
+            ${renderComparisonTable(D.treatments.map(t => t.id))}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderEducation() {
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="mono-tag">Skin Knowledge Center</span>
+            <h1 style="font-size:clamp(32px, 4vw, 48px); margin-bottom:14px;">${D.blog.heading}</h1>
+            <p style="color:var(--slate); max-width:700px; margin-bottom:28px;">${D.blog.description}</p>
+            <div class="grid-3">
+              ${D.blog.articles.map(a => `
+                <article class="module-card">
+                  <div>
+                    <div class="concern-code">${a.category} · ${a.readTime}</div>
+                    <h4 style="font-size:19px; margin:8px 0;">${a.title}</h4>
+                    <p style="font-size:13.5px; color:var(--slate); margin-bottom:10px;">${a.summary}</p>
+                    <p style="font-size:13px; color:var(--navy);">${a.body}</p>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAssessment() {
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="mono-tag">New Patient Intake</span>
+            <h1 style="font-size:clamp(32px, 4vw, 48px); margin-bottom:12px;">${D.newPatient.heroHeadline}</h1>
+            <p style="color:var(--slate); max-width:720px; margin-bottom:32px;">${D.newPatient.heroDesc}</p>
+            <div class="grid-3" style="margin-bottom:32px;">
+              ${D.newPatient.steps.map(s => `
+                <div class="module-card">
+                  <div class="concern-code">STEP 0${s.num}</div>
+                  <h4>${s.title}</h4>
+                  <p style="font-size:13.5px; color:var(--slate);">${s.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid-2">
+              <div class="module-card"><h4>What to Bring</h4><ul style="padding-left:18px;">${D.newPatient.whatToBring.map(x => `<li>${x}</li>`).join('')}</ul></div>
+              <div class="module-card"><h4>Clinical Forms</h4><ul style="padding-left:18px;">${D.newPatient.forms.map(x => `<li>${x}</li>`).join('')}</ul></div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPricing() {
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="mono-tag">Transparent Pricing</span>
+            <h1 style="font-size:clamp(32px, 4vw, 48px); margin-bottom:12px;">${D.pricing.heroHeadline}</h1>
+            <p style="color:var(--slate); margin-bottom:28px;">${D.pricing.heroDesc}</p>
+            <div class="table-wrap" style="margin-bottom:16px;">
+              <table>
+                <thead><tr><th>Treatment</th><th>Sample Starting Price</th></tr></thead>
+                <tbody>${D.pricing.table.map(r => `<tr><td><strong>${r.treatment}</strong></td><td>${r.price}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+            <p style="font-size:12px; color:var(--slate); margin-bottom:36px;">${D.pricing.disclaimer}</p>
+            <div class="grid-2">
+              ${D.pricing.packages.map(p => `<div class="module-card"><h4>${p.name}</h4><ul style="padding-left:18px;">${p.items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('')}
+            </div>
+            <div class="notice-box">${D.pricing.packagesNote}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMemberships() {
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="mono-tag">Recurring Clinical Care</span>
+            <h1 style="font-size:clamp(32px, 4vw, 48px); margin-bottom:24px;">${D.memberships.heroHeadline}</h1>
+            <div class="grid-3">
+              ${D.memberships.plans.map(p => `
+                <div class="module-card">
+                  <div>
+                    <div class="concern-code">${p.badge}</div>
+                    <h3 style="margin:6px 0;">${p.name}</h3>
+                    <div style="font-size:28px; font-weight:700; color:var(--teal-dark); margin-bottom:14px;">${p.price}</div>
+                    <ul style="padding-left:18px; color:var(--slate); font-size:14px;">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+                  </div>
+                  <button class="btn btn-teal" onclick="navigate('booking')">Enroll Inquiry</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="notice-box">${D.memberships.disclaimer}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPortal() {
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="mono-tag">Patient Portal &amp; Financing</span>
+            <h1 style="font-size:clamp(32px, 4vw, 48px); margin-bottom:24px;">${D.resources.heading}</h1>
+            <div class="grid-3" style="margin-bottom:36px;">
+              ${D.resources.items.map(r => `<div class="module-card"><h4>${r.title}</h4><p style="font-size:13.5px; color:var(--slate);">${r.desc}</p></div>`).join('')}
+            </div>
+            <h2 style="margin-bottom:16px;">${D.financing.headline}</h2>
+            <div class="grid-2">
+              ${D.financing.sections.map(s => `<div class="module-card"><h4>${s.title}</h4><ul style="padding-left:18px;">${s.items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderResults() {
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="mono-tag">Clinical Outcomes</span>
+            <h1 style="font-size:clamp(32px, 4vw, 48px); margin-bottom:12px;">${D.gallery.heading}</h1>
+            <p style="color:var(--slate); margin-bottom:28px;">${D.gallery.description}</p>
+            <div class="grid-3">
+              ${D.gallery.entries.map(e => `
+                <div class="module-card">
+                  <div class="tech-media" style="height:170px;">
+                    ${window.medspaImg(e.image, e.treatment)}
+                  </div>
+                  <div class="concern-code">${e.category}</div>
+                  <h4>${e.treatment}</h4>
+                  <p style="font-size:13px; color:var(--slate);"><strong>Baseline:</strong> ${e.beforeNote}</p>
+                  <p style="font-size:13px; color:var(--navy);"><strong>Outcome:</strong> ${e.afterNote}</p>
+                  <p style="font-size:12px; font-family:var(--font-mono); color:var(--teal-dark);">${e.sessions} · ${e.interval}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFaqs() {
+      return `
+        <section class="section">
+          <div class="container" style="max-width:860px;">
+            <span class="mono-tag">Clinical FAQs</span>
+            <h1 style="margin-bottom:24px;">Frequently Asked Questions</h1>
+            ${D.faqs.map(f => `
+              <div class="accordion-item">
+                <button class="accordion-btn" onclick="this.parentElement.classList.toggle('open')"><span>${f.q}</span><span>+</span></button>
+                <div class="accordion-body">${f.a}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLegal() {
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="mono-tag">Regulatory &amp; Privacy</span>
+            <h1 style="margin-bottom:16px;">Legal &amp; Compliance</h1>
+            <div class="notice-box" style="margin-bottom:28px;">${D.complianceNote}</div>
+            <div class="grid-3">
+              ${D.legal.map(l => `<div class="module-card"><h4>${l.title}</h4><p style="font-size:13.5px; color:var(--slate);">${l.summary}</p></div>`).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContact() {
+      const c = D.clinicDefaults;
+      return `
+        <section class="section">
+          <div class="container grid-2">
+            <div>
+              <span class="mono-tag">Contact SKINLAB</span>
+              <h1 style="margin-bottom:12px;">We're Here to Help You Feel Confident in Your Care.</h1>
+              <div class="module-card" style="margin-top:20px;">
+                <p><strong>Address:</strong> ${c.address}</p>
+                <p><strong>Phone:</strong> ${c.phone}</p>
+                <p><strong>Email:</strong> ${c.email}</p>
+                <p><strong>Hours:</strong> ${c.hours}</p>
+                <p style="font-size:13px; color:var(--slate);">${c.parking} ${c.accessibility}</p>
+              </div>
+            </div>
+            <div class="module-card">
+              <h3>Send Inquiry</h3>
+              <form class="form-grid" onsubmit="event.preventDefault(); document.getElementById('c-ok').style.display='block';">
+                <div class="field full"><label>Full Name</label><input type="text" required /></div>
+                <div class="field"><label>Email</label><input type="email" required /></div>
+                <div class="field"><label>Phone</label><input type="tel" required /></div>
+                <div class="field full"><label>Message</label><textarea rows="3"></textarea></div>
+                <div class="field full"><button class="btn btn-teal" type="submit">Submit Request</button></div>
+              </form>
+              <div id="c-ok" class="notice-box" style="display:none;">Inquiry received. Our clinical coordinator will follow up.</div>
+              <div class="notice-box">Do not submit sensitive medical information through an ordinary contact form.</div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBooking() {
+      return `
+        <section class="section">
+          <div class="container" style="max-width:780px;">
+            <span class="mono-tag">Schedule Assessment</span>
+            <h1 style="margin-bottom:10px;">Your Aesthetic Journey Begins Here.</h1>
+            <p style="color:var(--slate); margin-bottom:24px;">Request a diagnostic consultation with our clinical team.</p>
+            <div class="module-card">
+              <form class="form-grid" onsubmit="event.preventDefault(); document.getElementById('b-ok').style.display='block';">
+                <div class="field"><label>First Name</label><input type="text" required /></div>
+                <div class="field"><label>Last Name</label><input type="text" required /></div>
+                <div class="field"><label>Email</label><input type="email" required /></div>
+                <div class="field"><label>Phone</label><input type="tel" required /></div>
+                <div class="field full"><label>Treatment</label><select>${D.treatments.map(t => `<option>${t.name}</option>`).join('')}</select></div>
+                <div class="field"><label>Date</label><input type="date" required /></div>
+                <div class="field"><label>Time</label><input type="time" required /></div>
+                <div class="field full"><button class="btn btn-teal" type="submit">Confirm Assessment Request</button></div>
+              </form>
+              <div id="b-ok" class="notice-box" style="display:none;">Thank you for requesting an appointment with SKINLAB Medical Aesthetics. Our team will confirm availability shortly.</div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      const map = {
+        home: renderHome,
+        solutions: renderSolutions,
+        'treatment-detail': renderTreatmentDetail,
+        technology: renderTechnology,
+        specialists: renderSpecialists,
+        comparison: renderComparisonPage,
+        education: renderEducation,
+        assessment: renderAssessment,
+        pricing: renderPricing,
+        memberships: renderMemberships,
+        portal: renderPortal,
+        results: renderResults,
+        faqs: renderFaqs,
+        legal: renderLegal,
+        contact: renderContact,
+        booking: renderBooking
+      };
+      root.innerHTML = (map[route] || renderHome)();
+      observe();
+    }
+
+    document.getElementById('footer-contact').innerHTML = `${D.clinicDefaults.address}<br>${D.clinicDefaults.phone}<br>${D.clinicDefaults.email}`;
+    document.getElementById('footer-disclaimer').textContent = D.footerDisclaimer;
+    buildMega();
+    render();
+  </script>
+</body>
+</html>

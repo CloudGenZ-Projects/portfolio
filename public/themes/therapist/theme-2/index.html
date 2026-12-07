@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hello, mind. — MindWell Human Connection</title>
+  <meta name="description" content="Approachable, warm, and human-centered mental health counseling at MindWell Therapy & Counseling Center." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --plum: #49335F;
+      --plum-dark: #342246;
+      --lavender: #E8DDF5;
+      --lavender-soft: #F4EEFB;
+      --coral: #FF927D;
+      --coral-soft: #FFE8E3;
+      --cream: #FFF9F3;
+      --surface: #FFFFFF;
+      --muted: #6C5D7B;
+      --border: rgba(73, 51, 95, 0.12);
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--cream); color: var(--plum); }
+    body { font-family: var(--font-body); line-height: 1.68; background: var(--cream); overflow-x: hidden; }
+    h1, h2, h3, .display { font-family: var(--font-display); color: var(--plum); letter-spacing: -0.02em; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+    }
+
+    /* Organic background blobs */
+    .blob-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .blob { position: absolute; border-radius: 44% 56% 62% 38% / 46% 42% 58% 54%; opacity: 0.55; animation: morph 18s ease-in-out infinite alternate; }
+    .blob-a { width: 420px; height: 420px; background: var(--lavender); top: -110px; right: -90px; }
+    .blob-b { width: 340px; height: 340px; background: var(--coral-soft); bottom: -90px; left: -90px; animation-delay: -7s; }
+    @keyframes morph {
+      0% { transform: translate(0,0) rotate(0deg); border-radius: 44% 56% 62% 38% / 46% 42% 58% 54%; }
+      100% { transform: translate(24px, 20px) rotate(12deg); border-radius: 58% 42% 45% 55% / 52% 60% 40% 48%; }
+    }
+
+    .container { max-width: 1180px; margin-inline: auto; padding-inline: 1.5rem; position: relative; z-index: 2; }
+    .crisis-strip { background: var(--plum-dark); color: #FFF9F3; font-size: 0.83rem; text-align: center; padding: 0.7rem 1rem; }
+    .crisis-strip strong { color: var(--coral); }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 249, 243, 0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 1rem; }
+    .brand {
+      font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; color: var(--plum);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem;
+    }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--coral); display: inline-block; }
+    .nav-links { display: none; gap: 1.35rem; align-items: center; }
+    @media (min-width: 1024px) { .nav-links { display: flex; } }
+    .nav-link {
+      background: none; border: none; font: inherit; font-weight: 700; font-size: 0.9rem;
+      color: var(--muted); cursor: pointer; padding: 0.45rem 0.85rem; border-radius: 999px;
+      transition: all 0.3s var(--smooth);
+    }
+    .nav-link:hover, .nav-link.active { background: var(--lavender); color: var(--plum); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.85rem 1.65rem; border-radius: 999px; font-weight: 800; font-size: 0.9rem;
+      border: 2px solid transparent; cursor: pointer; transition: transform 0.35s var(--spring), background 0.3s;
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.02); }
+    .btn-plum { background: var(--plum); color: #FFFFFF; }
+    .btn-coral { background: var(--coral); color: var(--plum-dark); }
+    .btn-soft { background: var(--lavender); color: var(--plum); }
+    .btn-outline { background: transparent; border-color: rgba(73, 51, 95, 0.25); color: var(--plum); }
+
+    /* Drawer */
+    .drawer {
+      position: fixed; inset: 0; z-index: 100; background: rgba(52, 34, 70, 0.45);
+      backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity 0.3s;
+      display: flex; justify-content: flex-end;
+    }
+    .drawer.open { opacity: 1; pointer-events: auto; }
+    .drawer-panel {
+      width: min(440px, 100vw); height: 100%; background: var(--cream); padding: 2rem;
+      overflow-y: auto; transform: translateX(100%); transition: transform 0.4s var(--smooth);
+    }
+    .drawer.open .drawer-panel { transform: translateX(0); }
+
+    section { padding-block: 4.5rem; }
+    .page-view { animation: popIn 0.45s var(--smooth) both; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(20px); transition: all 0.7s var(--smooth); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 1rem;
+      border-radius: 999px; background: var(--lavender); color: var(--plum);
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .curved-card {
+      background: var(--surface); border-radius: 32px; padding: 2rem;
+      border: 1.5px solid var(--border);
+      transition: transform 0.35s var(--spring), box-shadow 0.35s var(--smooth);
+    }
+    .curved-card:hover { transform: translateY(-5px); box-shadow: 0 20px 38px -18px rgba(73, 51, 95, 0.22); }
+    .soft-photo {
+      width: 100%; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 10;
+      margin-bottom: 1rem; background: var(--lavender);
+    }
+    .soft-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s var(--smooth); }
+    .curved-card:hover .soft-photo img { transform: scale(1.05); }
+    .avatar-photo {
+      width: 72px; height: 72px; border-radius: 50%; overflow: hidden; border: 3px solid var(--lavender);
+      margin-bottom: 0.9rem; flex-shrink: 0;
+    }
+    .avatar-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Interactive Emotion Cards */
+    .emotion-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); margin-top: 2rem; }
+    .emotion-card {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 26px;
+      padding: 1.4rem; text-align: left; cursor: pointer;
+      transition: transform 0.35s var(--spring), background 0.3s, border-color 0.3s;
+    }
+    .emotion-card:hover { transform: translateY(-4px) rotate(-0.5deg); border-color: var(--coral); }
+    .emotion-card.active { background: var(--lavender); border-color: var(--plum); }
+    .emotion-icon {
+      width: 44px; height: 44px; border-radius: 50%; background: var(--coral-soft);
+      display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 0.75rem;
+    }
+
+    /* Conversation Bubbles */
+    .chat-box { display: grid; gap: 1rem; max-width: 720px; margin: 2rem auto 0; }
+    .bubble {
+      padding: 1.2rem 1.5rem; border-radius: 26px; max-width: 82%; font-size: 1rem;
+      box-shadow: 0 10px 24px -14px rgba(73, 51, 95, 0.18);
+    }
+    .bubble-you { background: var(--surface); border: 1.5px solid var(--border); justify-self: start; border-bottom-left-radius: 8px; }
+    .bubble-therapist { background: var(--plum); color: #FFFFFF; justify-self: end; border-bottom-right-radius: 8px; }
+
+    /* Forms */
+    .form-grid { display: grid; gap: 1rem; }
+    @media (min-width: 640px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-size: 0.84rem; font-weight: 800; margin-bottom: 0.35rem; color: var(--plum); }
+    input, select, textarea {
+      width: 100%; padding: 0.85rem 1.1rem; border-radius: 18px; border: 1.5px solid var(--border);
+      background: var(--surface); font: inherit; color: var(--plum);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--plum); box-shadow: 0 0 0 4px var(--lavender); }
+    .notice { background: var(--lavender-soft); border-radius: 20px; padding: 1rem 1.25rem; font-size: 0.88rem; color: var(--plum); border: 1px solid var(--border); }
+
+    .site-footer { background: var(--plum); color: #E8DDF5; padding-block: 4rem 2rem; border-radius: 40px 40px 0 0; margin-top: 3rem; }
+    .footer-link { display: block; background: none; border: none; color: #E8DDF5; font: inherit; font-size: 0.9rem; padding: 0.25rem 0; cursor: pointer; text-align: left; opacity: 0.85; }
+    .footer-link:hover { opacity: 1; color: var(--coral); }
+  </style>
+</head>
+<body>
+  <div class="blob-layer" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+  </div>
+
+  <div class="crisis-strip">
+    Need urgent support? Forms here are not emergency care. In India, call <strong>Tele-MANAS 14416</strong> or <strong>112</strong>.
+    <button onclick="navigate('crisis')" style="background:none;border:none;color:var(--coral);font-weight:800;text-decoration:underline;cursor:pointer;margin-left:0.4rem;">Get Help Now</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" onclick="navigate('home')" role="button" tabindex="0"><span class="brand-dot"></span> hello, mind.</a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <button class="nav-link" data-page="home" onclick="navigate('home')">Home</button>
+        <button class="nav-link" data-page="about" onclick="navigate('about')">Our Story</button>
+        <button class="nav-link" data-page="services" onclick="navigate('services')">Support</button>
+        <button class="nav-link" data-page="therapists" onclick="navigate('therapists')">Team</button>
+        <button class="nav-link" data-page="blog" onclick="navigate('blog')">Journal</button>
+        <button class="nav-link" data-page="faq" onclick="navigate('faq')">FAQs</button>
+      </nav>
+      <div style="display:flex;gap:0.65rem;align-items:center;">
+        <button class="btn btn-coral" style="padding:0.65rem 1.25rem;" onclick="navigate('booking')">Let's Talk</button>
+        <button class="btn btn-soft" style="padding:0.65rem 1.1rem;" onclick="toggleDrawer(true)">EXPLORE ☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer(false)">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+        <span class="display" style="font-size:1.45rem;font-weight:800;">Explore MindWell</span>
+        <button class="btn btn-outline" style="padding:0.4rem 0.9rem;" onclick="toggleDrawer(false)">✕</button>
+      </div>
+      <div id="drawerItems"></div>
+    </div>
+  </div>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div style="display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <div>
+          <div class="display" style="font-size:1.75rem;color:#FFFFFF;font-weight:800;margin-bottom:0.5rem;">hello, mind.</div>
+          <p style="font-size:0.9rem;opacity:0.88;">MindWell Therapy & Counseling Center · Compassionate support for individuals, couples, and families.</p>
+        </div>
+        <div>
+          <h4 style="color:var(--coral);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.75rem;">Explore</h4>
+          <button class="footer-link" onclick="navigate('home')">Home</button>
+          <button class="footer-link" onclick="navigate('about')">About Us</button>
+          <button class="footer-link" onclick="navigate('services')">All Services</button>
+          <button class="footer-link" onclick="navigate('therapists')">Meet Our Team</button>
+          <button class="footer-link" onclick="navigate('conditions')">Conditions & Concerns</button>
+        </div>
+        <div>
+          <h4 style="color:var(--coral);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.75rem;">Care & Info</h4>
+          <button class="footer-link" onclick="navigate('booking')">Book a Session</button>
+          <button class="footer-link" onclick="navigate('fees')">Fees & Insurance</button>
+          <button class="footer-link" onclick="navigate('blog')">Wellness Journal</button>
+          <button class="footer-link" onclick="navigate('faq')">FAQs</button>
+          <button class="footer-link" onclick="navigate('contact')">Contact Us</button>
+        </div>
+        <div>
+          <h4 style="color:var(--coral);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.75rem;">Policies & Crisis</h4>
+          <button class="footer-link" onclick="navigate('privacy')">Privacy Policy</button>
+          <button class="footer-link" onclick="navigate('terms')">Terms & Conditions</button>
+          <button class="footer-link" onclick="navigate('cancellation')">Cancellation Policy</button>
+          <button class="footer-link" onclick="navigate('crisis')">Crisis Support (14416)</button>
+        </div>
+      </div>
+      <div style="margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.16);font-size:0.82rem;opacity:0.8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
+        <span>© 2026 MindWell Therapy & Counseling Center.</span>
+        <span>Educational information only; not a substitute for professional diagnosis, treatment, or emergency care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../mindwell-data.js"></script>
+  <script>
+    const D = window.MINDWELL_DATA;
+    let currentPage = 'home';
+    let selectedEmotion = 0;
+    let selectedTherapistId = D.therapists[0].id;
+    let selectedBlogId = D.blogPosts[0].id;
+
+    const emotions = [
+      { icon: '😟', title: 'Overwhelmed', line: 'Everything feels like too much.', detail: 'When daily demands pile up, stress counseling helps you breathe and reset boundaries.', serviceId: 'service-stress' },
+      { icon: '😔', title: 'Low or Sad', line: 'Things haven\'t felt the same.', detail: 'Gentle depression counseling gives you space to process heavy days without pressure.', serviceId: 'service-depression' },
+      { icon: '😰', title: 'Anxious', line: 'My mind won\'t slow down.', detail: 'Anxiety counseling helps you understand triggers and calm racing thought cycles.', serviceId: 'service-anxiety' },
+      { icon: '💬', title: 'Relationship Issues', line: 'I need help communicating.', detail: 'Couples and individual therapy help rebuild trust and open communication.', serviceId: 'service-couples' },
+      { icon: '😶', title: 'Disconnected', line: 'I don\'t feel like myself.', detail: 'Individual therapy offers a warm space to reconnect with your emotions and needs.', serviceId: 'service-individual' },
+      { icon: '🌱', title: 'Personal Growth', line: 'I want to understand myself.', detail: 'Explore your strengths, patterns, and next chapter with compassionate guidance.', serviceId: 'service-individual' }
+    ];
+
+    function toggleDrawer(open) { document.getElementById('drawer').classList.toggle('open', open); }
+    function buildDrawer() {
+      const groups = {};
+      D.pagesList.forEach(p => { if (!groups[p.group]) groups[p.group] = []; groups[p.group].push(p); });
+      document.getElementById('drawerItems').innerHTML = Object.entries(groups).map(([g, items]) => `
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+          <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--coral);letter-spacing:0.1em;margin-bottom:0.5rem;">${g}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;">
+            ${items.map(it => `<button onclick="navigate('${it.id}');toggleDrawer(false);" style="text-align:left;padding:0.45rem 0.65rem;border-radius:12px;border:none;background:${it.id===currentPage?'var(--lavender)':'transparent'};color:var(--plum);font:inherit;font-size:0.86rem;font-weight:${it.id===currentPage?'800':'600'};cursor:pointer;">${it.label}</button>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function navigate(pageId, param) {
+      if (pageId === 'therapist-profile' && param) selectedTherapistId = param;
+      if (pageId === 'blog-detail' && param) selectedBlogId = param;
+      currentPage = pageId;
+      window.location.hash = pageId;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setupReveals() {
+      const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
+
+    function renderHome() {
+      const em = emotions[selectedEmotion];
+      const paletteCycle = ['var(--lavender-soft)', 'var(--coral-soft)', 'var(--surface)', 'var(--lavender-soft)', 'var(--coral-soft)', 'var(--surface)'];
+      return `
+        <div class="page-view">
+          <!-- Section 01: Interactive Welcome -->
+          <section style="padding-top:3.5rem;">
+            <div class="container" style="display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center;">
+              <div>
+                <span class="pill-badge">YOUR MENTAL WELLNESS SPACE</span>
+                <h1 class="display" style="font-size:clamp(2.6rem,5.5vw,4.3rem);line-height:1.06;margin:1rem 0 1.25rem;">
+                  It's okay to not be okay.
+                </h1>
+                <p style="font-size:1.12rem;color:var(--muted);max-width:52ch;margin-bottom:1.75rem;">
+                  You don't have to figure it out alone. Real support. Real conversations. A safe space to understand what you're going through.
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
+                  <button class="btn btn-plum" onclick="navigate('booking')">Find Your Support →</button>
+                  <button class="btn btn-soft" onclick="navigate('therapists')">Meet Our Team</button>
+                </div>
+              </div>
+              <div class="curved-card" style="background:linear-gradient(135deg, var(--lavender) 0%, var(--coral-soft) 100%);border:none;padding:1.5rem;">
+                <div class="soft-photo" style="aspect-ratio:4/3;margin-bottom:1.15rem;">
+                  <img src="${D.brand.images.heroHuman}" alt="Warm supportive conversation at MindWell" loading="eager" />
+                </div>
+                <span class="pill-badge" style="background:var(--surface);">A REMINDER FOR TODAY</span>
+                <h2 class="display" style="font-size:1.65rem;margin:0.75rem 0 0.5rem;line-height:1.2;">
+                  You are allowed to slow down. You are allowed to ask for help.
+                </h2>
+                <p style="color:var(--plum);opacity:0.88;font-size:0.94rem;">
+                  Whether you prefer in-person conversations or private online sessions, we meet you where you are.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 02: Choose What You're Feeling -->
+          <section>
+            <div class="container reveal">
+              <span class="pill-badge">HUMAN NAVIGATION</span>
+              <h2 class="display" style="font-size:clamp(2rem,4vw,2.9rem);margin:0.75rem 0 0.5rem;">Let's start with how you're feeling today.</h2>
+              <p style="color:var(--muted);">Select a card to explore relevant support. <em>Note: This is a navigation experience, not a mental health diagnosis or assessment.</em></p>
+              <div class="emotion-grid">
+                ${emotions.map((e, idx) => `
+                  <button class="emotion-card ${selectedEmotion === idx ? 'active' : ''}" onclick="selectedEmotion=${idx};render();">
+                    <div class="emotion-icon">${e.icon}</div>
+                    <div class="display" style="font-size:1.2rem;font-weight:700;margin-bottom:0.25rem;">${e.title}</div>
+                    <div style="font-size:0.86rem;color:var(--muted);">${e.line}</div>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="curved-card" style="margin-top:1.5rem;background:var(--lavender-soft);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+                <div>
+                  <strong style="font-size:1.05rem;">${em.icon} ${em.title}:</strong>
+                  <span style="color:var(--muted);margin-left:0.35rem;">${em.detail}</span>
+                </div>
+                <button class="btn btn-plum" style="padding:0.65rem 1.25rem;" onclick="navigate('${em.serviceId}')">Explore This Support →</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 03: Services as Human Stories -->
+          <section style="background:var(--surface);border-radius:44px;margin-inline:0.75rem;">
+            <div class="container reveal">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:2rem;">
+                <div>
+                  <span class="pill-badge">SERVICES AS HUMAN STORIES</span>
+                  <h2 class="display" style="font-size:clamp(2rem,4vw,2.9rem);margin-top:0.65rem;">Support for every part of your life.</h2>
+                </div>
+                <button class="btn btn-outline" onclick="navigate('services')">See All 10 Services</button>
+              </div>
+              <div style="display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));">
+                ${D.services.slice(0, 6).map((s, idx) => `
+                  <div class="curved-card" style="background:${paletteCycle[idx]};">
+                    <div class="soft-photo"><img src="${s.image}" alt="${s.title}" loading="lazy" /></div>
+                    <h3 class="display" style="font-size:1.5rem;margin-bottom:0.45rem;">${s.title}</h3>
+                    <p style="font-size:0.92rem;color:var(--muted);margin-bottom:1.15rem;">${s.summary}</p>
+                    <button class="btn btn-soft" style="padding:0.5rem 1rem;font-size:0.84rem;background:var(--surface);" onclick="navigate('${s.id}')">Read Story & Details →</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 04: The Conversation Experience -->
+          <section>
+            <div class="container reveal" style="text-align:center;">
+              <span class="pill-badge">WHAT DOES THERAPY ACTUALLY FEEL LIKE?</span>
+              <h2 class="display" style="font-size:clamp(2rem,4vw,2.9rem);margin-top:0.75rem;">A real conversation, at your pace.</h2>
+              <div class="chat-box" style="text-align:left;">
+                <div class="bubble bubble-you"><strong>You:</strong> "I don't really know where to start."</div>
+                <div class="bubble bubble-therapist"><strong>Therapist:</strong> "That's completely okay. We can start wherever feels comfortable."</div>
+                <div class="bubble bubble-you"><strong>You:</strong> "What if I don't know how to explain things?"</div>
+                <div class="bubble bubble-therapist"><strong>Therapist:</strong> "You don't need perfect words. We'll take it one step at a time."</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 05: Meet Our Team -->
+          <section style="background:var(--lavender-soft);border-radius:44px;margin-inline:0.75rem;">
+            <div class="container reveal">
+              <span class="pill-badge">MEET OUR TEAM</span>
+              <h2 class="display" style="font-size:clamp(2rem,4vw,2.9rem);margin:0.75rem 0 2rem;">Warm, qualified professionals who listen.</h2>
+              <div style="display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));">
+                ${D.therapists.map(th => `
+                  <div class="curved-card">
+                    <div class="avatar-photo"><img src="${th.image}" alt="${th.name}" loading="lazy" /></div>
+                    <h3 class="display" style="font-size:1.55rem;">${th.name}</h3>
+                    <div style="font-size:0.84rem;font-weight:800;color:var(--coral);margin-bottom:0.65rem;">${th.title}</div>
+                    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1rem;">"${th.philosophy}"</p>
+                    <button class="btn btn-soft" style="padding:0.5rem 1rem;font-size:0.84rem;" onclick="navigate('therapist-profile','${th.id}')">View Profile →</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 06: Therapy Explained -->
+          <section>
+            <div class="container reveal">
+              <span class="pill-badge">THERAPY EXPLAINED</span>
+              <h2 class="display" style="font-size:clamp(2rem,4vw,2.9rem);margin:0.75rem 0 2rem;">Your first session, without the mystery.</h2>
+              <div style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+                ${['Before your appointment', 'Walking into your first session', 'Getting to know your therapist', 'Understanding your goals', 'Deciding the next steps'].map((step, i) => `
+                  <div class="curved-card" style="padding:1.5rem;">
+                    <div style="font-weight:800;color:var(--coral);margin-bottom:0.4rem;">Step 0${i+1}</div>
+                    <div class="display" style="font-size:1.2rem;font-weight:700;">${step}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 07 & 08: Journal & Community -->
+          <section style="background:var(--surface);border-radius:44px;margin-inline:0.75rem;">
+            <div class="container reveal">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:2rem;">
+                <div>
+                  <span class="pill-badge">MENTAL HEALTH JOURNAL</span>
+                  <h2 class="display" style="font-size:clamp(2rem,4vw,2.8rem);margin-top:0.65rem;">A healthier conversation starts with all of us.</h2>
+                </div>
+                <button class="btn btn-outline" onclick="navigate('blog')">Open Journal</button>
+              </div>
+              <div style="display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+                ${D.blogPosts.slice(0, 4).map(p => `
+                  <div class="curved-card" style="background:var(--cream);">
+                    <div class="soft-photo"><img src="${p.image}" alt="${p.title}" loading="lazy" /></div>
+                    <span class="pill-badge" style="font-size:0.7rem;">${p.category}</span>
+                    <h3 class="display" style="font-size:1.35rem;margin:0.75rem 0 0.5rem;">${p.title}</h3>
+                    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">${p.excerpt}</p>
+                    <button class="btn btn-soft" style="padding:0.45rem 0.95rem;font-size:0.82rem;" onclick="navigate('blog-detail','${p.id}')">Read →</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 09: Final CTA -->
+          <section>
+            <div class="container reveal">
+              <div class="curved-card" style="background:var(--plum);color:#FFF;text-align:center;padding:3.5rem 2rem;border:none;">
+                <h2 class="display" style="color:#FFF;font-size:clamp(2rem,4vw,3rem);margin-bottom:0.85rem;">Your feelings deserve a place.</h2>
+                <p style="opacity:0.88;max-width:48ch;margin:0 auto 1.75rem;">Take a gentle first step toward feeling heard and supported.</p>
+                <button class="btn btn-coral" onclick="navigate('booking')">Let's Talk →</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // Shared inner page renderers styled for Theme 2
+    function renderPageShell(eyebrow, title, bodyHtml) {
+      return `<div class="page-view"><section><div class="container"><span class="pill-badge">${eyebrow}</span><h1 class="display" style="font-size:clamp(2.2rem,4.2vw,3.4rem);margin:0.75rem 0 1.25rem;">${title}</h1>${bodyHtml}</div></section></div>`;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.page === currentPage));
+      buildDrawer();
+
+      if (currentPage === 'home') app.innerHTML = renderHome();
+      else if (currentPage === 'about') {
+        app.innerHTML = renderPageShell('OUR STORY', 'A Safe Space for Understanding, Healing, and Growth.', `
+          <p style="color:var(--muted);max-width:64ch;margin-bottom:2rem;">MindWell Therapy & Counseling Center was founded to make compassionate, human-centered mental health support approachable and free from stigma.</p>
+          <div style="display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:2rem;">
+            <div class="curved-card"><h2 class="display" style="font-size:1.5rem;margin-bottom:0.5rem;">Our Mission</h2><p style="color:var(--muted);">Ethical, inclusive, and individualized mental health counseling.</p></div>
+            <div class="curved-card"><h2 class="display" style="font-size:1.5rem;margin-bottom:0.5rem;">Our Vision</h2><p style="color:var(--muted);">A world where seeking mental health support is accepted and accessible.</p></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">${['Empathy','Confidentiality','Respect','Integrity','Inclusivity','Patient-Centered Care'].map(v => `<span class="pill-badge">${v}</span>`).join('')}</div>
+        `);
+      } else if (currentPage === 'services') {
+        app.innerHTML = renderPageShell('ALL SERVICES', 'Support for Every Part of Your Life.', `
+          <div style="display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+            ${D.services.map(s => `<div class="curved-card"><div class="soft-photo"><img src="${s.image}" alt="${s.title}" loading="lazy" /></div><span class="pill-badge">${s.duration}</span><h2 class="display" style="font-size:1.5rem;margin:0.75rem 0 0.45rem;">${s.title}</h2><p style="color:var(--muted);font-size:0.92rem;margin-bottom:1rem;">${s.summary}</p><button class="btn btn-soft" style="padding:0.5rem 1rem;font-size:0.84rem;" onclick="navigate('${s.id}')">Explore →</button></div>`).join('')}
+          </div>
+        `);
+      } else if (currentPage.startsWith('service-')) {
+        const s = D.services.find(x => x.id === currentPage) || D.services[0];
+        app.innerHTML = renderPageShell(`SERVICE ${s.num}`, s.title, `
+          <p class="display" style="font-size:1.45rem;color:var(--coral);margin-bottom:1rem;">${s.subtitle}</p>
+          <p style="color:var(--muted);max-width:62ch;margin-bottom:2rem;">${s.description}</p>
+          <div style="display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:1.75rem;">
+            <div class="curved-card"><h2 class="display" style="font-size:1.4rem;margin-bottom:0.75rem;">Areas of Focus</h2><ul style="padding-left:1.2rem;color:var(--muted);display:grid;gap:0.4rem;">${s.focusAreas.map(f => `<li>${f}</li>`).join('')}</ul></div>
+            <div class="curved-card"><h2 class="display" style="font-size:1.4rem;margin-bottom:0.75rem;">What to Expect</h2><ul style="padding-left:1.2rem;color:var(--muted);display:grid;gap:0.4rem;">${s.expectations.map(e => `<li>${e}</li>`).join('')}</ul></div>
+          </div>
+          <button class="btn btn-plum" onclick="navigate('booking')">${s.cta} →</button>
+        `);
+      } else if (currentPage === 'conditions') {
+        app.innerHTML = renderPageShell('CONDITIONS & CONCERNS', 'Understanding What You\'re Experiencing.', `
+          <div class="notice" style="margin-bottom:1.75rem;">Important: A website symptom list is not a diagnosis. Diagnosis requires professional assessment.</div>
+          <div style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));">
+            ${D.conditions.map(c => `<div class="curved-card"><span class="pill-badge">${c.category}</span><p style="color:var(--muted);margin:0.85rem 0;">${c.areas}</p><button class="btn btn-soft" style="padding:0.45rem 0.9rem;font-size:0.82rem;" onclick="navigate('${c.serviceId}')">Explore →</button></div>`).join('')}
+          </div>
+        `);
+      } else if (currentPage === 'therapists') {
+        app.innerHTML = renderPageShell('OUR TEAM', 'Meet Our Professionals.', `
+          <div style="display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+            ${D.therapists.map(th => `<div class="curved-card"><h2 class="display" style="font-size:1.6rem;">${th.name}</h2><div style="color:var(--coral);font-weight:800;font-size:0.86rem;margin-bottom:0.6rem;">${th.title}</div><p style="color:var(--muted);font-size:0.9rem;margin-bottom:1rem;">${th.bio}</p><button class="btn btn-plum" style="padding:0.55rem 1.1rem;font-size:0.84rem;" onclick="navigate('therapist-profile','${th.id}')">View Profile</button></div>`).join('')}
+          </div>
+        `);
+      } else if (currentPage === 'therapist-profile') {
+        const th = D.therapists.find(t => t.id === selectedTherapistId) || D.therapists[0];
+        app.innerHTML = renderPageShell(th.title, th.name, `
+          <div class="curved-card">
+            <p style="font-weight:800;color:var(--coral);margin-bottom:0.75rem;">${th.credentials} · ${th.experience}</p>
+            <p style="color:var(--muted);margin-bottom:1.25rem;">${th.bio}</p>
+            <div class="notice" style="margin-bottom:1.25rem;">"${th.philosophy}"</div>
+            <p style="margin-bottom:1.25rem;"><strong>Languages:</strong> ${th.languages.join(', ')}</p>
+            <button class="btn btn-plum" onclick="navigate('booking')">Book With ${th.name}</button>
+          </div>
+        `);
+      } else if (currentPage === 'approach') {
+        app.innerHTML = renderPageShell('OUR APPROACH', 'Evidence-Informed, Human-First Care.', `
+          <div style="display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+            ${D.approaches.map(a => `<div class="curved-card"><h2 class="display" style="font-size:1.45rem;margin-bottom:0.45rem;">${a.name}</h2><p style="color:var(--muted);font-size:0.92rem;margin-bottom:0.75rem;">${a.summary}</p><span class="pill-badge">${a.bestFor}</span></div>`).join('')}
+          </div>
+        `);
+      } else if (currentPage === 'booking') {
+        app.innerHTML = renderPageShell('BOOKING', 'Let\'s Talk — Prepare Your Request.', `
+          <div class="notice" style="margin-bottom:1.5rem;">This demo prepares a request in the browser; it does not submit a real clinic booking. Avoid entering sensitive medical details.</div>
+          <form class="curved-card" style="max-width:740px;" onsubmit="event.preventDefault();document.getElementById('bStat2').innerHTML='<div class=\'notice\' style=\'margin-top:1rem;\'>✓ Demo appointment request prepared! No external data was submitted.</div>';">
+            <div class="form-grid two">
+              <div><label>Full Name *</label><input required placeholder="Your name" /></div>
+              <div><label>Email Address *</label><input type="email" required placeholder="you@example.com" /></div>
+              <div><label>Service</label><select>${D.services.map(s => `<option>${s.title}</option>`).join('')}</select></div>
+              <div><label>Session Type</label><select><option>In-person</option><option>Online</option></select></div>
+              <div><label>Preferred Date *</label><input type="date" required /></div>
+              <div><label>Therapist</label><select><option>Any Available</option>${D.therapists.map(t => `<option>${t.name}</option>`).join('')}</select></div>
+            </div>
+            <div style="margin-top:1rem;"><label>Message (Optional)</label><textarea rows="3" placeholder="Any preferences..."></textarea></div>
+            <button class="btn btn-coral" style="margin-top:1.25rem;" type="submit">Prepare Appointment Request</button>
+            <div id="bStat2"></div>
+          </form>
+        `);
+      } else if (currentPage === 'fees') {
+        app.innerHTML = renderPageShell('FEES & INSURANCE', 'Transparent Session Options.', `
+          <div class="curved-card" style="overflow-x:auto;margin-bottom:1.5rem;">
+            <table style="width:100%;border-collapse:collapse;text-align:left;">
+              <thead><tr style="border-bottom:1.5px solid var(--border);"><th style="padding:0.75rem;">Service</th><th style="padding:0.75rem;">Duration</th><th style="padding:0.75rem;">Fee</th></tr></thead>
+              <tbody>${D.fees.map(f => `<tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem;font-weight:700;">${f.service}</td><td style="padding:0.75rem;color:var(--muted);">${f.duration}</td><td style="padding:0.75rem;font-weight:800;">${f.fee}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+          <div class="notice">Accepted: ${D.paymentInfo.methods} · ${D.paymentInfo.cancellation}</div>
+        `);
+      } else if (currentPage === 'blog') {
+        app.innerHTML = renderPageShell('JOURNAL', 'Mental Wellness Stories & Guides.', `
+          <div style="display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+            ${D.blogPosts.map(p => `<div class="curved-card"><div class="soft-photo"><img src="${p.image}" alt="${p.title}" loading="lazy" /></div><span class="pill-badge">${p.category}</span><h2 class="display" style="font-size:1.45rem;margin:0.75rem 0 0.45rem;">${p.title}</h2><p style="color:var(--muted);font-size:0.9rem;margin-bottom:1rem;">${p.excerpt}</p><button class="btn btn-soft" style="padding:0.45rem 1rem;font-size:0.82rem;" onclick="navigate('blog-detail','${p.id}')">Read Article →</button></div>`).join('')}
+          </div>
+        `);
+      } else if (currentPage === 'blog-detail') {
+        const post = D.blogPosts.find(p => p.id === selectedBlogId) || D.blogPosts[0];
+        app.innerHTML = renderPageShell(post.category, post.title, `
+          <button class="btn btn-soft" style="padding:0.45rem 1rem;margin-bottom:1.25rem;" onclick="navigate('blog')">← Back to Journal</button>
+          <div class="curved-card" style="display:grid;gap:1rem;">${post.content.map(c => `<p>${c}</p>`).join('')}</div>
+        `);
+      } else if (currentPage === 'faq') {
+        app.innerHTML = renderPageShell('FAQs', 'Frequently Asked Questions.', `
+          <div style="display:grid;gap:0.85rem;max-width:820px;">
+            ${D.faqs.map((f, i) => `<details class="curved-card" style="padding:1.2rem 1.5rem;" ${i===0?'open':''}><summary style="cursor:pointer;font-weight:800;">${i+1}. ${f.q}</summary><p style="margin-top:0.65rem;color:var(--muted);">${f.a}</p></details>`).join('')}
+          </div>
+        `);
+      } else if (currentPage === 'contact') {
+        app.innerHTML = renderPageShell('CONTACT', 'We\'re Here to Listen.', `
+          <div style="display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+            <div class="curved-card"><h2 class="display" style="font-size:1.5rem;margin-bottom:0.75rem;">${D.brand.name}</h2><p style="color:var(--muted);">${D.brand.address}<br/>${D.brand.phone}<br/>${D.brand.email}<br/>${D.brand.hours}</p></div>
+            <form class="curved-card" onsubmit="event.preventDefault();document.getElementById('cStat2').innerHTML='<div class=\'notice\' style=\'margin-top:0.85rem;\'>✓ Demo inquiry prepared.</div>';"><div class="form-grid"><div><label>Name</label><input required /></div><div><label>Email</label><input type="email" required /></div><div><label>Message</label><textarea rows="3" required></textarea></div></div><button class="btn btn-plum" style="margin-top:1rem;" type="submit">Send Inquiry</button><div id="cStat2"></div></form>
+          </div>
+        `);
+      } else if (currentPage === 'privacy' || currentPage === 'terms' || currentPage === 'cancellation') {
+        const pol = D.policies[currentPage];
+        app.innerHTML = renderPageShell('POLICIES', pol.title, `<div style="display:grid;gap:1rem;max-width:780px;">${pol.sections.map(s => `<div class="curved-card"><h2 class="display" style="font-size:1.35rem;margin-bottom:0.4rem;">${s.heading}</h2><p style="color:var(--muted);">${s.body}</p></div>`).join('')}</div>`);
+      } else if (currentPage === 'crisis') {
+        app.innerHTML = renderPageShell('CRISIS SUPPORT', 'Immediate Help Resources.', `
+          <div class="curved-card" style="background:var(--plum);color:#FFF;border:none;max-width:760px;">
+            <p style="margin-bottom:1rem;">${D.brand.emergency.disclaimer}</p>
+            <p style="font-size:1.15rem;font-weight:800;color:var(--coral);">Tele-MANAS (India): ${D.brand.emergency.teleManas} · Emergency: ${D.brand.emergency.emergencyNumber}</p>
+          </div>
+        `);
+      } else {
+        app.innerHTML = renderHome();
+      }
+      setupReveals();
+    }
+
+    window.addEventListener('hashchange', () => { const h = window.location.hash.replace('#', ''); if (h && h !== currentPage) { currentPage = h; render(); } });
+    if (window.location.hash) currentPage = window.location.hash.replace('#', '');
+    render();
+  </script>
+</body>
+</html>

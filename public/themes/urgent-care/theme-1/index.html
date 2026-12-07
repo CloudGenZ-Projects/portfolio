@@ -1,770 +1,1919 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RapidCare | Walk-In Urgent Care & Digital X-Ray</title>
-    
-    <!-- Fonts: Manrope for Headings, Inter for Body -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        /* ==========================================================================
-           1. DESIGN TOKENS & BASE STYLES
-           ========================================================================== */
-        :root {
-            /* Colors */
-            --deep-teal: #123B3A;
-            --soft-sage: #E6F3ED;
-            --warm-ivory: #F8F6F0;
-            --signal-amber: #F1B94C;
-            --cool-mist: #E8EFEE;
-            --urgent-red: #B83D39;
-            --white: #FFFFFF;
-            --text-dark: #1A1A1A;
-            --text-muted: #4A5568;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian Urgent Care | Modern Clinical Healthcare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep-green: #123B35;
+      --deep-green-dark: #0D2B27;
+      --medical-teal: #168A83;
+      --soft-mint: #EAF6F2;
+      --mint-border: #CFE7DF;
+      --white: #FFFFFF;
+      --surface-alt: #F6FBF9;
+      --text: #263A38;
+      --text-muted: #536B68;
+      --danger-bg: #FDF2F2;
+      --danger-border: #F5C2C2;
+      --danger-text: #8F2525;
+      --shadow-sm: 0 4px 16px rgba(18, 59, 53, 0.06);
+      --shadow-md: 0 12px 32px rgba(18, 59, 53, 0.10);
+      --shadow-lg: 0 20px 48px rgba(18, 59, 53, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --container: 1220px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-            /* Spacing Scale */
-            --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; 
-            --sp-6: 24px; --sp-8: 32px; --sp-12: 48px; --sp-16: 64px; --sp-24: 96px;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background-color: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-            /* Radii & Layout */
-            --radius-md: 16px;
-            --radius-lg: 24px;
-            --container-width: 1280px;
-            --section-pad: 100px;
-        }
+    h1, h2, h3, h4, h5 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--deep-green);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: clamp(2.25rem, 4.4vw, 3.65rem); font-weight: 800; }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; }
+    h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 700; }
+    p { color: var(--text-muted); font-size: 1rem; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--warm-ivory);
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-        h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; color: var(--deep-teal); }
-        h1 { font-size: clamp(38px, 5vw, 76px); line-height: 1.1; letter-spacing: -0.02em; }
-        h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.2; letter-spacing: -0.01em; }
-        h3 { font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
-        p { font-size: clamp(16px, 1.5vw, 18px); color: var(--text-muted); }
-        
-        a { text-decoration: none; color: var(--deep-teal); font-weight: 500; transition: color 0.2s; }
-        a:hover { color: var(--signal-amber); }
-        
-        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 var(--sp-6); }
-        .section { padding: var(--section-pad) 0; }
-        
-        /* Buttons */
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center;
-            height: 52px; padding: 0 var(--sp-8); border-radius: 50px;
-            font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
-            text-decoration: none; border: none; gap: var(--sp-2);
-        }
-        .btn-primary { background-color: var(--deep-teal); color: var(--white); }
-        .btn-primary:hover { background-color: #0d2a29; transform: translateY(-2px); color: var(--white); }
-        .btn-secondary { background-color: var(--white); color: var(--deep-teal); border: 2px solid var(--cool-mist); }
-        .btn-secondary:hover { border-color: var(--deep-teal); transform: translateY(-2px); }
-        
-        /* Emergency Banner */
-        .emergency-banner {
-            background-color: var(--urgent-red); color: var(--white);
-            text-align: center; padding: var(--sp-3) var(--sp-4); font-size: 14px; font-weight: 500;
-        }
+    /* Slim Top Utility Bar */
+    .top-bar {
+      background: var(--deep-green);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.8125rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .top-bar-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .top-bar-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .top-bar-item svg { width: 14px; height: 14px; color: #7EE0D6; flex-shrink: 0; }
+    .top-bar-emergency {
+      color: #FFD6D6;
+      font-weight: 600;
+    }
 
-        /* Utilities */
-        .text-center { text-align: center; }
-        .bg-teal { background-color: var(--deep-teal); color: var(--white); }
-        .bg-teal p, .bg-teal h2, .bg-teal h3 { color: var(--white); }
-        .bg-teal p { opacity: 0.9; }
-        .grid { display: grid; gap: var(--sp-6); }
-        .eyebrow { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--signal-amber); margin-bottom: var(--sp-4); display: block; }
-        
-        /* Animation Classes */
-        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-        .fade-up.visible { opacity: 1; transform: translateY(0); }
-        .stagger-1 { transition-delay: 100ms; }
-        .stagger-2 { transition-delay: 200ms; }
-        .stagger-3 { transition-delay: 300ms; }
+    /* Floating Navigation */
+    .nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 0;
+      transition: padding 0.35s var(--ease);
+    }
+    .nav-wrapper.scrolled {
+      padding: 8px 16px;
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid transparent;
+      border-radius: 16px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: all 0.35s var(--ease);
+    }
+    .nav-wrapper.scrolled .navbar {
+      border-color: var(--mint-border);
+      box-shadow: var(--shadow-md);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--deep-green);
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--deep-green), var(--medical-teal));
+      display: grid;
+      place-items: center;
+      color: var(--white);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-link {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--soft-mint);
+      color: var(--deep-green);
+      font-weight: 600;
+    }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 220px;
+      background: var(--white);
+      border: 1px solid var(--mint-border);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.22s var(--ease);
+      z-index: 120;
+    }
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-dropdown-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      font-size: 0.875rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .nav-dropdown-item:hover { background: var(--soft-mint); color: var(--deep-green); }
 
-        @media (max-width: 768px) {
-            :root { --section-pad: 64px; }
-        }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.25s var(--ease);
+    }
+    .btn-sm { padding: 9px 16px; font-size: 0.85rem; border-radius: 8px; }
+    .btn-primary {
+      background: var(--deep-green);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--deep-green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(18, 59, 53, 0.2);
+    }
+    .btn-teal {
+      background: var(--medical-teal);
+      color: var(--white);
+    }
+    .btn-teal:hover {
+      background: #12736D;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: var(--white);
+      color: var(--deep-green);
+      border-color: var(--mint-border);
+    }
+    .btn-outline:hover {
+      background: var(--soft-mint);
+      border-color: var(--medical-teal);
+    }
+    .mobile-toggle {
+      display: none;
+      background: var(--soft-mint);
+      border: 1px solid var(--mint-border);
+      color: var(--deep-green);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+    }
 
-        /* ==========================================================================
-           2. SECTIONS IMPLEMENTATION
-           ========================================================================== */
+    /* Slide Mobile Menu */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 59, 53, 0.45);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      background: var(--white);
+      z-index: 210;
+      padding: 24px;
+      transform: translateX(100%);
+      transition: transform 0.35s var(--ease);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      box-shadow: -10px 0 36px rgba(0, 0, 0, 0.15);
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      list-style: none;
+      margin-top: 8px;
+    }
+    .mobile-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .mobile-nav-btn:hover, .mobile-nav-btn.active {
+      background: var(--soft-mint);
+      color: var(--deep-green);
+    }
 
-        /* Header / Nav */
-        header { background-color: var(--white); padding: var(--sp-4) 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
-        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-family: 'Manrope', sans-serif; font-size: 24px; font-weight: 800; color: var(--deep-teal); }
-        .nav-links { display: flex; gap: var(--sp-6); align-items: center; }
-        @media (max-width: 992px) { .nav-links { display: none; } }
+    /* Sections & Page Transitions */
+    .page-view {
+      animation: pageFade 0.38s var(--ease);
+    }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section { padding: 84px 0; }
+    .section-sm { padding: 56px 0; }
+    .bg-mint { background: var(--soft-mint); }
+    .bg-alt { background: var(--surface-alt); }
+    .bg-deep { background: var(--deep-green); color: var(--white); }
+    .bg-deep h2, .bg-deep h3, .bg-deep p { color: var(--white); }
+    .bg-deep p { opacity: 0.88; }
 
-        /* Section 01: Hero */
-        .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--sp-12); align-items: center; padding: var(--sp-12) 0; }
-        .hero-img-wrapper { position: relative; width: 100%; border-radius: var(--radius-lg); overflow: hidden; }
-        .hero-img-wrapper img { width: 100%; height: 600px; object-fit: cover; display: block; }
-        .hero-card {
-            position: absolute; background: var(--white); padding: var(--sp-4);
-            border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            bottom: var(--sp-6); width: 220px;
-        }
-        .hero-card.left { left: -20px; }
-        .hero-card.right { right: -20px; bottom: 120px; }
-        .hero-card h4 { font-size: 16px; margin-bottom: var(--sp-1); }
-        .hero-card p { font-size: 12px; line-height: 1.4; color: var(--text-muted); }
-        .hero-actions { display: flex; gap: var(--sp-4); margin-top: var(--sp-8); }
-        @media (max-width: 992px) { 
-            .hero { grid-template-columns: 1fr; }
-            .hero-img-wrapper img { height: 400px; }
-            .hero-card { display: none; }
-            .hero-actions { flex-direction: column; }
-        }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--medical-teal);
+      background: var(--soft-mint);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .bg-deep .eyebrow {
+      background: rgba(255, 255, 255, 0.12);
+      color: #8BE8DF;
+    }
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+    .section-header.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .section-header p { margin-top: 14px; font-size: 1.0625rem; }
 
-        /* Section 02: Quick Action Bento Grid */
-        .bento-quick { grid-template-columns: 2fr 1fr 1fr; }
-        .bento-card {
-            background: var(--white); border-radius: var(--radius-lg); padding: var(--sp-8);
-            transition: transform 0.2s, box-shadow 0.2s; border: 1px solid var(--cool-mist);
-            display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
-            min-height: 250px; cursor: pointer;
-        }
-        .bento-card:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(18,59,58,0.08); border-color: var(--soft-sage); }
-        .bento-card h3 { margin-bottom: var(--sp-2); }
-        .bento-card .icon { width: 48px; height: 48px; background: var(--soft-sage); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: var(--sp-6); color: var(--deep-teal); }
-        .bento-card.large { background: var(--soft-sage); border: none; }
-        .bento-card.large .icon { background: var(--white); }
-        @media (max-width: 992px) { .bento-quick { grid-template-columns: 1fr; } }
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 80px;
+      background: linear-gradient(180deg, var(--soft-mint) 0%, var(--white) 100%);
+      border-bottom: 1px solid var(--mint-border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--deep-green);
+      font-weight: 500;
+      margin: 18px 0 12px;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0 32px;
+    }
+    .trust-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+    .trust-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--deep-green);
+    }
+    .trust-pill svg { color: var(--medical-teal); width: 18px; height: 18px; flex-shrink: 0; }
 
-        /* Section 03: Clinical Services */
-        .services-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-6); margin-top: var(--sp-8); }
-        .service-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; height: 320px; display: flex; align-items: flex-end; }
-        .service-card img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform 0.5s; }
-        .service-card:hover img { transform: scale(1.05); }
-        .service-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(18,59,58,0.9) 0%, rgba(18,59,58,0.2) 100%); z-index: 2; }
-        .service-content { position: relative; z-index: 3; padding: var(--sp-6); color: var(--white); }
-        .service-content h3 { color: var(--white); margin-bottom: var(--sp-2); }
-        .service-content p { color: var(--cool-mist); font-size: 15px; margin-bottom: var(--sp-4); }
-        .service-link { color: var(--signal-amber); display: inline-flex; align-items: center; font-weight: 600; }
-        @media (max-width: 768px) { .services-grid { grid-template-columns: 1fr; } }
+    /* Animated-border Availability Panel */
+    .availability-panel-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 2px;
+      background: linear-gradient(120deg, var(--medical-teal), #93E2D8, var(--deep-green), var(--medical-teal));
+      background-size: 250% 250%;
+      animation: borderFlow 7s ease infinite;
+      box-shadow: var(--shadow-lg);
+    }
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .availability-panel {
+      background: var(--white);
+      border-radius: calc(var(--radius-lg) - 2px);
+      padding: 28px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--soft-mint);
+      margin-bottom: 18px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--soft-mint);
+      color: var(--deep-green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--medical-teal);
+    }
+    .visit-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--soft-mint);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .visit-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .visit-tab.active {
+      background: var(--white);
+      color: var(--deep-green);
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-field { margin-bottom: 14px; }
+    .panel-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--deep-green);
+      margin-bottom: 6px;
+    }
+    .panel-input, .panel-select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--mint-border);
+      background: var(--surface-alt);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .panel-input:focus, .panel-select:focus {
+      outline: 2px solid var(--medical-teal);
+      border-color: transparent;
+    }
 
-        /* Section 04: Digital X-Ray */
-        .xray-section { background-color: var(--deep-teal); color: var(--white); overflow: hidden; }
-        .timeline { display: flex; gap: var(--sp-6); margin-top: var(--sp-12); position: relative; }
-        .timeline::before { content: ''; position: absolute; top: 24px; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.1); z-index: 1; }
-        .timeline-step { flex: 1; position: relative; z-index: 2; }
-        .step-num { width: 48px; height: 48px; background: var(--signal-amber); color: var(--deep-teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; margin-bottom: var(--sp-4); }
-        @media (max-width: 768px) { 
-            .timeline { flex-direction: column; gap: var(--sp-8); }
-            .timeline::before { top: 0; bottom: 0; left: 24px; right: auto; width: 2px; height: 100%; }
-        }
+    /* Trust Stats Strip */
+    .stats-strip {
+      background: var(--deep-green);
+      color: var(--white);
+      padding: 36px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: #8BE8DF;
+    }
+    .stat-label {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 4px;
+    }
 
-        /* Section 05: Patient Storytelling */
-        .story-container { max-width: 800px; margin: 0 auto; padding-left: var(--sp-8); border-left: 2px solid var(--cool-mist); position: relative; }
-        .story-chapter { margin-bottom: var(--sp-12); position: relative; }
-        .story-chapter::before { content: ''; position: absolute; left: calc(-32px - 9px); top: 8px; width: 16px; height: 16px; background: var(--warm-ivory); border: 4px solid var(--deep-teal); border-radius: 50%; transition: all 0.3s; }
-        .story-chapter:hover::before { background: var(--signal-amber); border-color: var(--signal-amber); }
-        .story-chapter img { width: 100%; height: 300px; object-fit: cover; border-radius: var(--radius-md); margin-bottom: var(--sp-4); filter: grayscale(40%); transition: filter 0.5s; }
-        .story-chapter:hover img { filter: grayscale(0%); }
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 
-        /* Section 06: Visit Explained */
-        .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); margin-top: var(--sp-8); }
-        .step-card { background: var(--white); padding: var(--sp-6); border-radius: var(--radius-md); border: 1px solid var(--cool-mist); }
-        .step-card h4 { font-size: 18px; margin: var(--sp-4) 0 var(--sp-2); }
-        .step-card p { font-size: 14px; }
-        .info-box { background: var(--soft-sage); padding: var(--sp-4); border-radius: var(--radius-md); margin-top: var(--sp-6); display: flex; align-items: center; gap: var(--sp-4); }
-        @media (max-width: 992px) { .stepper { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 576px) { .stepper { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--medical-teal);
+    }
+    .card-img-wrap {
+      width: 100%;
+      height: 185px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--soft-mint), #D8EDE6);
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s var(--ease);
+    }
+    .card-hover:hover .card-img-wrap img {
+      transform: scale(1.05);
+    }
+    .hero-photo-banner {
+      margin-top: 22px;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 150px;
+      border: 1px solid var(--mint-border);
+      background: var(--soft-mint);
+    }
+    .hero-photo-banner img, .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .about-photo {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 220px;
+      margin-bottom: 18px;
+      border: 1px solid var(--mint-border);
+      background: var(--soft-mint);
+    }
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--soft-mint);
+      color: var(--medical-teal);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+    .card h3 { margin-bottom: 10px; }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--medical-teal);
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .card-link:hover { color: var(--deep-green); }
 
-        /* Section 07: Care that feels personal */
-        .team-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--sp-6); align-items: stretch; margin-top: var(--sp-8); }
-        .team-main { width: 100%; height: 100%; min-height: 400px; object-fit: cover; border-radius: var(--radius-lg); }
-        .team-profiles { display: grid; grid-template-rows: 1fr 1fr; gap: var(--sp-6); }
-        .profile-card { background: var(--white); padding: var(--sp-4); border-radius: var(--radius-md); display: flex; align-items: center; gap: var(--sp-4); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .profile-card img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
-        @media (max-width: 768px) { .team-grid { grid-template-columns: 1fr; } .team-main { height: 300px; } }
+    /* Horizontal Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      position: relative;
+    }
+    .timeline-step {
+      background: var(--white);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      position: relative;
+      transition: all 0.45s var(--ease);
+    }
+    .timeline-step.active-step {
+      border-color: var(--medical-teal);
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--soft-mint);
+      color: var(--deep-green);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .timeline-step.active-step .step-num {
+      background: var(--medical-teal);
+      color: var(--white);
+    }
+    .timeline-step h4 { font-size: 1rem; margin-bottom: 8px; }
+    .timeline-step p { font-size: 0.875rem; }
 
-        /* Section 08: Patient Reviews */
-        .review-card { background: var(--white); padding: var(--sp-8); border-radius: var(--radius-lg); border: 1px solid var(--cool-mist); max-width: 800px; margin: 0 auto; text-align: center; }
-        .review-quote { font-size: clamp(20px, 2vw, 28px); font-family: 'Manrope'; color: var(--deep-teal); margin-bottom: var(--sp-6); font-style: italic; }
-        .review-metrics { display: flex; justify-content: center; gap: var(--sp-8); flex-wrap: wrap; margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--cool-mist); }
-        .metric { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: var(--sp-2); }
-        
-        /* Section 09: Insurance & Pricing */
-        .pricing-bento { grid-template-columns: repeat(3, 1fr); margin-top: var(--sp-8); }
-        @media (max-width: 768px) { .pricing-bento { grid-template-columns: 1fr; } }
+    /* Testimonials */
+    .quote-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--medical-teal);
+    }
 
-        /* Section 10: Location & Hours */
-        .location-section { background: var(--white); }
-        .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: center; }
-        .location-card { background: var(--warm-ivory); padding: var(--sp-8); border-radius: var(--radius-lg); }
-        .map-placeholder { width: 100%; height: 400px; background: var(--cool-mist); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
-        @media (max-width: 768px) { .location-grid { grid-template-columns: 1fr; } }
+    /* FAQ Accordion */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 860px; margin: 0 auto; }
+    .faq-item {
+      border: 1px solid var(--mint-border);
+      border-radius: 14px;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .faq-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 20px 24px;
+      background: transparent;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--deep-green);
+    }
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--soft-mint);
+      color: var(--medical-teal);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s var(--ease);
+    }
+    .faq-panel-inner { padding: 0 24px 20px; font-size: 0.95rem; color: var(--text-muted); }
 
-        /* Section 11: FAQs */
-        .faq-wrapper { max-width: 800px; margin: var(--sp-8) auto 0; }
-        details { background: var(--white); border: 1px solid var(--cool-mist); border-radius: var(--radius-md); margin-bottom: var(--sp-4); overflow: hidden; }
-        summary { padding: var(--sp-4) var(--sp-6); font-weight: 600; font-family: 'Manrope'; font-size: 18px; color: var(--deep-teal); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-        summary::-webkit-details-marker { display: none; }
-        summary::after { content: '+'; font-size: 24px; color: var(--signal-amber); transition: transform 0.3s; }
-        details[open] summary::after { transform: rotate(45deg); }
-        .faq-content { padding: 0 var(--sp-6) var(--sp-6); color: var(--text-muted); }
+    /* Emergency Notice */
+    .emergency-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 6px solid var(--danger-text);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .emergency-box h3 { color: var(--danger-text); margin-bottom: 6px; }
+    .emergency-box p { color: #5C2323; font-size: 0.95rem; }
 
-        /* Section 12: Conversion */
-        .cta-section { background: var(--soft-sage); text-align: center; border-radius: var(--radius-lg); margin: var(--sp-12) auto; padding: var(--sp-16) var(--sp-4); max-width: var(--container-width); width: calc(100% - 48px); }
+    /* Internal Page Hero */
+    .page-hero {
+      background: linear-gradient(180deg, var(--soft-mint) 0%, var(--white) 100%);
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--mint-border);
+    }
+    .page-hero p { max-width: 680px; margin-top: 14px; font-size: 1.08rem; }
 
-        /* Section 13: Footer */
-        footer { background: var(--deep-teal); color: var(--cool-mist); padding: var(--sp-12) 0 var(--sp-6); font-size: 14px; }
-        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-8); margin-bottom: var(--sp-12); }
-        .footer-col h4 { color: var(--white); margin-bottom: var(--sp-4); font-size: 16px; }
-        .footer-col ul { list-style: none; }
-        .footer-col ul li { margin-bottom: var(--sp-2); }
-        .footer-col a { color: var(--cool-mist); font-weight: 400; }
-        .footer-col a:hover { color: var(--signal-amber); }
-        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-4); text-align: center; }
-        .footer-warning { background: rgba(184, 61, 57, 0.1); border: 1px solid var(--urgent-red); padding: var(--sp-4); border-radius: var(--radius-md); color: #ffb3b0; }
-        @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-        @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+    /* Forms & Tables */
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .form-full { grid-column: 1 / -1; }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--mint-border);
+    }
+    .hours-table th, .hours-table td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--soft-mint);
+      font-size: 0.95rem;
+    }
+    .hours-table th { background: var(--soft-mint); color: var(--deep-green); font-weight: 700; }
 
-        /* SVGs */
-        .icon svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    </style>
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--mint-border);
+      background: var(--white);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .filter-pill.active {
+      background: var(--deep-green);
+      color: var(--white);
+      border-color: var(--deep-green);
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Footer */
+    footer {
+      background: var(--deep-green-dark);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 68px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    footer h4 {
+      color: var(--white);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.9rem;
+      text-align: left;
+      padding: 0;
+    }
+    .footer-links button:hover { color: #8BE8DF; }
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .timeline-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links, .nav-actions .btn-outline { display: none; }
+      .mobile-toggle { display: inline-flex; }
+    }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2, .grid-4, .stats-grid, .timeline-grid, .form-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .trust-pills { grid-template-columns: 1fr; }
+      .section { padding: 56px 0; }
+      .nav-actions .btn-primary { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
-
-    <!-- Emergency Banner -->
-    <div class="emergency-banner">
-        Medical Emergency? Call 911 immediately. Do not delay care for life-threatening symptoms.
+  <!-- Slim Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-group">
+        <span class="top-bar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Mon–Sun: [Operating Hours]
+        </span>
+        <span class="top-bar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          [Full Clinic Address]
+        </span>
+        <span class="top-bar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          [Clinic Phone Number]
+        </span>
+      </div>
+      <span class="top-bar-emergency">Medical Emergency? Call local emergency services immediately.</span>
     </div>
+  </div>
 
-    <!-- Header / Navigation -->
-    <header>
-        <div class="container nav-wrapper">
-            <div class="logo">RapidCare</div>
-            <nav class="nav-links">
-                <a href="#services">Our Services</a>
-                <a href="#xray">Digital X-Ray</a>
-                <a href="#expect">What to Expect</a>
-                <a href="#pricing">Insurance & Pricing</a>
-                <a href="#location">Location & Hours</a>
-            </nav>
-            <a href="#location" class="btn btn-primary">Plan Your Visit</a>
+  <!-- Floating Navigation -->
+  <header class="nav-wrapper" id="navWrapper">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <button class="brand" onclick="navigate('home')" style="background:none;border:none;">
+          <span class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <span>Meridian Urgent Care</span>
+        </button>
+
+        <ul class="nav-links">
+          <li><button class="nav-link" data-page="home" onclick="navigate('home')">Home</button></li>
+          <li><button class="nav-link" data-page="services" onclick="navigate('services')">Services</button></li>
+          <li><button class="nav-link" data-page="about" onclick="navigate('about')">About</button></li>
+          <li><button class="nav-link" data-page="providers" onclick="navigate('providers')">Providers</button></li>
+          <li class="nav-dropdown">
+            <button class="nav-link" type="button">Patient Resources ▾</button>
+            <div class="nav-dropdown-menu">
+              <button class="nav-dropdown-item" onclick="navigate('patient-info')">Patient Information</button>
+              <button class="nav-dropdown-item" onclick="navigate('insurance')">Insurance &amp; Billing</button>
+              <button class="nav-dropdown-item" onclick="navigate('faq')">FAQs</button>
+              <button class="nav-dropdown-item" onclick="navigate('resources')">Health Resources</button>
+            </div>
+          </li>
+          <li><button class="nav-link" data-page="contact" onclick="navigate('contact')">Contact</button></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="btn btn-outline btn-sm" onclick="navigate('contact')">Call Now</button>
+          <button class="btn btn-primary btn-sm" onclick="navigate('appointment')">Book Appointment</button>
+          <button class="mobile-toggle" onclick="toggleMobileMenu(true)" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
         </div>
-    </header>
+      </nav>
+    </div>
+  </header>
 
-    <!-- SECTION 01: Hero -->
-    <section class="section">
-        <div class="container hero">
-            <div class="hero-content fade-up">
-                <span class="eyebrow">Walk-In Urgent Care · Digital X-Ray Onsite</span>
-                <h1>Care without the uncertainty.</h1>
-                <p style="margin-top: 16px; font-size: 20px;">Unexpected illness or injury can disrupt your entire day. Get professional evaluation for non-life-threatening medical concerns, with convenient walk-in care and onsite digital X-ray when appropriate.</p>
-                
-                <div class="hero-actions">
-                    <a href="#location" class="btn btn-primary">Plan Your Visit</a>
-                    <a href="#services" class="btn btn-secondary">Explore Our Services</a>
-                </div>
-            </div>
-            
-            <div class="hero-img-wrapper fade-up stagger-1">
-                <!-- Using realistic unplash medical photo -->
-                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80" alt="Doctor calming patient">
-                
-                <div class="hero-card left">
-                    <h4>Digital X-Ray Onsite</h4>
-                    <p>Imaging recommended after clinical assessment depending on capabilities.</p>
-                </div>
-                <div class="hero-card right">
-                    <h4>Walk-In Care</h4>
-                    <p>Check today's verified hours before coming in.</p>
-                </div>
-            </div>
+  <!-- Mobile Slide Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileBackdrop" onclick="toggleMobileMenu(false)"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="color:var(--deep-green);font-family:'Plus Jakarta Sans',sans-serif;">Meridian Urgent Care</strong>
+      <button onclick="toggleMobileMenu(false)" style="background:var(--soft-mint);border:none;width:36px;height:36px;border-radius:8px;font-weight:700;color:var(--deep-green);">✕</button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><button class="mobile-nav-btn" onclick="navigate('home')">Home</button></li>
+      <li><button class="mobile-nav-btn" onclick="navigate('about')">About Us</button></li>
+      <li><button class="mobile-nav-btn" onclick="navigate('services')">Services</button></li>
+      <li><button class="mobile-nav-btn" onclick="navigate('providers')">Our Providers</button></li>
+      <li><button class="mobile-nav-btn" onclick="navigate('patient-info')">Patient Information</button></li>
+      <li><button class="mobile-nav-btn" onclick="navigate('insurance')">Insurance &amp; Billing</button></li>
+      <li><button class="mobile-nav-btn" onclick="navigate('resources')">Health Resources</button></li>
+      <li><button class="mobile-nav-btn" onclick="navigate('faq')">FAQs</button></li>
+      <li><button class="mobile-nav-btn" onclick="navigate('contact')">Contact</button></li>
+    </ul>
+    <button class="btn btn-primary" onclick="navigate('appointment')" style="width:100%;margin-top:8px;">Book Appointment</button>
+  </aside>
+
+  <!-- Main Dynamic View -->
+  <main id="appRoot"></main>
+
+  <!-- Detailed Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:var(--white);margin-bottom:14px;">
+            <span class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+            <span>Meridian Urgent Care</span>
+          </div>
+          <p style="color:rgba(255,255,255,0.78);font-size:0.92rem;margin-bottom:12px;">
+            Care When You Need It. Compassion When It Matters.
+          </p>
+          <p style="color:rgba(255,255,255,0.68);font-size:0.86rem;">
+            Providing convenient medical evaluations and treatment for common illnesses and minor injuries.
+          </p>
         </div>
-    </section>
 
-    <!-- SECTION 02: Quick Action Bento Grid -->
-    <section class="section" style="padding-top: 0;">
-        <div class="container">
-            <div class="grid bento-quick">
-                <!-- Large Card -->
-                <a href="#services" class="bento-card large fade-up">
-                    <div>
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                        </div>
-                        <h3>Something doesn't feel right?</h3>
-                        <p>Explore common illnesses and minor injuries treated at our clinic.</p>
-                    </div>
-                    <span class="btn btn-primary" style="margin-top: 24px; height: 40px;">Explore conditions &rarr;</span>
-                </a>
-                
-                <!-- Small Card 1 -->
-                <a href="#xray" class="bento-card fade-up stagger-1">
-                    <div>
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                        </div>
-                        <h3>Need an X-ray?</h3>
-                        <p>Learn how onsite imaging works.</p>
-                    </div>
-                    <span style="color: var(--deep-teal); font-weight: 600; margin-top: 24px;">How it works &rarr;</span>
-                </a>
-
-                <!-- Small Card 2 -->
-                <a href="#location" class="bento-card fade-up stagger-2">
-                    <div>
-                        <div class="icon">
-                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        </div>
-                        <h3>Find our clinic</h3>
-                        <p>Check directions, hours and arrival instructions.</p>
-                    </div>
-                    <span style="color: var(--deep-teal); font-weight: 600; margin-top: 24px;">Plan your visit &rarr;</span>
-                </a>
-            </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><button onclick="navigate('home')">Home</button></li>
+            <li><button onclick="navigate('about')">About Us</button></li>
+            <li><button onclick="navigate('services')">Our Services</button></li>
+            <li><button onclick="navigate('providers')">Our Medical Team</button></li>
+            <li><button onclick="navigate('patient-info')">Patient Information</button></li>
+            <li><button onclick="navigate('insurance')">Insurance &amp; Billing</button></li>
+            <li><button onclick="navigate('faq')">FAQs</button></li>
+            <li><button onclick="navigate('contact')">Contact Us</button></li>
+          </ul>
         </div>
-    </section>
 
-    <!-- SECTION 03: Clinical Services -->
-    <section id="services" class="section">
-        <div class="container">
-            <div class="text-center fade-up">
-                <span class="eyebrow">Our Scope of Care</span>
-                <h2>The care you need for life's unexpected moments.</h2>
-                <p style="max-width: 700px; margin: 16px auto 0;">Not every condition can be managed onsite. Review our primary treatment areas below.</p>
-            </div>
-
-            <div class="grid services-grid">
-                <!-- Card 1 -->
-                <a href="#" class="service-card fade-up">
-                    <img src="https://images.unsplash.com/photo-1583454155184-870a1f63aebc?auto=format&fit=crop&w=800&q=80" alt="Ankle injury">
-                    <div class="service-content">
-                        <h3>Minor injuries & sprains</h3>
-                        <p>Evaluation of strains, sprains, minor sports injuries and selected minor fractures.</p>
-                        <span class="service-link">Explore injury care &rarr;</span>
-                    </div>
-                </a>
-                
-                <!-- Card 2 -->
-                <a href="#" class="service-card fade-up stagger-1">
-                    <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=800&q=80" alt="Doctor checkup">
-                    <div class="service-content">
-                        <h3>Common illnesses</h3>
-                        <p>Assessment of symptoms such as cough, sore throat, fever, congestion and acute concerns.</p>
-                        <span class="service-link">Explore illness care &rarr;</span>
-                    </div>
-                </a>
-
-                <!-- Card 3 -->
-                <a href="#" class="service-card fade-up">
-                    <img src="https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=800&q=80" alt="Wound care">
-                    <div class="service-content">
-                        <h3>Minor cuts & wounds</h3>
-                        <p>Assessment and treatment of selected minor cuts, scrapes and wounds.</p>
-                        <span class="service-link">Explore wound care &rarr;</span>
-                    </div>
-                </a>
-
-                <!-- Card 4 -->
-                <a href="#" class="service-card fade-up stagger-1">
-                    <img src="https://images.unsplash.com/photo-1530497610245-94d7016db923?auto=format&fit=crop&w=800&q=80" alt="Xray tech">
-                    <div class="service-content">
-                        <h3>Digital X-ray services</h3>
-                        <p>Onsite diagnostic imaging for selected injuries when clinically appropriate.</p>
-                        <span class="service-link">Explore X-ray services &rarr;</span>
-                    </div>
-                </a>
-            </div>
+        <div>
+          <h4>Our Services</h4>
+          <ul class="footer-links">
+            <li><button onclick="openServiceDetail('fever')">Illness Treatment</button></li>
+            <li><button onclick="openServiceDetail('wound')">Minor Injury Care</button></li>
+            <li><button onclick="openServiceDetail('diagnostic')">Diagnostic Testing</button></li>
+            <li><button onclick="navigate('services')">Physical Examinations</button></li>
+            <li><button onclick="navigate('services')">Vaccinations</button></li>
+            <li><button onclick="navigate('services')">Pediatric Urgent Care</button></li>
+          </ul>
         </div>
-    </section>
 
-    <!-- SECTION 04: Digital X-ray feature -->
-    <section id="xray" class="section xray-section">
-        <div class="container">
-            <div class="fade-up">
-                <span class="eyebrow">Onsite Imaging · Clinician-Guided</span>
-                <h2>Less uncertainty. A clearer next step.</h2>
-                <p style="max-width: 800px; margin-top: 16px;">When an injury or symptom may require imaging, having digital X-ray equipment onsite makes the evaluation process more convenient. Your clinician will determine whether an X-ray is appropriate.</p>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-step fade-up stagger-1">
-                    <div class="step-num">1</div>
-                    <h3>Clinical assessment</h3>
-                    <p>A clinician evaluates your symptoms, history and examination findings.</p>
-                </div>
-                <div class="timeline-step fade-up stagger-2">
-                    <div class="step-num">2</div>
-                    <h3>Imaging when appropriate</h3>
-                    <p>If indicated and available, the team arranges an X-ray of the relevant area.</p>
-                </div>
-                <div class="timeline-step fade-up stagger-3">
-                    <div class="step-num">3</div>
-                    <h3>Results and next steps</h3>
-                    <p>A qualified clinician reviews the available findings and explains the treatment or referral plan.</p>
-                </div>
-            </div>
-
-            <div style="margin-top: 64px;" class="fade-up">
-                <p style="font-size: 14px; opacity: 0.7; max-width: 900px;">*Onsite digital X-ray is designed to support clinical evaluation. Not every concern requires imaging, and an X-ray cannot detect every type of injury. Some conditions require additional testing at a hospital.</p>
-            </div>
+        <div>
+          <h4>Contact &amp; Legal</h4>
+          <p style="color:rgba(255,255,255,0.78);font-size:0.88rem;margin-bottom:14px;">
+            [Clinic Address]<br/>
+            [Phone Number]<br/>
+            [Email Address]
+          </p>
+          <ul class="footer-links">
+            <li><button onclick="navigate('privacy')">Privacy Policy</button></li>
+            <li><button onclick="navigate('terms')">Terms &amp; Conditions</button></li>
+            <li><button onclick="navigate('terms')">Medical Disclaimer</button></li>
+          </ul>
         </div>
-    </section>
+      </div>
 
-    <!-- SECTION 05: Patient Storytelling -->
-    <section class="section">
-        <div class="container">
-            <div class="text-center fade-up" style="margin-bottom: 64px;">
-                <span class="eyebrow">Patient Experience</span>
-                <h2>One unexpected moment. A clearer next step.</h2>
+      <div class="footer-bottom">
+        <span>© 2026 [Clinic Name]. All Rights Reserved.</span>
+        <span>Medical services are subject to provider availability and clinical assessment. This clinic is not an emergency department.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SERVICES_DATA = [
+      { id: 'illness', title: 'Illness Treatment', desc: 'Evaluation of fever, cold, flu, cough, sore throat, and common infections.', detailKey: 'fever', img: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=80' },
+      { id: 'injury', title: 'Injury Treatment', desc: 'Care for minor cuts, wounds, sprains, strains, and minor burns.', detailKey: 'wound', img: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80' },
+      { id: 'diagnostic', title: 'Diagnostic Testing', desc: 'Available laboratory tests and point-of-care testing based on clinical needs.', detailKey: 'diagnostic', img: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80' },
+      { id: 'physicals', title: 'Physical Examinations', desc: 'General health evaluations and selected medical examinations.', detailKey: 'flu', img: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80' },
+      { id: 'allergy', title: 'Allergy Care', desc: 'Evaluation and management of common allergy symptoms.', detailKey: 'allergy', img: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80' },
+      { id: 'vaccines', title: 'Vaccinations', desc: 'Selected immunizations and preventive healthcare services.', detailKey: 'cough', img: 'https://images.unsplash.com/photo-1615631648086-325025c9e51e?auto=format&fit=crop&w=900&q=80' }
+    ];
+
+    const ALL_SERVICES = [
+      { key: 'fever', title: 'Illness Treatment', headline: 'Professional Care for Common Illnesses.', summary: 'Evaluation and treatment recommendations for fever, common cold, influenza symptoms, cough, sore throat, ear/sinus/respiratory infections, UTI symptoms, nausea, vomiting, diarrhea, mild dehydration, headaches, and seasonal illnesses.' },
+      { key: 'wound', title: 'Minor Injury Treatment', headline: 'Prompt Attention for Minor Injuries.', summary: 'Evaluation and treatment for minor cuts and wounds, small lacerations, minor burns, sprains, muscle strains, minor sports/joint injuries, bruises, and superficial skin injuries including wound cleaning, dressing, closure, and splinting.' },
+      { key: 'diagnostic', title: 'Diagnostic Testing', headline: 'Supporting Better Clinical Decisions.', summary: 'Rapid flu testing, COVID-19 testing, strep testing, urine testing, pregnancy testing, blood glucose testing, basic blood tests, and other point-of-care diagnostic tests based on clinical needs.' },
+      { key: 'flu', title: 'Physical Examinations', headline: 'Medical Evaluations for Your Health Needs.', summary: 'General physical examinations, school physicals, sports physicals, employment physicals, preventive health assessments, and basic medical fitness evaluations.' },
+      { key: 'cough', title: 'Vaccinations & Immunizations', headline: 'Protecting Your Health Through Prevention.', summary: 'Depending on availability and eligibility: seasonal influenza vaccination, tetanus vaccination, selected routine immunizations, and travel-related vaccination services.' },
+      { key: 'allergy', title: 'Allergy Treatment', headline: 'Relief and Support for Allergy Symptoms.', summary: 'Evaluation for seasonal allergies, sneezing, runny nose, nasal congestion, itchy eyes, mild skin reactions, and environmental allergies. Severe reactions require emergency services immediately.' },
+      { key: 'skin', title: 'Skin Conditions', headline: 'Care for Common Skin Concerns.', summary: 'Evaluation for mild rashes, minor skin infections, insect bites, minor allergic skin reactions, small localized irritations, mild dermatitis, and minor wounds.' },
+      { key: 'sore-throat', title: 'Pediatric Urgent Care', headline: 'Caring for Little Patients.', summary: 'Support for children and families with childhood fever, cough and cold, ear pain, sore throat, minor cuts, mild skin rashes, and minor sports injuries.' },
+      { key: 'sprain', title: 'Occupational Health Services', headline: 'Supporting Health in the Workplace.', summary: 'Employment physicals, basic workplace injury evaluation, return-to-work assessments, selected workplace screenings, and occupational health consultations.' },
+      { key: 'urinary', title: 'Telehealth Services', headline: 'Healthcare Guidance From Wherever You Are.', summary: 'Where legally permitted and clinically appropriate: initial symptom consultations, follow-up consultations, medication reviews, general health guidance, and selected minor illness evaluations.' }
+    ];
+
+    const SERVICE_DETAILS = {
+      fever: {
+        name: 'Fever Treatment',
+        headline: 'Professional Evaluation for Fever and Related Symptoms.',
+        intro: 'Fever can occur due to infections and other underlying health conditions. If you or a family member develops a fever, an appropriate medical evaluation can help determine the possible cause and guide treatment.',
+        symptoms: ['Elevated body temperature', 'Chills', 'Sweating', 'Body aches', 'Headaches', 'Fatigue', 'Associated respiratory symptoms'],
+        emergency: 'Seek emergency attention for severe breathing difficulty, confusion, seizures, unresponsiveness, or other serious symptoms. Infants younger than three months with a temperature of 38°C (100.4°F) or higher need immediate medical evaluation.'
+      },
+      flu: {
+        name: 'Flu Treatment',
+        headline: 'Prompt Evaluation for Influenza Symptoms.',
+        intro: 'Seasonal influenza can bring sudden fever, fatigue, and respiratory discomfort. Early clinical evaluation helps confirm your condition and guide supportive care.',
+        symptoms: ['Sudden fever or chills', 'Body and muscle aches', 'Persistent cough', 'Sore throat', 'Fatigue and weakness', 'Nasal congestion'],
+        emergency: 'Seek immediate emergency care for chest pain, difficulty breathing, persistent dizziness, confusion, or severe dehydration.'
+      },
+      cold: {
+        name: 'Cold Treatment',
+        headline: 'Supportive Care for Common Cold Symptoms.',
+        intro: 'While common colds are often mild, persistent or worsening symptoms benefit from medical evaluation to rule out secondary infections.',
+        symptoms: ['Runny or stuffy nose', 'Sneezing', 'Mild sore throat', 'Cough', 'Mild headache', 'Low-grade fever'],
+        emergency: 'Seek emergency care if symptoms escalate to shortness of breath, high persistent fever, or chest tightness.'
+      },
+      cough: {
+        name: 'Cough Treatment',
+        headline: 'Clinical Assessment for Persistent Cough.',
+        intro: 'Coughs can stem from viral infections, allergies, or respiratory irritation. Our providers assess your breathing and lung sounds to recommend appropriate care.',
+        symptoms: ['Dry or productive cough', 'Throat irritation', 'Chest congestion', 'Mild wheezing', 'Post-nasal drip'],
+        emergency: 'Call emergency services immediately for severe shortness of breath, bluish lips, coughing up blood, or chest pain.'
+      },
+      'sore-throat': {
+        name: 'Sore Throat Treatment',
+        headline: 'Targeted Evaluation for Sore Throat & Strep.',
+        intro: 'A painful throat may be caused by viral irritation or bacterial infection such as strep throat. Point-of-care testing helps guide proper treatment.',
+        symptoms: ['Painful swallowing', 'Red or swollen tonsils', 'Swollen neck glands', 'Fever', 'Hoarseness'],
+        emergency: 'Seek emergency medical attention for difficulty breathing, inability to swallow fluids, or severe drooling.'
+      },
+      wound: {
+        name: 'Minor Wound Care',
+        headline: 'Clean, Careful Treatment for Minor Cuts & Wounds.',
+        intro: 'Prompt wound cleaning and dressing helps prevent infection and supports proper healing for minor cuts, scrapes, and superficial lacerations.',
+        symptoms: ['Minor cuts and abrasions', 'Small lacerations', 'Superficial bleeding', 'Localized tenderness', 'Minor burns'],
+        emergency: 'Go to the emergency department for uncontrolled bleeding, deep wounds exposing bone or tendon, or major trauma.'
+      },
+      sprain: {
+        name: 'Sprain Treatment',
+        headline: 'Evaluation for Sprains, Strains & Joint Injuries.',
+        intro: 'Twists, falls, and sports activities can strain ligaments and muscles. Our providers evaluate joint stability and recommend supportive recovery steps.',
+        symptoms: ['Joint pain', 'Swelling and bruising', 'Limited range of motion', 'Muscle tenderness', 'Mild instability'],
+        emergency: 'Seek emergency care for visible bone deformity, numbness, inability to bear any weight, or severe trauma.'
+      },
+      allergy: {
+        name: 'Allergy Treatment',
+        headline: 'Relief and Guidance for Allergy Symptoms.',
+        intro: 'Seasonal and environmental allergies can disrupt daily comfort. We evaluate mild to moderate allergy symptoms and recommend safe management.',
+        symptoms: ['Sneezing and congestion', 'Itchy or watery eyes', 'Runny nose', 'Mild skin hives or rash', 'Sinus pressure'],
+        emergency: 'Severe allergic reactions involving breathing difficulty, throat or tongue swelling, or collapse require emergency medical services immediately.'
+      },
+      skin: {
+        name: 'Skin Infection Treatment',
+        headline: 'Assessment for Minor Skin Irritations & Infections.',
+        intro: 'Localized rashes, insect bites, and minor skin infections benefit from early clinical review to prevent spreading and relieve discomfort.',
+        symptoms: ['Localized redness', 'Mild swelling or warmth', 'Itchy rash', 'Insect bite reactions', 'Minor dermatitis'],
+        emergency: 'Seek emergency care for rapidly spreading redness, high fever, severe pain, or systemic allergic symptoms.'
+      },
+      urinary: {
+        name: 'Urinary Symptoms',
+        headline: 'Discreet, Prompt Care for Urinary Symptoms.',
+        intro: 'Urinary discomfort can indicate an infection that responds well to timely evaluation and point-of-care urinalysis.',
+        symptoms: ['Burning sensation', 'Frequent urination', 'Urgency', 'Mild lower abdominal discomfort', 'Cloudy urine'],
+        emergency: 'Seek emergency care for high fever, severe back or flank pain, persistent vomiting, or inability to urinate.'
+      },
+      diagnostic: {
+        name: 'Diagnostic Testing',
+        headline: 'Point-of-Care & Laboratory Diagnostic Testing.',
+        intro: 'Accurate testing supports faster clinical clarity. Our providers recommend targeted tests based on your symptoms and medical history.',
+        symptoms: ['Rapid flu & COVID-19 testing', 'Rapid strep testing', 'Urinalysis & pregnancy testing', 'Blood glucose checks', 'Basic laboratory panels'],
+        emergency: 'If you are experiencing life-threatening symptoms, do not wait for diagnostic testing—visit the nearest emergency department.'
+      }
+    };
+
+    const FAQS = [
+      { q: 'Q1. What is an urgent care clinic?', a: 'An urgent care clinic provides medical evaluation and treatment for non-life-threatening illnesses and minor injuries that require attention but do not generally need emergency department services.' },
+      { q: 'Q2. Do I need an appointment?', a: 'Many urgent care clinics accept walk-in patients. You can also schedule an appointment if the clinic offers that option.' },
+      { q: 'Q3. What conditions can urgent care treat?', a: 'Urgent care can evaluate common illnesses such as fever, cold, flu, infections, and minor injuries such as cuts, sprains, and strains.' },
+      { q: 'Q4. Is urgent care the same as an emergency room?', a: 'No. Urgent care generally treats non-life-threatening conditions. Emergency departments provide care for severe, critical, and potentially life-threatening medical situations.' },
+      { q: 'Q5. Can I bring my child to urgent care?', a: 'Yes, if the clinic provides pediatric urgent care services and your child’s condition is appropriate for that setting.' },
+      { q: 'Q6. Does urgent care provide prescriptions?', a: 'Healthcare providers may prescribe medication when clinically appropriate after evaluating your condition.' },
+      { q: 'Q7. Can urgent care perform laboratory tests?', a: 'Many urgent care clinics offer selected diagnostic and laboratory tests depending on their facilities.' },
+      { q: 'Q8. Do you accept insurance?', a: 'Insurance acceptance varies. Contact our clinic to confirm whether your insurance plan is accepted.' },
+      { q: 'Q9. How long does an urgent care visit take?', a: 'Visit duration depends on patient volume, medical complexity, and required testing.' },
+      { q: 'Q10. Can I visit urgent care for a sports injury?', a: 'Yes, selected minor sports injuries can be evaluated and treated at an urgent care clinic.' },
+      { q: 'Q11. Can I receive vaccinations at urgent care?', a: 'Some urgent care facilities provide selected vaccinations depending on availability and eligibility.' },
+      { q: 'Q12. When should I go to the emergency room instead?', a: 'For severe chest pain, difficulty breathing, signs of stroke, severe bleeding, major injuries, loss of consciousness, or other potentially life-threatening conditions, call emergency services or visit an emergency department immediately.' },
+      { q: 'Q13. Do you offer telehealth appointments?', a: 'Telehealth may be available for selected medical concerns where permitted and clinically appropriate.' },
+      { q: 'Q14. Can I request my medical records?', a: 'Yes. Patients can contact our clinic to request records through the applicable verification process.' },
+      { q: 'Q15. What payment methods do you accept?', a: 'Available payment methods depend on clinic policy. Contact our team for current information.' }
+    ];
+
+    const BLOG_ARTICLES = [
+      { title: 'When Should You Visit an Urgent Care Clinic?', cat: 'Urgent Care', summary: 'Learn how to decide when prompt urgent care evaluation is appropriate for non-life-threatening symptoms.' },
+      { title: "Urgent Care vs. Emergency Room: What's the Difference?", cat: 'Patient Education', summary: 'Understand the clinical scope of urgent care versus hospital emergency departments.' },
+      { title: 'Understanding Fever and When to Seek Medical Care', cat: 'Common Illnesses', summary: 'Key temperature thresholds, accompanying symptoms, and when infants or adults need immediate attention.' },
+      { title: 'Common Signs of Seasonal Flu', cat: 'Seasonal Health', summary: 'How to recognize influenza early and take supportive steps for recovery.' },
+      { title: 'How to Care for Minor Cuts and Wounds', cat: 'First Aid', summary: 'Practical wound hygiene basics and signs that indicate a cut needs professional evaluation.' },
+      { title: 'Recognizing Signs of Dehydration', cat: 'General Health', summary: 'Early indicators of fluid loss during illness or warm weather and safe rehydration tips.' },
+      { title: 'When Does a Sprain Need Medical Attention?', cat: 'Injury Care', summary: 'What to watch for after an ankle, wrist, or knee twist.' },
+      { title: "Preparing Your Child for a Doctor's Visit", cat: "Children's Health", summary: 'Simple ways to help young patients feel calm and supported before an evaluation.' },
+      { title: 'Understanding Common Allergy Symptoms', cat: 'Allergy Care', summary: 'Distinguishing seasonal allergies from respiratory infections.' },
+      { title: 'Why Preventive Health Checkups Matter', cat: 'Preventive Care', summary: 'The role of routine physicals and immunizations in long-term wellness.' }
+    ];
+
+    let currentPage = 'home';
+    let currentServiceKey = 'fever';
+    let currentBlogCat = 'All';
+
+    function navigate(page) {
+      currentPage = page;
+      toggleMobileMenu(false);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openServiceDetail(key) {
+      currentServiceKey = key || 'fever';
+      navigate('service-detail');
+    }
+
+    function toggleMobileMenu(open) {
+      document.getElementById('mobileDrawer').classList.toggle('open', open);
+      document.getElementById('mobileBackdrop').classList.toggle('open', open);
+    }
+
+    function updateNavActive() {
+      document.querySelectorAll('.nav-link[data-page]').forEach(el => {
+        el.classList.toggle('active', el.dataset.page === currentPage);
+      });
+    }
+
+    function renderHome() {
+      return `
+      <div class="page-view">
+        <!-- SECTION 01: Hero -->
+        <section class="hero">
+          <div class="container hero-grid">
+            <div>
+              <span class="eyebrow">Modern Urgent Care Clinic</span>
+              <h1>Quality Care When You Need It Most.</h1>
+              <p class="hero-sub">Unexpected illnesses and minor injuries shouldn't have to wait. Get prompt, professional medical attention from experienced healthcare providers at our urgent care clinic.</p>
+              <p>Whether you're dealing with a sudden fever, minor injury, infection, or another non-life-threatening medical concern, our team is here to help you feel better with convenient, compassionate care.</p>
+              <div class="hero-cta-group">
+                <button class="btn btn-primary" onclick="navigate('appointment')">Book an Appointment</button>
+                <button class="btn btn-teal" onclick="navigate('patient-info')">Walk In Today</button>
+                <button class="btn btn-outline" onclick="navigate('services')">Explore Our Services</button>
+              </div>
+              <div class="trust-pills">
+                <div class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Experienced Medical Professionals</div>
+                <div class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Convenient Walk-In Visits</div>
+                <div class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Patient-Centered Care</div>
+                <div class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Modern Medical Facilities</div>
+              </div>
             </div>
 
-            <div class="story-container">
-                <!-- Chapter 1 -->
-                <div class="story-chapter fade-up">
-                    <span class="eyebrow">The Moment</span>
-                    <h3>It happened in seconds.</h3>
-                    <p>A weekend run turns into an ankle injury. Walking hurts, and the patient is unsure whether it is a sprain or something more serious.</p>
-                    <img style="margin-top: 24px;" src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1000&q=80" alt="Runner resting">
+            <!-- Appointment Availability Panel -->
+            <div class="availability-panel-wrap">
+              <div class="availability-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 style="font-size:1.15rem;">Appointment Availability</h3>
+                    <p style="font-size:0.84rem;">Request a visit or check walk-in guidance</p>
+                  </div>
+                  <span class="status-badge"><span class="status-dot"></span>Accepting Visits</span>
                 </div>
-                <!-- Chapter 2 -->
-                <div class="story-chapter fade-up">
-                    <span class="eyebrow">The Arrival</span>
-                    <h3>The first step is being heard.</h3>
-                    <p>The patient checks the clinic's hours, arrives for a walk-in evaluation and explains how the injury happened.</p>
-                    <img style="margin-top: 24px;" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80" alt="Hospital arrival">
+                <div class="visit-tabs" id="heroVisitTabs">
+                  <button class="visit-tab active" onclick="selectVisitTab(this)">Walk-In</button>
+                  <button class="visit-tab" onclick="selectVisitTab(this)">Scheduled</button>
+                  <button class="visit-tab" onclick="selectVisitTab(this)">Telehealth</button>
                 </div>
-                <!-- Chapter 3 -->
-                <div class="story-chapter fade-up">
-                    <span class="eyebrow">The Evaluation</span>
-                    <h3>The right questions come first.</h3>
-                    <p>After an examination, the clinician decides whether an X-ray or another assessment is appropriate.</p>
+                <div class="panel-field">
+                  <label for="heroService">Service Needed</label>
+                  <select id="heroService" class="panel-select">
+                    <option>General Urgent Care</option>
+                    <option>Illness Evaluation (Fever, Flu, Cough)</option>
+                    <option>Minor Injury Treatment</option>
+                    <option>Diagnostic Testing</option>
+                    <option>Physical Examination</option>
+                  </select>
                 </div>
-                <!-- Chapter 4 -->
-                <div class="story-chapter fade-up">
-                    <span class="eyebrow">The Next Step</span>
-                    <h3>Leave knowing what comes next.</h3>
-                    <p>The patient receives an explanation of the findings, appropriate treatment guidance and instructions for follow-up or referral if needed.</p>
+                <div class="panel-field">
+                  <label for="heroDate">Preferred Visit Date</label>
+                  <input id="heroDate" type="date" class="panel-input" />
                 </div>
+                <button class="btn btn-primary" style="width:100%;margin-top:6px;" onclick="navigate('appointment')">Continue to Request Visit →</button>
+                <p style="font-size:0.78rem;margin-top:10px;text-align:center;">Requests are confirmed by our team. Not for medical emergencies.</p>
+                <div class="hero-photo-banner">
+                  <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80" alt="Modern urgent care clinic reception and interior" onerror="this.style.display='none'" />
+                </div>
+              </div>
             </div>
-        </div>
-    </section>
+          </div>
+        </section>
 
-    <!-- SECTION 06: Visit Explained -->
-    <section id="expect" class="section" style="background-color: var(--white);">
-        <div class="container">
-            <div class="fade-up">
-                <span class="eyebrow">Your Visit, Explained</span>
-                <h2>Know what to expect before you arrive.</h2>
-                <p>A straightforward visit begins with knowing the process.</p>
+        <!-- Trust Statistics (Count-Up) -->
+        <section class="stats-strip">
+          <div class="container stats-grid">
+            <div><div class="stat-num" data-count="10">0</div><div class="stat-label">Core Urgent Care Services</div></div>
+            <div><div class="stat-num" data-count="5">0</div><div class="stat-label">Streamlined Visit Steps</div></div>
+            <div><div class="stat-num" data-count="15">0</div><div class="stat-label">Patient FAQs Answered</div></div>
+            <div><div class="stat-num" data-count="100" data-suffix="%">0</div><div class="stat-label">Patient-Centered Focus</div></div>
+          </div>
+        </section>
+
+        <!-- SECTION 02: Quick Care Access -->
+        <section class="section">
+          <div class="container">
+            <div class="section-header reveal">
+              <span class="eyebrow">Quick Care Access</span>
+              <h2>Medical Attention Without the Long Wait.</h2>
+              <p>When health concerns arise unexpectedly, getting the right care quickly matters. Our urgent care clinic provides convenient access to medical services for common illnesses, minor injuries, and everyday healthcare needs.</p>
             </div>
-
-            <div class="stepper">
-                <div class="step-card fade-up stagger-1">
-                    <div class="icon" style="color: var(--deep-teal);"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-                    <h4>1. Check details</h4>
-                    <p>Confirm the clinic's current hours, walk-in policy and scope of care.</p>
-                </div>
-                <div class="step-card fade-up stagger-2">
-                    <div class="icon" style="color: var(--deep-teal);"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-                    <h4>2. Check in</h4>
-                    <p>Share your symptoms, medical history and insurance info if applicable.</p>
-                </div>
-                <div class="step-card fade-up stagger-3">
-                    <div class="icon" style="color: var(--deep-teal);"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-                    <h4>3. Get evaluated</h4>
-                    <p>A qualified clinician assesses your condition and recommends treatment.</p>
-                </div>
-                <div class="step-card fade-up stagger-1">
-                    <div class="icon" style="color: var(--deep-teal);"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
-                    <h4>4. Understand plan</h4>
-                    <p>Review instructions, prescriptions, and referral needs before leaving.</p>
-                </div>
+            <div class="grid-3">
+              <div class="card card-hover reveal">
+                <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80" alt="Walk-In Medical Care" loading="lazy" onerror="this.style.display='none'" /></div>
+                <h3>Walk-In Medical Care</h3>
+                <p>No appointment? No problem. Visit our clinic for convenient medical attention when unexpected health concerns arise.</p>
+                <button class="card-link" onclick="navigate('patient-info')">Visit Guidance →</button>
+              </div>
+              <div class="card card-hover reveal">
+                <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80" alt="Minor Injury Treatment" loading="lazy" onerror="this.style.display='none'" /></div>
+                <h3>Minor Injury Treatment</h3>
+                <p>Get professional evaluation and treatment for minor cuts, sprains, burns, and other non-life-threatening injuries.</p>
+                <button class="card-link" onclick="openServiceDetail('wound')">Explore Injury Care →</button>
+              </div>
+              <div class="card card-hover reveal">
+                <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=80" alt="Illness Evaluation" loading="lazy" onerror="this.style.display='none'" /></div>
+                <h3>Illness Evaluation</h3>
+                <p>From seasonal flu and infections to allergies and fever, our medical team helps identify and manage common illnesses.</p>
+                <button class="card-link" onclick="openServiceDetail('fever')">Explore Illness Care →</button>
+              </div>
             </div>
+          </div>
+        </section>
 
-            <div class="info-box fade-up">
-                <div class="icon" style="color: var(--signal-amber);"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
-                <div>
-                    <h4 style="font-size: 16px; margin-bottom: 4px;">What to bring</h4>
-                    <p style="font-size: 14px;">Photo ID, insurance details, medication list, and allergy information. Wait times vary based on patient volume.</p>
-                </div>
+        <!-- SECTION 03: About Our Clinic -->
+        <section class="section bg-mint">
+          <div class="container grid-2" style="align-items:center;gap:48px;">
+            <div class="reveal">
+              <span class="eyebrow">About Our Clinic</span>
+              <h2>Healthcare That Puts Your Well-Being First.</h2>
+              <p style="margin-top:16px;">At [Clinic Name], we believe accessing quality healthcare should be straightforward, comfortable, and convenient.</p>
+              <p style="margin-top:12px;">Our urgent care clinic is dedicated to providing timely medical evaluations and treatment for unexpected illnesses and minor injuries. We combine professional medical expertise with a welcoming environment to make every patient feel supported.</p>
+              <p style="margin-top:12px;">Our approach focuses on understanding your symptoms, identifying your healthcare needs, and recommending an appropriate treatment plan.</p>
+              <button class="btn btn-primary" style="margin-top:24px;" onclick="navigate('about')">Learn More About Our Clinic</button>
             </div>
-        </div>
-    </section>
-
-    <!-- SECTION 07: Care that feels personal -->
-    <section class="section">
-        <div class="container">
-            <div class="fade-up">
-                <span class="eyebrow">Our Medical Team</span>
-                <h2>Professional care starts with listening.</h2>
-                <p style="max-width: 700px; margin-top: 16px;">Every patient arrives with a different concern and history. Our approach begins with understanding what brought you in, clear explanations without unnecessary jargon, and decisions based on individual assessment.</p>
+            <div class="card reveal" style="padding:28px;">
+              <div class="about-photo">
+                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1000&q=80" alt="Doctor consulting with patient in clinic" loading="lazy" onerror="this.style.display='none'" />
+              </div>
+              <h3 style="margin-bottom:14px;">Our Mission &amp; Core Values</h3>
+              <div style="display:grid;gap:14px;">
+                <div style="padding:14px;border-radius:12px;background:var(--soft-mint);"><strong style="color:var(--deep-green);">Compassion &amp; Respect:</strong> Treating every patient with dignity, empathy, and individual attention.</div>
+                <div style="padding:14px;border-radius:12px;background:var(--soft-mint);"><strong style="color:var(--deep-green);">Integrity &amp; Safety:</strong> Honesty, transparency, and responsible clinical practices.</div>
+                <div style="padding:14px;border-radius:12px;background:var(--soft-mint);"><strong style="color:var(--deep-green);">Excellence &amp; Accessibility:</strong> High clinical standards designed for convenient access.</div>
+              </div>
             </div>
+          </div>
+        </section>
 
-            <div class="team-grid">
-                <img class="team-main fade-up" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1000&q=80" alt="Doctor consulting patient">
-                <div class="team-profiles">
-                    <div class="profile-card fade-up stagger-1">
-                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=200&q=80" alt="Dr. Sarah Jenkins">
-                        <div>
-                            <h4>Dr. Sarah Jenkins, MD</h4>
-                            <p style="font-size: 14px;">Lead Medical Director</p>
-                        </div>
-                    </div>
-                    <div class="profile-card fade-up stagger-2">
-                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=200&q=80" alt="Mark Thorne, PA-C">
-                        <div>
-                            <h4>Mark Thorne, PA-C</h4>
-                            <p style="font-size: 14px;">Physician Assistant</p>
-                        </div>
-                    </div>
-                </div>
+        <!-- SECTION 04: Our Medical Services -->
+        <section class="section">
+          <div class="container">
+            <div class="section-header center reveal">
+              <span class="eyebrow">Our Medical Services</span>
+              <h2>Comprehensive Care for Everyday Health Concerns.</h2>
+              <p>From sudden illnesses to unexpected minor injuries, our healthcare professionals provide a range of urgent care services designed around your needs.</p>
             </div>
-        </div>
-    </section>
-
-    <!-- SECTION 08: Patient Reviews -->
-    <section class="section" style="background-color: var(--white);">
-        <div class="container fade-up">
-            <div class="review-card">
-                <div class="icon" style="color: var(--signal-amber); margin: 0 auto 24px;"><svg viewBox="0 0 24 24" style="width: 40px; height: 40px; fill: currentColor; stroke: none;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-                <p class="review-quote">"I knew what to expect at every step. The clinician listened, explained the X-ray results clearly, and gave me a practical recovery plan."</p>
-                <p style="font-size: 14px; font-weight: 600;">— Verified Patient Review</p>
-
-                <div class="review-metrics">
-                    <div class="metric"><div class="icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div> Clear communication</div>
-                    <div class="metric"><div class="icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div> Respectful care</div>
-                    <div class="metric"><div class="icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div> Helpful guidance</div>
+            <div class="grid-3">
+              ${SERVICES_DATA.map(s => `
+                <div class="card card-hover reveal">
+                  <div class="card-img-wrap"><img src="${s.img}" alt="${s.title}" loading="lazy" onerror="this.style.display='none'" /></div>
+                  <h3>${s.title}</h3>
+                  <p>${s.desc}</p>
+                  <button class="card-link" onclick="openServiceDetail('${s.detailKey}')">View Service Details →</button>
                 </div>
+              `).join('')}
             </div>
-        </div>
-    </section>
-
-    <!-- SECTION 09: Insurance & Pricing -->
-    <section id="pricing" class="section">
-        <div class="container">
-            <div class="text-center fade-up">
-                <span class="eyebrow">Billing & Cost</span>
-                <h2>Understand your options before your visit.</h2>
-                <p style="max-width: 800px; margin: 16px auto 0;">Review our accepted insurance plans, self-pay information and payment policies. Your final cost may depend on the services provided and insurance coverage.</p>
+            <div style="text-align:center;margin-top:36px;">
+              <button class="btn btn-primary" onclick="navigate('services')">View All Medical Services</button>
             </div>
+          </div>
+        </section>
 
-            <div class="grid pricing-bento">
-                <div class="bento-card fade-up">
-                    <div>
-                        <h3>Insurance</h3>
-                        <p>View accepted plans and coverage-verification guidance.</p>
-                    </div>
-                    <a href="#" style="margin-top: 24px; display: block;">Check coverage &rarr;</a>
-                </div>
-                <div class="bento-card fade-up stagger-1">
-                    <div>
-                        <h3>Self-pay</h3>
-                        <p>View current published fees and payment methods, if offered.</p>
-                    </div>
-                    <a href="#" style="margin-top: 24px; display: block;">View pricing &rarr;</a>
-                </div>
-                <div class="bento-card fade-up stagger-2">
-                    <div>
-                        <h3>Billing questions</h3>
-                        <p>Contact the clinic to ask about evaluation fees, imaging charges, and out-of-pocket costs.</p>
-                    </div>
-                    <a href="#location" style="margin-top: 24px; display: block;">Contact clinic &rarr;</a>
-                </div>
+        <!-- SECTION 05 & 06: Why Choose Us & How It Works -->
+        <section class="section bg-alt">
+          <div class="container">
+            <div class="section-header center reveal">
+              <span class="eyebrow">How It Works</span>
+              <h2>Getting the Care You Need Is Simple.</h2>
+              <p>We understand that health concerns don't always happen according to schedule. That's why we focus on making medical care more accessible and convenient.</p>
             </div>
-        </div>
-    </section>
-
-    <!-- SECTION 10: Location & Hours -->
-    <section id="location" class="section location-section">
-        <div class="container">
-            <div class="location-grid">
-                <div class="location-card fade-up">
-                    <span class="eyebrow">Find Us</span>
-                    <h2>Care starts with knowing where to go.</h2>
-                    
-                    <div style="margin: 32px 0;">
-                        <h4 style="font-size: 18px; margin-bottom: 8px;">Clinic Address</h4>
-                        <p>123 Medical Plaza, Suite 100<br>Jersey City, NJ 07302</p>
-                    </div>
-                    
-                    <div style="margin: 32px 0;">
-                        <h4 style="font-size: 18px; margin-bottom: 8px;">Today's Hours</h4>
-                        <p style="font-weight: 600; color: var(--deep-teal);">8:00 AM – 8:00 PM</p>
-                        <p style="font-size: 14px;">Walk-ins welcome. No appointment needed.</p>
-                    </div>
-
-                    <div style="margin: 32px 0;">
-                        <h4 style="font-size: 18px; margin-bottom: 8px;">Call the Clinic</h4>
-                        <p style="font-size: 20px; font-weight: 600; color: var(--deep-teal);">(555) 123-4567</p>
-                    </div>
-
-                    <div class="hero-actions" style="margin-top: 32px;">
-                        <button class="btn btn-primary">Get Directions</button>
-                        <button class="btn btn-secondary">Call Before Visiting</button>
-                    </div>
-                </div>
-
-                <div class="map-placeholder fade-up stagger-1">
-                    <!-- Interactive map would go here -->
-                    <div class="text-center">
-                        <div class="icon" style="margin: 0 auto 16px; color: var(--deep-teal);"><svg viewBox="0 0 24 24" style="width: 48px; height: 48px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-                        <p>Interactive Map Embed Area</p>
-                    </div>
-                </div>
+            <div class="timeline-grid" id="howItWorksTimeline">
+              <div class="timeline-step active-step"><div class="step-num">1</div><h4>Visit Our Clinic</h4><p>Walk in during clinic operating hours or schedule an appointment if available.</p></div>
+              <div class="timeline-step"><div class="step-num">2</div><h4>Patient Registration</h4><p>Our team collects your basic information and relevant medical history.</p></div>
+              <div class="timeline-step"><div class="step-num">3</div><h4>Medical Evaluation</h4><p>A healthcare professional evaluates your symptoms and healthcare concerns.</p></div>
+              <div class="timeline-step"><div class="step-num">4</div><h4>Treatment &amp; Care Plan</h4><p>Receive appropriate treatment, prescriptions when indicated, and recommendations.</p></div>
+              <div class="timeline-step"><div class="step-num">5</div><h4>Follow-Up Guidance</h4><p>Get instructions for recovery, follow-up visits, or specialist referrals if needed.</p></div>
             </div>
-        </div>
-    </section>
-
-    <!-- SECTION 11: FAQs -->
-    <section class="section">
-        <div class="container text-center fade-up">
-            <h2>Frequently asked questions</h2>
-        </div>
-        <div class="container faq-wrapper">
-            <details class="fade-up stagger-1">
-                <summary>Do I need an appointment?</summary>
-                <div class="faq-content">This clinic is presented as a walk-in facility, but please confirm our current walk-in policy and hours before travelling. Some specific services may require additional arrangements.</div>
-            </details>
-            <details class="fade-up stagger-1">
-                <summary>Can I get an X-ray onsite?</summary>
-                <div class="faq-content">Yes, we have digital X-ray equipment onsite. A qualified clinician will evaluate your condition first to determine if imaging is medically appropriate for your specific injury or symptom.</div>
-            </details>
-            <details class="fade-up stagger-1">
-                <summary>How long will my visit take?</summary>
-                <div class="faq-content">Visit times vary based on the number of patients currently in the clinic and the complexity of your evaluation. We prioritize severe cases, and will do our best to evaluate you efficiently.</div>
-            </details>
-            <details class="fade-up stagger-1">
-                <summary>What conditions can urgent care treat?</summary>
-                <div class="faq-content">We treat non-life-threatening illnesses and injuries, including minor cuts, sprains, common infections, and cold/flu symptoms. We do not treat severe emergencies like chest pain or major trauma.</div>
-            </details>
-            <details class="fade-up stagger-1">
-                <summary>What should I bring?</summary>
-                <div class="faq-content">Please bring a valid photo identification, your insurance details (if applicable), a list of current medications, relevant allergy information, and any useful medical records.</div>
-            </details>
-        </div>
-    </section>
-
-    <!-- SECTION 12: Final Conversion -->
-    <section class="section">
-        <div class="cta-section fade-up">
-            <span class="eyebrow" style="color: var(--deep-teal);">Here when you need a next step</span>
-            <h2 style="margin-bottom: 24px;">Don't let uncertainty be the only thing you take home.</h2>
-            <p style="margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">Learn about your care options, confirm our hours and location, and plan your visit with confidence.</p>
-            <a href="#location" class="btn btn-primary">Plan Your Walk-In Visit</a>
-        </div>
-    </section>
-
-    <!-- SECTION 13: Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4>Clinic</h4>
-                    <ul>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Medical Team</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Contact Details</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Patient Resources</h4>
-                    <ul>
-                        <li><a href="#services">Services</a></li>
-                        <li><a href="#xray">X-Ray Information</a></li>
-                        <li><a href="#">Patient Forms</a></li>
-                        <li><a href="#">FAQs</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Visit Information</h4>
-                    <ul>
-                        <li><a href="#location">Location & Hours</a></li>
-                        <li><a href="#pricing">Insurance Accepted</a></li>
-                        <li><a href="#pricing">Billing Information</a></li>
-                        <li><a href="#">Accessibility</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Legal & Privacy</h4>
-                    <ul>
-                        <li><a href="#">Privacy Notice</a></li>
-                        <li><a href="#">Terms of Use</a></li>
-                        <li><a href="#">Accessibility Statement</a></li>
-                        <li><a href="#">Patient Rights</a></li>
-                    </ul>
-                </div>
+            <div class="grid-3" style="margin-top:44px;">
+              <div class="card reveal"><h3>Convenient Access</h3><p>Walk-in availability for unexpected medical concerns.</p></div>
+              <div class="card reveal"><h3>Experienced Providers</h3><p>Care delivered by qualified healthcare professionals.</p></div>
+              <div class="card reveal"><h3>Patient-Focused Approach</h3><p>Personalized attention and clear communication.</p></div>
+              <div class="card reveal"><h3>Modern Facilities</h3><p>A comfortable clinical environment.</p></div>
+              <div class="card reveal"><h3>Efficient Evaluations</h3><p>Timely assessment and appropriate treatment recommendations.</p></div>
+              <div class="card reveal"><h3>Continuity of Care</h3><p>Guidance on follow-up care and referrals when necessary.</p></div>
             </div>
+          </div>
+        </section>
 
-            <div class="footer-bottom">
-                <div class="footer-warning">
-                    <strong>Medical emergency?</strong> If you have severe or potentially life-threatening symptoms — such as severe difficulty breathing, signs of stroke, severe chest pain or uncontrolled bleeding — seek emergency medical help immediately. Call 911. Do not delay emergency care to use this website or visit an urgent care clinic.
-                </div>
-                <p style="margin-top: 16px;">&copy; 2026 RapidCare Urgent Clinic (Sample Brand). All rights reserved.</p>
+        <!-- SECTION 07: Meet Our Medical Team -->
+        <section class="section">
+          <div class="container">
+            <div class="section-header reveal">
+              <span class="eyebrow">Our Medical Team</span>
+              <h2>Experienced Professionals. Compassionate Care.</h2>
+              <p>Behind every patient visit is a team committed to providing attentive, respectful, and professional healthcare.</p>
             </div>
-        </div>
-    </footer>
+            <div class="grid-3">
+              ${[
+                ['Medical Director', 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80'],
+                ['Urgent Care Physician', 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80'],
+                ['Nurse Practitioner', 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80'],
+                ['Physician Assistant', 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80'],
+                ['Registered Nurse', 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=700&q=80'],
+                ['Medical Assistant', 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=700&q=80']
+              ].map(([role, img]) => `
+                <div class="card card-hover reveal">
+                  <div class="card-img-wrap" style="height:170px;"><img src="${img}" alt="${role}" loading="lazy" onerror="this.style.display='none'" /></div>
+                  <div>
+                    <h3 style="font-size:1.1rem;margin:0 0 4px;">${role}</h3>
+                    <span style="font-size:0.82rem;color:var(--medical-teal);font-weight:600;display:block;margin-bottom:8px;">Clinical Care Team</span>
+                  </div>
+                  <p style="font-size:0.9rem;">Committed to evaluating health concerns, recommending appropriate treatment, and supporting patients throughout their care journey.</p>
+                </div>
+              `).join('')}
+            </div>
+            <div style="margin-top:30px;">
+              <button class="btn btn-outline" onclick="navigate('providers')">Meet Our Team</button>
+            </div>
+          </div>
+        </section>
 
-    <!-- JavaScript for Interactions & Animations -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Intersection Observer for Fade-Up Animations
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
+        <!-- SECTION 08 & 09: Testimonials & Insurance -->
+        <section class="section bg-mint">
+          <div class="container">
+            <div class="section-header center reveal">
+              <span class="eyebrow">Patient Experiences</span>
+              <h2>Trusted Care. Real Patient Experiences.</h2>
+              <p>We value every patient who trusts us with their healthcare needs. Our goal is to make every visit comfortable, respectful, and supportive.</p>
+            </div>
+            <div class="grid-3">
+              <div class="quote-card reveal"><div class="quote-mark">“</div><p>The staff was welcoming and professional. The entire visit was smooth, and I felt that my concerns were taken seriously.</p><strong style="font-size:0.85rem;color:var(--deep-green);">Sample Patient Feedback Placeholder</strong></div>
+              <div class="quote-card reveal"><div class="quote-mark">“</div><p>I appreciated how clearly the medical team explained my treatment options. The experience was reassuring.</p><strong style="font-size:0.85rem;color:var(--deep-green);">Sample Patient Feedback Placeholder</strong></div>
+              <div class="quote-card reveal"><div class="quote-mark">“</div><p>The clinic was clean, organized, and convenient. I received attentive care throughout my visit.</p><strong style="font-size:0.85rem;color:var(--deep-green);">Sample Patient Feedback Placeholder</strong></div>
+            </div>
+            <p style="text-align:center;font-size:0.82rem;margin-top:16px;">Use only genuine, authorized patient testimonials on the live website.</p>
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        // Respect reduced motion preference
-                        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                        
-                        if (prefersReducedMotion) {
-                            entry.target.style.transition = 'none';
-                            entry.target.style.opacity = '1';
-                            entry.target.style.transform = 'none';
-                        }
-                        
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target); // Only animate once
-                    }
-                });
-            }, observerOptions);
+            <div class="card reveal" style="margin-top:48px;display:grid;grid-template-columns:1.2fr 0.8fr;gap:28px;align-items:center;">
+              <div>
+                <span class="eyebrow">Insurance &amp; Payment</span>
+                <h2>Understanding Your Healthcare Costs.</h2>
+                <p style="margin-top:10px;">We aim to make the financial side of healthcare as clear as possible. Our team can help you understand accepted insurance plans, payment options, and potential out-of-pocket costs before your visit.</p>
+                <button class="btn btn-primary" style="margin-top:20px;" onclick="navigate('insurance')">View Insurance &amp; Payment Information</button>
+              </div>
+              <div style="display:grid;gap:10px;">
+                ${['Accepted Insurance Plans', 'Self-Pay Options', 'Payment Information', 'Billing Assistance', 'Insurance Verification'].map(item => `
+                  <div style="padding:11px 14px;background:var(--soft-mint);border-radius:10px;font-weight:600;font-size:0.9rem;color:var(--deep-green);">✓ ${item}</div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
 
-            const animatedElements = document.querySelectorAll('.fade-up');
-            animatedElements.forEach(el => observer.observe(el));
+        <!-- FAQ Preview -->
+        <section class="section">
+          <div class="container">
+            <div class="section-header center reveal">
+              <span class="eyebrow">Common Questions</span>
+              <h2>Frequently Asked Questions.</h2>
+            </div>
+            <div class="faq-list">
+              ${FAQS.slice(0, 5).map((f, idx) => `
+                <div class="faq-item ${idx === 0 ? 'open' : ''}">
+                  <button class="faq-trigger" onclick="toggleFaq(this)">
+                    <span>${f.q}</span>
+                    <span class="faq-icon">+</span>
+                  </button>
+                  <div class="faq-panel" style="${idx === 0 ? 'max-height:220px;' : ''}">
+                    <div class="faq-panel-inner">${f.a}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div style="text-align:center;margin-top:28px;">
+              <button class="btn btn-outline" onclick="navigate('faq')">View All 15 FAQs</button>
+            </div>
+          </div>
+        </section>
 
-            // Smooth Scrolling for Anchor Links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        e.preventDefault();
-                        const headerOffset = 80;
-                        const elementPosition = targetElement.getBoundingClientRect().top;
-                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        <!-- SECTION 10: Emergency Notice & SECTION 11: Final CTA -->
+        <section class="section-sm">
+          <div class="container">
+            <div class="emergency-box reveal">
+              <div>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8F2525" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div>
+                <h3>Medical Emergency?</h3>
+                <p>Our urgent care clinic is not a substitute for emergency department services. If you are experiencing chest pain, severe difficulty breathing, signs of stroke, severe bleeding, loss of consciousness, or another potentially life-threatening condition, call your local emergency number or go to the nearest emergency department immediately. <strong>Do not wait for an urgent care appointment.</strong></p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-                        window.scrollTo({
-                            top: offsetPosition,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
+        <section class="section bg-deep">
+          <div class="container" style="text-align:center;max-width:760px;">
+            <span class="eyebrow">We Are Ready To Help</span>
+            <h2>Your Health Matters. We're Here to Help.</h2>
+            <p style="margin-top:14px;">When unexpected health concerns arise, you deserve professional attention and compassionate care. Visit our clinic for convenient medical services and support.</p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px;">
+              <button class="btn btn-teal" onclick="navigate('contact')">Find Our Location</button>
+              <button class="btn" style="background:var(--white);color:var(--deep-green);" onclick="navigate('appointment')">Book an Appointment</button>
+              <button class="btn" style="background:transparent;color:var(--white);border-color:rgba(255,255,255,0.35);" onclick="navigate('contact')">Call Our Clinic</button>
+            </div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderAbout() {
+      return `
+      <div class="page-view">
+        <section class="page-hero">
+          <div class="container">
+            <span class="eyebrow">About Us</span>
+            <h1>Making Quality Healthcare More Accessible.</h1>
+            <p>We are committed to delivering convenient, compassionate, and professional urgent care services to individuals and families in our community.</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container grid-2" style="gap:40px;">
+            <div class="card">
+              <span class="eyebrow">Our Story</span>
+              <h2>Built Around Your Healthcare Needs.</h2>
+              <p style="margin-top:14px;">[Clinic Name] was established with a simple goal: to make timely medical attention more accessible for people dealing with unexpected illnesses and minor injuries.</p>
+              <p style="margin-top:12px;">We recognize that traditional healthcare appointments are not always convenient when sudden health concerns arise. Our clinic provides another option for patients who need prompt medical evaluation without necessarily visiting an emergency department.</p>
+            </div>
+            <div style="display:grid;gap:20px;">
+              <div class="card bg-mint"><h3>Our Mission</h3><p style="margin-top:8px;">To provide accessible, high-quality urgent care through compassionate service, clinical professionalism, and patient-centered treatment.</p></div>
+              <div class="card"><h3>Our Vision</h3><p style="margin-top:8px;">To become a trusted healthcare destination known for convenient access, responsible medical care, and positive patient experiences.</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="section bg-alt">
+          <div class="container">
+            <div class="section-header"><h2>Our Core Values</h2></div>
+            <div class="grid-3">
+              <div class="card"><h3>Compassion</h3><p>Treating every patient with dignity and empathy.</p></div>
+              <div class="card"><h3>Integrity</h3><p>Maintaining honesty and transparency in healthcare.</p></div>
+              <div class="card"><h3>Excellence</h3><p>Striving for high standards in clinical care.</p></div>
+              <div class="card"><h3>Accessibility</h3><p>Making healthcare easier to access.</p></div>
+              <div class="card"><h3>Respect</h3><p>Recognizing every patient's individual needs.</p></div>
+              <div class="card"><h3>Safety</h3><p>Prioritizing responsible clinical practices.</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container card">
+            <h2>Our Commitment to Patients</h2>
+            <div class="grid-3" style="margin-top:20px;">
+              ${['Listening carefully to patient concerns.', 'Providing appropriate medical assessments.', 'Explaining treatment options clearly.', 'Protecting patient confidentiality.', 'Supporting informed healthcare decisions.', 'Recommending additional care when necessary.'].map(c => `<div style="padding:14px;background:var(--soft-mint);border-radius:10px;font-weight:500;">✓ ${c}</div>`).join('')}
+            </div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderServices() {
+      return `
+      <div class="page-view">
+        <section class="page-hero">
+          <div class="container">
+            <span class="eyebrow">Medical Services</span>
+            <h1>Urgent Care Services for Life's Unexpected Moments.</h1>
+            <p>Health concerns can arise at any time. Our clinic offers a variety of medical services to help patients manage common illnesses, minor injuries, and other non-life-threatening healthcare needs.</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container grid-2">
+            ${ALL_SERVICES.map(s => `
+              <div class="card card-hover">
+                <span class="eyebrow">${s.title}</span>
+                <h3>${s.headline}</h3>
+                <p style="margin-top:10px;">${s.summary}</p>
+                <button class="card-link" onclick="openServiceDetail('${s.key}')">View Clinical Detail Page →</button>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderServiceDetail() {
+      const d = SERVICE_DETAILS[currentServiceKey] || SERVICE_DETAILS.fever;
+      return `
+      <div class="page-view">
+        <section class="page-hero">
+          <div class="container">
+            <button class="btn btn-outline btn-sm" onclick="navigate('services')" style="margin-bottom:18px;">← All Medical Services</button>
+            <span class="eyebrow">${d.name}</span>
+            <h1>${d.headline}</h1>
+            <p>${d.intro}</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container grid-2" style="gap:32px;">
+            <div class="card">
+              <h3>Symptoms We Evaluate</h3>
+              <ul style="margin:14px 0 0 18px;display:grid;gap:8px;color:var(--text-muted);">
+                ${d.symptoms.map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="card bg-mint">
+              <h3>Our Approach</h3>
+              <ol style="margin:14px 0 0 18px;display:grid;gap:8px;color:var(--text);">
+                <li>Review your symptoms and medical history.</li>
+                <li>Assess temperature and relevant vital signs.</li>
+                <li>Perform a clinical examination.</li>
+                <li>Recommend diagnostic testing if indicated.</li>
+                <li>Develop an appropriate treatment plan.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="container" style="margin-top:28px;">
+            <div class="emergency-box">
+              <div>
+                <h3>When to Seek Emergency Care</h3>
+                <p>${d.emergency}</p>
+              </div>
+            </div>
+            <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="navigate('appointment')">Schedule a Medical Evaluation</button>
+              ${Object.keys(SERVICE_DETAILS).map(k => `<button class="filter-pill ${k === currentServiceKey ? 'active' : ''}" onclick="openServiceDetail('${k}')">${SERVICE_DETAILS[k].name}</button>`).join('')}
+            </div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderProviders() {
+      return `
+      <div class="page-view">
+        <section class="page-hero">
+          <div class="container">
+            <span class="eyebrow">Our Medical Team</span>
+            <h1>Meet the People Behind Your Care.</h1>
+            <p>Our healthcare team brings together clinical knowledge, professional experience, and a shared commitment to patient well-being.</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container grid-2">
+            <div class="card">
+              <span class="eyebrow">Clinical Leadership</span>
+              <h3>Medical Director</h3>
+              <p style="margin-top:10px;">Our Medical Director provides clinical leadership and supports the delivery of safe, appropriate, and high-quality healthcare services.</p>
+              <p style="margin-top:12px;font-size:0.88rem;"><strong>Profile Template:</strong> Name • Qualifications • Medical Specialization • Years of Experience • Professional Memberships</p>
+            </div>
+            <div class="card">
+              <span class="eyebrow">Providers</span>
+              <h3>Physicians &amp; Healthcare Providers</h3>
+              <p style="margin-top:10px;">Our providers evaluate patient concerns, develop treatment plans, and help patients make informed healthcare decisions.</p>
+              <p style="margin-top:12px;font-size:0.88rem;"><strong>Profile Template:</strong> Full Name • Designation • Qualifications • Special Interests • Professional Experience</p>
+            </div>
+            <div class="card">
+              <h3>Nursing Team</h3>
+              <p style="margin-top:10px;">Our nursing professionals support patient assessments, clinical procedures, treatment coordination, and patient education.</p>
+            </div>
+            <div class="card">
+              <h3>Clinical Support Team</h3>
+              <p style="margin-top:10px;">Our support staff help ensure that registration, appointments, communication, and clinic operations run smoothly.</p>
+            </div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderPatientInfo() {
+      return `
+      <div class="page-view">
+        <section class="page-hero">
+          <div class="container">
+            <span class="eyebrow">Patient Information</span>
+            <h1>Everything You Need Before Your Visit.</h1>
+            <p>We want your clinic visit to be as convenient and comfortable as possible. Find important information about registration, appointments, medical records, and payment options.</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container grid-2">
+            <div class="card">
+              <h3>What to Bring</h3>
+              <ul style="margin:14px 0 0 18px;display:grid;gap:8px;color:var(--text-muted);">
+                <li>Valid identification.</li>
+                <li>Insurance information, if applicable.</li>
+                <li>Current medication list.</li>
+                <li>Relevant medical records.</li>
+                <li>Information about allergies.</li>
+                <li>Details of recent treatments or diagnoses.</li>
+                <li>Payment method.</li>
+                <li>For children, a parent or authorized guardian should accompany them according to applicable requirements.</li>
+              </ul>
+            </div>
+            <div class="card bg-mint">
+              <h3>What Happens During Your Visit?</h3>
+              <ol style="margin:14px 0 0 18px;display:grid;gap:10px;color:var(--text);">
+                <li><strong>Step 1:</strong> Registration and patient information.</li>
+                <li><strong>Step 2:</strong> Initial assessment and vital signs.</li>
+                <li><strong>Step 3:</strong> Consultation with a healthcare provider.</li>
+                <li><strong>Step 4:</strong> Diagnostic testing, if necessary.</li>
+                <li><strong>Step 5:</strong> Treatment recommendations and discharge instructions.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="container grid-3" style="margin-top:24px;">
+            <div class="card"><h3>Patient Forms</h3><p style="margin-top:8px;font-size:0.9rem;">New Patient Registration • Medical History • Consent for Treatment • Privacy Practices • Insurance Form • Pediatric Form • Telehealth Consent</p></div>
+            <div class="card"><h3>Medical Records</h3><p style="margin-top:8px;font-size:0.9rem;">Patients can contact our clinic to request copies of their medical records, subject to applicable privacy laws and verification procedures.</p></div>
+            <div class="card"><h3>Prescription Information</h3><p style="margin-top:8px;font-size:0.9rem;">Our healthcare providers prescribe medication when clinically appropriate. Patients should follow prescribed instructions and contact a healthcare professional with questions.</p></div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderInsurance() {
+      return `
+      <div class="page-view">
+        <section class="page-hero">
+          <div class="container">
+            <span class="eyebrow">Insurance &amp; Billing</span>
+            <h1>Clear Information. Transparent Healthcare Payments.</h1>
+            <p>We understand that understanding healthcare costs is important. Our team works to make billing and payment information as straightforward as possible.</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container grid-2">
+            <div class="card"><h3>Accepted Insurance</h3><p style="margin-top:8px;">Our clinic may accept selected insurance plans depending on provider agreements and eligibility: Commercial Health Insurance, Employer-Sponsored Plans, Government-Supported Plans (where applicable), and Other Approved Coverage.</p></div>
+            <div class="card"><h3>Self-Pay Patients &amp; Payment Methods</h3><p style="margin-top:8px;">Patients without insurance can contact our team to understand available self-pay options. Accepted methods depending on clinic policy: Credit Cards, Debit Cards, Cash, Digital Payments, Approved Payment Arrangements.</p></div>
+          </div>
+          <div class="container" style="margin-top:24px;">
+            <div class="card bg-mint">
+              <h3>Billing Questions</h3>
+              <p style="margin-top:8px;">Our billing team can assist with understanding invoices, reviewing payment records, insurance-related questions, billing discrepancies, and payment assistance information.</p>
+              <button class="btn btn-primary" style="margin-top:16px;" onclick="navigate('contact')">Contact Billing Support</button>
+            </div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderAppointment() {
+      return `
+      <div class="page-view">
+        <section class="page-hero">
+          <div class="container">
+            <span class="eyebrow">Appointment Request</span>
+            <h1>Get the Care You Need. Book Your Visit.</h1>
+            <p>Schedule an appointment with our healthcare team or visit during available walk-in hours.</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container" style="max-width:780px;">
+            <form class="form-card" onsubmit="submitForm(event, 'apptMsg')">
+              <h2 style="margin-bottom:20px;">Request an Appointment</h2>
+              <div class="form-grid">
+                <div class="panel-field"><label>Patient Full Name</label><input required class="panel-input" placeholder="Full Name" /></div>
+                <div class="panel-field"><label>Email Address</label><input required type="email" class="panel-input" placeholder="name@example.com" /></div>
+                <div class="panel-field"><label>Phone Number</label><input required type="tel" class="panel-input" placeholder="(555) 000-0000" /></div>
+                <div class="panel-field"><label>Service Required</label><select class="panel-select"><option>General Urgent Care</option><option>Illness Evaluation</option><option>Minor Injury Treatment</option><option>Diagnostic Testing</option><option>Physical Examination</option></select></div>
+                <div class="panel-field form-full"><label>Preferred Visit Date</label><input required type="date" class="panel-input" /></div>
+                <div class="panel-field form-full"><label>Additional Information</label><textarea rows="3" class="panel-input" placeholder="Brief non-sensitive scheduling notes"></textarea></div>
+              </div>
+              <p style="font-size:0.85rem;margin:10px 0 18px;">Submitting an appointment request does not confirm a booking. Our team must confirm availability. Do not use this form for medical emergencies or sensitive medical information.</p>
+              <button type="submit" class="btn btn-primary">Review Appointment Request</button>
+              <p id="apptMsg" style="display:none;margin-top:14px;color:var(--medical-teal);font-weight:600;">Appointment request received for review. Our clinic team will contact you to confirm availability.</p>
+            </form>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderFaq() {
+      return `
+      <div class="page-view">
+        <section class="page-hero">
+          <div class="container">
+            <span class="eyebrow">Help Center</span>
+            <h1>Frequently Asked Questions.</h1>
+            <p>Find answers to common questions about urgent care services, appointments, insurance, and your clinic visit.</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container faq-list">
+            ${FAQS.map((f, idx) => `
+              <div class="faq-item ${idx === 0 ? 'open' : ''}">
+                <button class="faq-trigger" onclick="toggleFaq(this)"><span>${f.q}</span><span class="faq-icon">+</span></button>
+                <div class="faq-panel" style="${idx === 0 ? 'max-height:220px;' : ''}"><div class="faq-panel-inner">${f.a}</div></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderResources() {
+      const cats = ['All', 'Urgent Care', 'Patient Education', 'Common Illnesses', 'Seasonal Health', 'First Aid', 'Injury Care', "Children's Health", 'Allergy Care', 'Preventive Care'];
+      const items = currentBlogCat === 'All' ? BLOG_ARTICLES : BLOG_ARTICLES.filter(a => a.cat === currentBlogCat);
+      return `
+      <div class="page-view">
+        <section class="page-hero">
+          <div class="container">
+            <span class="eyebrow">Blog &amp; Health Resources</span>
+            <h1>Health Information You Can Trust.</h1>
+            <p>Explore educational resources, wellness tips, and practical health information to help you make informed decisions about your health.</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container">
+            <div class="filter-bar">
+              ${cats.map(c => `<button class="filter-pill ${c === currentBlogCat ? 'active' : ''}" onclick="filterBlog('${c}')">${c}</button>`).join('')}
+            </div>
+            <div class="grid-3">
+              ${items.map(a => `
+                <div class="card card-hover">
+                  <span class="eyebrow">${a.cat}</span>
+                  <h3>${a.title}</h3>
+                  <p style="margin-top:8px;">${a.summary}</p>
+                </div>
+              `).join('')}
+            </div>
+            <p style="margin-top:28px;font-size:0.86rem;">All medical educational content should be reviewed by a qualified healthcare professional before publication.</p>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderContact() {
+      return `
+      <div class="page-view">
+        <section class="page-hero">
+          <div class="container">
+            <span class="eyebrow">Contact Us</span>
+            <h1>We're Here When You Need Us.</h1>
+            <p>Have questions about our services, appointments, or clinic facilities? Our team is ready to assist you.</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container grid-2" style="gap:36px;">
+            <form class="form-card" onsubmit="submitForm(event, 'contactMsg')">
+              <h2 style="margin-bottom:18px;">Send a Message</h2>
+              <div class="panel-field"><label>Full Name</label><input required class="panel-input" /></div>
+              <div class="panel-field"><label>Email Address</label><input required type="email" class="panel-input" /></div>
+              <div class="panel-field"><label>Phone Number</label><input type="tel" class="panel-input" /></div>
+              <div class="panel-field"><label>Subject</label><input required class="panel-input" /></div>
+              <div class="panel-field"><label>Message</label><textarea required rows="4" class="panel-input"></textarea></div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <p id="contactMsg" style="display:none;margin-top:12px;color:var(--medical-teal);font-weight:600;">Thank you. Your inquiry has been recorded.</p>
+            </form>
+            <div style="display:grid;gap:20px;">
+              <div class="card">
+                <h3>Visit Us for Convenient Medical Care.</h3>
+                <p style="margin-top:10px;"><strong>Clinic Name:</strong> [Clinic Name]<br/><strong>Address:</strong> [Full Clinic Address]<br/><strong>Phone:</strong> [Clinic Phone Number]<br/><strong>Email:</strong> [Official Email Address]<br/><strong>Opening Hours:</strong> [Operating Hours]</p>
+                <p style="margin-top:10px;font-size:0.88rem;">Includes space for Google Maps integration, directions, parking information, nearby landmarks, and accessibility details.</p>
+              </div>
+              <table class="hours-table">
+                <thead><tr><th>Day</th><th>Opening Hours</th></tr></thead>
+                <tbody>
+                  <tr><td>Monday – Friday</td><td>[Hours]</td></tr>
+                  <tr><td>Saturday</td><td>[Hours]</td></tr>
+                  <tr><td>Sunday</td><td>[Hours]</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderLegal(type) {
+      const isPrivacy = type === 'privacy';
+      return `
+      <div class="page-view">
+        <section class="page-hero">
+          <div class="container">
+            <span class="eyebrow">Legal Information</span>
+            <h1>${isPrivacy ? 'Your Privacy Is Important to Us.' : 'Website Terms &amp; Conditions.'}</h1>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container card">
+            ${isPrivacy ? `
+              <p>[Clinic Name] respects your privacy and is committed to protecting personal information collected through our website and healthcare services. Our clinic handles patient information according to applicable healthcare privacy and data protection laws.</p>
+              <ul style="margin:18px 0 0 18px;display:grid;gap:8px;color:var(--text-muted);">
+                <li>Information We Collect (Personal &amp; Medical Information)</li>
+                <li>How We Use Information &amp; Information Sharing</li>
+                <li>Data Security, Website Cookies &amp; Third-Party Services</li>
+                <li>Patient Rights, Data Retention, Policy Updates &amp; Contact Information</li>
+              </ul>
+            ` : `
+              <p><strong>Medical Disclaimer:</strong> The information provided on this website is intended for general educational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Do not delay seeking medical attention because of information found on this website. In an emergency, contact your local emergency services immediately.</p>
+              <ul style="margin:18px 0 0 18px;display:grid;gap:8px;color:var(--text-muted);">
+                <li>Acceptance of Terms &amp; Website Usage</li>
+                <li>Medical Information Disclaimer &amp; No Emergency Medical Services</li>
+                <li>Appointment Requests &amp; Cancellation Policy</li>
+                <li>Intellectual Property, Third-Party Links, Limitation of Liability &amp; Changes to Terms</li>
+              </ul>
+            `}
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function render() {
+      const root = document.getElementById('appRoot');
+      if (currentPage === 'home') root.innerHTML = renderHome();
+      else if (currentPage === 'about') root.innerHTML = renderAbout();
+      else if (currentPage === 'services') root.innerHTML = renderServices();
+      else if (currentPage === 'service-detail') root.innerHTML = renderServiceDetail();
+      else if (currentPage === 'providers') root.innerHTML = renderProviders();
+      else if (currentPage === 'patient-info') root.innerHTML = renderPatientInfo();
+      else if (currentPage === 'insurance') root.innerHTML = renderInsurance();
+      else if (currentPage === 'appointment') root.innerHTML = renderAppointment();
+      else if (currentPage === 'faq') root.innerHTML = renderFaq();
+      else if (currentPage === 'resources') root.innerHTML = renderResources();
+      else if (currentPage === 'contact') root.innerHTML = renderContact();
+      else if (currentPage === 'privacy') root.innerHTML = renderLegal('privacy');
+      else if (currentPage === 'terms') root.innerHTML = renderLegal('terms');
+      updateNavActive();
+      initObservers();
+    }
+
+    function selectVisitTab(btn) {
+      btn.parentElement.querySelectorAll('.visit-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const panel = item.querySelector('.faq-panel');
+      const isOpen = item.classList.contains('open');
+      item.classList.toggle('open', !isOpen);
+      panel.style.maxHeight = isOpen ? '0px' : panel.scrollHeight + 'px';
+    }
+
+    function filterBlog(cat) {
+      currentBlogCat = cat;
+      render();
+    }
+
+    function submitForm(e, msgId) {
+      e.preventDefault();
+      document.getElementById(msgId).style.display = 'block';
+    }
+
+    function initObservers() {
+      const reveals = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
         });
-    </script>
+      }, { threshold: 0.12 });
+      reveals.forEach(el => io.observe(el));
+
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '+';
+        const cIo = new IntersectionObserver((entries) => {
+          if (!entries[0].isIntersecting) return;
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(target / 24));
+          const timer = setInterval(() => {
+            cur += step;
+            if (cur >= target) {
+              el.textContent = target + suffix;
+              clearInterval(timer);
+            } else {
+              el.textContent = cur + suffix;
+            }
+          }, 28);
+          cIo.unobserve(el);
+        }, { threshold: 0.3 });
+        cIo.observe(el);
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('navWrapper').classList.toggle('scrolled', window.scrollY > 36);
+      const tl = document.getElementById('howItWorksTimeline');
+      if (tl) {
+        const rect = tl.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.78) {
+          tl.querySelectorAll('.timeline-step').forEach((step, idx) => {
+            setTimeout(() => step.classList.add('active-step'), idx * 140);
+          });
+        }
+      }
+    });
+
+    render();
+  </script>
 </body>
 </html>

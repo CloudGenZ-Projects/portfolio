@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIÈRE MEDICAL SPA — Warm Craft &amp; Storytelling Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --alabaster: #FAF7F2;
+      --linen: #F1EAE0;
+      --clay: #C26D53;
+      --clay-deep: #A3553D;
+      --sage: #526B5C;
+      --sage-deep: #3D5245;
+      --amber: #D9A45B;
+      --espresso: #26211D;
+      --muted: #6C6259;
+      --border: rgba(38, 33, 29, 0.12);
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--alabaster);
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .serif { font-family: var(--font-serif); font-weight: 500; line-height: 1.14; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px); }
+    .section { padding: clamp(56px, 7.5vw, 96px) 0; }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--linen);
+      border: 1px solid var(--border);
+      color: var(--clay-deep);
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 7px 14px; border-radius: 999px; margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 26px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      transition: all 280ms var(--ease);
+    }
+    .btn-clay { background: var(--clay); color: #fff; }
+    .btn-clay:hover { background: var(--clay-deep); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(194, 109, 83, 0.25); }
+    .btn-sage { background: var(--sage); color: #fff; }
+    .btn-sage:hover { background: var(--sage-deep); transform: translateY(-2px); }
+    .btn-outline { border: 1.5px solid var(--border); background: #fff; color: var(--espresso); }
+    .btn-outline:hover { border-color: var(--clay); color: var(--clay-deep); }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 24px; font-weight: 600; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--clay); }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-item { position: relative; }
+    .nav-link { font-size: 13.5px; font-weight: 500; color: var(--muted); padding: 10px 0; transition: color 200ms; }
+    .nav-link:hover, .nav-link.active { color: var(--clay-deep); font-weight: 600; }
+
+    .mega-trigger:hover .mega-menu, .mega-trigger:focus-within .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .mega-menu {
+      position: fixed; left: 0; right: 0; top: 76px;
+      background: var(--alabaster); border-bottom: 1px solid var(--border);
+      box-shadow: 0 24px 50px rgba(38, 33, 29, 0.08);
+      padding: 32px 0; opacity: 0; visibility: hidden; transform: translateY(-6px);
+      transition: all 280ms var(--ease); z-index: 55;
+    }
+    .mega-grid { display: grid; grid-template-columns: repeat(3, 1fr) 260px; gap: 24px; }
+    .mega-list { list-style: none; display: grid; gap: 6px; margin-top: 8px; }
+    .mega-list button { font-size: 13.5px; color: var(--muted); text-align: left; }
+    .mega-list button:hover { color: var(--clay-deep); }
+
+    .mobile-toggle { display: none; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); font-size: 12.5px; font-weight: 600; }
+    .mobile-drawer { display: none; position: fixed; inset: 76px 0 0 0; background: var(--alabaster); z-index: 58; padding: 24px; overflow-y: auto; flex-direction: column; gap: 10px; }
+    .mobile-drawer.open { display: flex; }
+
+    /* Media */
+    .warm-media { overflow: hidden; border-radius: 22px; border: 1px solid var(--border); background: var(--linen); }
+    .warm-media img { transition: transform 550ms var(--ease); }
+    .card-warm:hover .warm-media img { transform: scale(1.04); }
+
+    /* Hero Storytelling Carousel */
+    .hero-carousel-wrap {
+      padding: clamp(40px, 6vw, 76px) 0;
+      background: linear-gradient(135deg, var(--alabaster) 0%, var(--linen) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-slide { display: none; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 4vw, 56px); align-items: center; animation: slideFade 480ms var(--ease) both; }
+    .hero-slide.active { display: grid; }
+    @keyframes slideFade { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+    .hero-title { font-size: clamp(36px, 4.8vw, 62px); margin-bottom: 18px; }
+    .carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .carousel-dots { display: flex; gap: 8px; }
+    .dot-btn { width: 28px; height: 6px; border-radius: 999px; background: var(--border); transition: all 260ms ease; }
+    .dot-btn.active { width: 48px; background: var(--clay); }
+    .arrow-btn {
+      width: 42px; height: 42px; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 16px; transition: all 220ms ease;
+    }
+    .arrow-btn:hover { background: var(--clay); color: #fff; border-color: var(--clay); }
+
+    /* Horizontal Snap Carousel Rail */
+    .carousel-header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+    .carousel-rail {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--clay) var(--linen);
+    }
+    .carousel-card {
+      flex: 0 0 min(330px, 84vw);
+      scroll-snap-align: start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 300ms var(--ease), box-shadow 300ms ease;
+    }
+    .carousel-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(38, 33, 29, 0.07); }
+
+    /* Story Stepper */
+    .stepper-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .step-tab {
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 13px; font-weight: 600; color: var(--muted);
+    }
+    .step-tab.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card-warm { background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-pill { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 12.5px; color: var(--muted); }
+    .filter-pill.active, .filter-pill:hover { background: var(--clay); color: #fff; border-color: var(--clay); }
+
+    .accordion-item { border-bottom: 1px solid var(--border); }
+    .accordion-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-family: var(--font-serif); font-size: 20px; text-align: left; }
+    .accordion-body { display: none; padding-bottom: 18px; color: var(--muted); }
+    .accordion-item.open .accordion-body { display: block; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .field input, .field select, .field textarea { padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; background: #fff; font-family: inherit; font-size: 14px; }
+    .notice-box { background: var(--linen); border-left: 4px solid var(--clay); border-radius: 12px; padding: 14px 18px; font-size: 13px; margin-top: 16px; }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .site-footer { background: var(--espresso); color: var(--alabaster); padding: 64px 0 32px; margin-top: 40px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid rgba(250,247,242,0.14); }
+    .footer-links { list-style: none; display: grid; gap: 8px; }
+    .footer-links button { font-size: 13.5px; color: rgba(250,247,242,0.78); text-align: left; }
+    .footer-links button:hover { color: var(--amber); }
+
+    @media (max-width: 1024px) {
+      .nav-links, .header-cta { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .hero-slide.active, .grid-3, .grid-2, .mega-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="brand" onclick="navigate('home')"><span class="brand-dot"></span><span>LUMIÈRE</span></button>
+      <nav class="nav-links">
+        <div class="nav-item mega-trigger">
+          <button class="nav-link" data-nav="treatments" onclick="navigate('treatments')">Treatments</button>
+          <div class="mega-menu"><div class="container mega-grid" id="mega-menu"></div></div>
+        </div>
+        <button class="nav-link" data-nav="about" onclick="navigate('about')">About Us</button>
+        <button class="nav-link" data-nav="team" onclick="navigate('team')">Team</button>
+        <button class="nav-link" data-nav="results" onclick="navigate('results')">Before &amp; After</button>
+        <button class="nav-link" data-nav="pricing" onclick="navigate('pricing')">Pricing</button>
+        <button class="nav-link" data-nav="memberships" onclick="navigate('memberships')">Memberships</button>
+        <button class="nav-link" data-nav="journal" onclick="navigate('journal')">Journal</button>
+        <button class="nav-link" data-nav="contact" onclick="navigate('contact')">Contact</button>
+      </nav>
+      <div class="header-cta">
+        <button class="btn btn-clay" onclick="navigate('booking')">Book Consultation</button>
+      </div>
+      <button class="mobile-toggle" onclick="toggleMobile()">Menu</button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <button class="btn btn-outline" onclick="navigate('home'); toggleMobile()">Home</button>
+    <button class="btn btn-outline" onclick="navigate('treatments'); toggleMobile()">All 23 Treatments</button>
+    <button class="btn btn-outline" onclick="navigate('about'); toggleMobile()">About Us</button>
+    <button class="btn btn-outline" onclick="navigate('team'); toggleMobile()">Our Team</button>
+    <button class="btn btn-outline" onclick="navigate('new-patients'); toggleMobile()">New Patients</button>
+    <button class="btn btn-outline" onclick="navigate('results'); toggleMobile()">Before &amp; After</button>
+    <button class="btn btn-outline" onclick="navigate('pricing'); toggleMobile()">Pricing &amp; Packages</button>
+    <button class="btn btn-outline" onclick="navigate('memberships'); toggleMobile()">Memberships</button>
+    <button class="btn btn-outline" onclick="navigate('journal'); toggleMobile()">The Aesthetic Journal</button>
+    <button class="btn btn-outline" onclick="navigate('resources'); toggleMobile()">Patient Resources &amp; Financing</button>
+    <button class="btn btn-outline" onclick="navigate('faqs'); toggleMobile()">FAQs</button>
+    <button class="btn btn-outline" onclick="navigate('contact'); toggleMobile()">Contact</button>
+    <button class="btn btn-clay" onclick="navigate('booking'); toggleMobile()">Book Consultation</button>
+  </div>
+
+  <main id="app-root"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:var(--alabaster);"><span class="brand-dot"></span><span>LUMIÈRE</span></div>
+          <p style="margin-top:12px; font-size:14px; color:rgba(250,247,242,0.78);">Elevating Aesthetic Care Through Expertise, Innovation, and Personalized Attention.</p>
+        </div>
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:var(--amber); margin-bottom:12px;">Quick Links</div>
+          <ul class="footer-links">
+            <li><button onclick="navigate('home')">Home</button></li>
+            <li><button onclick="navigate('about')">About Us</button></li>
+            <li><button onclick="navigate('treatments')">Our Treatments (23)</button></li>
+            <li><button onclick="navigate('new-patients')">New Patients</button></li>
+            <li><button onclick="navigate('pricing')">Pricing &amp; Packages</button></li>
+            <li><button onclick="navigate('memberships')">Memberships</button></li>
+            <li><button onclick="navigate('resources')">Resources &amp; Financing</button></li>
+            <li><button onclick="navigate('faqs')">FAQs</button></li>
+            <li><button onclick="navigate('legal')">Legal &amp; Compliance</button></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:var(--amber); margin-bottom:12px;">Popular Treatments</div>
+          <ul class="footer-links">
+            <li><button onclick="openTreatment('botox')">Botox</button></li>
+            <li><button onclick="openTreatment('dermal-fillers')">Dermal Fillers</button></li>
+            <li><button onclick="openTreatment('hydrafacial')">HydraFacial</button></li>
+            <li><button onclick="openTreatment('microneedling')">Microneedling</button></li>
+            <li><button onclick="openTreatment('chemical-peels')">Chemical Peels</button></li>
+            <li><button onclick="openTreatment('laser-hair-removal')">Laser Hair Removal</button></li>
+            <li><button onclick="openTreatment('body-contouring')">Body Contouring</button></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:var(--amber); margin-bottom:12px;">Contact</div>
+          <p style="font-size:13.5px; color:rgba(250,247,242,0.8);" id="footer-contact"></p>
+        </div>
+      </div>
+      <div style="padding-top:24px; font-size:12px; color:rgba(250,247,242,0.65); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+        <span>© 2026 LUMIÈRE Medical Spa. All Rights Reserved.</span>
+        <span id="footer-disclaimer"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../shared-data.js"></script>
+  <script>
+    const D = window.MEDSPA_DATA;
+    let route = 'home';
+    let treatmentId = 'botox';
+    let catFilter = 'all';
+    let heroIdx = 0;
+    let journeyIdx = 0;
+    let testiIdx = 0;
+
+    function toggleMobile() { document.getElementById('mobile-drawer').classList.toggle('open'); }
+    function navigate(r) {
+      route = r;
+      document.querySelectorAll('.nav-link').forEach(n => n.classList.toggle('active', n.dataset.nav === r));
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openTreatment(id) {
+      treatmentId = id;
+      route = 'treatment-detail';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollRail(id, dir) {
+      const el = document.getElementById(id);
+      if (el) el.scrollBy({ left: dir * 350, behavior: 'smooth' });
+    }
+
+    function setHeroSlide(idx) {
+      heroIdx = (idx + 3) % 3;
+      document.querySelectorAll('.hero-slide').forEach((s, i) => s.classList.toggle('active', i === heroIdx));
+      document.querySelectorAll('.dot-btn').forEach((d, i) => d.classList.toggle('active', i === heroIdx));
+    }
+
+    function setJourneyStep(idx) {
+      journeyIdx = idx;
+      const step = D.homepage.journey.steps[idx];
+      document.querySelectorAll('.step-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+      const panel = document.getElementById('journey-story-panel');
+      if (panel && step) {
+        panel.innerHTML = `
+          <span class="pill-badge">Stage ${step.step}</span>
+          <h3 class="serif" style="font-size:32px; margin-bottom:10px;">${step.title}</h3>
+          <p style="color:var(--muted); font-size:16px; margin-bottom:18px;">${step.desc}</p>
+          <button class="btn btn-sage" onclick="navigate('booking')">Begin Step 01 Consultation</button>
+        `;
+      }
+    }
+
+    function setTesti(idx) {
+      testiIdx = (idx + D.testimonials.length) % D.testimonials.length;
+      const t = D.testimonials[testiIdx];
+      const box = document.getElementById('testi-stage');
+      if (box && t) {
+        box.innerHTML = `
+          <span class="pill-badge">${t.treatment}</span>
+          <blockquote class="serif" style="font-size:clamp(22px, 2.8vw, 32px); margin-bottom:14px;">“${t.quote}”</blockquote>
+          <div style="font-size:13px; color:var(--muted);">${t.author}</div>
+        `;
+      }
+    }
+
+    function buildMega() {
+      document.getElementById('mega-menu').innerHTML = D.categories.slice(0, 3).map(c => `
+        <div>
+          <h4 class="serif" style="font-size:19px; border-bottom:1px solid var(--border); padding-bottom:6px;">${c.name}</h4>
+          <ul class="mega-list">${D.treatments.filter(t => t.categoryId === c.id).map(t => `<li><button onclick="openTreatment('${t.id}')">${t.name}</button></li>`).join('')}</ul>
+        </div>
+      `).join('') + `
+        <div style="background:var(--linen); border-radius:18px; padding:20px;">
+          <span class="pill-badge">23 Procedures</span>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Browse Injectables, Skin, Facials, Laser, Body &amp; Wellness.</p>
+          <button class="btn btn-clay" onclick="navigate('treatments')">View All Treatments</button>
+        </div>
+      `;
+    }
+
+    function observe() {
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      els.forEach(e => io.observe(e));
+    }
+
+    function renderHome() {
+      const heroSlides = [
+        {
+          badge: 'Chapter 01 · Personalized Medical Aesthetics',
+          title: D.homepage.hero.headline,
+          desc: D.homepage.hero.subheadline,
+          img: D.images.heroEditorial,
+          cta1: { label: 'Book Your Consultation', action: "navigate('booking')" },
+          cta2: { label: 'Explore Treatments', action: "navigate('treatments')" }
+        },
+        {
+          badge: 'Chapter 02 · Welcome to Lumière',
+          title: D.homepage.welcome.heading,
+          desc: D.homepage.welcome.paragraphs[1] + ' ' + D.homepage.welcome.paragraphs[2],
+          img: D.images.welcome,
+          cta1: { label: 'Discover Our Approach', action: "navigate('about')" },
+          cta2: { label: 'New Patient Guide', action: "navigate('new-patients')" }
+        },
+        {
+          badge: 'Chapter 03 · Safe, Guided Care',
+          title: D.homepage.whyChooseUs.heading,
+          desc: D.homepage.whyChooseUs.description,
+          img: D.images.consultation,
+          cta1: { label: 'Meet Our Team', action: "navigate('team')" },
+          cta2: { label: 'View Pricing', action: "navigate('pricing')" }
+        }
+      ];
+
+      return `
+        <section class="hero-carousel-wrap">
+          <div class="container">
+            ${heroSlides.map((s, i) => `
+              <div class="hero-slide ${i === heroIdx ? 'active' : ''}">
+                <div>
+                  <span class="pill-badge">${s.badge}</span>
+                  <h1 class="hero-title">${s.title}</h1>
+                  <p style="color:var(--muted); font-size:16.5px; max-width:580px; margin-bottom:24px;">${s.desc}</p>
+                  <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                    <button class="btn btn-clay" onclick="${s.cta1.action}">${s.cta1.label}</button>
+                    <button class="btn btn-outline" onclick="${s.cta2.action}">${s.cta2.label}</button>
+                  </div>
+                </div>
+                <div class="warm-media" style="height:380px;">
+                  ${window.medspaImg(s.img, s.title)}
+                </div>
+              </div>
+            `).join('')}
+
+            <div class="carousel-controls">
+              <div class="carousel-dots">
+                ${heroSlides.map((_, i) => `<button class="dot-btn ${i === heroIdx ? 'active' : ''}" onclick="setHeroSlide(${i})" aria-label="Slide ${i + 1}"></button>`).join('')}
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="arrow-btn" onclick="setHeroSlide(heroIdx - 1)" aria-label="Previous slide">←</button>
+                <button class="arrow-btn" onclick="setHeroSlide(heroIdx + 1)" aria-label="Next slide">→</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container reveal">
+            <div class="carousel-header">
+              <div>
+                <span class="pill-badge">Signature Categories Carousel</span>
+                <h2 class="serif" style="font-size:clamp(30px, 3.8vw, 44px);">Advanced Treatments. Beautifully Personalized Results.</h2>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="arrow-btn" onclick="scrollRail('cat-rail', -1)" aria-label="Scroll categories left">←</button>
+                <button class="arrow-btn" onclick="scrollRail('cat-rail', 1)" aria-label="Scroll categories right">→</button>
+              </div>
+            </div>
+            <div class="carousel-rail" id="cat-rail">
+              ${D.categories.map(c => `
+                <div class="carousel-card card-warm">
+                  <div>
+                    <div class="warm-media" style="height:170px; margin-bottom:14px;">
+                      ${window.medspaImg(c.image, c.name)}
+                    </div>
+                    <span class="pill-badge" style="margin-bottom:8px;">Category ${c.code}</span>
+                    <h3 class="serif" style="font-size:24px; margin-bottom:8px;">${c.shortName}</h3>
+                    <p style="font-size:13.5px; color:var(--muted);">${c.summary}</p>
+                  </div>
+                  <button class="btn btn-outline" onclick="catFilter='${c.id}'; navigate('treatments')">Explore ${c.shortName} →</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="background:var(--linen);">
+          <div class="container reveal">
+            <div class="carousel-header">
+              <div>
+                <span class="pill-badge">23 Treatment Stories</span>
+                <h2 class="serif" style="font-size:clamp(30px, 3.8vw, 44px);">Swipe Through Our Clinical Treatments.</h2>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="arrow-btn" onclick="scrollRail('treat-rail', -1)" aria-label="Scroll treatments left">←</button>
+                <button class="arrow-btn" onclick="scrollRail('treat-rail', 1)" aria-label="Scroll treatments right">→</button>
+              </div>
+            </div>
+            <div class="carousel-rail" id="treat-rail">
+              ${D.treatments.slice(0, 10).map(t => `
+                <div class="carousel-card card-warm">
+                  <div>
+                    <div class="warm-media" style="height:155px; margin-bottom:12px;">
+                      ${window.medspaImg(t.image, t.name)}
+                    </div>
+                    <div style="font-size:11.5px; font-weight:700; color:var(--clay-deep);">${t.number} · ${t.categoryName}</div>
+                    <h4 class="serif" style="font-size:21px; margin:6px 0;">${t.name}</h4>
+                    <p style="font-size:13.5px; color:var(--muted);">${t.shortDesc}</p>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="font-size:13px;">${t.startingPrice}</strong>
+                    <button class="btn btn-clay" style="padding:8px 16px; font-size:12px;" onclick="openTreatment('${t.id}')">View</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container reveal">
+            <span class="pill-badge">Interactive Journey</span>
+            <h2 class="serif" style="font-size:clamp(30px, 3.8vw, 44px); margin-bottom:20px;">${D.homepage.journey.heading}</h2>
+            <div class="stepper-tabs">
+              ${D.homepage.journey.steps.map((s, i) => `<button class="step-tab ${i === journeyIdx ? 'active' : ''}" onclick="setJourneyStep(${i})">${s.step}. ${s.title}</button>`).join('')}
+            </div>
+            <div class="card-warm grid-2" style="align-items:center;">
+              <div id="journey-story-panel">
+                <span class="pill-badge">Stage ${D.homepage.journey.steps[0].step}</span>
+                <h3 class="serif" style="font-size:32px; margin-bottom:10px;">${D.homepage.journey.steps[0].title}</h3>
+                <p style="color:var(--muted); font-size:16px; margin-bottom:18px;">${D.homepage.journey.steps[0].desc}</p>
+                <button class="btn btn-sage" onclick="navigate('booking')">Begin Step 01 Consultation</button>
+              </div>
+              <div class="warm-media" style="height:260px;">
+                ${window.medspaImg(D.images.space, 'Your Aesthetic Journey')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="background:var(--linen);">
+          <div class="container reveal">
+            <div class="carousel-header">
+              <div>
+                <span class="pill-badge">Before &amp; After Stories</span>
+                <h2 class="serif" style="font-size:clamp(30px, 3.8vw, 44px);">Real Experiences. Individual Results.</h2>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="arrow-btn" onclick="scrollRail('ba-rail', -1)" aria-label="Scroll results left">←</button>
+                <button class="arrow-btn" onclick="scrollRail('ba-rail', 1)" aria-label="Scroll results right">→</button>
+              </div>
+            </div>
+            <div class="carousel-rail" id="ba-rail">
+              ${D.gallery.entries.map(e => `
+                <div class="carousel-card card-warm">
+                  <div>
+                    <div class="warm-media" style="height:165px; margin-bottom:12px;">
+                      ${window.medspaImg(e.image, e.treatment)}
+                    </div>
+                    <span class="pill-badge" style="margin-bottom:8px;">${e.category}</span>
+                    <h4 class="serif" style="font-size:21px; margin-bottom:8px;">${e.treatment}</h4>
+                    <p style="font-size:13px; color:var(--muted);"><strong>Before:</strong> ${e.beforeNote}</p>
+                    <p style="font-size:13px; color:var(--espresso); margin-top:4px;"><strong>After:</strong> ${e.afterNote}</p>
+                  </div>
+                  <div style="font-size:11.5px; color:var(--clay-deep);">${e.sessions} · ${e.interval}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container reveal">
+            <div class="carousel-header">
+              <div>
+                <span class="pill-badge">Patient Voices</span>
+                <h2 class="serif" style="font-size:clamp(30px, 3.8vw, 44px);">Experiences That Speak for Themselves.</h2>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="arrow-btn" onclick="setTesti(testiIdx - 1)" aria-label="Previous testimonial">←</button>
+                <button class="arrow-btn" onclick="setTesti(testiIdx + 1)" aria-label="Next testimonial">→</button>
+              </div>
+            </div>
+            <div class="card-warm" id="testi-stage">
+              <span class="pill-badge">${D.testimonials[0].treatment}</span>
+              <blockquote class="serif" style="font-size:clamp(22px, 2.8vw, 32px); margin-bottom:14px;">“${D.testimonials[0].quote}”</blockquote>
+              <div style="font-size:13px; color:var(--muted);">${D.testimonials[0].author}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="background:var(--sage); color:#fff; text-align:center;">
+          <div class="container reveal" style="max-width:740px;">
+            <h2 class="serif" style="font-size:clamp(34px, 4.2vw, 52px); margin-bottom:14px;">${D.homepage.promoCta.headline}</h2>
+            <p style="opacity:0.9; margin-bottom:26px;">${D.homepage.promoCta.description}</p>
+            <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+              <button class="btn btn-clay" onclick="navigate('booking')">Book Your Consultation</button>
+              <button class="btn btn-outline" onclick="navigate('contact')">Contact Our Team</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTreatments() {
+      const list = catFilter === 'all' ? D.treatments : D.treatments.filter(t => t.categoryId === catFilter);
+      return `
+        <section class="section">
+          <div class="container">
+            <span class="pill-badge">All 23 Treatments</span>
+            <h1 class="serif" style="font-size:clamp(32px, 4.2vw, 52px); margin-bottom:20px;">Explore Our Complete Collection.</h1>
+            <div class="filter-row">
+              <button class="filter-pill ${catFilter === 'all' ? 'active' : ''}" onclick="catFilter='all'; render()">All (23)</button>
+              ${D.categories.map(c => `<button class="filter-pill ${catFilter === c.id ? 'active' : ''}" onclick="catFilter='${c.id}'; render()">${c.name}</button>`).join('')}
+            </div>
+            <div class="grid-3">
+              ${list.map(t => `
+                <div class="card-warm">
+                  <div>
+                    <div class="warm-media" style="height:165px; margin-bottom:14px;">
+                      ${window.medspaImg(t.image, t.name)}
+                    </div>
+                    <span class="pill-badge" style="margin-bottom:8px;">${t.number} · ${t.categoryName}</span>
+                    <h4 class="serif" style="font-size:22px; margin-bottom:8px;">${t.name}</h4>
+                    <p style="font-size:13.5px; color:var(--muted);">${t.shortDesc}</p>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong>${t.startingPrice}</strong>
+                    <button class="btn btn-clay" style="padding:9px 16px; font-size:12px;" onclick="openTreatment('${t.id}')">Details →</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTreatmentDetail() {
+      const t = D.treatments.find(x => x.id === treatmentId) || D.treatments[0];
+      return `
+        <section class="section">
+          <div class="container">
+            <button class="btn btn-outline" style="margin-bottom:20px; padding:8px 16px;" onclick="navigate('treatments')">← Back to Treatments</button>
+            <div class="card-warm grid-2" style="background:var(--linen); margin-bottom:28px; align-items:center;">
+              <div>
+                <span class="pill-badge">${t.number} · ${t.categoryName}</span>
+                <h1 class="serif" style="font-size:clamp(32px, 4.2vw, 50px); margin-bottom:10px;">${t.name}</h1>
+                <p class="serif" style="font-size:20px; font-style:italic; color:var(--clay-deep); margin-bottom:8px;">${t.heroHeadline}</p>
+                <p style="color:var(--muted); margin-bottom:18px;">${t.heroDesc}</p>
+                <button class="btn btn-clay" onclick="navigate('booking')">Book a Consultation</button>
+              </div>
+              <div class="warm-media" style="height:280px;">
+                ${window.medspaImg(t.image, t.name)}
+              </div>
+            </div>
+            <div class="grid-2" style="margin-bottom:24px;">
+              <div class="card-warm"><h3>About &amp; Benefits</h3><p style="color:var(--muted);">${t.about}</p><ul style="padding-left:18px;">${t.benefits.map(b => `<li>${b}</li>`).join('')}</ul></div>
+              <div class="card-warm"><h3>Candidacy &amp; Results</h3><p style="color:var(--muted);">${t.candidacy}</p><p><strong>Areas:</strong> ${t.areas.join(', ')}</p><p><strong>Results:</strong> ${t.resultsDuration}</p></div>
+            </div>
+            <div class="notice-box" style="margin-bottom:28px;"><strong>Risks &amp; Side Effects:</strong> ${t.risks}</div>
+            <h3 class="serif" style="font-size:28px; margin-bottom:12px;">Treatment FAQs</h3>
+            ${t.faqs.map(f => `<div class="accordion-item"><button class="accordion-btn" onclick="this.parentElement.classList.toggle('open')"><span>${f.q}</span><span>+</span></button><div class="accordion-body">${f.a}</div></div>`).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPage(title, badge, html) {
+      return `<section class="section"><div class="container"><span class="pill-badge">${badge}</span><h1 class="serif" style="font-size:clamp(32px, 4.2vw, 52px); margin-bottom:24px;">${title}</h1>${html}</div></section>`;
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      if (route === 'home') root.innerHTML = renderHome();
+      else if (route === 'treatments') root.innerHTML = renderTreatments();
+      else if (route === 'treatment-detail') root.innerHTML = renderTreatmentDetail();
+      else if (route === 'about') root.innerHTML = renderPage(D.about.heroHeadline, 'About Us', `<p style="max-width:740px; color:var(--muted); margin-bottom:24px;">${D.about.heroDesc}</p><div class="grid-2"><div class="card-warm"><h3>${D.about.storyHeading}</h3>${D.about.storyParagraphs.map(p => `<p style="color:var(--muted);">${p}</p>`).join('')}</div><div class="card-warm"><h4>Mission</h4><p style="color:var(--muted);">${D.about.mission}</p><h4>Vision</h4><p style="color:var(--muted);">${D.about.vision}</p></div></div>`);
+      else if (route === 'team') root.innerHTML = renderPage('Meet the Professionals Behind Your Care.', 'Our Team', `<div class="grid-2">${D.team.map(m => `<div class="card-warm"><div style="display:grid; grid-template-columns:96px 1fr; gap:18px; align-items:start;"><div class="warm-media" style="height:118px;">${window.medspaImg(m.image, m.name, '', 'object-position: top center;')}</div><div><span class="pill-badge" style="margin-bottom:6px;">${m.license}</span><h3 class="serif" style="font-size:24px;">${m.name}</h3><div style="color:var(--clay-deep); font-weight:600; font-size:13px;">${m.title}</div><p style="font-size:14px; color:var(--muted); margin-top:6px;">${m.bio}</p><p style="font-size:13px; margin-top:6px;">${m.qualifications} · ${m.experience}</p></div></div></div>`).join('')}</div>`);
+      else if (route === 'results') root.innerHTML = renderPage(D.gallery.subHeading, 'Before & After', `<p style="color:var(--muted); margin-bottom:24px;">${D.gallery.description}</p><div class="grid-3">${D.gallery.entries.map(e => `<div class="card-warm"><div class="warm-media" style="height:165px;">${window.medspaImg(e.image, e.treatment)}</div><span class="pill-badge" style="margin-bottom:6px;">${e.category}</span><h4>${e.treatment}</h4><p style="font-size:13.5px; color:var(--muted);">${e.beforeNote} → ${e.afterNote}</p><small>${e.sessions}</small></div>`).join('')}</div>`);
+      else if (route === 'pricing') root.innerHTML = renderPage(D.pricing.heroHeadline, 'Pricing & Packages', `<div class="card-warm" style="margin-bottom:24px;">${D.pricing.table.map(r => `<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border);"><span>${r.treatment}</span><strong>${r.price}</strong></div>`).join('')}</div><div class="grid-2">${D.pricing.packages.map(p => `<div class="card-warm"><h4>${p.name}</h4><ul style="padding-left:18px;">${p.items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('')}</div><div class="notice-box">${D.pricing.disclaimer} ${D.pricing.packagesNote}</div>`);
+      else if (route === 'memberships') root.innerHTML = renderPage(D.memberships.heroHeadline, 'Memberships', `<div class="grid-3">${D.memberships.plans.map(p => `<div class="card-warm"><span class="pill-badge">${p.badge}</span><h3 class="serif" style="font-size:26px;">${p.name}</h3><div class="serif" style="font-size:30px; color:var(--sage);">${p.price}</div><ul style="padding-left:18px;">${p.features.map(f => `<li>${f}</li>`).join('')}</ul><button class="btn btn-clay" onclick="navigate('booking')">Inquire</button></div>`).join('')}</div><div class="notice-box">${D.memberships.disclaimer}</div>`);
+      else if (route === 'new-patients') root.innerHTML = renderPage(D.newPatient.heroHeadline, 'New Patients', `<div class="grid-3" style="margin-bottom:24px;">${D.newPatient.steps.map(s => `<div class="card-warm"><span class="pill-badge">Step ${s.num}</span><h4>${s.title}</h4><p style="font-size:14px; color:var(--muted);">${s.desc}</p></div>`).join('')}</div><div class="grid-2"><div class="card-warm"><h4>What to Bring</h4><ul style="padding-left:18px;">${D.newPatient.whatToBring.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="card-warm"><h4>Patient Forms</h4><ul style="padding-left:18px;">${D.newPatient.forms.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`);
+      else if (route === 'journal') root.innerHTML = renderPage(D.blog.heading, 'The Aesthetic Journal', `<div class="grid-3">${D.blog.articles.map(a => `<div class="card-warm"><div class="warm-media" style="height:160px;">${window.medspaImg(a.image, a.title)}</div><span class="pill-badge" style="margin-bottom:6px;">${a.category}</span><h4 class="serif" style="font-size:21px;">${a.title}</h4><p style="font-size:14px; color:var(--muted);">${a.summary}</p></div>`).join('')}</div>`);
+      else if (route === 'resources') root.innerHTML = renderPage(D.resources.heading, 'Resources & Financing', `<div class="grid-3" style="margin-bottom:24px;">${D.resources.items.map(r => `<div class="card-warm"><h4>${r.title}</h4><p style="font-size:14px; color:var(--muted);">${r.desc}</p></div>`).join('')}</div><div class="grid-2">${D.financing.sections.map(s => `<div class="card-warm"><h4>${s.title}</h4><ul style="padding-left:18px;">${s.items.map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`);
+      else if (route === 'faqs') root.innerHTML = renderPage('Frequently Asked Questions', 'FAQs', D.faqs.map(f => `<div class="accordion-item"><button class="accordion-btn" onclick="this.parentElement.classList.toggle('open')"><span>${f.q}</span><span>+</span></button><div class="accordion-body">${f.a}</div></div>`).join(''));
+      else if (route === 'legal') root.innerHTML = renderPage('Legal & Compliance', 'Policies', `<div class="notice-box" style="margin-bottom:24px;">${D.complianceNote}</div><div class="grid-3">${D.legal.map(l => `<div class="card-warm"><h4>${l.title}</h4><p style="font-size:14px; color:var(--muted);">${l.summary}</p></div>`).join('')}</div>`);
+      else if (route === 'contact') root.innerHTML = renderPage("We're Here to Help You Feel Confident in Your Care.", 'Contact Us', `<div class="grid-2"><div class="card-warm"><p><strong>Address:</strong> ${D.clinicDefaults.address}</p><p><strong>Phone:</strong> ${D.clinicDefaults.phone}</p><p><strong>Email:</strong> ${D.clinicDefaults.email}</p><p><strong>Hours:</strong> ${D.clinicDefaults.hours}</p></div><div class="card-warm"><form class="form-grid" onsubmit="event.preventDefault(); document.getElementById('c5-ok').style.display='block';"><div class="field full"><label>Full Name</label><input required /></div><div class="field"><label>Email</label><input type="email" required /></div><div class="field"><label>Phone</label><input type="tel" required /></div><div class="field full"><label>Message</label><textarea rows="3"></textarea></div><div class="field full"><button class="btn btn-clay" type="submit">Send Request</button></div></form><div id="c5-ok" class="notice-box" style="display:none;">Thank you for contacting LUMIÈRE Medical Spa.</div><div class="notice-box">Do not submit sensitive medical information through an ordinary contact form.</div></div></div>`);
+      else if (route === 'booking') root.innerHTML = renderPage('Your Aesthetic Journey Begins Here.', 'Book Appointment', `<div class="card-warm" style="max-width:760px;"><form class="form-grid" onsubmit="event.preventDefault(); document.getElementById('b5-ok').style.display='block';"><div class="field"><label>First Name</label><input required /></div><div class="field"><label>Last Name</label><input required /></div><div class="field"><label>Email</label><input type="email" required /></div><div class="field"><label>Phone</label><input type="tel" required /></div><div class="field full"><label>Treatment</label><select>${D.treatments.map(t => `<option>${t.name}</option>`).join('')}</select></div><div class="field"><label>Preferred Date</label><input type="date" required /></div><div class="field"><label>Preferred Time</label><input type="time" required /></div><div class="field full"><button class="btn btn-clay" type="submit">Request Consultation</button></div></form><div id="b5-ok" class="notice-box" style="display:none;">Thank you for requesting an appointment with LUMIÈRE Medical Spa.</div></div>`);
+      observe();
+    }
+
+    document.getElementById('footer-contact').innerHTML = `${D.clinicDefaults.address}<br>${D.clinicDefaults.phone}<br>${D.clinicDefaults.email}`;
+    document.getElementById('footer-disclaimer').textContent = D.footerDisclaimer;
+    buildMega();
+    render();
+  </script>
+</body>
+</html>

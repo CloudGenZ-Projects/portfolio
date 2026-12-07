@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WellSpring Urgent Care | Warm Craft Community Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vollkorn:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pine: #263B32;
+      --clay: #B85D43;
+      --clay-soft: #F7EAE5;
+      --linen: #FBF8F3;
+      --sand: #EFE7DA;
+      --white: #FFFFFF;
+      --muted: #5B665F;
+      --border: #E2D9CB;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--linen);
+      color: var(--pine);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Vollkorn', Georgia, serif;
+      color: var(--pine);
+      line-height: 1.18;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(2.35rem, 4.5vw, 3.7rem); }
+    h2 { font-size: clamp(1.85rem, 3vw, 2.55rem); }
+    h3 { font-size: 1.3rem; }
+    button { font-family: inherit; cursor: pointer; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Ribbon */
+    .ribbon {
+      background: var(--pine);
+      color: #F6F1E9;
+      font-size: 0.82rem;
+      padding: 8px 0;
+      text-align: center;
+    }
+
+    /* Warm Craft Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 248, 243, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      font-family: 'Vollkorn', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--pine);
+    }
+    .brand-seal {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--clay);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+    }
+    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--pine);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .nav-btn:hover, .nav-btn.active { background: var(--sand); color: var(--clay); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(38, 59, 50, 0.12); }
+    .btn-clay { background: var(--clay); color: #fff; }
+    .btn-pine { background: var(--pine); color: #fff; }
+    .btn-sand { background: var(--white); color: var(--pine); border-color: var(--border); }
+    .mob-btn { display: none; background: var(--sand); border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-weight: 600; }
+
+    /* Mobile Menu */
+    .mob-drawer {
+      position: fixed;
+      inset: 0;
+      background: var(--linen);
+      z-index: 220;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateY(-100%);
+      transition: transform 0.35s var(--ease);
+    }
+    .mob-drawer.open { transform: translateY(0); }
+
+    .page-fade { animation: fadeSlide 0.4s var(--ease); }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 80px;
+      background: linear-gradient(180deg, var(--sand) 0%, var(--linen) 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 44px; align-items: center; }
+    .hero-arch {
+      border-radius: 180px 180px 28px 28px;
+      overflow: hidden;
+      height: 440px;
+      border: 6px solid var(--white);
+      box-shadow: 0 24px 48px rgba(38, 59, 50, 0.14);
+      background: var(--sand);
+    }
+    .hero-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .trust-strip {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+    .trust-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-weight: 600; font-size: 0.92rem; }
+
+    .section { padding: 78px 0; }
+    .section-sand { background: var(--sand); }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--clay-soft);
+      color: var(--clay);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+
+    .craft-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+    .craft-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(38, 59, 50, 0.09); }
+    .craft-img {
+      width: 100%;
+      height: 195px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: var(--sand);
+    }
+    .craft-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s var(--ease); }
+    .craft-card:hover .craft-img img { transform: scale(1.05); }
+
+    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 10px; overflow: hidden; }
+    .faq-btn { width: 100%; padding: 18px 22px; background: none; border: none; text-align: left; font-weight: 700; color: var(--pine); display: flex; justify-content: space-between; }
+    .faq-body { padding: 0 22px 18px; color: var(--muted); display: none; }
+    .faq-item.open .faq-body { display: block; }
+
+    .input { width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--linen); font-family: inherit; font-size: 0.94rem; }
+
+    footer {
+      background: var(--pine);
+      color: rgba(255,255,255,0.85);
+      padding: 64px 0 32px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .f-link { display: block; background: none; border: none; color: rgba(255,255,255,0.78); padding: 4px 0; font-size: 0.9rem; text-align: left; }
+    .f-link:hover { color: #F7EAE5; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .footer-grid { grid-template-columns: 1fr; }
+      .hero-arch { height: 320px; }
+      .nav-links, .nav-cta { display: none; }
+      .mob-btn { display: inline-flex; }
+    }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ribbon">
+    Mon–Sun: [Operating Hours] • [Full Clinic Address] • [Clinic Phone Number] • <strong>Medical Emergency? Call local emergency services immediately.</strong>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <button class="brand" onclick="wcGo('home')">
+        <span class="brand-seal">W</span>
+        <span>WellSpring</span>
+      </button>
+      <ul class="nav-links">
+        <li><button class="nav-btn" data-w="home" onclick="wcGo('home')">Home</button></li>
+        <li><button class="nav-btn" data-w="about" onclick="wcGo('about')">About</button></li>
+        <li><button class="nav-btn" data-w="services" onclick="wcGo('services')">Services</button></li>
+        <li><button class="nav-btn" data-w="providers" onclick="wcGo('providers')">Providers</button></li>
+        <li><button class="nav-btn" data-w="patient-info" onclick="wcGo('patient-info')">Patient Info</button></li>
+        <li><button class="nav-btn" data-w="insurance" onclick="wcGo('insurance')">Insurance</button></li>
+        <li><button class="nav-btn" data-w="faq" onclick="wcGo('faq')">FAQs</button></li>
+        <li><button class="nav-btn" data-w="contact" onclick="wcGo('contact')">Contact</button></li>
+      </ul>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn btn-clay nav-cta" style="padding:10px 20px;" onclick="wcGo('appointment')">Book a Visit</button>
+        <button class="mob-btn" onclick="wcMenu(true)">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mob-drawer" id="wcMob">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="font-family:'Vollkorn',serif;font-size:1.3rem;">WellSpring Urgent Care</strong>
+      <button class="mob-btn" style="display:inline-flex;" onclick="wcMenu(false)">✕</button>
+    </div>
+    <button class="btn btn-sand" onclick="wcGo('home')">Home</button>
+    <button class="btn btn-sand" onclick="wcGo('about')">About Us</button>
+    <button class="btn btn-sand" onclick="wcGo('services')">Services</button>
+    <button class="btn btn-sand" onclick="wcGo('providers')">Our Medical Team</button>
+    <button class="btn btn-sand" onclick="wcGo('patient-info')">Patient Information</button>
+    <button class="btn btn-sand" onclick="wcGo('insurance')">Insurance &amp; Billing</button>
+    <button class="btn btn-sand" onclick="wcGo('faq')">FAQs</button>
+    <button class="btn btn-sand" onclick="wcGo('contact')">Contact</button>
+    <button class="btn btn-clay" onclick="wcGo('appointment')">Book an Appointment</button>
+  </div>
+
+  <main id="wcRoot"></main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="color:#fff;margin-bottom:10px;">WellSpring [Clinic Name]</h3>
+          <p style="font-size:0.92rem;">Care When You Need It. Compassion When It Matters. Providing convenient medical evaluations and treatment for common illnesses and minor injuries.</p>
+        </div>
+        <div>
+          <h4 style="color:#F7EAE5;margin-bottom:12px;">Quick Links</h4>
+          <button class="f-link" onclick="wcGo('home')">Home</button>
+          <button class="f-link" onclick="wcGo('about')">About Us</button>
+          <button class="f-link" onclick="wcGo('services')">Our Services</button>
+          <button class="f-link" onclick="wcGo('providers')">Our Medical Team</button>
+          <button class="f-link" onclick="wcGo('patient-info')">Patient Information</button>
+        </div>
+        <div>
+          <h4 style="color:#F7EAE5;margin-bottom:12px;">Support</h4>
+          <button class="f-link" onclick="wcGo('insurance')">Insurance &amp; Billing</button>
+          <button class="f-link" onclick="wcGo('appointment')">Book Appointment</button>
+          <button class="f-link" onclick="wcGo('resources')">Health Resources</button>
+          <button class="f-link" onclick="wcGo('faq')">FAQs</button>
+          <button class="f-link" onclick="wcGo('contact')">Contact Us</button>
+        </div>
+        <div>
+          <h4 style="color:#F7EAE5;margin-bottom:12px;">Legal</h4>
+          <button class="f-link" onclick="wcGo('privacy')">Privacy Policy</button>
+          <button class="f-link" onclick="wcGo('terms')">Terms &amp; Conditions</button>
+          <button class="f-link" onclick="wcGo('terms')">Medical Disclaimer</button>
+        </div>
+      </div>
+      <div style="padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:0.83rem;color:rgba(255,255,255,0.72);">
+        <span>© 2026 [Clinic Name]. All Rights Reserved.</span>
+        <span>Medical services are subject to provider availability and clinical assessment. This clinic is not an emergency department.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const WC_SERVICES = [
+      { title: 'Illness Treatment', desc: 'Evaluation of fever, cold, flu, cough, sore throat, and common infections.', img: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Injury Treatment', desc: 'Care for minor cuts, wounds, sprains, strains, and minor burns.', img: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Diagnostic Testing', desc: 'Available laboratory tests and point-of-care testing based on clinical needs.', img: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Physical Examinations', desc: 'General health evaluations and selected medical examinations.', img: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Allergy Care', desc: 'Evaluation and management of common allergy symptoms.', img: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Vaccinations', desc: 'Selected immunizations and preventive healthcare services.', img: 'https://images.unsplash.com/photo-1615631648086-325025c9e51e?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    let wcPage = 'home';
+    function wcGo(p) { wcPage = p; wcMenu(false); wcRender(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function wcMenu(open) { document.getElementById('wcMob').classList.toggle('open', open); }
+
+    function wcHome() {
+      return `
+      <div class="page-fade">
+        <section class="hero">
+          <div class="container hero-grid">
+            <div>
+              <span class="pill">Warm, Patient-First Urgent Care</span>
+              <h1>Quality Care When You Need It Most.</h1>
+              <p style="font-size:1.1rem;color:var(--pine);margin:16px 0 10px;">Unexpected illnesses and minor injuries shouldn't have to wait. Get prompt, professional medical attention from experienced healthcare providers at our urgent care clinic.</p>
+              <p style="color:var(--muted);">Whether you're dealing with a sudden fever, minor injury, infection, or another non-life-threatening medical concern, our team is here to help you feel better with convenient, compassionate care.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;">
+                <button class="btn btn-clay" onclick="wcGo('appointment')">Book an Appointment</button>
+                <button class="btn btn-pine" onclick="wcGo('patient-info')">Walk In Today</button>
+                <button class="btn btn-sand" onclick="wcGo('services')">Explore Our Services</button>
+              </div>
+            </div>
+            <div class="hero-arch">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=85" alt="Warm modern urgent care clinic interior" onerror="this.style.display='none'" />
+            </div>
+          </div>
+        </section>
+
+        <div class="trust-strip">
+          <div class="container trust-row">
+            <span>✓ Experienced Medical Professionals</span>
+            <span>✓ Convenient Walk-In Visits</span>
+            <span>✓ Patient-Centered Care</span>
+            <span>✓ Modern Medical Facilities</span>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="container">
+            <span class="pill">Quick Care Access</span>
+            <h2>Medical Attention Without the Long Wait.</h2>
+            <p style="color:var(--muted);max-width:660px;margin:10px 0 32px;">When health concerns arise unexpectedly, getting the right care quickly matters.</p>
+            <div class="grid-3">
+              <div class="craft-card"><div class="craft-img"><img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80" alt="Walk-In Care" loading="lazy" onerror="this.style.display='none'"/></div><h3>Walk-In Medical Care</h3><p style="color:var(--muted);margin-top:8px;">No appointment? No problem. Visit our clinic for convenient medical attention.</p></div>
+              <div class="craft-card"><div class="craft-img"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80" alt="Minor Injury Treatment" loading="lazy" onerror="this.style.display='none'"/></div><h3>Minor Injury Treatment</h3><p style="color:var(--muted);margin-top:8px;">Professional evaluation and treatment for minor cuts, sprains, and burns.</p></div>
+              <div class="craft-card"><div class="craft-img"><img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80" alt="Illness Evaluation" loading="lazy" onerror="this.style.display='none'"/></div><h3>Illness Evaluation</h3><p style="color:var(--muted);margin-top:8px;">From seasonal flu and infections to allergies and fever.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-sand">
+          <div class="container grid-2" style="align-items:center;">
+            <div class="craft-card" style="padding:16px;">
+              <div class="craft-img" style="height:290px;margin:0;"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80" alt="Our medical team" loading="lazy" onerror="this.style.display='none'"/></div>
+            </div>
+            <div>
+              <span class="pill">About Our Clinic</span>
+              <h2>Healthcare That Puts Your Well-Being First.</h2>
+              <p style="color:var(--muted);margin-top:12px;">At [Clinic Name], we believe accessing quality healthcare should be straightforward, comfortable, and convenient. We combine professional medical expertise with a welcoming environment to make every patient feel supported.</p>
+              <button class="btn btn-pine" style="margin-top:22px;" onclick="wcGo('about')">Learn More About Our Clinic</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <span class="pill">Our Medical Services</span>
+            <h2 style="margin-bottom:28px;">Comprehensive Care for Everyday Health Concerns.</h2>
+            <div class="grid-3">
+              ${WC_SERVICES.map(s => `
+                <div class="craft-card">
+                  <div class="craft-img"><img src="${s.img}" alt="${s.title}" loading="lazy" onerror="this.style.display='none'"/></div>
+                  <h3>${s.title}</h3>
+                  <p style="color:var(--muted);margin-top:8px;">${s.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-sand">
+          <div class="container">
+            <span class="pill">Our Medical Team</span>
+            <h2 style="margin-bottom:28px;">Experienced Professionals. Compassionate Care.</h2>
+            <div class="grid-3">
+              ${[
+                ['Medical Director', 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80'],
+                ['Urgent Care Physician', 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80'],
+                ['Nurse Practitioner', 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80']
+              ].map(([r, img]) => `
+                <div class="craft-card">
+                  <div class="craft-img"><img src="${img}" alt="${r}" loading="lazy" onerror="this.style.display='none'"/></div>
+                  <h3>${r}</h3>
+                  <p style="color:var(--muted);margin-top:6px;">Dedicated to attentive, respectful, and patient-centered care.</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="craft-card" style="background:#FDF2F0;border-color:#EBC3BC;margin-bottom:32px;">
+              <h3 style="color:#8E2B1E;">Medical Emergency?</h3>
+              <p style="color:#63261E;margin-top:8px;">Our urgent care clinic is not a substitute for emergency department services. If you are experiencing chest pain, severe difficulty breathing, signs of stroke, severe bleeding, loss of consciousness, or another potentially life-threatening condition, call your local emergency number or go to the nearest emergency department immediately.</p>
+            </div>
+            <div style="text-align:center;">
+              <h2>Your Health Matters. We're Here to Help.</h2>
+              <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px;">
+                <button class="btn btn-clay" onclick="wcGo('appointment')">Book an Appointment</button>
+                <button class="btn btn-sand" onclick="wcGo('contact')">Find Our Location</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function wcSection(pill, title, body) {
+      return `<div class="page-fade section"><div class="container"><span class="pill">${pill}</span><h1>${title}</h1><div style="margin-top:26px;">${body}</div></div></div>`;
+    }
+
+    function wcRender() {
+      const r = document.getElementById('wcRoot');
+      if (wcPage === 'home') r.innerHTML = wcHome();
+      else if (wcPage === 'about') r.innerHTML = wcSection('About Us', 'Built Around Your Healthcare Needs.', `<div class="grid-2"><div class="craft-card"><h3>Our Story &amp; Mission</h3><p style="color:var(--muted);margin-top:8px;">[Clinic Name] makes timely medical attention more accessible for unexpected illnesses and minor injuries through compassionate service and clinical professionalism.</p></div><div class="craft-card"><h3>Core Values</h3><p style="color:var(--muted);margin-top:8px;">Compassion • Integrity • Excellence • Accessibility • Respect • Safety</p></div></div>`);
+      else if (wcPage === 'services') r.innerHTML = wcSection('All Services', 'Urgent Care Services for Life\'s Unexpected Moments.', `<div class="grid-3">${WC_SERVICES.map(s => `<div class="craft-card"><div class="craft-img"><img src="${s.img}" alt="${s.title}" loading="lazy" onerror="this.style.display='none'"/></div><h3>${s.title}</h3><p style="color:var(--muted);margin-top:8px;">${s.desc}</p></div>`).join('')}</div>`);
+      else if (wcPage === 'providers') r.innerHTML = wcSection('Medical Team', 'Meet the People Behind Your Care.', `<div class="grid-3">${[['Medical Director', 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80'], ['Urgent Care Physician', 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80'], ['Nurse Practitioner', 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80']].map(([t,img]) => `<div class="craft-card"><div class="craft-img"><img src="${img}" alt="${t}" loading="lazy" onerror="this.style.display='none'"/></div><h3>${t}</h3></div>`).join('')}</div>`);
+      else if (wcPage === 'patient-info') r.innerHTML = wcSection('Patient Information', 'Everything You Need Before Your Visit.', `<div class="grid-2"><div class="craft-card"><h3>What to Bring</h3><p style="color:var(--muted);margin-top:8px;">Valid ID, insurance card, medication list, allergies, recent records, and payment method.</p></div><div class="craft-card"><h3>Visit Steps</h3><p style="color:var(--muted);margin-top:8px;">1. Registration 2. Vitals 3. Provider Consult 4. Testing if needed 5. Discharge Plan.</p></div></div>`);
+      else if (wcPage === 'insurance') r.innerHTML = wcSection('Insurance & Billing', 'Clear Information. Transparent Healthcare Payments.', `<div class="craft-card"><p style="color:var(--muted);">Accepted Commercial, Employer-Sponsored, and Government-Supported plans (where applicable), Self-Pay options, and Billing Assistance.</p></div>`);
+      else if (wcPage === 'appointment') r.innerHTML = wcSection('Book Your Visit', 'Get the Care You Need. Book Your Visit.', `<form class="craft-card" style="max-width:660px;" onsubmit="event.preventDefault();document.getElementById('wcOk').style.display='block';"><div style="display:grid;gap:14px;"><input class="input" placeholder="Patient Full Name" required/><input class="input" type="email" placeholder="Email Address" required/><input class="input" type="tel" placeholder="Phone Number" required/><select class="input"><option>General Urgent Care</option><option>Illness Evaluation</option><option>Minor Injury Care</option></select><input class="input" type="date" required/><textarea class="input" rows="3" placeholder="Additional Information"></textarea><p style="font-size:0.84rem;color:var(--muted);">Submitting an appointment request does not confirm a booking. Do not use this form for medical emergencies.</p><button class="btn btn-clay">Review Appointment Request</button><p id="wcOk" style="display:none;color:var(--clay);font-weight:700;">Request received for team confirmation.</p></div></form>`);
+      else if (wcPage === 'faq') r.innerHTML = wcSection('FAQs', 'Frequently Asked Questions.', `<div>${[['Q1. What is an urgent care clinic?', 'Medical evaluation and treatment for non-life-threatening illnesses and minor injuries.'], ['Q2. Do I need an appointment?', 'Many urgent care clinics accept walk-in patients, and appointments may also be scheduled.'], ['Q3. When should I go to the emergency room instead?', 'For severe chest pain, difficulty breathing, signs of stroke, severe bleeding, or loss of consciousness, call emergency services immediately.']].map(([q,a],i) => `<div class="faq-item ${i===0?'open':''}"><button class="faq-btn" onclick="this.parentElement.classList.toggle('open')"><span>${q}</span><span>+</span></button><div class="faq-body">${a}</div></div>`).join('')}</div>`);
+      else if (wcPage === 'resources') r.innerHTML = wcSection('Health Resources', 'Health Information You Can Trust.', `<div class="grid-3"><div class="craft-card"><h3>When Should You Visit an Urgent Care Clinic?</h3></div><div class="craft-card"><h3>Urgent Care vs. Emergency Room</h3></div><div class="craft-card"><h3>Understanding Fever &amp; When to Seek Care</h3></div></div>`);
+      else if (wcPage === 'contact') r.innerHTML = wcSection('Contact Us', "We're Here When You Need Us.", `<div class="grid-2"><form class="craft-card" onsubmit="event.preventDefault();alert('Message sent.');"><div style="display:grid;gap:12px;"><input class="input" placeholder="Full Name" required/><input class="input" type="email" placeholder="Email Address" required/><textarea class="input" rows="3" placeholder="Message"></textarea><button class="btn btn-clay">Send Message</button></div></form><div class="craft-card"><h3>Clinic Location &amp; Hours</h3><p style="color:var(--muted);margin-top:8px;">[Clinic Name] • [Full Clinic Address] • [Clinic Phone Number] • [Official Email Address] • [Operating Hours]</p></div></div>`);
+      else if (wcPage === 'privacy') r.innerHTML = wcSection('Privacy Policy', 'Your Privacy Is Important to Us.', `<div class="craft-card"><p style="color:var(--muted);">[Clinic Name] handles personal and medical information according to applicable healthcare privacy laws.</p></div>`);
+      else if (wcPage === 'terms') r.innerHTML = wcSection('Terms & Conditions', 'Website Terms & Medical Disclaimer.', `<div class="craft-card"><p style="color:var(--muted);">Educational content only. Not a substitute for professional medical advice or emergency services.</p></div>`);
+      document.querySelectorAll('.nav-btn[data-w]').forEach(b => b.classList.toggle('active', b.dataset.w === wcPage));
+    }
+
+    wcRender();
+  </script>
+</body>
+</html>

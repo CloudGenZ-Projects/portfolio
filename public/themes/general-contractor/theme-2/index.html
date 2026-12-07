@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA CONSTRUCTIONS | Modern Residential &amp; Commercial Contractor</title>
+  <meta name="description" content="AURELIA CONSTRUCTIONS creates exceptional residential and commercial spaces through thoughtful architecture, engineering excellence and uncompromising craftsmanship.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --forest: #153D32;
+      --forest-dark: #0E2B23;
+      --ivory: #F7F5EF;
+      --gold: #C5A46D;
+      --charcoal: #202723;
+      --muted: #858B84;
+      --white: #FFFFFF;
+      --border: #E2DFD6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--ivory); color: var(--charcoal); line-height: 1.7; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--charcoal); }
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px); }
+    .section { padding: 84px 0; border-bottom: 1px solid var(--border); }
+    .eyebrow { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .h2 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.12; margin-bottom: 14px; }
+    .sub { color: var(--muted); max-width: 660px; font-size: 16px; }
+    .btn-forest { display: inline-flex; align-items: center; gap: 8px; background: var(--forest); color: var(--white); padding: 14px 28px; border-radius: 6px; font-weight: 600; font-size: 14px; border: none; cursor: pointer; text-decoration: none; transition: 0.25s; }
+    .btn-forest:hover { background: var(--gold); color: var(--charcoal); transform: translateY(-2px); }
+    .btn-gold { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--charcoal); padding: 14px 28px; border-radius: 6px; font-weight: 600; font-size: 14px; border: none; cursor: pointer; text-decoration: none; transition: 0.25s; }
+    .btn-gold:hover { background: #B39158; transform: translateY(-2px); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.55); padding: 13px 26px; border-radius: 6px; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; transition: 0.25s; }
+    .btn-outline:hover { background: var(--white); color: var(--forest); }
+
+    /* Sticky Navbar */
+    .ac-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 18px 0; transition: 0.3s; color: var(--white); }
+    .ac-nav.solid, .ac-nav.scrolled { background: rgba(247,245,239,0.97); backdrop-filter: blur(10px); color: var(--charcoal); border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .nav-in { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; color: inherit; }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links button { background: none; border: none; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: inherit; cursor: pointer; position: relative; padding: 4px 0; }
+    .nav-links button::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0%; height: 2px; background: var(--gold); transition: width 0.25s; }
+    .nav-links button:hover::after, .nav-links button.active::after { width: 100%; }
+    .mob-toggle { display: none; background: none; border: 1px solid currentColor; color: inherit; padding: 7px 12px; border-radius: 6px; cursor: pointer; }
+    .mob-menu { display: none; background: var(--ivory); color: var(--charcoal); padding: 16px 24px; border-bottom: 1px solid var(--border); }
+    .mob-menu.open { display: grid; gap: 10px; }
+    .mob-menu button { background: none; border: none; text-align: left; font-size: 15px; font-weight: 600; color: var(--charcoal); padding: 6px 0; cursor: pointer; }
+
+    /* Page Views */
+    .page-view { display: none; animation: fadePage 0.35s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadePage { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .home-hero { position: relative; min-height: 92vh; display: flex; align-items: center; padding: 120px 0 80px; color: var(--white); overflow: hidden; }
+    .home-hero-bg { position: absolute; inset: 0; background: linear-gradient(95deg, rgba(21,61,50,0.88) 0%, rgba(32,39,35,0.68) 55%, rgba(32,39,35,0.38) 100%), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat; animation: slowZoom 18s ease-in-out infinite alternate; }
+    @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+    .scroll-ind { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.75); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .scroll-line { width: 1px; height: 28px; background: var(--gold); animation: pulseLine 1.8s infinite; }
+    @keyframes pulseLine { 0%,100%{ opacity:0.3; } 50%{ opacity:1; } }
+
+    .sub-hero { padding: 130px 0 70px; background: var(--forest); color: var(--white); }
+    .sub-hero h1 { color: var(--white); font-size: clamp(2.4rem, 4.4vw, 3.8rem); line-height: 1.08; margin-bottom: 14px; }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 28px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 28px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 28px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 28px; transition: 0.25s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(21,61,50,0.08); }
+    .proj-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: 0.25s; }
+    .proj-card img { width: 100%; height: 230px; object-fit: cover; display: block; transition: transform 0.5s; }
+    .proj-card:hover img { transform: scale(1.05); }
+    .stat-num { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 38px; color: var(--forest); }
+    .tab-btn { background: var(--white); border: 1px solid var(--border); padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 13.5px; color: var(--charcoal); cursor: pointer; }
+    .tab-btn.active { background: var(--forest); color: var(--white); border-color: var(--forest); }
+    .ac-input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 14px; margin-bottom: 12px; background: var(--white); }
+    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; margin-bottom: 10px; cursor: pointer; }
+    .faq-ans { display: none; margin-top: 8px; font-size: 14px; color: var(--muted); }
+    .faq-item.open .faq-ans { display: block; }
+
+    /* Modal */
+    .modal { display: none; position: fixed; inset: 0; z-index: 3000; background: rgba(14,43,35,0.82); place-items: center; padding: 20px; overflow-y: auto; }
+    .modal.open { display: grid; }
+    .modal-box { background: var(--white); border-radius: 10px; max-width: 720px; width: 100%; padding: 32px; position: relative; }
+
+    /* Footer */
+    .ac-footer { background: var(--forest-dark); color: rgba(255,255,255,0.78); padding: 64px 0 32px; font-size: 14px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 36px; margin-bottom: 40px; }
+    .ac-footer h4 { color: var(--white); font-size: 17px; margin-bottom: 14px; }
+    .ac-footer a, .ac-footer button { color: rgba(255,255,255,0.75); text-decoration: none; background: none; border: none; font-family: inherit; font-size: 14px; cursor: pointer; display: block; margin-bottom: 8px; text-align: left; }
+    .ac-footer a:hover, .ac-footer button:hover { color: var(--gold); }
+
+    @media (max-width: 1024px) { .grid-4, .grid-5, .grid-6, .footer-grid { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } .mob-toggle { display: block; } }
+    @media (max-width: 640px) { .grid-2, .grid-3, .grid-4, .grid-5, .grid-6, .footer-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+  <header class="ac-nav" id="acNav">
+    <div class="container nav-in">
+      <a href="#top" class="brand" onclick="goPage('home')">AURELIA</a>
+      <ul class="nav-links">
+        <li><button class="active" data-p="home" onclick="goPage('home')">Home</button></li>
+        <li><button data-p="about" onclick="goPage('about')">About</button></li>
+        <li><button data-p="services" onclick="goPage('services')">Services</button></li>
+        <li><button data-p="projects" onclick="goPage('projects')">Projects</button></li>
+        <li><button data-p="contact" onclick="goPage('contact')">Contact</button></li>
+      </ul>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn-gold" style="padding:10px 18px;" onclick="goPage('contact')">Get a Consultation</button>
+        <button class="mob-toggle" onclick="document.getElementById('mobM').classList.toggle('open')" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="mob-menu" id="mobM">
+      <button onclick="goPage('home')">Home</button>
+      <button onclick="goPage('about')">About Us</button>
+      <button onclick="goPage('services')">Services</button>
+      <button onclick="goPage('projects')">Projects</button>
+      <button onclick="goPage('contact')">Contact &amp; Quote</button>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 01: HOME ==================== -->
+  <main id="page-home" class="page-view active">
+    <section class="home-hero">
+      <div class="home-hero-bg"></div>
+      <div class="container" style="position:relative;z-index:2;max-width:760px;">
+        <span class="eyebrow">Aurelia Constructions</span>
+        <h1 style="color:#fff;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.06;margin-bottom:18px;">Building with Purpose. Designed to Endure.</h1>
+        <p style="font-size:17px;color:rgba(255,255,255,0.88);margin-bottom:30px;">We create exceptional residential and commercial spaces through thoughtful architecture, engineering excellence and uncompromising craftsmanship.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <button class="btn-gold" onclick="goPage('projects')">Explore Our Projects</button>
+          <button class="btn-outline" onclick="goPage('contact')">Start Your Project</button>
+        </div>
+      </div>
+      <div class="scroll-ind"><span>Scroll</span><div class="scroll-line"></div></div>
+    </section>
+
+    <section class="section" style="background:var(--white);">
+      <div class="container">
+        <span class="eyebrow">Who We Are</span>
+        <h2 class="h2">More Than Construction. A Commitment to Excellence.</h2>
+        <div class="grid-3">
+          <div class="card"><h3>Architectural Precision</h3><p style="font-size:14px;color:var(--muted);margin-top:8px;">Every structural grid, finish line, and elevation executed to exact engineering drawings.</p></div>
+          <div class="card"><h3>Trusted Craftsmanship</h3><p style="font-size:14px;color:var(--muted);margin-top:8px;">Seasoned site engineers, master masons, and dedicated finishing teams.</p></div>
+          <div class="card"><h3>Transparent Execution</h3><p style="font-size:14px;color:var(--muted);margin-top:8px;">Documented project milestones, itemized BOQs, and clear client reporting.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-4" style="text-align:center;">
+          <div class="card"><div class="stat-num" data-cnt="12">12+</div><p style="font-size:13.5px;color:var(--muted);">Years of Experience</p></div>
+          <div class="card"><div class="stat-num" data-cnt="85">85+</div><p style="font-size:13.5px;color:var(--muted);">Projects Completed</p></div>
+          <div class="card"><div class="stat-num" data-cnt="40">40+</div><p style="font-size:13.5px;color:var(--muted);">Skilled Professionals</p></div>
+          <div class="card"><div class="stat-num" data-cnt="98">98%</div><p style="font-size:13.5px;color:var(--muted);">Client Satisfaction</p></div>
+        </div>
+        <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:14px;">* Illustrative design metrics — replace with verified company figures prior to production launch.</p>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--white);">
+      <div class="container">
+        <span class="eyebrow">Featured Work</span>
+        <h2 class="h2">Signature Developments</h2>
+        <div class="grid-3">
+          <div class="proj-card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="The Grand Residence"><div style="padding:22px;"><span style="font-size:11px;font-weight:700;color:var(--gold);">RESIDENTIAL · NAGPUR · 2025</span><h3 style="margin:6px 0;">The Grand Residence</h3><button class="tab-btn" style="margin-top:8px;" onclick="openProj('The Grand Residence')">View Project &rarr;</button></div></div>
+          <div class="proj-card"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Meridian Business Centre"><div style="padding:22px;"><span style="font-size:11px;font-weight:700;color:var(--gold);">COMMERCIAL · BHOPAL · 2025</span><h3 style="margin:6px 0;">Meridian Business Centre</h3><button class="tab-btn" style="margin-top:8px;" onclick="openProj('Meridian Centre')">View Project &rarr;</button></div></div>
+          <div class="proj-card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Oakwood Retreat"><div style="padding:22px;"><span style="font-size:11px;font-weight:700;color:var(--gold);">LUXURY RENOVATION · INDORE · 2024</span><h3 style="margin:6px 0;">Oakwood Retreat</h3><button class="tab-btn" style="margin-top:8px;" onclick="openProj('Oakwood Retreat')">View Project &rarr;</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">Capabilities &amp; Process</span>
+        <h2 class="h2">From Concept to Handover</h2>
+        <div class="grid-4" style="margin-bottom:28px;">
+          <div class="card"><h4>Residential Construction</h4></div>
+          <div class="card"><h4>Commercial Construction</h4></div>
+          <div class="card"><h4>Renovation</h4></div>
+          <div class="card"><h4>Interior Execution</h4></div>
+        </div>
+        <div class="grid-5">
+          <div class="card"><span>01</span><h4>Consultation</h4></div>
+          <div class="card"><span>02</span><h4>Planning &amp; Design</h4></div>
+          <div class="card"><span>03</span><h4>Construction</h4></div>
+          <div class="card"><span>04</span><h4>Quality Inspection</h4></div>
+          <div class="card"><span>05</span><h4>Handover</h4></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--white);">
+      <div class="container">
+        <span class="eyebrow">Client Voices</span>
+        <h2 class="h2">Built on Trust. Remembered for Quality.</h2>
+        <div class="grid-2">
+          <div class="card"><p style="font-style:italic;color:var(--muted);">“Aurelia delivered our residence on schedule with clear milestone tracking and remarkable attention to stone and joinery.”</p><strong style="display:block;margin-top:12px;">R. Deshmukh — The Grand Residence</strong></div>
+          <div class="card"><p style="font-style:italic;color:var(--muted);">“Their engineering supervision and transparent BOQ reporting made our commercial build stress-free.”</p><strong style="display:block;margin-top:12px;">A. Verma — Meridian Business Centre</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--forest);color:var(--white);text-align:center;">
+      <div class="container">
+        <h2 class="h2" style="color:var(--white);">Have a Vision? Let's Build It.</h2>
+        <button class="btn-gold" style="margin-top:14px;" onclick="goPage('contact')">Discuss Your Project</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PAGE 02: ABOUT US ==================== -->
+  <section id="page-about" class="page-view">
+    <div class="sub-hero">
+      <div class="container">
+        <span class="eyebrow">About Aurelia Constructions</span>
+        <h1>Craft. Integrity. Legacy.</h1>
+        <p style="max-width:640px;color:rgba(255,255,255,0.85);">Every structure begins with an idea. Our responsibility is to transform that idea into a space built to last.</p>
+      </div>
+    </div>
+    <section class="section" style="background:var(--white);">
+      <div class="container grid-2" style="margin-top:0;align-items:center;">
+        <div>
+          <span class="eyebrow">Our Story</span>
+          <h2 class="h2">The Foundation of Our Company.</h2>
+          <p style="color:var(--muted);margin-bottom:14px;">AURELIA CONSTRUCTIONS was established with a simple philosophy: construction should be defined by quality, accountability and long-term value.</p>
+          <p style="font-size:14.5px;"><strong>Mission:</strong> Deliver structurally sound, architecturally refined spaces with transparent timelines.<br><strong>Vision:</strong> Be Central India's most trusted modern general contractor.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" alt="Construction supervision" style="width:100%;height:340px;object-fit:cover;border-radius:8px;">
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">Core Values</span>
+        <div class="grid-4">
+          <div class="card"><h4>Integrity</h4><p style="font-size:13.5px;color:var(--muted);">Honest communication and transparent execution.</p></div>
+          <div class="card"><h4>Precision</h4><p style="font-size:13.5px;color:var(--muted);">Attention to every technical detail.</p></div>
+          <div class="card"><h4>Innovation</h4><p style="font-size:13.5px;color:var(--muted);">Modern methods and better construction practices.</p></div>
+          <div class="card"><h4>Commitment</h4><p style="font-size:13.5px;color:var(--muted);">Responsibility from planning to handover.</p></div>
+        </div>
+        <div style="margin-top:44px;">
+          <span class="eyebrow">Illustrative Company Timeline</span>
+          <div class="grid-5">
+            <div class="card"><strong>2014</strong><p style="font-size:13px;color:var(--muted);">Company established</p></div>
+            <div class="card"><strong>2017</strong><p style="font-size:13px;color:var(--muted);">Residential expansion</p></div>
+            <div class="card"><strong>2020</strong><p style="font-size:13px;color:var(--muted);">Commercial projects</p></div>
+            <div class="card"><strong>2023</strong><p style="font-size:13px;color:var(--muted);">Advanced project management</p></div>
+            <div class="card"><strong>2026</strong><p style="font-size:13px;color:var(--muted);">New construction capabilities</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="background:var(--white);text-align:center;">
+      <div class="container">
+        <h2 class="h2">Let's Create Something That Lasts.</h2>
+        <button class="btn-forest" onclick="goPage('contact')">Start a Conversation</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== PAGE 03: SERVICES ==================== -->
+  <section id="page-services" class="page-view">
+    <div class="sub-hero">
+      <div class="container">
+        <span class="eyebrow">Capabilities</span>
+        <h1>Complete Construction Solutions. One Trusted Partner.</h1>
+        <p style="max-width:650px;color:rgba(255,255,255,0.85);">From the first concept to the final handover, we manage every stage with technical expertise and attention to detail.</p>
+      </div>
+    </div>
+    <section class="section" style="background:var(--white);">
+      <div class="container">
+        <div class="grid-3">
+          <div class="card"><span class="eyebrow">01</span><h3>Residential Construction</h3><p style="font-size:13.5px;color:var(--muted);margin-top:8px;">Independent houses, luxury villas, duplex homes, and multi-storey residences.</p></div>
+          <div class="card"><span class="eyebrow">02</span><h3>Commercial Construction</h3><p style="font-size:13.5px;color:var(--muted);margin-top:8px;">Office buildings, retail spaces, commercial complexes, and institutional buildings.</p></div>
+          <div class="card"><span class="eyebrow">03</span><h3>Renovation &amp; Remodeling</h3><p style="font-size:13.5px;color:var(--muted);margin-top:8px;">Structural renovation, space redesign, building upgrades, and restoration.</p></div>
+          <div class="card"><span class="eyebrow">04</span><h3>Interior Execution</h3><p style="font-size:13.5px;color:var(--muted);margin-top:8px;">Modular interiors, false ceilings, flooring, lighting execution, and custom furniture.</p></div>
+          <div class="card"><span class="eyebrow">05</span><h3>Project Management</h3><p style="font-size:13.5px;color:var(--muted);margin-top:8px;">Budget planning, contractor coordination, timeline monitoring, and quality inspection.</p></div>
+          <div class="card"><span class="eyebrow">06</span><h3>Engineering Coordination</h3><p style="font-size:13.5px;color:var(--muted);margin-top:8px;">Design coordination, structural planning, technical drawings, and site execution support.</p></div>
+        </div>
+        <div style="margin-top:44px;">
+          <span class="eyebrow">Six-Stage Methodology</span>
+          <div class="grid-6">
+            <div class="card"><strong>01</strong><p style="font-size:12.5px;">Requirement analysis</p></div>
+            <div class="card"><strong>02</strong><p style="font-size:12.5px;">Site assessment</p></div>
+            <div class="card"><strong>03</strong><p style="font-size:12.5px;">Estimation &amp; proposal</p></div>
+            <div class="card"><strong>04</strong><p style="font-size:12.5px;">Planning &amp; scheduling</p></div>
+            <div class="card"><strong>05</strong><p style="font-size:12.5px;">Execution &amp; monitoring</p></div>
+            <div class="card"><strong>06</strong><p style="font-size:12.5px;">Inspection &amp; delivery</p></div>
+          </div>
+        </div>
+        <div style="margin-top:44px;max-width:780px;">
+          <span class="eyebrow">Services FAQ</span>
+          <div class="faq-item open" onclick="this.classList.toggle('open')"><strong>How do I start a construction project?</strong><div class="faq-ans">Submit an enquiry with your plot location and scope; we schedule a site assessment and consultation.</div></div>
+          <div class="faq-item" onclick="this.classList.toggle('open')"><strong>Do you provide cost estimates?</strong><div class="faq-ans">Yes, after reviewing architectural drawings and site conditions we issue a detailed itemized proposal.</div></div>
+          <div class="faq-item" onclick="this.classList.toggle('open')"><strong>Can I hire you for renovation only?</strong><div class="faq-ans">Yes, our Renovation &amp; Interior Execution teams handle standalone structural and interior upgrades.</div></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== PAGE 04: PROJECTS ==================== -->
+  <section id="page-projects" class="page-view">
+    <div class="sub-hero">
+      <div class="container">
+        <span class="eyebrow">Sample Portfolio</span>
+        <h1>Spaces That Speak for Themselves.</h1>
+        <p style="max-width:650px;color:rgba(255,255,255,0.85);">Explore a selection of residential, commercial and renovation projects shaped by thoughtful planning and precise execution.</p>
+      </div>
+    </div>
+    <section class="section" style="background:var(--white);">
+      <div class="container">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;">
+          <button class="tab-btn active" onclick="filterProj('all',this)">All Projects</button>
+          <button class="tab-btn" onclick="filterProj('Residential',this)">Residential</button>
+          <button class="tab-btn" onclick="filterProj('Commercial',this)">Commercial</button>
+          <button class="tab-btn" onclick="filterProj('Renovation',this)">Renovation</button>
+          <button class="tab-btn" onclick="filterProj('Interiors',this)">Interiors</button>
+        </div>
+        <div class="grid-3" id="projGrid">
+          <div class="proj-card" data-cat="Residential"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80" alt="The Grand Residence"><div style="padding:20px;"><span>Residential · Nagpur · 2025</span><h3 style="margin:6px 0;">The Grand Residence</h3><button class="tab-btn" onclick="openProj('The Grand Residence')">View Details</button></div></div>
+          <div class="proj-card" data-cat="Commercial"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80" alt="Meridian Centre"><div style="padding:20px;"><span>Commercial · Bhopal · 2025</span><h3 style="margin:6px 0;">Meridian Centre</h3><button class="tab-btn" onclick="openProj('Meridian Centre')">View Details</button></div></div>
+          <div class="proj-card" data-cat="Renovation"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Oakwood Retreat"><div style="padding:20px;"><span>Renovation · Indore · 2024</span><h3 style="margin:6px 0;">Oakwood Retreat</h3><button class="tab-btn" onclick="openProj('Oakwood Retreat')">View Details</button></div></div>
+          <div class="proj-card" data-cat="Residential"><img src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=700&q=80" alt="Horizon Villa"><div style="padding:20px;"><span>Residential · Nagpur · 2024</span><h3 style="margin:6px 0;">Horizon Villa</h3><button class="tab-btn" onclick="openProj('Horizon Villa')">View Details</button></div></div>
+          <div class="proj-card" data-cat="Interiors"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="Axis Workspace"><div style="padding:20px;"><span>Interiors · Bhopal · 2025</span><h3 style="margin:6px 0;">Axis Workspace</h3><button class="tab-btn" onclick="openProj('Axis Workspace')">View Details</button></div></div>
+          <div class="proj-card" data-cat="Commercial"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80" alt="Greenfield Complex"><div style="padding:20px;"><span>Commercial · Indore · 2023</span><h3 style="margin:6px 0;">Greenfield Complex</h3><button class="tab-btn" onclick="openProj('Greenfield Complex')">View Details</button></div></div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:16px;">* Sample portfolio entries for architectural layout demonstration.</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== PAGE 05: CONTACT & QUOTE ==================== -->
+  <section id="page-contact" class="page-view">
+    <div class="sub-hero">
+      <div class="container">
+        <span class="eyebrow">Contact &amp; Estimation</span>
+        <h1>Let's Discuss What You Want to Build.</h1>
+        <p style="max-width:640px;color:rgba(255,255,255,0.85);">Tell us about your requirements. Our team will review your project details and get in touch.</p>
+      </div>
+    </div>
+    <section class="section" style="background:var(--white);">
+      <div class="container grid-2" style="margin-top:0;">
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Project Enquiry Form</h3>
+          <form onsubmit="submitEnq(event)">
+            <input id="eName" class="ac-input" placeholder="Full Name *">
+            <input id="eMail" type="email" class="ac-input" placeholder="Email Address *">
+            <input id="ePhone" type="tel" class="ac-input" placeholder="Phone Number *">
+            <select id="eType" class="ac-input"><option>Residential Construction</option><option>Commercial Construction</option><option>Renovation &amp; Remodeling</option><option>Interior Execution</option></select>
+            <input id="eLoc" class="ac-input" placeholder="Project Location *">
+            <select id="eBud" class="ac-input">
+              <option>Under ₹10 lakh</option><option>₹10–25 lakh</option><option>₹25–50 lakh</option><option>₹50 lakh–₹1 crore</option><option>Above ₹1 crore</option><option>Not decided</option>
+            </select>
+            <input id="eDate" type="date" class="ac-input">
+            <textarea id="eDesc" class="ac-input" rows="3" placeholder="Project Description"></textarea>
+            <div id="eErr" style="color:#B91C1C;font-size:13px;margin-bottom:10px;display:none;"></div>
+            <div id="eOk" style="color:var(--forest);font-size:13.5px;font-weight:700;margin-bottom:10px;display:none;"></div>
+            <button type="submit" class="btn-forest" style="width:100%;justify-content:center;">Submit Project Enquiry</button>
+          </form>
+        </div>
+
+        <div style="display:grid;gap:24px;">
+          <div class="card" style="background:var(--ivory);">
+            <span class="eyebrow">Preliminary Estimator</span>
+            <h3 style="margin-bottom:10px;">Built-Up Area Estimator</h3>
+            <label style="font-size:13px;">Built-up Area: <strong id="estAreaLbl">2,000 sq. ft.</strong></label>
+            <input type="range" id="estArea" min="600" max="10000" step="100" value="2000" oninput="calcEst()" style="width:100%;margin:8px 0 12px;accent-color:var(--forest);">
+            <select id="estQual" class="ac-input" onchange="calcEst()">
+              <option value="standard">Standard Architectural Finish</option>
+              <option value="premium">Premium Turnkey Specification</option>
+              <option value="luxury">Bespoke Luxury Specification</option>
+            </select>
+            <div style="background:var(--white);padding:14px;border-radius:6px;border:1px solid var(--border);">
+              <div style="font-size:12px;color:var(--muted);">Indicative Preliminary Range</div>
+              <strong id="estOut" style="font-size:22px;color:var(--forest);">Request Detailed Quotation for 2,000 sq. ft.</strong>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">Disclaimer: Actual pricing depends on soil report, structural drawings, and material selection and requires a detailed quotation.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Office Details</h3>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:8px;">Civil Lines, Nagpur · Mon–Sat 9:30 AM – 6:30 PM<br>Phone: +91 712 555 0140 · Email: projects@aureliaconstructions.example</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <footer class="ac-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h4>AURELIA CONSTRUCTIONS</h4><p>Modern residential and commercial general contracting defined by engineering precision and accountability.</p></div>
+        <div><h4>Navigation</h4><button onclick="goPage('home')">Home</button><button onclick="goPage('about')">About</button><button onclick="goPage('services')">Services</button><button onclick="goPage('projects')">Projects</button><button onclick="goPage('contact')">Contact</button></div>
+        <div><h4>Services</h4><button onclick="goPage('services')">Residential</button><button onclick="goPage('services')">Commercial</button><button onclick="goPage('services')">Renovation</button><button onclick="goPage('services')">Interiors</button></div>
+        <div><h4>Contact</h4><p>Nagpur · Bhopal · Indore<br>+91 712 555 0140</p></div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:20px;font-size:12.5px;">&copy; 2026 AURELIA CONSTRUCTIONS. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal" id="pModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-box">
+      <button onclick="document.getElementById('pModal').classList.remove('open')" style="position:absolute;top:14px;right:18px;background:none;border:none;font-size:22px;cursor:pointer;">&times;</button>
+      <span class="eyebrow">Project Case Study</span>
+      <h2 id="pmTitle" style="margin-bottom:10px;"></h2>
+      <p id="pmBody" style="font-size:14px;color:var(--muted);line-height:1.7;"></p>
+    </div>
+  </div>
+
+  <script>
+    function goPage(p) {
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      document.getElementById('page-' + p).classList.add('active');
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.p === p));
+      document.getElementById('acNav').classList.toggle('solid', p !== 'home');
+      document.getElementById('mobM').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.addEventListener('scroll', () => {
+      document.getElementById('acNav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+    function filterProj(cat, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#projGrid .proj-card').forEach(c => { c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'block' : 'none'; });
+    }
+    function openProj(name) {
+      document.getElementById('pmTitle').textContent = name;
+      document.getElementById('pmBody').innerHTML = `<strong>Overview:</strong> Turnkey architectural execution by Aurelia Constructions.<br><strong>Scope:</strong> Structural framing, MEP coordination, waterproofing, and custom interior finishes.<br><strong>Outcome:</strong> Handed over with full quality documentation and milestone sign-off.`;
+      document.getElementById('pModal').classList.add('open');
+    }
+    function calcEst() {
+      const a = document.getElementById('estArea').value;
+      const q = document.getElementById('estQual').options[document.getElementById('estQual').selectedIndex].text;
+      document.getElementById('estAreaLbl').textContent = Number(a).toLocaleString() + ' sq. ft.';
+      document.getElementById('estOut').textContent = `${Number(a).toLocaleString()} sq. ft. · ${q}`;
+    }
+    function submitEnq(e) {
+      e.preventDefault();
+      const err = document.getElementById('eErr'), ok = document.getElementById('eOk');
+      err.style.display = 'none'; ok.style.display = 'none';
+      const n = document.getElementById('eName').value.trim(), em = document.getElementById('eMail').value.trim(), ph = document.getElementById('ePhone').value.trim();
+      if (!n || !em.includes('@') || ph.length < 7) { err.textContent = 'Please enter your name, valid email, and phone number.'; err.style.display = 'block'; return; }
+      ok.textContent = `Thank you, ${n}. Your project enquiry has been logged for review.`; ok.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

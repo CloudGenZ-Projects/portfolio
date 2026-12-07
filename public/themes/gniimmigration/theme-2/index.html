@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GNI Immigration Services — Borderless Future</title>
+  <meta name="description" content="Think Beyond Borders. Build Beyond Limits. Modern global mobility, eligibility assessment, and visa pathway guidance from GNI Immigration Services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --midnight: #071426;
+      --navy: #102743;
+      --navy-card: rgba(16, 39, 67, 0.72);
+      --blue: #438CFF;
+      --cyan: #40D9E8;
+      --soft-white: #F4F8FF;
+      --muted: #9AB0CA;
+      --border: rgba(64, 217, 232, 0.2);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--midnight); color: var(--soft-white); }
+    body {
+      font-family: var(--font-body);
+      background: var(--midnight);
+      color: var(--soft-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; object-fit: cover; background: var(--navy); }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.12; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Cursor Glow */
+    .cursor-glow {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(67, 140, 255, 0.14) 0%, rgba(64, 217, 232, 0.05) 40%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.3s;
+    }
+
+    /* Top Bar */
+    .top-ticker {
+      background: rgba(16, 39, 67, 0.9);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 24px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 60;
+    }
+    .top-ticker-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .top-ticker-links { display: flex; gap: 16px; }
+    .top-ticker-links button { color: var(--cyan); font-size: 0.74rem; font-weight: 500; }
+    .top-ticker-links button:hover { text-decoration: underline; }
+
+    /* Floating Glass Nav */
+    .glass-nav-wrap {
+      position: fixed;
+      top: 46px;
+      left: 0;
+      right: 0;
+      z-index: 55;
+      padding: 0 20px;
+      transition: top 0.3s var(--ease);
+    }
+    .glass-nav-wrap.scrolled { top: 12px; }
+    .glass-nav {
+      max-width: 1240px;
+      margin: 0 auto;
+      background: rgba(7, 20, 38, 0.76);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(64, 217, 232, 0.25);
+      border-radius: 14px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+    .brand-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--midnight);
+      font-size: 0.9rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links button {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links button:hover,
+    .nav-links button.active { color: var(--cyan); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.3s var(--ease);
+    }
+    .btn-glow {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: var(--midnight);
+      box-shadow: 0 0 24px rgba(67, 140, 255, 0.4);
+    }
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(64, 217, 232, 0.65);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(64, 217, 232, 0.35);
+      color: var(--soft-white);
+    }
+    .btn-glass:hover {
+      background: rgba(64, 217, 232, 0.14);
+      border-color: var(--cyan);
+    }
+
+    .mobile-btn { display: none; padding: 6px; }
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 20, 38, 0.97);
+      backdrop-filter: blur(18px);
+      z-index: 100;
+      padding: 28px;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu button { text-align: left; font-family: var(--font-display); font-size: 1.5rem; }
+
+    /* Views */
+    .view { display: none; position: relative; z-index: 2; animation: fadeIn 0.45s var(--ease); }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Eyebrow */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(64, 217, 232, 0.1);
+      border: 1px solid rgba(64, 217, 232, 0.25);
+      padding: 6px 12px;
+      border-radius: 99px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      padding: 150px 0 80px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 35%, rgba(67, 140, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(64, 217, 232, 0.12), transparent 45%),
+        var(--midnight);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.3rem);
+      margin: 18px 0 20px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #B8D4FF 60%, #40D9E8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 30px;
+    }
+    .globe-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+    }
+    #globeCanvas {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      filter: drop-shadow(0 0 40px rgba(67, 140, 255, 0.28));
+    }
+    .float-badge {
+      position: absolute;
+      background: rgba(16, 39, 67, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(64, 217, 232, 0.35);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      animation: floatY 4s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Sections */
+    .section { padding: 92px 0; }
+    .section-navy { background: #0B1B31; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { max-width: 720px; margin-bottom: 48px; }
+    .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .section-title { font-size: clamp(1.9rem, 3.5vw, 2.8rem); margin: 12px 0 14px; }
+    .section-desc { color: var(--muted); font-size: 1rem; }
+
+    /* Destination Explorer */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      backdrop-filter: blur(14px);
+    }
+    .dest-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dest-select-btn {
+      padding: 14px 16px;
+      border-radius: 10px;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 20, 38, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.25s;
+    }
+    .dest-select-btn.active,
+    .dest-select-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(67, 140, 255, 0.16);
+      transform: translateX(4px);
+    }
+    .dest-panel-view {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .dest-panel-img {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 11;
+      border: 1px solid var(--border);
+    }
+    .dest-panel-img img { width: 100%; height: 100%; }
+
+    /* Glass Cards with Animated Gradient Border */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .glass-card {
+      position: relative;
+      background: var(--navy-card);
+      border: 1px solid rgba(64, 217, 232, 0.2);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.35s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--cyan);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35), 0 0 24px rgba(64, 217, 232, 0.16);
+    }
+    .glass-card-img {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      position: relative;
+    }
+    .glass-card-img img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s var(--ease);
+    }
+    .glass-card:hover .glass-card-img img { transform: scale(1.06); }
+    .glass-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .icon-chip {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(67, 140, 255, 0.16);
+      border: 1px solid rgba(64, 217, 232, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+    .glass-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .glass-card p { font-size: 0.9rem; color: var(--muted); flex: 1; margin-bottom: 16px; }
+    .learn-link { color: var(--cyan); font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Interactive Pathway Wizard */
+    .wizard-box {
+      background: linear-gradient(145deg, rgba(16, 39, 67, 0.9), rgba(7, 20, 38, 0.95));
+      border: 1px solid rgba(64, 217, 232, 0.3);
+      border-radius: 16px;
+      padding: 36px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .step-pills {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .step-pill {
+      padding: 8px;
+      border-radius: 8px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+    .step-pill.active {
+      background: rgba(67, 140, 255, 0.22);
+      border-color: var(--cyan);
+      color: var(--soft-white);
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+    .option-btn {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .option-btn.selected,
+    .option-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(64, 217, 232, 0.15);
+    }
+
+    /* Vertical Animated Journey */
+    .vertical-timeline {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      padding-left: 36px;
+      border-left: 2px solid rgba(64, 217, 232, 0.22);
+    }
+    .v-step {
+      position: relative;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .v-step::before {
+      content: '';
+      position: absolute;
+      left: -45px;
+      top: 28px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan);
+    }
+
+    /* Full-width Country Strips */
+    .country-strips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .country-strip {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .country-strip img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s var(--ease);
+    }
+    .country-strip:hover img { transform: scale(1.08); }
+    .country-strip-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 20, 38, 0.94) 10%, rgba(7, 20, 38, 0.25) 100%);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    /* Forms */
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(7, 20, 38, 0.75);
+      border: 1px solid rgba(64, 217, 232, 0.25);
+      color: var(--soft-white);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .form-input:focus { outline: none; border-color: var(--cyan); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-label { display: block; font-size: 0.8rem; color: var(--cyan); margin-bottom: 6px; font-family: var(--font-mono); }
+
+    /* Tabs */
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .filter-pill {
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      background: rgba(16, 39, 67, 0.6);
+      color: var(--muted);
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: var(--midnight);
+      font-weight: 600;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      padding: 18px 22px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s var(--ease);
+      color: var(--muted);
+      padding: 0 22px;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 18px; }
+
+    /* Footer */
+    footer {
+      background: #040B16;
+      border-top: 1px solid var(--border);
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .footer-grid h5 { color: var(--cyan); font-family: var(--font-mono); font-size: 0.82rem; margin-bottom: 14px; text-transform: uppercase; }
+    .footer-grid ul { list-style: none; display: grid; gap: 8px; }
+    .footer-grid button { color: var(--muted); font-size: 0.86rem; text-align: left; }
+    .footer-grid button:hover { color: var(--cyan); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 11, 22, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--navy);
+      border: 1px solid var(--cyan);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 32px;
+      position: relative;
+    }
+
+    .wa-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      background: #10B981;
+      color: #04101E;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 12px 18px;
+      border-radius: 99px;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.45);
+    }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: all 0.65s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .float-badge { animation: none; }
+    }
+    @media (max-width: 1024px) {
+      .hero-grid, .explorer-grid, .dest-panel-view { grid-template-columns: 1fr; }
+      .cards-grid, .country-strips { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta-desk { display: none; }
+      .mobile-btn { display: block; }
+      .cards-grid, .country-strips, .option-grid, .form-grid, .footer-grid { grid-template-columns: 1fr; }
+      .step-pills { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <div class="top-ticker">
+    <div class="top-ticker-inner">
+      <span><span class="mono" style="color:var(--cyan);">GNI //</span> Your Global Journey Starts Here | Expert Immigration Guidance for Your Future.</span>
+      <div class="top-ticker-links">
+        <button onclick="goView('contact')">Book a Consultation</button>
+        <button onclick="goView('services')">Explore Immigration Programs</button>
+        <button onclick="goView('contact')">Contact Our Team</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-nav-wrap" id="navWrap">
+    <nav class="glass-nav">
+      <button class="brand" onclick="goView('home')">
+        <div class="brand-orb">GNI</div>
+        <div>
+          <strong style="font-family:var(--font-display); font-size:1rem; display:block;">GNI Immigration Services</strong>
+          <span class="mono" style="font-size:0.65rem; color:var(--cyan);">BORDERLESS MOBILITY</span>
+        </div>
+      </button>
+      <ul class="nav-links">
+        <li><button data-v="home" class="active" onclick="goView('home')">Home</button></li>
+        <li><button data-v="about" onclick="goView('about')">About</button></li>
+        <li><button data-v="services" onclick="goView('services')">Services</button></li>
+        <li><button data-v="destinations" onclick="goView('destinations')">Destinations</button></li>
+        <li><button data-v="solutions" onclick="goView('solutions')">Visa Solutions</button></li>
+        <li><button data-v="resources" onclick="goView('resources')">Knowledge</button></li>
+        <li><button data-v="contact" onclick="goView('contact')">Contact</button></li>
+      </ul>
+      <button class="btn btn-glow nav-cta-desk" style="padding:10px 18px; font-size:0.8rem;" onclick="goView('assessment')">Start Assessment</button>
+      <button class="mobile-btn" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menu">
+        <svg width="24" height="24" stroke="currentColor" fill="none" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong class="mono" style="color:var(--cyan);">GNI NAVIGATION</strong>
+      <button onclick="document.getElementById('mobileMenu').classList.remove('open')" style="font-size:1.8rem;">&times;</button>
+    </div>
+    <button onclick="goView('home'); document.getElementById('mobileMenu').classList.remove('open')">Home</button>
+    <button onclick="goView('about'); document.getElementById('mobileMenu').classList.remove('open')">About Us</button>
+    <button onclick="goView('services'); document.getElementById('mobileMenu').classList.remove('open')">Immigration Services</button>
+    <button onclick="goView('destinations'); document.getElementById('mobileMenu').classList.remove('open')">Destinations</button>
+    <button onclick="goView('solutions'); document.getElementById('mobileMenu').classList.remove('open')">Visa Solutions &amp; Checklists</button>
+    <button onclick="goView('assessment'); document.getElementById('mobileMenu').classList.remove('open')">Eligibility Assessment</button>
+    <button onclick="goView('resources'); document.getElementById('mobileMenu').classList.remove('open')">Knowledge Center</button>
+    <button onclick="goView('contact'); document.getElementById('mobileMenu').classList.remove('open')">Contact &amp; Consultation</button>
+  </div>
+
+  <!-- ==================== HOME ==================== -->
+  <main id="v-home" class="view active">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">GLOBAL MOBILITY. PERSONALIZED GUIDANCE.</span>
+          <h1>Think Beyond Borders. Build Beyond Limits.</h1>
+          <p class="hero-sub">Your next opportunity could be anywhere. Discover immigration pathways that align with your ambitions and move forward with clarity, structured documentation, and transparent guidance.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; margin-bottom:28px;">
+            <button class="btn btn-glow" onclick="goView('assessment')">Start Your Assessment</button>
+            <button class="btn btn-glass" onclick="goView('destinations')">Explore Destinations</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:0.84rem; color:var(--muted);">
+            <div><span style="color:var(--cyan);">▸</span> Personalized Immigration Guidance</div>
+            <div><span style="color:var(--cyan);">▸</span> Application Preparation Support</div>
+            <div><span style="color:var(--cyan);">▸</span> Transparent Process &amp; Communication</div>
+            <div><span style="color:var(--cyan);">▸</span> Multiple Visa Categories</div>
+          </div>
+        </div>
+
+        <div class="globe-stage">
+          <canvas id="globeCanvas" width="480" height="480" aria-label="Interactive 3D Global Mobility Network"></canvas>
+          <div class="float-badge" style="top:34px; left:24px;">CAN · Express Entry</div>
+          <div class="float-badge" style="top:70px; right:18px; animation-delay:0.8s;">GBR · Skilled Worker</div>
+          <div class="float-badge" style="bottom:65px; left:18px; animation-delay:1.4s;">USA · F-1 / H-1B</div>
+          <div class="float-badge" style="bottom:36px; right:26px; animation-delay:2s;">AUS · Subclass 189/190</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Destination Explorer -->
+    <section class="section section-navy">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">INTERACTIVE DESTINATION EXPLORER</span>
+          <h2 class="section-title">One World. Countless Opportunities.</h2>
+          <p class="section-desc">Select a country to inspect immigration categories, popular pathways, and key eligibility considerations.</p>
+        </div>
+
+        <div class="explorer-grid reveal">
+          <div class="dest-btn-list" id="explorerButtons"></div>
+          <div class="dest-panel-view" id="explorerDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Digital Service Cards -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">IMMIGRATION SERVICES</span>
+          <h2 class="section-title">The Right Immigration Pathway for Every Ambition.</h2>
+        </div>
+        <div class="cards-grid" id="homeServicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Pathway Finder -->
+    <section class="section section-navy">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">FIND YOUR PATHWAY</span>
+          <h2 class="section-title">Your Profile. Your Possibilities.</h2>
+          <p class="section-desc">Complete this 6-step interactive preliminary profile check to identify potential pathways to discuss with the GNI team.</p>
+        </div>
+        <div class="wizard-box reveal" id="inlineWizard"></div>
+      </div>
+    </section>
+
+    <!-- Vertical Animated Process -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">OUR PROCESS</span>
+          <h2 class="section-title">From First Conversation to Application Submission.</h2>
+        </div>
+        <div class="vertical-timeline reveal">
+          <div class="v-step"><span class="mono" style="color:var(--cyan); font-size:0.75rem;">STAGE 01</span><h4>Initial Consultation</h4><p style="color:var(--muted); font-size:0.9rem;">Tell us about your immigration goals, background, education, work experience and preferred destination.</p></div>
+          <div class="v-step"><span class="mono" style="color:var(--cyan); font-size:0.75rem;">STAGE 02</span><h4>Eligibility Assessment</h4><p style="color:var(--muted); font-size:0.9rem;">We review the information provided and discuss potentially suitable immigration pathways.</p></div>
+          <div class="v-step"><span class="mono" style="color:var(--cyan); font-size:0.75rem;">STAGE 03</span><h4>Immigration Strategy</h4><p style="color:var(--muted); font-size:0.9rem;">Understand the relevant visa category, requirements, documentation and next steps.</p></div>
+          <div class="v-step"><span class="mono" style="color:var(--cyan); font-size:0.75rem;">STAGE 04</span><h4>Document Preparation</h4><p style="color:var(--muted); font-size:0.9rem;">Organize supporting documents and prepare the application based on applicable requirements.</p></div>
+          <div class="v-step"><span class="mono" style="color:var(--cyan); font-size:0.75rem;">STAGE 05</span><h4>Application Support</h4><p style="color:var(--muted); font-size:0.9rem;">Receive guidance through the submission process and applicable follow-up requirements.</p></div>
+          <div class="v-step"><span class="mono" style="color:var(--cyan); font-size:0.75rem;">STAGE 06</span><h4>Application Updates</h4><p style="color:var(--muted); font-size:0.9rem;">Understand official communications and next steps while your application is being processed.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Country Experience Visual Strips -->
+    <section class="section section-navy">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">COUNTRY EXPERIENCE</span>
+          <h2 class="section-title">Global Destinations We Serve.</h2>
+        </div>
+        <div class="country-strips" id="countryStrips"></div>
+      </div>
+    </section>
+
+    <!-- Knowledge Center -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">KNOWLEDGE CENTER</span>
+          <h2 class="section-title">Immigration Knowledge That Helps You Make Better Decisions.</h2>
+        </div>
+        <div class="filter-pills" id="homeBlogFilters"></div>
+        <div class="cards-grid" id="homeBlogGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="section section-navy">
+      <div class="container" style="max-width:880px;">
+        <div class="section-head center">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">Frequently Asked Questions.</h2>
+        </div>
+        <div id="faqBox"></div>
+      </div>
+    </section>
+
+    <!-- Consultation CTA -->
+    <section class="section" style="text-align:center; background:radial-gradient(circle at center, rgba(67,140,255,0.22), transparent 65%);">
+      <div class="container" style="max-width:740px;">
+        <span class="eyebrow">START TODAY</span>
+        <h2 class="section-title" style="font-size:clamp(2.2rem,4vw,3.4rem);">Your Future Doesn't Have a Border.</h2>
+        <p class="section-desc" style="margin-bottom:28px;">Take the first step toward your international goals. Speak with our team to understand your options and plan your next move.</p>
+        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-glow" onclick="goView('contact')">Book a Consultation</button>
+          <button class="btn btn-glass" onclick="goView('assessment')">Free Eligibility Assessment</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ABOUT ==================== -->
+  <main id="v-about" class="view">
+    <section class="section" style="padding-top:150px;">
+      <div class="container">
+        <span class="eyebrow">ABOUT GNI IMMIGRATION SERVICES</span>
+        <h1 class="section-title" style="font-size:clamp(2.2rem,4vw,3.4rem);">Guiding People Toward Global Opportunities.</h1>
+        <p class="section-desc" style="max-width:720px; margin-bottom:42px;">At GNI Immigration Services, we believe international opportunities should begin with informed decisions. We simplify your journey through personalized assistance, clear communication and a structured approach.</p>
+        <div class="cards-grid">
+          <div class="glass-card"><div class="glass-card-body"><h3>Our Mission</h3><p>To provide accessible, transparent and responsible immigration guidance that helps clients make informed decisions about their international future.</p></div></div>
+          <div class="glass-card"><div class="glass-card-body"><h3>Our Vision</h3><p>To become a trusted immigration services organization recognized for professional service, client satisfaction and ethical immigration practices.</p></div></div>
+          <div class="glass-card"><div class="glass-card-body"><h3>Our Approach</h3><p>Instead of treating every application the same way, we focus on understanding your circumstances before discussing possible options.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SERVICES ==================== -->
+  <main id="v-services" class="view">
+    <section class="section" style="padding-top:150px;">
+      <div class="container">
+        <span class="eyebrow">DIGITAL SERVICE EXPLORER</span>
+        <h1 class="section-title">Immigration Solutions Designed Around Your Goals.</h1>
+        <div class="filter-pills" id="srvTabs"></div>
+        <div id="srvDetail"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DESTINATIONS ==================== -->
+  <main id="v-destinations" class="view">
+    <section class="section" style="padding-top:150px;">
+      <div class="container">
+        <span class="eyebrow">COUNTRIES WE SERVE</span>
+        <h1 class="section-title">Explore Immigration Destinations.</h1>
+        <div class="filter-pills" id="destTabs"></div>
+        <div id="destDetail"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VISA SOLUTIONS ==================== -->
+  <main id="v-solutions" class="view">
+    <section class="section" style="padding-top:150px;">
+      <div class="container">
+        <span class="eyebrow">VISA SOLUTIONS &amp; CHECKLISTS</span>
+        <h1 class="section-title">Find the Visa Category That Matches Your Purpose.</h1>
+        <div class="cards-grid" id="visaCardsGrid" style="margin-bottom:48px;"></div>
+        <h2 class="section-title" style="font-size:2rem;">Document Checklist Categories</h2>
+        <p class="section-desc" style="margin-bottom:24px;">Important: Never submit fabricated, altered or misleading documentation.</p>
+        <div class="cards-grid" id="chkCardsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ASSESSMENT ==================== -->
+  <main id="v-assessment" class="view">
+    <section class="section" style="padding-top:150px;">
+      <div class="container">
+        <span class="eyebrow">ELIGIBILITY ASSESSMENT</span>
+        <h1 class="section-title">Let's Understand Your Immigration Eligibility.</h1>
+        <div class="wizard-box" style="margin-top:28px;" id="fullPageWizard"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RESOURCES ==================== -->
+  <main id="v-resources" class="view">
+    <section class="section" style="padding-top:150px;">
+      <div class="container">
+        <span class="eyebrow">KNOWLEDGE PLATFORM</span>
+        <h1 class="section-title">Immigration Guides &amp; Client Stories.</h1>
+        <div class="cards-grid" id="allBlogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CONTACT ==================== -->
+  <main id="v-contact" class="view">
+    <section class="section" style="padding-top:150px;">
+      <div class="container" style="max-width:860px;">
+        <span class="eyebrow">CONSULTATION BOOKING</span>
+        <h1 class="section-title">Let's Discuss Your Global Plans.</h1>
+        <div class="wizard-box" style="margin-top:24px;">
+          <form onsubmit="event.preventDefault(); document.getElementById('cMsg').style.display='block';">
+            <div class="form-grid">
+              <div><label class="form-label">Full Name *</label><input class="form-input" required placeholder="Full Name" /></div>
+              <div><label class="form-label">Email Address *</label><input class="form-input" type="email" required placeholder="Email Address" /></div>
+              <div><label class="form-label">Phone Number *</label><input class="form-input" type="tel" required placeholder="Phone Number" /></div>
+              <div><label class="form-label">Preferred Country</label><select class="form-input"><option>Canada</option><option>Australia</option><option>United Kingdom</option><option>United States</option><option>New Zealand</option><option>Germany</option></select></div>
+              <div style="grid-column:1/-1;"><label class="form-label">Message</label><textarea class="form-input" rows="4" placeholder="Share your immigration goals..."></textarea></div>
+            </div>
+            <button type="submit" class="btn btn-glow" style="width:100%; margin-top:20px;">Schedule Consultation</button>
+            <p id="cMsg" style="display:none; color:var(--cyan); margin-top:14px; font-weight:600;">Thank you! Our team has received your consultation request.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--font-display); font-size:1.2rem; display:block; margin-bottom:10px;">GNI Immigration Services</strong>
+          <p style="font-size:0.86rem; color:var(--muted);">Guiding your journey toward international opportunities through personalized immigration guidance and professional application support.</p>
+        </div>
+        <div>
+          <h5>Quick Links</h5>
+          <ul>
+            <li><button onclick="goView('home')">Home</button></li>
+            <li><button onclick="goView('about')">About Us</button></li>
+            <li><button onclick="goView('services')">Our Services</button></li>
+            <li><button onclick="goView('destinations')">Countries</button></li>
+            <li><button onclick="goView('assessment')">Eligibility Assessment</button></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Services</h5>
+          <ul>
+            <li><button onclick="openSrv('study')">Study Visa</button></li>
+            <li><button onclick="openSrv('work')">Work Visa</button></li>
+            <li><button onclick="openSrv('pr')">Permanent Residency</button></li>
+            <li><button onclick="openSrv('visitor')">Visitor Visa</button></li>
+            <li><button onclick="openSrv('family')">Family Immigration</button></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Destinations</h5>
+          <ul>
+            <li><button onclick="openDest('canada')">Canada</button></li>
+            <li><button onclick="openDest('australia')">Australia</button></li>
+            <li><button onclick="openDest('uk')">United Kingdom</button></li>
+            <li><button onclick="openDest('usa')">United States</button></li>
+            <li><button onclick="openDest('nz')">New Zealand</button></li>
+            <li><button onclick="openDest('germany')">Germany</button></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <ul>
+            <li><button onclick="showLegal('Privacy Policy', 'GNI Immigration Services handles personal, educational and passport records confidentially solely for immigration guidance.')">Privacy Policy</button></li>
+            <li><button onclick="showLegal('Terms & Conditions', 'Clients agree to provide accurate documentation. Government fees are separate from consultancy services.')">Terms &amp; Conditions</button></li>
+            <li><button onclick="showLegal('Immigration Disclaimer', 'Visa decisions are made exclusively by government authorities. No outcome is guaranteed.')">Disclaimer</button></li>
+            <li><button onclick="showLegal('Refund Policy', 'Refund eligibility depends on work completed prior to cancellation; third-party government fees are non-refundable.')">Refund Policy</button></li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border); padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.78rem; color:var(--muted);">
+        <span>&copy; 2026 GNI Immigration Services. All Rights Reserved.</span>
+        <span>Immigration decisions are made by the relevant government authorities. No visa outcome is guaranteed.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-card">
+      <button onclick="document.getElementById('modalBg').classList.remove('open')" style="position:absolute; top:16px; right:18px; font-size:1.5rem;">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <button class="wa-btn" onclick="goView('contact')">WhatsApp Connect</button>
+
+  <script>
+    const DATA = {
+      dests: {
+        canada: { name: 'Canada', img: 'https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1000&q=80', desc: 'Study, work, family and permanent residency pathways.', programs: ['Study Permit', 'Work Permit', 'Express Entry', 'Federal Skilled Worker Program', 'Canadian Experience Class', 'Provincial Nominee Program', 'Family Sponsorship', 'Visitor Visa', 'Super Visa'] },
+        australia: { name: 'Australia', img: 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1000&q=80', desc: 'Education, skilled migration and employment opportunities.', programs: ['Student Visa Subclass 500', 'Skilled Independent Subclass 189', 'Skilled Nominated Subclass 190', 'Skilled Work Regional Subclass 491', 'Employer-sponsored pathways', 'Partner Visa', 'Visitor Visa'] },
+        uk: { name: 'United Kingdom', img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=80', desc: 'Student, work and family visa routes.', programs: ['Student Visa', 'Skilled Worker Visa', 'Graduate Visa', 'Health and Care Worker Visa', 'Family Visa', 'Visitor Visa', 'Global Talent Visa', 'Innovator Founder Visa'] },
+        usa: { name: 'United States', img: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1000&q=80', desc: 'Education, employment, visitor and family-based immigration.', programs: ['F-1 Student Visa', 'J-1 Exchange Visitor', 'B-1/B-2 Visitor Visa', 'H-1B Specialty Occupation', 'L-1 Intracompany Transfer', 'O-1 Extraordinary Ability', 'Family & Employment Immigrant Visas'] },
+        nz: { name: 'New Zealand', img: 'https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=1000&q=80', desc: 'Study, skilled employment and residence pathways.', programs: ['Fee Paying Student Visa', 'Accredited Employer Work Visa', 'Skilled Migrant Category', 'Straight to Residence', 'Work to Residence', 'Partner Visas', 'Visitor Visa'] },
+        germany: { name: 'Germany', img: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1000&q=80', desc: 'Education, employment and skilled-worker opportunities.', programs: ['Student Visa', 'EU Blue Card', 'Opportunity Card (Chancenkarte)', 'Skilled Worker Visa', 'Vocational Training Visa', 'Family Reunion Visa'] }
+      },
+      services: {
+        study: { title: 'Study Abroad Immigration', img: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80', desc: 'Student visa guidance, admission documentation, SOP & financial proof support.', items: ['Student visa guidance', 'Admission documentation coordination', 'Financial documentation guidance', 'Statement of purpose assistance', 'Pre-departure guidance'] },
+        work: { title: 'Work Immigration', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80', desc: 'Employment-based visa guidance, work permit documentation and employer-sponsored routes.', items: ['Work visa eligibility assessment', 'Work permit documentation support', 'Employer-sponsored visa guidance', 'Skilled-worker options'] },
+        pr: { title: 'Permanent Residency', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80', desc: 'Points-based skilled migration, Express Entry and regional/state nomination guidance.', items: ['Skilled migration assessment', 'Points-based guidance', 'Provincial / State nomination guidance', 'Family inclusion guidance'] },
+        visitor: { title: 'Visitor & Tourist Visa', img: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80', desc: 'Tourism, family visits, business visitor visas and previous refusal review.', items: ['Tourist & family visit guidance', 'Travel itinerary documentation', 'Financial proof preparation', 'Invitation letter guidance'] },
+        family: { title: 'Family Sponsorship', img: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80', desc: 'Spouse, partner, dependent child and parent sponsorship pathways.', items: ['Spouse & partner visa guidance', 'Dependent child applications', 'Parent sponsorship guidance', 'Relationship evidence preparation'] },
+        business: { title: 'Business & Investor', img: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80', desc: 'Entrepreneur, investor and global business mobility pathways.', items: ['Business immigration assessment', 'Entrepreneur & investor pathways', 'Business plan documentation', 'Financial documentation'] },
+        refusal: { title: 'Visa Refusal Assistance', img: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80', desc: 'Refusal reason analysis, documentation gap review and reapplication planning.', items: ['Previous refusal document review', 'Refusal reason analysis', 'Identification of documentation gaps', 'Reapplication planning'] }
+      },
+      blogs: [
+        { title: 'Complete Guide to Canada Student Visa Applications', cat: 'Study Abroad', img: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=700&q=80' },
+        { title: 'Canada Express Entry: Understanding the Application Process', cat: 'Permanent Residency', img: 'https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=700&q=80' },
+        { title: 'Australia Skilled Migration: Eligibility and Requirements', cat: 'Work Abroad', img: 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=700&q=80' },
+        { title: 'UK Skilled Worker Visa: A Complete Overview', cat: 'Work Abroad', img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=80' },
+        { title: 'Germany Opportunity Card: What Applicants Should Know', cat: 'Immigration Updates', img: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=700&q=80' },
+        { title: 'How to Prepare Financial Documents for a Visa Application', cat: 'Visa Guides', img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80' }
+      ],
+      faqs: [
+        ['What immigration services does GNI Immigration Services offer?', 'We provide guidance and application preparation support for relevant study, work, visitor, family, permanent residency and business immigration pathways.'],
+        ['Can you guarantee visa approval?', 'No. Visa decisions are made by the relevant government immigration authorities. No consultancy can legitimately guarantee approval.'],
+        ['Can I apply if I have previously received a visa refusal?', 'A previous refusal does not automatically prevent every future application. The reasons for refusal must be reviewed first.'],
+        ['Can I apply for permanent residency without a job offer?', 'Some immigration pathways may not require a job offer, while others do. Eligibility depends on the destination and specific program.']
+      ]
+    };
+
+    function goView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('v-' + id).classList.add('active');
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.v === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      observe();
+    }
+
+    // 3D Rotating Wireframe Globe on Canvas
+    (function initGlobe() {
+      const canvas = document.getElementById('globeCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let angle = 0;
+      const pts = [];
+      for (let lat = -75; lat <= 75; lat += 15) {
+        for (let lon = 0; lon < 360; lon += 18) {
+          pts.push({ lat: lat * Math.PI / 180, lon: lon * Math.PI / 180 });
+        }
+      }
+      function draw() {
+        const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, r = 175;
+        ctx.clearRect(0, 0, w, h);
+        const grad = ctx.createRadialGradient(cx - 40, cy - 40, 20, cx, cy, r);
+        grad.addColorStop(0, 'rgba(67, 140, 255, 0.25)');
+        grad.addColorStop(1, 'rgba(7, 20, 38, 0.9)');
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(64, 217, 232, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        pts.forEach(p => {
+          const x = r * Math.cos(p.lat) * Math.sin(p.lon + angle);
+          const y = r * Math.sin(p.lat);
+          const z = r * Math.cos(p.lat) * Math.cos(p.lon + angle);
+          if (z > -20) {
+            const alpha = Math.max(0.12, (z + r) / (2 * r));
+            ctx.beginPath();
+            ctx.arc(cx + x, cy - y, z > 80 ? 2.2 : 1.4, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(64, 217, 232, ${alpha})`;
+            ctx.fill();
+          }
+        });
+        angle += 0.004;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // Cursor Glow
+    window.addEventListener('mousemove', e => {
+      const g = document.getElementById('cursorGlow');
+      g.style.left = e.clientX + 'px';
+      g.style.top = e.clientY + 'px';
+    });
+    window.addEventListener('scroll', () => {
+      document.getElementById('navWrap').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Destination Explorer
+    function renderExplorer(activeKey = 'canada') {
+      const keys = Object.keys(DATA.dests);
+      document.getElementById('explorerButtons').innerHTML = keys.map(k => `
+        <button class="dest-select-btn ${k === activeKey ? 'active' : ''}" onclick="renderExplorer('${k}')">
+          <span><strong>${DATA.dests[k].name}</strong></span>
+          <span class="mono" style="color:var(--cyan); font-size:0.75rem;">${k.toUpperCase()} &rarr;</span>
+        </button>
+      `).join('');
+      const d = DATA.dests[activeKey];
+      document.getElementById('explorerDetail').innerHTML = `
+        <div class="dest-panel-img"><img src="${d.img}" alt="${d.name}" /></div>
+        <div>
+          <span class="eyebrow">PATHWAY OVERVIEW</span>
+          <h3 style="font-size:1.7rem; margin:10px 0;">${d.name}</h3>
+          <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">${d.desc}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;">
+            ${d.programs.slice(0, 5).map(p => `<span style="font-size:0.75rem; padding:4px 10px; border-radius:6px; background:rgba(67,140,255,0.16); border:1px solid var(--border);">${p}</span>`).join('')}
+          </div>
+          <button class="btn btn-glow" onclick="openDest('${activeKey}')">Explore ${d.name} &rarr;</button>
+        </div>
+      `;
+    }
+
+    // Home Services
+    document.getElementById('homeServicesGrid').innerHTML = Object.entries(DATA.services).slice(0, 6).map(([k, s]) => `
+      <div class="glass-card reveal">
+        <div class="glass-card-img"><img src="${s.img}" alt="${s.title}" loading="lazy" /></div>
+        <div class="glass-card-body">
+          <div class="icon-chip">✦</div>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+          <button class="learn-link" onclick="openSrv('${k}')">Learn More &rarr;</button>
+        </div>
+      </div>
+    `).join('');
+
+    // Interactive Pathway Wizard (Reusable)
+    let wizState = { step: 1, dest: 'Canada', purpose: 'Study Visa', edu: "Bachelor's", exp: '1–3 Years', lang: 'IELTS Completed' };
+    function buildWizard(containerId) {
+      const el = document.getElementById(containerId);
+      const s = wizState.step;
+      let body = '';
+      if (s === 1) {
+        body = `<h4>01. Select Your Destination</h4><div class="option-grid">${['Canada', 'Australia', 'United Kingdom', 'United States', 'New Zealand', 'Germany'].map(x => `<button class="option-btn ${wizState.dest===x?'selected':''}" onclick="wizState.dest='${x}'; wizState.step=2; buildWizard('${containerId}')">${x}</button>`).join('')}</div>`;
+      } else if (s === 2) {
+        body = `<h4>02. Select Your Immigration Purpose</h4><div class="option-grid">${['Study Visa', 'Work Visa', 'Permanent Residency', 'Family Sponsorship', 'Visitor Visa', 'Business Immigration'].map(x => `<button class="option-btn ${wizState.purpose===x?'selected':''}" onclick="wizState.purpose='${x}'; wizState.step=3; buildWizard('${containerId}')">${x}</button>`).join('')}</div>`;
+      } else if (s === 3) {
+        body = `<h4>03. Educational Background</h4><div class="option-grid">${['High School', 'Diploma', "Bachelor's Degree", "Master's Degree", 'PhD'].map(x => `<button class="option-btn ${wizState.edu===x?'selected':''}" onclick="wizState.edu='${x}'; wizState.step=4; buildWizard('${containerId}')">${x}</button>`).join('')}</div>`;
+      } else if (s === 4) {
+        body = `<h4>04. Work Experience</h4><div class="option-grid">${['0–1 Years', '1–3 Years', '3–5 Years', '5+ Years'].map(x => `<button class="option-btn ${wizState.exp===x?'selected':''}" onclick="wizState.exp='${x}'; wizState.step=5; buildWizard('${containerId}')">${x}</button>`).join('')}</div>`;
+      } else if (s === 5) {
+        body = `<h4>05. Language Test Information</h4><div class="option-grid">${['IELTS / PTE Completed', 'CELPIP / TOEFL', 'Planning to take test', 'Native Speaker'].map(x => `<button class="option-btn ${wizState.lang===x?'selected':''}" onclick="wizState.lang='${x}'; wizState.step=6; buildWizard('${containerId}')">${x}</button>`).join('')}</div>`;
+      } else {
+        body = `
+          <div style="padding:22px; background:rgba(67,140,255,0.12); border:1px solid var(--cyan); border-radius:12px;">
+            <span class="eyebrow">PRELIMINARY PATHWAY SUMMARY</span>
+            <h3 style="margin:12px 0;">Potential Pathways for ${wizState.dest} (${wizState.purpose})</h3>
+            <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">Profile: ${wizState.edu} · ${wizState.exp} · ${wizState.lang}</p>
+            <p style="font-size:0.82rem; color:var(--cyan); margin-bottom:18px;">Disclaimer: This is a preliminary assessment for discussion with the GNI team, not an official eligibility decision.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-glow" onclick="goView('contact')">Discuss With GNI Team</button>
+              <button class="btn btn-glass" onclick="wizState.step=1; buildWizard('${containerId}')">Start Over</button>
+            </div>
+          </div>`;
+      }
+      el.innerHTML = `
+        <div class="step-pills">
+          ${[1,2,3,4,5,6].map(n => `<div class="step-pill ${s>=n?'active':''}">0${n}</div>`).join('')}
+        </div>
+        ${body}
+      `;
+    }
+
+    // Country Strips
+    document.getElementById('countryStrips').innerHTML = Object.entries(DATA.dests).map(([k, d]) => `
+      <div class="country-strip reveal" onclick="openDest('${k}')">
+        <img src="${d.img}" alt="${d.name}" loading="lazy" />
+        <div class="country-strip-overlay">
+          <span class="mono" style="font-size:0.7rem; color:var(--cyan);">${k.toUpperCase()}</span>
+          <h3>${d.name}</h3>
+          <p style="font-size:0.82rem; color:var(--muted);">${d.desc}</p>
+        </div>
+      </div>
+    `).join('');
+
+    // Knowledge Center
+    function renderBlogs(cat = 'All') {
+      const cats = ['All', 'Immigration Updates', 'Study Abroad', 'Work Abroad', 'Permanent Residency', 'Visa Guides'];
+      document.getElementById('homeBlogFilters').innerHTML = cats.map(c => `<button class="filter-pill ${c===cat?'active':''}" onclick="renderBlogs('${c}')">${c}</button>`).join('');
+      const list = cat === 'All' ? DATA.blogs : DATA.blogs.filter(b => b.cat === cat);
+      const html = list.map(b => `
+        <article class="glass-card">
+          <div class="glass-card-img"><img src="${b.img}" alt="${b.title}" loading="lazy" /></div>
+          <div class="glass-card-body">
+            <span class="mono" style="font-size:0.7rem; color:var(--cyan); margin-bottom:8px;">${b.cat}</span>
+            <h3>${b.title}</h3>
+            <p>Last reviewed: 2026 · Country rules and requirements verified against official guidance.</p>
+            <button class="learn-link" onclick="showLegal('${b.title.replace(/'/g,"\\'")}', 'Detailed guidance on ${b.title.replace(/'/g,"\\'")}. Always verify current processing requirements with official government sources.')">Read Article &rarr;</button>
+          </div>
+        </article>
+      `).join('');
+      document.getElementById('homeBlogGrid').innerHTML = html;
+      document.getElementById('allBlogGrid').innerHTML = html;
+    }
+
+    function openSrv(k) {
+      goView('services');
+      const keys = Object.keys(DATA.services);
+      document.getElementById('srvTabs').innerHTML = keys.map(x => `<button class="filter-pill ${x===k?'active':''}" onclick="openSrv('${x}')">${DATA.services[x].title}</button>`).join('');
+      const s = DATA.services[k];
+      document.getElementById('srvDetail').innerHTML = `
+        <div class="explorer-grid" style="grid-template-columns:1fr 1.2fr;">
+          <div class="dest-panel-img"><img src="${s.img}" alt="${s.title}" /></div>
+          <div>
+            <h2>${s.title}</h2>
+            <p style="color:var(--muted); margin:12px 0 18px;">${s.desc}</p>
+            <ul style="list-style:none; display:grid; gap:8px; margin-bottom:22px;">
+              ${s.items.map(i => `<li><span style="color:var(--cyan);">✦</span> ${i}</li>`).join('')}
+            </ul>
+            <button class="btn btn-glow" onclick="goView('assessment')">Start Eligibility Check</button>
+          </div>
+        </div>`;
+    }
+
+    function openDest(k) {
+      goView('destinations');
+      const keys = Object.keys(DATA.dests);
+      document.getElementById('destTabs').innerHTML = keys.map(x => `<button class="filter-pill ${x===k?'active':''}" onclick="openDest('${x}')">${DATA.dests[x].name}</button>`).join('');
+      const d = DATA.dests[k];
+      document.getElementById('destDetail').innerHTML = `
+        <div class="explorer-grid" style="grid-template-columns:1fr 1.2fr;">
+          <div class="dest-panel-img"><img src="${d.img}" alt="${d.name}" /></div>
+          <div>
+            <h2>${d.name} Immigration</h2>
+            <p style="color:var(--muted); margin:12px 0 18px;">${d.desc}</p>
+            <ul style="list-style:none; display:grid; gap:8px; margin-bottom:22px;">
+              ${d.programs.map(p => `<li><span style="color:var(--cyan);">▸</span> ${p}</li>`).join('')}
+            </ul>
+            <button class="btn btn-glow" onclick="goView('assessment')">Assess ${d.name} Eligibility</button>
+          </div>
+        </div>`;
+    }
+
+    function showLegal(title, text) {
+      document.getElementById('modalContent').innerHTML = `<span class="eyebrow">GNI INFORMATION</span><h2 style="margin:12px 0;">${title}</h2><p style="color:var(--muted); line-height:1.7;">${text}</p>`;
+      document.getElementById('modalBg').classList.add('open');
+    }
+
+    // FAQs
+    document.getElementById('faqBox').innerHTML = DATA.faqs.map((f, i) => `
+      <div class="faq-item ${i===0?'open':''}">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${f[0]}</span><span style="color:var(--cyan);">+</span></button>
+        <div class="faq-a">${f[1]}</div>
+      </div>
+    `).join('');
+
+    // Visa Solutions
+    document.getElementById('visaCardsGrid').innerHTML = [
+      ['Student Visa', 'International education'], ['Work Visa', 'Employment abroad'], ['Visitor Visa', 'Tourism & family visits'],
+      ['Business Visa', 'Eligible business activities'], ['Family Visa', 'Joining eligible family members'], ['Permanent Residency', 'Long-term settlement']
+    ].map(v => `<div class="glass-card"><div class="glass-card-body"><h3>${v[0]}</h3><p>${v[1]}</p><button class="learn-link" onclick="goView('assessment')">Assess &rarr;</button></div></div>`).join('');
+
+    document.getElementById('chkCardsGrid').innerHTML = [
+      ['Identity Documents', 'Passport, photos, birth certificate, national ID'],
+      ['Educational Documents', 'Transcripts, degree & diploma certificates, ECA'],
+      ['Employment & Financial', 'Employment letters, salary slips, bank statements, tax returns']
+    ].map(c => `<div class="glass-card"><div class="glass-card-body"><h3>${c[0]}</h3><p>${c[1]}</p></div></div>`).join('');
+
+    function observe() {
+      const ob = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => ob.observe(el));
+    }
+
+    renderExplorer('canada');
+    buildWizard('inlineWizard');
+    buildWizard('fullPageWizard');
+    renderBlogs('All');
+    openSrv('study');
+    openDest('canada');
+    goView('home');
+  </script>
+</body>
+</html>

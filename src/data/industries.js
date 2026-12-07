@@ -637,7 +637,23 @@ export const INDUSTRIES = [
     ]
   },
 
-  // 7. PROFESSIONAL SERVICES & FINANCE (6)
+  // 7. PROFESSIONAL SERVICES & FINANCE (7)
+  {
+    id: 'legal-practice',
+    name: 'Law Firm & Legal Practice',
+    sector: 'professional',
+    tagline: 'Clarity in Law. Confidence in Every Decision.',
+    description: 'Full-service legal counsel covering corporate law, civil litigation, family law, criminal defense, real estate, employment, IP, and regulatory compliance.',
+    rating: '5.0',
+    reviewCount: '520+',
+    featuredServices: ['Corporate & Business Law', 'Civil Litigation', 'Real Estate & Property', 'Tax & Regulatory'],
+    themeCount: TOTAL_THEMES_COUNT,
+    images: [
+      'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85'
+    ]
+  },
     {
     id: 'immigration',
     name: 'Immigration Lawyer',

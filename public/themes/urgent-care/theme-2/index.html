@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RapidCare Urgent Care | High-Performance Medical UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #101D32;
+      --navy-light: #182B49;
+      --blue: #2678F5;
+      --blue-hover: #1A63D6;
+      --cyan: #35C6D9;
+      --ice: #F4F8FC;
+      --white: #FFFFFF;
+      --coral: #E46D60;
+      --border: #DCE6F2;
+      --text: #101D32;
+      --muted: #4E5F7A;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--ice);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 64px;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--navy);
+    }
+    h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); }
+    h2 { font-size: clamp(1.8rem, 3.2vw, 2.65rem); }
+    h3 { font-size: 1.25rem; }
+    button { font-family: inherit; cursor: pointer; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Dark Utility Strip */
+    .utility-strip {
+      background: #0A1322;
+      color: rgba(255,255,255,0.88);
+      font-size: 0.82rem;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(53, 198, 217, 0.22);
+    }
+    .utility-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .utility-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Sticky Bold Nav */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(16, 29, 50, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: none;
+      border: none;
+    }
+    .logo-bolt {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid;
+      place-items: center;
+      color: var(--white);
+    }
+    .nav-menu { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.82);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover, .nav-btn.active { color: var(--white); background: rgba(38, 120, 245, 0.22); }
+
+    /* Magnetic-style CTA */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.015); }
+    .btn-electric { background: var(--blue); color: var(--white); box-shadow: 0 8px 24px rgba(38,120,245,0.32); }
+    .btn-electric:hover { background: var(--blue-hover); }
+    .btn-cyan { background: var(--cyan); color: var(--navy); }
+    .btn-outline-light { background: rgba(255,255,255,0.08); color: var(--white); border: 1px solid rgba(255,255,255,0.25); }
+    .btn-outline-dark { background: var(--white); color: var(--navy); border: 1px solid var(--border); }
+    .hamburger {
+      display: none;
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Full-Screen Mobile Menu */
+    .fullscreen-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      z-index: 250;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 32px;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+      transition: all 0.28s var(--ease);
+    }
+    .fullscreen-menu.open { opacity: 1; pointer-events: auto; transform: scale(1); }
+    .fs-link {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 0;
+    }
+
+    /* Page Slide Transition */
+    .slide-view { animation: slideIn 0.35s var(--ease); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Full-width High-Contrast Hero */
+    .hero {
+      background: radial-gradient(circle at 85% 20%, rgba(53,198,217,0.18), transparent 45%),
+                  linear-gradient(135deg, var(--navy) 0%, #152946 100%);
+      color: var(--white);
+      padding: 68px 0 80px;
+    }
+    .hero h1 { color: var(--white); overflow: hidden; }
+    .reveal-line {
+      display: block;
+      animation: textReveal 0.7s var(--ease) both;
+    }
+    @keyframes textReveal {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+    .care-panel {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(53,198,217,0.35);
+      border-radius: 18px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+    }
+    .quick-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: -38px;
+      position: relative;
+      z-index: 10;
+    }
+    .tile {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 14px 30px rgba(16, 29, 50, 0.08);
+      transition: transform 0.25s var(--ease);
+    }
+    .tile:hover { transform: translateY(-5px); border-top-color: var(--cyan); }
+
+    .section { padding: 76px 0; }
+    .section-dark { background: var(--navy); color: var(--white); }
+    .section-dark h2, .section-dark h3 { color: var(--white); }
+    .tag {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: rgba(38, 120, 245, 0.12);
+      color: var(--blue);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .section-dark .tag { background: rgba(53, 198, 217, 0.18); color: var(--cyan); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      transition: all 0.25s var(--ease);
+    }
+    .card:hover { border-color: var(--blue); box-shadow: 0 12px 28px rgba(16,29,50,0.08); }
+    .rc-img {
+      width: 100%;
+      height: 170px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #DCE6F2, #EAF2FC);
+    }
+    .rc-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s var(--ease);
+    }
+    .card:hover .rc-img img, .tile:hover .rc-img img { transform: scale(1.05); }
+
+    /* Explorer Filter */
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+    .filter-tab {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--navy);
+    }
+    .filter-tab.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
+
+    /* 3-Step Animated Progress Journey */
+    .journey-bar {
+      height: 6px;
+      background: rgba(255,255,255,0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 26px 0;
+    }
+    .journey-fill {
+      height: 100%;
+      width: 33%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      transition: width 0.5s var(--ease);
+    }
+
+    /* Emergency vs Urgent Comparison */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .compare-urgent { background: var(--white); border: 2px solid var(--blue); border-radius: 16px; padding: 28px; }
+    .compare-er { background: #FFF5F4; border: 2px solid var(--coral); border-radius: 16px; padding: 28px; }
+
+    /* Searchable FAQ */
+    .search-input {
+      width: 100%;
+      max-width: 480px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    .faq-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      padding: 18px 20px;
+      background: none;
+      border: none;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-body { padding: 0 20px 18px; color: var(--muted); font-size: 0.94rem; display: none; }
+    .faq-box.open .faq-body { display: block; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--white);
+    }
+
+    /* Sticky Bottom Mobile Action Bar */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 150;
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding: 10px 16px;
+      gap: 10px;
+    }
+
+    footer {
+      background: #0A1322;
+      color: rgba(255,255,255,0.78);
+      padding: 60px 0 30px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-link { display: block; background: none; border: none; color: rgba(255,255,255,0.75); padding: 4px 0; font-size: 0.88rem; text-align: left; }
+    .footer-link:hover { color: var(--cyan); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .compare-grid, .footer-grid { grid-template-columns: 1fr; }
+      .quick-tiles { grid-template-columns: 1fr; margin-top: 24px; }
+      .nav-menu, .nav-cta-desktop { display: none; }
+      .hamburger { display: inline-flex; }
+    }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .mobile-sticky-bar { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="utility-strip">
+    <div class="container utility-inner">
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <span class="utility-badge">● RapidCare Urgent Care</span>
+        <span>Hours: [Operating Hours]</span>
+        <span>Phone: [Clinic Phone Number]</span>
+      </div>
+      <span style="color:#FFB4AC;font-weight:600;">Life-threatening emergency? Call local emergency services immediately.</span>
+    </div>
+  </div>
+
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <button class="logo" onclick="go('home')">
+        <span class="logo-bolt">⚡</span>
+        <span>RapidCare</span>
+      </button>
+      <ul class="nav-menu">
+        <li><button class="nav-btn" data-p="home" onclick="go('home')">Home</button></li>
+        <li><button class="nav-btn" data-p="services" onclick="go('services')">Services</button></li>
+        <li><button class="nav-btn" data-p="about" onclick="go('about')">About</button></li>
+        <li><button class="nav-btn" data-p="providers" onclick="go('providers')">Providers</button></li>
+        <li><button class="nav-btn" data-p="patient-info" onclick="go('patient-info')">Patient Info</button></li>
+        <li><button class="nav-btn" data-p="insurance" onclick="go('insurance')">Insurance</button></li>
+        <li><button class="nav-btn" data-p="faq" onclick="go('faq')">FAQ</button></li>
+        <li><button class="nav-btn" data-p="resources" onclick="go('resources')">Resources</button></li>
+        <li><button class="nav-btn" data-p="contact" onclick="go('contact')">Contact</button></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="btn btn-electric nav-cta-desktop" onclick="go('appointment')">Walk-In Care / Book</button>
+        <button class="hamburger" onclick="toggleFsMenu(true)" aria-label="Open navigation">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="fullscreen-menu" id="fsMenu">
+    <button onclick="toggleFsMenu(false)" style="position:absolute;top:24px;right:24px;background:rgba(255,255,255,0.12);color:#fff;border:none;width:44px;height:44px;border-radius:10px;font-size:1.2rem;">✕</button>
+    <button class="fs-link" onclick="go('home')">Home</button>
+    <button class="fs-link" onclick="go('services')">Medical Service Explorer</button>
+    <button class="fs-link" onclick="go('about')">About RapidCare</button>
+    <button class="fs-link" onclick="go('providers')">Medical Team</button>
+    <button class="fs-link" onclick="go('patient-info')">Patient Information</button>
+    <button class="fs-link" onclick="go('insurance')">Insurance &amp; Billing</button>
+    <button class="fs-link" onclick="go('faq')">Searchable FAQs</button>
+    <button class="fs-link" onclick="go('resources')">Health Resources</button>
+    <button class="fs-link" onclick="go('contact')">Contact &amp; Hours</button>
+    <button class="btn btn-electric" style="margin-top:16px;" onclick="go('appointment')">Book an Appointment</button>
+  </div>
+
+  <main id="root"></main>
+
+  <div class="mobile-sticky-bar">
+    <button class="btn btn-outline-light" onclick="go('contact')">Call Clinic</button>
+    <button class="btn btn-electric" onclick="go('appointment')">Book Visit</button>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="color:#fff;margin-bottom:10px;">RapidCare [Clinic Name]</h3>
+          <p style="font-size:0.9rem;">Care When You Need It. Compassion When It Matters. Prompt evaluation for non-life-threatening illnesses and minor injuries.</p>
+        </div>
+        <div>
+          <h4 style="color:#fff;margin-bottom:12px;">Navigation</h4>
+          <button class="footer-link" onclick="go('home')">Home</button>
+          <button class="footer-link" onclick="go('about')">About Us</button>
+          <button class="footer-link" onclick="go('services')">Services</button>
+          <button class="footer-link" onclick="go('providers')">Our Medical Team</button>
+          <button class="footer-link" onclick="go('patient-info')">Patient Information</button>
+        </div>
+        <div>
+          <h4 style="color:#fff;margin-bottom:12px;">Care &amp; Support</h4>
+          <button class="footer-link" onclick="go('insurance')">Insurance &amp; Billing</button>
+          <button class="footer-link" onclick="go('appointment')">Book Appointment</button>
+          <button class="footer-link" onclick="go('faq')">FAQs</button>
+          <button class="footer-link" onclick="go('resources')">Health Resources</button>
+          <button class="footer-link" onclick="go('contact')">Contact Us</button>
+        </div>
+        <div>
+          <h4 style="color:#fff;margin-bottom:12px;">Legal</h4>
+          <button class="footer-link" onclick="go('privacy')">Privacy Policy</button>
+          <button class="footer-link" onclick="go('terms')">Terms &amp; Conditions</button>
+          <button class="footer-link" onclick="go('terms')">Medical Disclaimer</button>
+        </div>
+      </div>
+      <div style="padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:0.82rem;">
+        <span>© 2026 [Clinic Name]. All Rights Reserved.</span>
+        <span>Medical services are subject to provider availability and clinical assessment. This clinic is not an emergency department.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SERVICES = [
+      { id: 'fever', cat: 'Illness', title: 'Illness Treatment', desc: 'Fever, cold, flu, cough, sore throat, ear/sinus/respiratory infections, UTI symptoms, nausea, dehydration.', img: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=80' },
+      { id: 'wound', cat: 'Injury', title: 'Minor Injury Treatment', desc: 'Minor cuts, small lacerations, minor burns, sprains, muscle strains, minor sports & joint injuries.', img: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80' },
+      { id: 'diagnostic', cat: 'Diagnostics', title: 'Diagnostic Testing', desc: 'Rapid flu, COVID-19, strep, urine, pregnancy, blood glucose, and basic point-of-care tests.', img: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80' },
+      { id: 'physical', cat: 'Preventive', title: 'Physical Examinations', desc: 'General, school, sports, employment physicals, and basic medical fitness evaluations.', img: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80' },
+      { id: 'vaccine', cat: 'Preventive', title: 'Vaccinations & Immunizations', desc: 'Seasonal flu, tetanus, selected routine immunizations, and travel vaccinations where available.', img: 'https://images.unsplash.com/photo-1615631648086-325025c9e51e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'allergy', cat: 'Illness', title: 'Allergy Treatment', desc: 'Seasonal allergies, sneezing, nasal congestion, itchy eyes, and mild skin reactions.', img: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80' },
+      { id: 'skin', cat: 'Illness', title: 'Skin Conditions', desc: 'Mild rashes, minor skin infections, insect bites, localized irritations, and mild dermatitis.', img: 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=900&q=80' },
+      { id: 'pediatric', cat: 'Illness', title: 'Pediatric Urgent Care', desc: 'Childhood fever, cough, cold, ear pain, sore throat, minor cuts, and mild rashes.', img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80' },
+      { id: 'occupational', cat: 'Preventive', title: 'Occupational Health Services', desc: 'Employment physicals, basic workplace injury evaluation, and return-to-work assessments.', img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=80' },
+      { id: 'telehealth', cat: 'Preventive', title: 'Telehealth Services', desc: 'Initial symptom consultations, follow-ups, medication reviews, and general health guidance.', img: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=900&q=80' }
+    ];
+
+    const FAQS = [
+      ['Q1. What is an urgent care clinic?', 'An urgent care clinic provides medical evaluation and treatment for non-life-threatening illnesses and minor injuries that require attention but do not generally need emergency department services.'],
+      ['Q2. Do I need an appointment?', 'Many urgent care clinics accept walk-in patients. You can also schedule an appointment if the clinic offers that option.'],
+      ['Q3. What conditions can urgent care treat?', 'Urgent care can evaluate common illnesses such as fever, cold, flu, infections, and minor injuries such as cuts, sprains, and strains.'],
+      ['Q4. Is urgent care the same as an emergency room?', 'No. Urgent care generally treats non-life-threatening conditions. Emergency departments provide care for severe, critical, and potentially life-threatening medical situations.'],
+      ['Q5. Can I bring my child to urgent care?', 'Yes, if the clinic provides pediatric urgent care services and your child’s condition is appropriate for that setting.'],
+      ['Q6. Does urgent care provide prescriptions?', 'Healthcare providers may prescribe medication when clinically appropriate after evaluating your condition.'],
+      ['Q7. Can urgent care perform laboratory tests?', 'Many urgent care clinics offer selected diagnostic and laboratory tests depending on their facilities.'],
+      ['Q8. Do you accept insurance?', 'Insurance acceptance varies. Contact our clinic to confirm whether your insurance plan is accepted.'],
+      ['Q9. How long does an urgent care visit take?', 'Visit duration depends on patient volume, medical complexity, and required testing.'],
+      ['Q10. Can I visit urgent care for a sports injury?', 'Yes, selected minor sports injuries can be evaluated and treated at an urgent care clinic.'],
+      ['Q11. Can I receive vaccinations at urgent care?', 'Some urgent care facilities provide selected vaccinations depending on availability and eligibility.'],
+      ['Q12. When should I go to the emergency room instead?', 'For severe chest pain, difficulty breathing, signs of stroke, severe bleeding, major injuries, loss of consciousness, or other potentially life-threatening conditions, call emergency services or visit an emergency department immediately.'],
+      ['Q13. Do you offer telehealth appointments?', 'Telehealth may be available for selected medical concerns where permitted and clinically appropriate.'],
+      ['Q14. Can I request my medical records?', 'Yes. Patients can contact our clinic to request records through the applicable verification process.'],
+      ['Q15. What payment methods do you accept?', 'Available payment methods depend on clinic policy. Contact our team for current information.']
+    ];
+
+    let page = 'home', serviceCat = 'All', journeyStep = 1, apptStep = 1, faqQuery = '', detailId = 'fever';
+
+    function go(p) {
+      page = p;
+      toggleFsMenu(false);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleFsMenu(open) {
+      document.getElementById('fsMenu').classList.toggle('open', open);
+    }
+
+    function renderHome() {
+      const filtered = serviceCat === 'All' ? SERVICES : SERVICES.filter(s => s.cat === serviceCat);
+      return `
+      <div class="slide-view">
+        <section class="hero">
+          <div class="container hero-grid">
+            <div>
+              <span class="tag" style="background:rgba(53,198,217,0.18);color:var(--cyan);">High-Performance Urgent Care</span>
+              <h1><span class="reveal-line">Quality Care When</span><span class="reveal-line" style="animation-delay:0.1s;color:var(--cyan);">You Need It Most.</span></h1>
+              <p style="color:rgba(255,255,255,0.85);margin-top:18px;font-size:1.08rem;">Unexpected illnesses and minor injuries shouldn't have to wait. Get prompt, professional medical attention from experienced healthcare providers at our urgent care clinic.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;">
+                <button class="btn btn-electric" onclick="go('appointment')">Book an Appointment</button>
+                <button class="btn btn-cyan" onclick="go('patient-info')">Walk In Today</button>
+                <button class="btn btn-outline-light" onclick="go('services')">Explore Our Services</button>
+              </div>
+            </div>
+            <div class="care-panel">
+              <div class="rc-img" style="height:150px;margin-bottom:16px;border:1px solid rgba(53,198,217,0.3);">
+                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80" alt="RapidCare Urgent Care Facility" onerror="this.style.display='none'" />
+              </div>
+              <span class="tag" style="background:rgba(255,255,255,0.12);color:#fff;">Immediate Care Access</span>
+              <h3 style="color:#fff;margin-bottom:12px;">Medical Attention Without the Long Wait.</h3>
+              <p style="color:rgba(255,255,255,0.8);font-size:0.92rem;margin-bottom:16px;">Select a care path to view symptoms evaluated, clinical approach, or request a visit.</p>
+              <div style="display:grid;gap:10px;">
+                <button class="btn btn-outline-light" style="justify-content:space-between;" onclick="detailId='fever';go('service-detail')"><span>Illness &amp; Fever Evaluation</span><span>→</span></button>
+                <button class="btn btn-outline-light" style="justify-content:space-between;" onclick="detailId='wound';go('service-detail')"><span>Minor Injury &amp; Wound Care</span><span>→</span></button>
+                <button class="btn btn-outline-light" style="justify-content:space-between;" onclick="detailId='diagnostic';go('service-detail')"><span>Diagnostic &amp; Point-of-Care Testing</span><span>→</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="container quick-tiles">
+          <div class="tile"><div class="rc-img" style="height:145px;"><img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80" alt="Walk-In Medical Care" loading="lazy" onerror="this.style.display='none'"/></div><span class="tag">01 / Walk-In</span><h3>Walk-In Medical Care</h3><p style="color:var(--muted);font-size:0.92rem;margin-top:8px;">No appointment? No problem. Visit our clinic for convenient medical attention when unexpected health concerns arise.</p></div>
+          <div class="tile"><div class="rc-img" style="height:145px;"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80" alt="Minor Injury Treatment" loading="lazy" onerror="this.style.display='none'"/></div><span class="tag">02 / Injury</span><h3>Minor Injury Treatment</h3><p style="color:var(--muted);font-size:0.92rem;margin-top:8px;">Get professional evaluation and treatment for minor cuts, sprains, burns, and other non-life-threatening injuries.</p></div>
+          <div class="tile"><div class="rc-img" style="height:145px;"><img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80" alt="Illness Evaluation" loading="lazy" onerror="this.style.display='none'"/></div><span class="tag">03 / Illness</span><h3>Illness Evaluation</h3><p style="color:var(--muted);font-size:0.92rem;margin-top:8px;">From seasonal flu and infections to allergies and fever, our medical team helps identify and manage common illnesses.</p></div>
+        </div>
+
+        <section class="section">
+          <div class="container">
+            <span class="tag">Interactive Service Explorer</span>
+            <h2>Comprehensive Care for Everyday Health Concerns.</h2>
+            <div class="filter-tabs">
+              ${['All', 'Illness', 'Injury', 'Diagnostics', 'Preventive'].map(c => `<button class="filter-tab ${serviceCat === c ? 'active' : ''}" onclick="serviceCat='${c}';render()">${c}</button>`).join('')}
+            </div>
+            <div class="grid-3">
+              ${filtered.map(s => `
+                <div class="card">
+                  <div class="rc-img"><img src="${s.img}" alt="${s.title}" loading="lazy" onerror="this.style.display='none'" /></div>
+                  <span class="tag">${s.cat}</span>
+                  <h3>${s.title}</h3>
+                  <p style="color:var(--muted);font-size:0.92rem;margin:10px 0 14px;">${s.desc}</p>
+                  <button class="btn btn-outline-dark" style="padding:8px 14px;font-size:0.84rem;" onclick="detailId='${s.id}';go('service-detail')">Inspect Care Protocol →</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-dark">
+          <div class="container">
+            <span class="tag">Three-Step Patient Journey</span>
+            <h2>Getting the Care You Need Is Simple.</h2>
+            <div class="journey-bar"><div class="journey-fill" style="width:${journeyStep * 33.33}%;"></div></div>
+            <div class="grid-3">
+              <div class="card" style="background:var(--navy-light);border-color:rgba(255,255,255,0.12);cursor:pointer;" onclick="journeyStep=1;render()">
+                <span class="tag">Step 01</span>
+                <h3>Visit &amp; Register</h3>
+                <p style="color:rgba(255,255,255,0.78);font-size:0.92rem;margin-top:8px;">Walk in during clinic operating hours or schedule an appointment. Our team collects basic info and medical history.</p>
+              </div>
+              <div class="card" style="background:var(--navy-light);border-color:rgba(255,255,255,0.12);cursor:pointer;" onclick="journeyStep=2;render()">
+                <span class="tag">Step 02</span>
+                <h3>Medical Evaluation</h3>
+                <p style="color:rgba(255,255,255,0.78);font-size:0.92rem;margin-top:8px;">A qualified healthcare professional evaluates your symptoms, vital signs, and orders point-of-care tests if indicated.</p>
+              </div>
+              <div class="card" style="background:var(--navy-light);border-color:rgba(255,255,255,0.12);cursor:pointer;" onclick="journeyStep=3;render()">
+                <span class="tag">Step 03</span>
+                <h3>Treatment &amp; Follow-Up</h3>
+                <p style="color:rgba(255,255,255,0.78);font-size:0.92rem;margin-top:8px;">Receive your treatment plan, prescriptions when indicated, recovery guidance, and specialist referrals if needed.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <span class="tag">Safety Guidance</span>
+            <h2 style="margin-bottom:24px;">Emergency vs. Urgent Care Comparison</h2>
+            <div class="compare-grid">
+              <div class="compare-urgent">
+                <span class="tag">Urgent Care Scope</span>
+                <h3>Visit RapidCare Urgent Care For:</h3>
+                <ul style="margin:14px 0 0 18px;color:var(--muted);display:grid;gap:8px;">
+                  <li>Fever, cold, flu, cough, and sore throat</li>
+                  <li>Minor cuts, sprains, strains, and minor burns</li>
+                  <li>Ear, sinus, skin, and urinary symptoms</li>
+                  <li>Point-of-care diagnostic testing &amp; physicals</li>
+                </ul>
+              </div>
+              <div class="compare-er">
+                <span class="tag" style="background:rgba(228,109,96,0.2);color:#A82C20;">Emergency Department</span>
+                <h3 style="color:#8C1D13;">Call Emergency Services Immediately For:</h3>
+                <ul style="margin:14px 0 0 18px;color:#6E2620;display:grid;gap:8px;">
+                  <li>Chest pain or severe difficulty breathing</li>
+                  <li>Signs of stroke or loss of consciousness</li>
+                  <li>Severe bleeding or major trauma</li>
+                  <li>Infants under 3 months with fever ≥ 38°C (100.4°F)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="background:var(--white);border-top:1px solid var(--border);">
+          <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+            <div>
+              <span class="tag">Insurance &amp; Billing</span>
+              <h2>Understanding Your Healthcare Costs.</h2>
+              <p style="color:var(--muted);margin-top:6px;">Accepted Insurance Plans • Self-Pay Options • Billing Assistance • Insurance Verification</p>
+            </div>
+            <button class="btn btn-electric" onclick="go('insurance')">View Insurance &amp; Payment Info</button>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderFaq() {
+      const list = FAQS.filter(([q, a]) => (q + a).toLowerCase().includes(faqQuery.toLowerCase()));
+      return `
+      <div class="slide-view section">
+        <div class="container">
+          <span class="tag">Searchable Directory</span>
+          <h1>Frequently Asked Questions.</h1>
+          <p style="color:var(--muted);margin:10px 0 20px;">Search questions about urgent care services, appointments, insurance, and your clinic visit.</p>
+          <input class="search-input" placeholder="Search FAQs (e.g., appointment, insurance, child, telehealth)..." value="${faqQuery}" oninput="faqQuery=this.value;render()" />
+          ${list.map(([q, a], i) => `
+            <div class="faq-box ${i === 0 ? 'open' : ''}">
+              <button class="faq-btn" onclick="this.parentElement.classList.toggle('open')"><span>${q}</span><span>+</span></button>
+              <div class="faq-body">${a}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+    }
+
+    function renderAppointment() {
+      return `
+      <div class="slide-view section">
+        <div class="container" style="max-width:760px;">
+          <span class="tag">Step-Based Booking</span>
+          <h1>Get the Care You Need. Book Your Visit.</h1>
+          <div style="display:flex;gap:10px;margin:22px 0;">
+            ${[1,2,3].map(n => `<button class="filter-tab ${apptStep === n ? 'active' : ''}" onclick="apptStep=${n};render()">Step ${n}</button>`).join('')}
+          </div>
+          <form class="card" onsubmit="event.preventDefault();document.getElementById('rcDone').style.display='block';">
+            ${apptStep === 1 ? `
+              <h3>1. Select Service &amp; Date</h3>
+              <div style="display:grid;gap:14px;margin-top:16px;">
+                <select class="select"><option>General Urgent Care</option><option>Illness Evaluation</option><option>Minor Injury Treatment</option><option>Diagnostic Testing</option></select>
+                <input type="date" class="input" required />
+                <button type="button" class="btn btn-electric" onclick="apptStep=2;render()">Next: Patient Details →</button>
+              </div>
+            ` : apptStep === 2 ? `
+              <h3>2. Patient Details</h3>
+              <div style="display:grid;gap:14px;margin-top:16px;">
+                <input class="input" placeholder="Patient Full Name" required />
+                <input type="email" class="input" placeholder="Email Address" required />
+                <input type="tel" class="input" placeholder="Phone Number" required />
+                <button type="button" class="btn btn-electric" onclick="apptStep=3;render()">Next: Review Request →</button>
+              </div>
+            ` : `
+              <h3>3. Review Appointment Request</h3>
+              <textarea rows="3" class="textarea" style="margin-top:14px;" placeholder="Additional Information (non-sensitive)"></textarea>
+              <p style="font-size:0.85rem;color:var(--muted);margin:12px 0;">Submitting an appointment request does not confirm a booking. Our team must confirm availability. Do not use this form for medical emergencies or sensitive medical information.</p>
+              <button type="submit" class="btn btn-electric">Submit Appointment Request</button>
+              <p id="rcDone" style="display:none;color:var(--blue);font-weight:700;margin-top:12px;">Request submitted for clinic confirmation.</p>
+            `}
+          </form>
+        </div>
+      </div>`;
+    }
+
+    function renderServiceDetail() {
+      const item = SERVICES.find(s => s.id === detailId) || SERVICES[0];
+      return `
+      <div class="slide-view section">
+        <div class="container">
+          <button class="btn btn-outline-dark" onclick="go('services')" style="margin-bottom:20px;">← Back to Service Explorer</button>
+          <span class="tag">${item.cat} Protocol</span>
+          <h1>${item.title}</h1>
+          <p style="color:var(--muted);margin:12px 0 28px;max-width:700px;">${item.desc}</p>
+          <div class="grid-2">
+            <div class="card"><h3>Clinical Approach</h3><ol style="margin:12px 0 0 18px;color:var(--muted);display:grid;gap:8px;"><li>Review symptoms and medical history.</li><li>Assess temperature and relevant vital signs.</li><li>Perform clinical examination.</li><li>Recommend diagnostic testing if indicated.</li><li>Develop an appropriate treatment plan.</li></ol></div>
+            <div class="compare-er"><h3>When to Seek Emergency Care</h3><p style="margin-top:10px;color:#6E2620;">Seek emergency attention for severe breathing difficulty, chest pain, confusion, seizures, uncontrolled bleeding, or unresponsiveness. Infants under 3 months with fever ≥ 38°C (100.4°F) need immediate medical evaluation.</p></div>
+          </div>
+          <button class="btn btn-electric" style="margin-top:24px;" onclick="go('appointment')">Schedule a Medical Evaluation</button>
+        </div>
+      </div>`;
+    }
+
+    function renderSimplePage(title, eyebrow, bodyHtml) {
+      return `<div class="slide-view section"><div class="container"><span class="tag">${eyebrow}</span><h1>${title}</h1><div style="margin-top:24px;">${bodyHtml}</div></div></div>`;
+    }
+
+    function render() {
+      const r = document.getElementById('root');
+      if (page === 'home') r.innerHTML = renderHome();
+      else if (page === 'services') r.innerHTML = renderSimplePage('Medical Service Explorer', 'Services', `<div class="grid-3">${SERVICES.map(s => `<div class="card"><div class="rc-img"><img src="${s.img}" alt="${s.title}" loading="lazy" onerror="this.style.display='none'"/></div><span class="tag">${s.cat}</span><h3>${s.title}</h3><p style="color:var(--muted);margin:10px 0;">${s.desc}</p><button class="btn btn-outline-dark" onclick="detailId='${s.id}';go('service-detail')">Details →</button></div>`).join('')}</div>`);
+      else if (page === 'service-detail') r.innerHTML = renderServiceDetail();
+      else if (page === 'about') r.innerHTML = renderSimplePage('Making Quality Healthcare More Accessible.', 'About RapidCare', `<div class="grid-2"><div class="card"><h3>Our Story &amp; Mission</h3><p style="color:var(--muted);margin-top:10px;">[Clinic Name] was established to make timely medical attention more accessible for unexpected illnesses and minor injuries. Mission: accessible, high-quality urgent care through compassionate service and clinical professionalism.</p></div><div class="card"><h3>Core Values</h3><p style="color:var(--muted);margin-top:10px;">Compassion • Integrity • Excellence • Accessibility • Respect • Safety</p></div></div>`);
+      else if (page === 'providers') r.innerHTML = renderSimplePage('Meet the People Behind Your Care.', 'Medical Team', `<div class="grid-2"><div class="card"><h3>Medical Director &amp; Physicians</h3><p style="color:var(--muted);margin-top:8px;">Clinical leadership, patient evaluations, treatment planning, and informed care decisions.</p></div><div class="card"><h3>Nursing &amp; Clinical Support</h3><p style="color:var(--muted);margin-top:8px;">Assessments, clinical procedures, registration, communication, and smooth clinic operations.</p></div></div>`);
+      else if (page === 'patient-info') r.innerHTML = renderSimplePage('Patient Information Dashboard', 'Preparation', `<div class="grid-3"><div class="card"><h3>What to Bring</h3><p style="color:var(--muted);margin-top:8px;">Valid ID, insurance card, medication list, allergies, recent medical records, payment method. Parent/guardian for minors.</p></div><div class="card"><h3>5-Step Visit Flow</h3><p style="color:var(--muted);margin-top:8px;">1. Registration 2. Vitals 3. Provider Consult 4. Testing if needed 5. Treatment &amp; Discharge.</p></div><div class="card"><h3>Forms &amp; Records</h3><p style="color:var(--muted);margin-top:8px;">New Patient Registration, Medical History, Consent, Privacy, Insurance, Pediatric, and Telehealth forms.</p></div></div>`);
+      else if (page === 'insurance') r.innerHTML = renderSimplePage('Clear Information. Transparent Healthcare Payments.', 'Insurance & Billing', `<div class="grid-2"><div class="card"><h3>Accepted Coverage &amp; Self-Pay</h3><p style="color:var(--muted);margin-top:8px;">Commercial Health Insurance, Employer-Sponsored Plans, Government-Supported Plans (where applicable), and Self-Pay options.</p></div><div class="card"><h3>Billing Assistance</h3><p style="color:var(--muted);margin-top:8px;">Help with invoices, payment records, insurance questions, and payment arrangements.</p></div></div>`);
+      else if (page === 'appointment') r.innerHTML = renderAppointment();
+      else if (page === 'faq') r.innerHTML = renderFaq();
+      else if (page === 'resources') r.innerHTML = renderSimplePage('Health Information You Can Trust.', 'Health Resources', `<div class="grid-3"><div class="card"><span class="tag">Urgent Care</span><h3>When Should You Visit an Urgent Care Clinic?</h3></div><div class="card"><span class="tag">Patient Education</span><h3>Urgent Care vs. Emergency Room</h3></div><div class="card"><span class="tag">Common Illnesses</span><h3>Understanding Fever &amp; When to Seek Care</h3></div></div>`);
+      else if (page === 'contact') r.innerHTML = renderSimplePage("We're Here When You Need Us.", 'Contact & Hours', `<div class="grid-2"><form class="card" onsubmit="event.preventDefault();alert('Message sent.');"><h3 style="margin-bottom:14px;">Contact Form</h3><div style="display:grid;gap:12px;"><input class="input" placeholder="Full Name" required/><input class="input" type="email" placeholder="Email Address" required/><input class="input" placeholder="Subject"/><textarea class="textarea" rows="3" placeholder="Message"></textarea><button class="btn btn-electric">Send Message</button></div></form><div class="card"><h3>Clinic Location &amp; Hours</h3><p style="color:var(--muted);margin-top:10px;">[Clinic Name]<br/>[Full Clinic Address]<br/>[Clinic Phone Number]<br/>[Official Email Address]<br/>Mon–Sun: [Operating Hours]</p></div></div>`);
+      else if (page === 'privacy') r.innerHTML = renderSimplePage('Your Privacy Is Important to Us.', 'Legal', `<div class="card"><p style="color:var(--muted);">[Clinic Name] handles personal and medical information according to applicable healthcare privacy and data protection laws.</p></div>`);
+      else if (page === 'terms') r.innerHTML = renderSimplePage('Website Terms & Conditions.', 'Legal', `<div class="card"><p style="color:var(--muted);">Educational content only; not a substitute for professional medical advice or emergency services. Call local emergency services in an emergency.</p></div>`);
+      document.querySelectorAll('.nav-btn[data-p]').forEach(b => b.classList.toggle('active', b.dataset.p === page));
+    }
+
+    render();
+  </script>
+</body>
+</html>

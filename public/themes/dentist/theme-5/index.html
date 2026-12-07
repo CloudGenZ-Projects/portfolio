@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE DENTAL STUDIO | Editorial Luxury Dental Care</title>
+  <meta name="description" content="Boutique dental studio offering personalized cosmetic, restorative, and preventive dental care.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #F8F5EF;
+      --sand: #E8E0D3;
+      --charcoal: #22221F;
+      --bronze: #8A7555;
+      --champagne: #C9B99B;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--ivory); color: var(--charcoal); line-height: 1.7; overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 28px; }
+    .section { padding: 84px 0; border-bottom: 1px solid var(--champagne); }
+    .eyebrow { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bronze); margin-bottom: 10px; }
+    .h2 { font-size: clamp(2.1rem, 3.6vw, 3.2rem); line-height: 1.08; margin-bottom: 14px; }
+    .btn-blk { display: inline-flex; align-items: center; gap: 8px; background: var(--charcoal); color: #fff; padding: 14px 28px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; transition: 0.25s; }
+    .btn-blk:hover { background: var(--bronze); }
+
+    .nav { position: sticky; top: 0; z-index: 1000; background: rgba(248,245,239,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--champagne); padding: 18px 0; }
+    .nav-in { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; letter-spacing: 0.14em; color: var(--charcoal); text-decoration: none; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links button { background: none; border: none; font-family: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--charcoal); cursor: pointer; }
+    .nav-links button:hover, .nav-links button.active { color: var(--bronze); }
+
+    .view { display: none; animation: fadeIn 0.35s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; padding: 64px 0 80px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 24px; }
+    .card { background: var(--white); border: 1px solid var(--champagne); padding: 26px; }
+    .spec-row { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--champagne); font-size: 20px; font-family: 'Cormorant Garamond', serif; font-weight: 700; cursor: pointer; }
+    .spec-row:hover { color: var(--bronze); }
+    .in-lux { width: 100%; padding: 12px 14px; border: 1px solid var(--champagne); background: var(--white); font-family: inherit; font-size: 14px; margin-bottom: 12px; }
+    .faq-item { border-bottom: 1px solid var(--champagne); padding: 16px 0; cursor: pointer; }
+    .faq-ans { display: none; margin-top: 8px; font-size: 14px; color: var(--bronze); }
+    .faq-item.open .faq-ans { display: block; }
+
+    @media (max-width: 960px) { .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-in">
+      <a href="#" class="brand" onclick="go('home')">THE DENTAL STUDIO</a>
+      <ul class="nav-links">
+        <li><button class="active" data-v="home" onclick="go('home')">Home</button></li>
+        <li><button data-v="about" onclick="go('about')">About</button></li>
+        <li><button data-v="treatments" onclick="go('treatments')">Treatments</button></li>
+        <li><button data-v="doctors" onclick="go('doctors')">Doctors</button></li>
+        <li><button data-v="contact" onclick="go('contact')">Contact</button></li>
+      </ul>
+      <button class="btn-blk" style="padding:11px 20px;" onclick="go('book')">Book a Visit &#8599;</button>
+    </div>
+  </header>
+
+  <main id="v-home" class="view active">
+    <section class="section" style="padding:0;">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">A New Standard of Dental Care</span>
+          <h1 style="font-size:clamp(2.6rem,4.6vw,4.1rem);line-height:1.05;margin-bottom:18px;">Your Smile Deserves Expert Care.</h1>
+          <p style="font-size:16px;color:#55534D;margin-bottom:26px;">Experience advanced, comfortable and personalized dental care in an environment designed around your wellbeing.</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;">
+            <button class="btn-blk" onclick="go('book')">Request an Appointment &#8599;</button>
+            <button class="btn-blk" style="background:transparent;color:var(--charcoal);border:1px solid var(--charcoal);" onclick="go('treatments')">Discover Our Care</button>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=85" alt="Luxury dental studio" style="width:100%;height:460px;object-fit:cover;border:1px solid var(--champagne);">
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--white);">
+      <div class="container">
+        <span class="eyebrow">01 — The Philosophy</span>
+        <h2 class="h2">Dedicated to Healthy Smiles and Better Experiences.</h2>
+        <p style="max-width:700px;color:#55534D;">We combine professional expertise, modern equipment and a patient-first approach for preventive, restorative, and aesthetic dentistry.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">02 — Our Specialties</span>
+        <h2 class="h2">Complete Dental Care</h2>
+        <div id="luxList"></div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--sand);text-align:center;">
+      <div class="container">
+        <span class="eyebrow">Your Next Chapter Begins Here</span>
+        <h2 class="h2">Ready to Take Care of Your Smile?</h2>
+        <button class="btn-blk" style="margin-top:14px;" onclick="go('book')">Book Your Visit &#8599;</button>
+      </div>
+    </section>
+  </main>
+
+  <section id="v-about" class="view"><div class="section"><div class="container"><span class="eyebrow">Our Story</span><h1 class="h2">Dedicated to Healthy Smiles.</h1><p style="max-width:700px;">Mission: Deliver accessible, ethical, quality dental care prioritizing patient comfort, safety and long-term oral health.</p></div></div></section>
+  <section id="v-treatments" class="view"><div class="section"><div class="container"><span class="eyebrow">Directory</span><h1 class="h2">Ten Dental Specialties</h1><div id="luxTx"></div></div></div></section>
+  <section id="v-doctors" class="view"><div class="section"><div class="container"><span class="eyebrow">03 — Your Dental Expert</span><h1 class="h2">Meet Dr. Rahul Sharma</h1><p>BDS, MDS — Orthodontics · Focusing on orthodontic care, teeth alignment, and bite-related concerns.</p></div></div></section>
+
+  <section id="v-book" class="view">
+    <div class="section">
+      <div class="container" style="max-width:640px;">
+        <span class="eyebrow">Reservation</span>
+        <h1 class="h2">Request an Appointment</h1>
+        <form onsubmit="subL(event)">
+          <input id="lN" class="in-lux" placeholder="Full Name *">
+          <input id="lP" type="tel" class="in-lux" placeholder="Mobile Number *">
+          <input type="date" class="in-lux">
+          <select class="in-lux"><option>Cosmetic Consultation</option><option>Veneers &amp; Smile Makeover</option><option>Dental Implants</option><option>General Checkup</option></select>
+          <div id="lErr" style="color:#991B1B;font-size:13px;margin-bottom:8px;display:none;"></div>
+          <div id="lOk" style="color:var(--bronze);font-weight:700;font-size:13.5px;margin-bottom:8px;display:none;"></div>
+          <button type="submit" class="btn-blk" style="width:100%;justify-content:center;">Request Appointment</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-contact" class="view">
+    <div class="section">
+      <div class="container">
+        <span class="eyebrow">Questions &amp; Location</span>
+        <h1 class="h2">Frequently Asked Questions</h1>
+        <div class="faq-item open" onclick="this.classList.toggle('open')"><strong>How often should I visit a dentist?</strong><div class="faq-ans">Many people benefit from a dental checkup every six months, or as recommended by your dentist.</div></div>
+        <div class="faq-item" onclick="this.classList.toggle('open')"><strong>Can missing teeth be replaced?</strong><div class="faq-ans">Yes — options may include dental implants, bridges or dentures depending on evaluation.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:36px 0;text-align:center;font-size:12.5px;color:#6E6B63;">
+    <div class="container">THE DENTAL STUDIO · &copy; 2026 All Rights Reserved · Privacy · Terms · Medical Disclaimer</div>
+  </footer>
+
+  <script>
+    const lSpecs = ['01 — General Dentistry','02 — Cosmetic Dentistry','03 — Orthodontics','04 — Dental Implants','05 — Root Canal Treatment','06 — Pediatric Dentistry','07 — Teeth Whitening','08 — Veneers & Smile Makeover','09 — Tooth Extraction','10 — Crowns & Bridges'];
+    document.getElementById('luxList').innerHTML = lSpecs.slice(0,8).map(s => `<div class="spec-row" onclick="go('book')"><span>${s}</span><span>&#8599;</span></div>`).join('');
+    document.getElementById('luxTx').innerHTML = lSpecs.map(s => `<div class="spec-row" onclick="go('book')"><span>${s}</span><span>Request Consultation &#8599;</span></div>`).join('');
+    function go(v) {
+      document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+      document.getElementById('v-' + v).classList.add('active');
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function subL(e) {
+      e.preventDefault();
+      const err = document.getElementById('lErr'), ok = document.getElementById('lOk');
+      err.style.display = 'none'; ok.style.display = 'none';
+      const n = document.getElementById('lN').value.trim(), p = document.getElementById('lP').value.trim();
+      if (!n || p.length < 7) { err.textContent = 'Please enter your name and valid mobile number.'; err.style.display = 'block'; return; }
+      ok.textContent = `Thank you, ${n}. Your appointment request has been received. Note: An appointment request is not confirmed until our studio confirms the date and time.`;
+      ok.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
