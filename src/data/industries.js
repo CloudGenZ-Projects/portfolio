@@ -679,7 +679,7 @@ export const INDUSTRIES = [
     rating: '5.0',
     reviewCount: '100+',
     featuredServices: ['Express Entry & CEC', 'Work Permits & LMIA', 'Study Permits', 'Family Sponsorship'],
-    themeCount: 1,
+    themeCount: TOTAL_THEMES_COUNT,
     images: [
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
       'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85',

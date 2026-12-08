@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanguard Advisory CPA — Swiss Editorial &amp; Fractional CFO</title>
+  <meta name="description" content="Architectural financial clarity, proactive tax strategy, and fractional CFO leadership for consulting firms, agencies, architects, and law firms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F5F4F0;
+      --white: #FFFFFF;
+      --ink: #111110;
+      --ink-soft: #4A4945;
+      --ink-muted: #75736D;
+      --forest: #143D2B;
+      --forest-light: #E6EFEA;
+      --rule: #111110;
+      --rule-soft: rgba(17, 17, 16, 0.16);
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+    html { scroll-behavior: smooth; background: var(--paper); color: var(--ink); }
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.62;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, select, textarea { font-family: inherit; color: inherit; }
+    .container { width: 100%; max-width: 1340px; margin: 0 auto; padding: 0 32px; }
+    .serif { font-family: var(--font-serif); font-weight: 400; line-height: 1.03; letter-spacing: -0.02em; }
+    .mono { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    /* Top Architectural Rule Bar */
+    .swiss-bar {
+      background: var(--forest);
+      color: var(--paper);
+      padding: 9px 0;
+      font-size: 0.76rem;
+      border-bottom: 1px solid var(--ink);
+    }
+    .swiss-bar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--paper);
+      border-bottom: 1px solid var(--ink);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .brand-sq {
+      width: 34px;
+      height: 34px;
+      background: var(--ink);
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+    }
+    .nav-links { display: flex; list-style: none; height: 74px; }
+    .nav-links li { display: flex; border-left: 1px solid var(--rule-soft); }
+    .nav-links li:last-child { border-right: 1px solid var(--rule-soft); }
+    .nav-links button {
+      padding: 0 18px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links button:hover,
+    .nav-links button.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border: 1px solid var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-ink { background: var(--ink); color: var(--paper); }
+    .btn-ink:hover { background: var(--forest); border-color: var(--forest); }
+    .btn-outline { background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--paper); }
+    .btn-forest { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+    .btn-forest:hover { background: var(--ink); border-color: var(--ink); }
+
+    .mob-btn { display: none; padding: 6px; }
+    .mob-drawer {
+      position: fixed;
+      inset: 0;
+      background: var(--paper);
+      z-index: 100;
+      padding: 28px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .mob-drawer.open { display: flex; }
+    .mob-drawer button { text-align: left; font-family: var(--font-serif); font-size: 2rem; padding: 8px 0; border-bottom: 1px solid var(--rule-soft); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero */
+    .hero { border-bottom: 1px solid var(--ink); }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; }
+    .hero-left { padding: 72px 48px 72px 0; border-right: 1px solid var(--ink); }
+    .hero h1 { font-family: var(--font-serif); font-size: clamp(3rem, 5.5vw, 5rem); margin: 18px 0 22px; }
+    .hero h1 em { font-style: italic; color: var(--forest); }
+    .hero-right { padding: 48px 0 48px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .stat-cell { border-top: 1px solid var(--ink); padding-top: 18px; }
+    .stat-cell strong { font-family: var(--font-serif); font-size: 2.6rem; display: block; line-height: 1; color: var(--forest); }
+
+    .trust-strip {
+      border-bottom: 1px solid var(--ink);
+      background: var(--white);
+      padding: 18px 0;
+    }
+    .trust-strip-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .trust-tag {
+      padding: 6px 14px;
+      border: 1px solid var(--rule-soft);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    /* Architectural Grids */
+    .section { padding: 80px 0; border-bottom: 1px solid var(--ink); }
+    .section-white { background: var(--white); }
+    .section-forest { background: var(--forest); color: var(--paper); }
+    .sec-head { margin-bottom: 44px; max-width: 780px; }
+    .sec-head h2 { font-family: var(--font-serif); font-size: clamp(2.2rem, 4vw, 3.4rem); margin: 10px 0 12px; }
+
+    .swiss-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+    .swiss-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+    .swiss-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+    .swiss-cell {
+      border-right: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 32px 28px;
+      background: var(--white);
+      transition: background 0.2s, color 0.2s;
+    }
+    .swiss-cell.invert:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .swiss-cell.invert:hover p,
+    .swiss-cell.invert:hover .mono { color: rgba(245, 244, 240, 0.78); }
+    .swiss-cell h3 { font-family: var(--font-serif); font-size: 1.7rem; margin: 10px 0; }
+    .swiss-cell p { font-size: 0.92rem; color: var(--ink-soft); }
+
+    /* Tabs */
+    .tab-strip { display: flex; flex-wrap: wrap; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); margin-bottom: 32px; }
+    .tab-strip button {
+      padding: 14px 22px;
+      border-right: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--white);
+    }
+    .tab-strip button.active,
+    .tab-strip button:hover { background: var(--ink); color: var(--paper); }
+
+    /* Pricing */
+    .price-val { font-family: var(--font-serif); font-size: 3rem; color: var(--forest); line-height: 1; margin: 14px 0; }
+    .check-list { list-style: none; display: grid; gap: 9px; font-size: 0.88rem; margin: 18px 0 26px; }
+    .check-list li::before { content: '■ '; color: var(--forest); font-size: 0.65rem; vertical-align: middle; margin-right: 6px; }
+
+    /* Table */
+    .comp-table { width: 100%; border-collapse: collapse; border: 1px solid var(--ink); background: var(--white); }
+    .comp-table th, .comp-table td { padding: 16px 20px; border: 1px solid var(--rule-soft); text-align: left; font-size: 0.9rem; }
+    .comp-table th { background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; }
+    .comp-table td.hi { background: var(--forest-light); font-weight: 700; }
+
+    /* FAQ */
+    .faq-row { border-bottom: 1px solid var(--ink); }
+    .faq-q { width: 100%; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; text-align: left; font-family: var(--font-serif); font-size: 1.45rem; gap: 16px; }
+    .faq-a { display: none; padding-bottom: 20px; font-size: 0.92rem; color: var(--ink-soft); }
+    .faq-row.open .faq-a { display: block; }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .f-label { display: block; font-family: var(--font-mono); font-size: 0.68rem; margin-bottom: 6px; color: var(--ink-muted); }
+    .f-input { width: 100%; padding: 12px 14px; border: 1px solid var(--ink); background: var(--paper); font-size: 0.92rem; outline: none; }
+    .f-input:focus { background: var(--white); border-color: var(--forest); }
+
+    footer { background: var(--ink); color: var(--paper); padding: 64px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.18); }
+    footer h5 { font-family: var(--font-mono); color: #A7C4B5; margin-bottom: 14px; }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+    footer li button { font-size: 0.86rem; color: rgba(245,244,240,0.75); text-align: left; }
+    footer li button:hover { color: var(--white); text-decoration: underline; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(17,17,16,0.7); z-index: 120; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-card { background: var(--paper); border: 1px solid var(--ink); max-width: 680px; width: 100%; padding: 36px; position: relative; max-height: 86vh; overflow-y: auto; }
+
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-left { padding: 48px 0; border-right: none; border-bottom: 1px solid var(--ink); }
+      .hero-right { padding: 36px 0; }
+      .swiss-grid-3, .swiss-grid-4 { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav-links, .nav-cta { display: none; }
+      .mob-btn { display: block; }
+      .swiss-grid-2, .swiss-grid-3, .swiss-grid-4, .form-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="swiss-bar">
+    <div class="container swiss-bar-inner">
+      <span class="mono">VANGUARD ADVISORY CPA // STRATEGIC TAX &amp; FRACTIONAL CFO</span>
+      <span class="mono">256-BIT AES PORTAL · SOC 2 COMPLIANT</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-bar">
+      <button class="brand" onclick="goView('home')">
+        <div class="brand-sq">V</div>
+        <div>
+          <strong class="serif" style="font-size:1.35rem; display:block; line-height:1;">Vanguard Advisory CPA</strong>
+          <span class="mono" style="font-size:0.62rem; color:var(--ink-muted);">Swiss Editorial Practice</span>
+        </div>
+      </button>
+
+      <ul class="nav-links">
+        <li><button data-v="home" class="active" onclick="goView('home')">Home</button></li>
+        <li><button data-v="services" onclick="goView('services')">Services</button></li>
+        <li><button data-v="pricing" onclick="goView('pricing')">Pricing</button></li>
+        <li><button data-v="industries" onclick="goView('industries')">Industries</button></li>
+        <li><button data-v="about" onclick="goView('about')">About</button></li>
+        <li><button data-v="resources" onclick="goView('resources')">Resources</button></li>
+        <li><button data-v="contact" onclick="goView('contact')">Contact</button></li>
+      </ul>
+
+      <button class="btn btn-ink nav-cta" style="padding:10px 18px;" onclick="goView('contact')">Discovery Call</button>
+      <button class="mob-btn" onclick="document.getElementById('mobDrawer').classList.add('open')" aria-label="Menu">
+        <svg width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.8"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mob-drawer" id="mobDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="mono">NAVIGATION</span>
+      <button onclick="closeMob()" style="font-size:1.8rem; border:none;">&times;</button>
+    </div>
+    <button onclick="goView('home'); closeMob()">Home</button>
+    <button onclick="goView('services'); closeMob()">Services</button>
+    <button onclick="goView('pricing'); closeMob()">Pricing</button>
+    <button onclick="goView('industries'); closeMob()">Industries</button>
+    <button onclick="goView('about'); closeMob()">About Us</button>
+    <button onclick="goView('resources'); closeMob()">Resources</button>
+    <button onclick="goView('contact'); closeMob()">Contact &amp; FAQ</button>
+  </div>
+
+  <!-- ==================== HOME ==================== -->
+  <main id="v-home" class="view active">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <span class="mono" style="color:var(--forest);">CPA / CHARTERED ACCOUNTING &amp; STRATEGIC TAX ADVISORY</span>
+          <h1>Stop Overpaying in Taxes. Start Making <em>Data-Driven</em> Financial Decisions.</h1>
+          <p style="font-size:1.06rem; color:var(--ink-soft); max-width:580px; margin-bottom:30px;">We combine proactive tax strategy, spotless monthly bookkeeping, and executive-level advisory to help small businesses, entrepreneurs, and high-income earners protect their wealth and scale with confidence.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <button class="btn btn-ink" onclick="goView('contact')">Schedule Your Free Discovery Call</button>
+            <button class="btn btn-outline" onclick="document.getElementById('swissProcess').scrollIntoView({behavior:'smooth'})">See How We Work</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="stat-cell">
+            <span class="mono">CASE STUDY 01 // S-CORP RESTRUCTURING</span>
+            <strong>$24,500</strong>
+            <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:6px;">Annual taxes saved legally and sustainably for a $450k profit consulting firm.</p>
+          </div>
+          <div class="stat-cell">
+            <span class="mono">CASE STUDY 02 // HISTORICAL CLEAN-UP</span>
+            <strong>$250,000</strong>
+            <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:6px;">Growth line of credit secured + 6% net profit margin improvement after 3-week clean-up.</p>
+          </div>
+          <div class="stat-cell">
+            <span class="mono">MONTHLY CLOSE CADENCE</span>
+            <strong>15th</strong>
+            <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:6px;">Spotless P&amp;L, Balance Sheet &amp; Cash Flow delivered every single month.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-strip-inner">
+        <span class="mono">TRUSTED PARTNERS &amp; CERTIFIED EXPERTS IN:</span>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <span class="trust-tag">QuickBooks ProAdvisor</span>
+          <span class="trust-tag">Xero Partner</span>
+          <span class="trust-tag">Gusto Partner</span>
+          <span class="trust-tag">AICPA / State CPA Society</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Problem -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono" style="color:var(--forest);">01 / THE PROBLEM</span>
+          <h2>Does Your Current Accountant Only Call You Once a Year?</h2>
+          <p style="color:var(--ink-soft);">Most business owners and high earners didn't start their journey because they love spreadsheets and tax codes. Yet too many find themselves trapped by:</p>
+        </div>
+
+        <div class="swiss-grid-4" style="margin-bottom:32px;">
+          <div class="swiss-cell invert"><span class="mono">01</span><h3>Surprise Tax Bills</h3><p>Finding out in April that you owe thousands—when it's already too late to do anything about it.</p></div>
+          <div class="swiss-cell invert"><span class="mono">02</span><h3>Flying Blind</h3><p>Making hiring, spending, or investment decisions based on your bank balance rather than accurate financial reports.</p></div>
+          <div class="swiss-cell invert"><span class="mono">03</span><h3>Radio Silence</h3><p>Sending an email to your CPA and waiting weeks for a cryptic, jargon-filled reply (followed by a surprise bill for a 10-minute phone call).</p></div>
+          <div class="swiss-cell invert"><span class="mono">04</span><h3>Messy Books</h3><p>Spending your Sunday nights categorizing receipts instead of growing your business or enjoying time with family.</p></div>
+        </div>
+
+        <div style="border:1px solid var(--ink); background:var(--forest-light); padding:24px 28px;">
+          <strong style="font-size:1.05rem;">You deserve more than a historian who just records last year's numbers. You deserve a financial strategist focused on your future.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Process -->
+    <section class="section section-white" id="swissProcess">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono" style="color:var(--forest);">02 / OUR 3-STEP PROCESS</span>
+          <h2>Financial Clarity in Three Simple Steps</h2>
+        </div>
+        <div class="swiss-grid-3">
+          <div class="swiss-cell invert"><span class="mono">STEP 01</span><h3>Discovery &amp; Financial Diagnostic</h3><p>We start with a complimentary 30-minute consultation to learn about your business, goals, and pain points. Next, we review your prior two years of tax returns and current accounting setup to uncover missed deductions and hidden inefficiencies.</p></div>
+          <div class="swiss-cell invert"><span class="mono">STEP 02</span><h3>Seamless Onboarding &amp; Clean-Up</h3><p>We handle the heavy lifting. We connect your accounts to modern cloud accounting software, clean up historical messes, and build a customized tax and financial roadmap—even coordinating directly with your previous accountant so you don't have to have an awkward conversation.</p></div>
+          <div class="swiss-cell invert"><span class="mono">STEP 03</span><h3>Year-Round Partnership &amp; Growth</h3><p>Every month, you receive clean financial statements and plain-English insights. Every quarter, we meet to review your tax projections and optimize your strategy so there are zero surprises at year-end.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono" style="color:var(--forest);">03 / REAL RESULTS</span>
+          <h2>Measurable Impact for Real Clients</h2>
+        </div>
+        <div class="swiss-grid-2">
+          <div class="swiss-cell">
+            <span class="mono" style="color:var(--forest);">CASE STUDY 01 // TAX SAVINGS</span>
+            <h3>Tax Savings via Entity Restructuring</h3>
+            <p style="margin-bottom:10px;"><strong>The Challenge:</strong> A growing Marketing Agency / Consulting Firm earning $450k in profit was operating as a sole proprietorship and losing nearly 40% to self-employment and income taxes.</p>
+            <p style="margin-bottom:10px;"><strong>Our Solution:</strong> We restructured them into an S-Corporation, established reasonable compensation, and implemented a Solo 401(k) and Augusta Rule strategy.</p>
+            <p style="color:var(--forest); font-weight:700;">The Result: $24,500 saved in annual taxes—legally and sustainably.</p>
+          </div>
+          <div class="swiss-cell">
+            <span class="mono" style="color:var(--forest);">CASE STUDY 02 // CAPITAL READINESS</span>
+            <h3>From Financial Chaos to Acquisition-Ready</h3>
+            <p style="margin-bottom:10px;"><strong>The Challenge:</strong> An e-commerce brand had 18 months of unreconciled books and couldn't get approved for a business line of credit.</p>
+            <p style="margin-bottom:10px;"><strong>Our Solution:</strong> We completed a full historical clean-up in 3 weeks, integrated inventory accounting, and built a 12-month cash flow forecast.</p>
+            <p style="color:var(--forest); font-weight:700;">The Result: Secured a $250,000 growth line of credit and improved net profit margins by 6%.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lead Magnet -->
+    <section class="section section-forest">
+      <div class="container" style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center;">
+        <div>
+          <span class="mono" style="color:#A7C4B5;">FREE ADVISORY BRIEF</span>
+          <h2 class="serif" style="font-size:clamp(2.2rem, 3.8vw, 3.2rem); margin:12px 0; color:var(--paper);">Not Ready to Talk Yet? Download Our Free Guide.</h2>
+          <p style="font-weight:700; margin-bottom:8px;">The Business Owner's Tax-Savings Checklist: 15 Overlooked Deductions That Could Save You Thousands This Year.</p>
+          <p style="color:rgba(245,244,240,0.8);">Stop leaving money on the table. Get our plain-English PDF checklist written by our senior tax advisors.</p>
+        </div>
+        <form onsubmit="event.preventDefault(); document.getElementById('leadOk').style.display='block';" style="background:var(--paper); color:var(--ink); padding:28px; border:1px solid var(--ink); display:grid; gap:12px;">
+          <input class="f-input" required placeholder="First Name" />
+          <input class="f-input" type="email" required placeholder="Email Address" />
+          <button type="submit" class="btn btn-ink" style="width:100%;">Send Me the Free Guide</button>
+          <p id="leadOk" style="display:none; color:var(--forest); font-weight:700; font-size:0.86rem;">Checklist sent. Please check your inbox.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SERVICES ==================== -->
+  <main id="v-services" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono" style="color:var(--forest);">PRACTICE PILLARS</span>
+          <h1 class="serif" style="font-size:clamp(2.5rem, 4.2vw, 3.8rem);">Deep-Dive Advisory &amp; Accounting</h1>
+        </div>
+        <div class="tab-strip" id="srvTabs"></div>
+        <div class="swiss-cell" id="srvDetail" style="border:1px solid var(--ink);"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PRICING ==================== -->
+  <main id="v-pricing" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono" style="color:var(--forest);">TRANSPARENT RETAINERS</span>
+          <h1 class="serif" style="font-size:clamp(2.5rem, 4.2vw, 3.8rem);">Transparent, Fixed-Fee Pricing. No Surprise Hourly Bills.</h1>
+          <p style="color:var(--ink-soft);">We believe you should feel comfortable calling your accountant with a quick question without worrying that a timer just started. All ongoing packages are billed at a predictable monthly flat rate.</p>
+        </div>
+
+        <div class="swiss-grid-3">
+          <div class="swiss-cell" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="mono">TIER 01 // SOLOPRENEURS</span>
+              <h3>Essential Compliance</h3>
+              <p>Best for Solopreneurs &amp; Early-Stage Businesses</p>
+              <div class="price-val">$450<span style="font-size:1rem; font-family:var(--font-sans);">/mo</span></div>
+              <ul class="check-list">
+                <li>Monthly bookkeeping &amp; reconciliations (up to 3 accounts)</li>
+                <li>Monthly financial statement package</li>
+                <li>Annual Business &amp; Individual Tax Return preparation</li>
+                <li>Cloud software subscription included</li>
+                <li>Unlimited email support (48-hour response time)</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="goView('contact')">Get a Custom Quote</button>
+          </div>
+
+          <div class="swiss-cell" style="display:flex; flex-direction:column; justify-content:space-between; background:var(--forest-light);">
+            <div>
+              <span class="mono" style="color:var(--forest);">TIER 02 // MOST POPULAR</span>
+              <h3>Growth &amp; Strategy</h3>
+              <p>Best for Established Small Businesses</p>
+              <div class="price-val">$950<span style="font-size:1rem; font-family:var(--font-sans);">/mo</span></div>
+              <ul class="check-list">
+                <li>Everything in Essential, plus:</li>
+                <li>Bi-weekly bookkeeping &amp; full-service payroll (up to 10 employees)</li>
+                <li>Quarterly Tax Planning &amp; Projection Reviews</li>
+                <li>S-Corp optimization &amp; reasonable compensation analysis</li>
+                <li>Year-end 1099 &amp; W-2 filings</li>
+                <li>Dedicated Slack/Email channel &amp; quarterly strategy video calls</li>
+              </ul>
+            </div>
+            <button class="btn btn-forest" style="width:100%;" onclick="goView('contact')">Book a Discovery Call</button>
+          </div>
+
+          <div class="swiss-cell" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="mono">TIER 03 // $1M+ COMPANIES</span>
+              <h3>Scale &amp; CFO Advisory</h3>
+              <p>Best for High-Growth Companies $1M+</p>
+              <div class="price-val">$2,200<span style="font-size:1rem; font-family:var(--font-sans);">/mo</span></div>
+              <ul class="check-list">
+                <li>Everything in Growth, plus:</li>
+                <li>Weekly bookkeeping, AP/AR management, and accrual-basis accounting</li>
+                <li>Monthly 1-on-1 Fractional CFO strategy meetings</li>
+                <li>Custom KPI dashboards, budgeting, and cash flow forecasting</li>
+                <li>Multi-state tax &amp; complex entity structuring</li>
+                <li>Priority same-day support</li>
+              </ul>
+            </div>
+            <button class="btn btn-ink" style="width:100%;" onclick="goView('contact')">Apply for CFO Advisory</button>
+          </div>
+        </div>
+        <p class="mono" style="margin-top:20px; color:var(--ink-soft);">Note: Individual Tax Preparation Only packages start at $500. Custom quotes provided after reviewing prior-year returns.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== INDUSTRIES ==================== -->
+  <main id="v-industries" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono" style="color:var(--forest);">SECTOR EXPERTISE</span>
+          <h1 class="serif" style="font-size:clamp(2.5rem, 4.2vw, 3.8rem);">Specialized Expertise for Your Industry</h1>
+          <p style="color:var(--ink-soft);">Every industry has unique tax loopholes, compliance traps, and cash flow rhythms.</p>
+        </div>
+        <div class="swiss-grid-2">
+          <div class="swiss-cell invert"><span class="mono">01 / SERVICES &amp; AGENCIES</span><h3>Professional Services &amp; Agencies</h3><p style="margin-bottom:8px;">Consultants, Law Firms, Marketing Agencies, Architects, IT Firms</p><p><strong>Key Focus:</strong> Managing project-based cash flow, contractor (1099) vs. employee classification, partner distributions, and maximizing Qualified Business Income (QBI) deductions.</p></div>
+          <div class="swiss-cell invert"><span class="mono">02 / REAL ESTATE &amp; CONSTRUCTION</span><h3>Real Estate Investors, Agents &amp; Construction</h3><p style="margin-bottom:8px;">Brokers, Rental Property Owners, Flippers, Developers, Contractors</p><p><strong>Key Focus:</strong> Cost segregation studies, 1031 exchanges, Real Estate Professional Status (REPS) qualification, passive loss rules, job costing, and progress billing.</p></div>
+          <div class="swiss-cell invert"><span class="mono">03 / E-COMMERCE &amp; RETAIL</span><h3>E-Commerce &amp; Retail Brands</h3><p style="margin-bottom:8px;">Shopify, Amazon FBA, Wholesale, Direct-to-Consumer</p><p><strong>Key Focus:</strong> Accrual-based inventory accounting, Cost of Goods Sold (COGS) tracking, multi-state sales tax nexus (Wayfair compliance), and payment processor clearing reconciliations (Stripe/PayPal/Shopify).</p></div>
+          <div class="swiss-cell invert"><span class="mono">04 / HEALTHCARE PRACTICES</span><h3>Healthcare &amp; Medical Practices</h3><p style="margin-bottom:8px;">Dentists, Physicians, Therapists, MedSpas, Private Practices</p><p><strong>Key Focus:</strong> Equipment depreciation (Section 179), practice acquisition/buy-in structuring, insurance reimbursement reconciliation, and high-earner retirement tax shelters.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ABOUT ==================== -->
+  <main id="v-about" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono" style="color:var(--forest);">AUTHORITY &amp; DIFFERENTIATION</span>
+          <h1 class="serif" style="font-size:clamp(2.5rem, 4.2vw, 3.8rem);">Why Switch to Vanguard Advisory CPA?</h1>
+        </div>
+        <table class="comp-table" style="margin-bottom:44px;">
+          <thead><tr><th>Feature</th><th>Traditional Accounting Firms</th><th>Vanguard Advisory CPA</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Approach</strong></td><td>Reactive (looks backward once a year)</td><td class="hi">Proactive (plans ahead every quarter)</td></tr>
+            <tr><td><strong>Pricing</strong></td><td>Unpredictable hourly billing</td><td class="hi">Transparent flat monthly packages</td></tr>
+            <tr><td><strong>Communication</strong></td><td>Slow responses &amp; confusing jargon</td><td class="hi">Fast, plain-English guidance</td></tr>
+            <tr><td><strong>Technology</strong></td><td>Paper folders, PDFs, &amp; desktop files</td><td class="hi">100% Cloud-based, automated, &amp; mobile-friendly</td></tr>
+            <tr><td><strong>Relationship</strong></td><td>Transactional form-fillers</td><td class="hi">Strategic partners invested in your growth</td></tr>
+          </tbody>
+        </table>
+        <div class="swiss-cell" style="border:1px solid var(--ink); background:var(--forest); color:var(--paper);">
+          <span class="mono" style="color:#A7C4B5;">DATA SECURITY &amp; CONFIDENTIALITY</span>
+          <h2 class="serif" style="font-size:2.2rem; margin:10px 0; color:var(--paper);">Bank-Level Security for Your Most Sensitive Data</h2>
+          <p style="color:rgba(245,244,240,0.88);">Protecting your financial privacy is non-negotiable. We never ask you to email sensitive documents like SSNs or bank statements. All files are exchanged via our 256-bit AES encrypted Client Portal, protected by mandatory Two-Factor Authentication (2FA) and SOC 2 compliant cloud infrastructure.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RESOURCES ==================== -->
+  <main id="v-resources" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono" style="color:var(--forest);">EDITORIAL BRIEFINGS</span>
+          <h1 class="serif" style="font-size:clamp(2.5rem, 4.2vw, 3.8rem);">Financial Insights &amp; Tax Strategies</h1>
+          <p style="color:var(--ink-soft);">Plain-English guides to help you keep more of what you earn and build a stronger business.</p>
+        </div>
+        <div class="swiss-grid-3" id="blogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CONTACT & FAQ ==================== -->
+  <main id="v-contact" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono" style="color:var(--forest);">ENGAGEMENT PROCESS</span>
+          <h1 class="serif" style="font-size:clamp(2.5rem, 4.2vw, 3.8rem);">What Happens Next?</h1>
+        </div>
+        <div class="swiss-grid-3" style="margin-bottom:44px;">
+          <div class="swiss-cell"><span class="mono">01</span><h3>Submit the Form</h3><p>Tell us briefly about your business or personal tax situation.</p></div>
+          <div class="swiss-cell"><span class="mono">02</span><h3>Pick a Time</h3><p>Immediately after submitting, you'll be directed to our calendar to select a 30-minute Discovery Call slot.</p></div>
+          <div class="swiss-cell"><span class="mono">03</span><h3>Get a Clear Plan</h3><p>We'll discuss your goals, answer your questions, and send you a transparent, no-obligation proposal within 48 hours.</p></div>
+        </div>
+
+        <div class="swiss-grid-2">
+          <div class="swiss-cell">
+            <h2 class="serif" style="font-size:2rem; margin-bottom:18px;">Schedule Your Discovery Call</h2>
+            <form onsubmit="event.preventDefault(); document.getElementById('cOk').style.display='block';" style="display:grid; gap:14px;">
+              <div class="form-grid">
+                <div><label class="f-label">Full Name *</label><input class="f-input" required placeholder="Full Name" /></div>
+                <div><label class="f-label">Email Address *</label><input class="f-input" type="email" required placeholder="you@firm.com" /></div>
+              </div>
+              <div><label class="f-label">Preferred 30-Min Slot</label><select class="f-input"><option>Tomorrow · 10:00 AM EST</option><option>Tomorrow · 3:00 PM EST</option><option>Thursday · 11:30 AM EST</option></select></div>
+              <div><label class="f-label">Business &amp; Tax Context</label><textarea class="f-input" rows="4" placeholder="Share your revenue range, entity type, and advisory goals..."></textarea></div>
+              <button type="submit" class="btn btn-ink" style="width:100%;">Submit &amp; Select Time</button>
+              <p id="cOk" style="display:none; color:var(--forest); font-weight:700;">Discovery call request received. Proposal delivered within 48 hours of our call.</p>
+            </form>
+          </div>
+          <div class="swiss-cell">
+            <h2 class="serif" style="font-size:2rem; margin-bottom:14px;">Comprehensive FAQ</h2>
+            <div id="faqBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong class="serif" style="font-size:1.5rem; display:block; margin-bottom:10px;">Vanguard Advisory CPA</strong>
+          <p style="font-size:0.86rem; color:rgba(245,244,240,0.75);">Proactive tax strategy, monthly accounting, and fractional CFO leadership.</p>
+        </div>
+        <div><h5>Practice</h5><ul><li><button onclick="goView('home')">Home</button></li><li><button onclick="goView('services')">Services</button></li><li><button onclick="goView('pricing')">Pricing</button></li><li><button onclick="goView('industries')">Industries</button></li></ul></div>
+        <div><h5>Firm</h5><ul><li><button onclick="goView('about')">About Us</button></li><li><button onclick="goView('resources')">Resources</button></li><li><button onclick="goView('contact')">Contact &amp; FAQ</button></li></ul></div>
+        <div><h5>Security</h5><p style="font-size:0.84rem; color:rgba(245,244,240,0.75);">256-bit AES Encrypted Client Portal · Mandatory 2FA · SOC 2 Compliant.</p></div>
+      </div>
+      <div style="padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.78rem; color:rgba(245,244,240,0.6);">
+        <span>&copy; 2026 Vanguard Advisory CPA. All Rights Reserved.</span>
+        <span>Swiss Editorial Theme · Accountant Portfolio</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-card">
+      <button onclick="document.getElementById('modalBg').classList.remove('open')" style="position:absolute; top:16px; right:20px; font-size:1.6rem;">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const SERVICES = {
+      tax: { title: 'Service Pillar 1: Strategic Tax Planning & Preparation', tag: 'Turn tax season from a source of anxiety into a competitive advantage.', overview: 'Tax preparation is simply putting the right numbers in the right boxes after the year is over. Tax planning is legally engineering your finances throughout the year to minimize what you owe. We do both.', items: ['Comprehensive preparation of Federal, State, and Local returns (Forms 1040, 1120, 1120-S, 1065, 1041).', 'Mid-year and Q4 Tax Projection Meetings (know what you owe months before it’s due).', 'Entity structure optimization (LLC vs. S-Corp vs. C-Corp analysis).', 'Retirement & wealth-building tax strategies (SEP IRA, Solo 401(k), Defined Benefit Plans, HSA optimization).', 'Multi-state nexus and sales tax compliance.', 'Proactive IRS notice response and audit defense.'] },
+      bookkeeping: { title: 'Service Pillar 2: Outsourced Accounting & Monthly Bookkeeping', tag: 'Spotless, audit-ready financials delivered like clockwork every month.', overview: 'Accurate bookkeeping is the foundation of every smart business decision. We become your dedicated virtual accounting department, automating tedious workflows so you always know exactly where your money is going.', items: ['Dedicated account manager and cloud software setup (QuickBooks Online or Xero).', 'Weekly transaction categorization and monthly bank/credit card/loan reconciliations.', 'Accounts Payable (bill pay management) and Accounts Receivable tracking.', 'Monthly Financial Reporting Package (Profit & Loss, Balance Sheet, Statement of Cash Flows) delivered by the 15th of every month.', 'Full-service Payroll management, payroll tax filings, and year-end W-2/1099 preparation.', 'Receipt capture automation via Dext or Hubdoc (no more shoeboxes of paper).'] },
+      cfo: { title: 'Service Pillar 3: Fractional CFO & Business Advisory', tag: 'Executive financial leadership without the $200,000/year salary.', overview: 'Designed for growing businesses generating $500k–$10M+ in revenue that need high-level financial strategy to break through revenue plateaus, manage cash flow crunches, or prepare for investors.', items: ['Rolling 13-week cash flow forecasting and annual budgeting.', 'Custom KPI dashboards tailored to your industry (gross margin, customer acquisition cost, burn rate, runway).', 'Pricing strategy and service/product profitability analysis.', 'Bank financing, investor pitch deck financials, and due diligence support.', 'Monthly 1-on-1 strategy calls with a Senior Advisor.'] },
+      cleanup: { title: 'Service Pillar 4: Catch-Up, Clean-Up & Tax Resolution', tag: 'Behind on your books or taxes? We’ll fix it—zero judgment.', overview: 'Whether you’ve missed a few months of bookkeeping or haven’t filed tax returns in three years, avoiding the problem only makes penalties grow. We step in to untangle the mess, reconstruct missing records, and negotiate directly with tax authorities on your behalf.', items: ['Historical bookkeeping clean-up and reconciliation.', 'Unfiled multi-year tax return preparation.', 'IRS / state tax authority negotiation and penalty abatement.', 'Transition to clean monthly reporting.'] }
+    };
+    const ARTICLES = [
+      { title: 'LLC vs. S-Corp: At What Income Level Does Switching Actually Save You Money?', cat: 'TAX STRATEGY', summary: 'Analyze self-employment tax savings against reasonable salary and payroll administration costs.' },
+      { title: 'The Complete Small Business Tax Deduction Checklist for 2026', cat: 'CHECKLIST', summary: 'Every legitimate business deduction—from Section 179 and Augusta Rule to Solo 401(k) shelters.' },
+      { title: 'Cash vs. Accrual Accounting: Which Method Is Right for Your Growing Business?', cat: 'ACCOUNTING', summary: 'Choose the right reporting framework for inventory, project billing, and institutional financing.' },
+      { title: 'How to Switch Accountants Smoothly (Without Losing Data or Stressing Out)', cat: 'TRANSITION', summary: 'How we coordinate directly with your prior CPA to transfer historical returns and depreciation schedules.' },
+      { title: '5 Cash Flow Mistakes That Sink Profitable Businesses—and How to Fix Them', cat: 'CFO ADVISORY', summary: 'Implement 13-week rolling cash flow forecasting to eliminate working capital surprises.' }
+    ];
+    const FAQS = [
+      ['Is it difficult to switch from my current accountant to you?', 'Not at all—and you don’t even have to wait until the end of the year to switch. With your written permission, we contact your previous accountant directly to request your historical tax returns, depreciation schedules, and accounting files. Most transitions are completely seamless and take less than two weeks.'],
+      ['What if my books are a total mess right now?', 'Take a deep breath—we’ve seen it all, and there is zero judgment here. Many of our best long-term clients came to us with years of unfiled taxes or disorganized spreadsheets. We’ll start with a fixed-fee Clean-Up Project to get everything accurate and compliant before moving you into a smooth monthly routine.'],
+      ['Do I need to live near your office to work with you?', 'No. While we love meeting local clients in person, our entire workflow is built on secure cloud technology and video conferencing. We actively serve clients across all 50 states.'],
+      ['What happens if I get audited by the IRS?', 'Because we maintain thorough, audit-ready documentation for every return we file, audits are rare. However, if you ever receive a notice from the IRS or state tax board, you don’t have to face it alone. Simply upload the notice to your portal, and our team will review it and represent you directly.'],
+      ['When is the best time of year to hire a new accountant?', 'Honestly, the earlier the better. Tax strategies (like changing entity elections, adjusting payroll, or funding certain retirement plans) must be executed before December 31st. Hiring us outside of peak tax season gives us maximum runway to save you money this year.']
+    ];
+
+    function closeMob() { document.getElementById('mobDrawer').classList.remove('open'); }
+    function goView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('v-' + id).classList.add('active');
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.v === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openSrv(key = 'tax') {
+      document.getElementById('srvTabs').innerHTML = Object.keys(SERVICES).map(k => `<button class="${k===key?'active':''}" onclick="openSrv('${k}')">${SERVICES[k].title.split(':')[0]}</button>`).join('');
+      const s = SERVICES[key];
+      document.getElementById('srvDetail').innerHTML = `
+        <span class="mono" style="color:var(--forest);">${s.tag}</span>
+        <h2 class="serif" style="font-size:2.3rem; margin:10px 0 12px;">${s.title}</h2>
+        <p style="margin-bottom:20px; max-width:780px;">${s.overview}</p>
+        <ul class="check-list">${s.items.map(i => `<li>${i}</li>`).join('')}</ul>
+        <button class="btn btn-ink" onclick="goView('contact')">Schedule Your Free Discovery Call</button>
+      `;
+    }
+    document.getElementById('blogGrid').innerHTML = ARTICLES.map(a => `
+      <div class="swiss-cell invert" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+        <div><span class="mono">${a.cat}</span><h3>${a.title}</h3><p>${a.summary}</p></div>
+        <button class="btn btn-outline" onclick="openArticle('${a.title.replace(/'/g,"\\'")}', '${a.summary.replace(/'/g,"\\'")}')">Read Briefing &rarr;</button>
+      </div>
+    `).join('');
+    function openArticle(title, summary) {
+      document.getElementById('modalContent').innerHTML = `<span class="mono" style="color:var(--forest);">ADVISORY BRIEFING</span><h2 class="serif" style="font-size:2.1rem; margin:12px 0;">${title}</h2><p style="margin-bottom:20px;">${summary}</p><button class="btn btn-ink" onclick="document.getElementById('modalBg').classList.remove('open'); goView('contact');">Schedule Discovery Call</button>`;
+      document.getElementById('modalBg').classList.add('open');
+    }
+    document.getElementById('faqBox').innerHTML = FAQS.map((f, i) => `
+      <div class="faq-row ${i===0?'open':''}">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${f[0]}</span><span>+</span></button>
+        <div class="faq-a">${f[1]}</div>
+      </div>
+    `).join('');
+    openSrv('tax');
+  </script>
+</body>
+</html>

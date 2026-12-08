@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian CFO — Executive Tax Strategy &amp; Fractional CFO</title>
+  <meta name="description" content="Executive-level tax strategy, cloud accounting, and fractional CFO advisory for $1M–$10M+ founders, real estate developers, and high-income earners." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #070B12;
+      --slate-deep: #0D131F;
+      --glass: rgba(17, 25, 40, 0.72);
+      --emerald: #10B981;
+      --emerald-glow: rgba(16, 185, 129, 0.25);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.1);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--obsidian); color: var(--text); }
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.12), transparent 40%),
+                  radial-gradient(circle at 15% 70%, rgba(245, 158, 11, 0.08), transparent 40%),
+                  var(--obsidian);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, select, textarea { font-family: inherit; color: inherit; }
+    .container { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.1; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Ambient Top Bar */
+    .exec-bar {
+      background: rgba(13, 19, 31, 0.92);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 24px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .exec-bar-inner { max-width: 1260px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 18, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-align: left; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--emerald), var(--amber));
+      color: var(--obsidian);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+    .nav-links { display: flex; list-style: none; gap: 6px; }
+    .nav-links button { padding: 7px 13px; border-radius: 8px; font-size: 0.84rem; color: var(--muted); transition: all 0.2s; }
+    .nav-links button:hover,
+    .nav-links button.active { background: rgba(16, 185, 129, 0.14); color: var(--emerald); font-weight: 600; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.3s var(--ease);
+    }
+    .btn-em {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: var(--obsidian);
+      box-shadow: 0 0 24px var(--emerald-glow);
+    }
+    .btn-em:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(16, 185, 129, 0.45); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-glass:hover { border-color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
+
+    .mob-btn { display: none; padding: 6px; }
+    .mob-drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 18, 0.98);
+      z-index: 100;
+      padding: 28px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .mob-drawer.open { display: flex; }
+    .mob-drawer button { text-align: left; font-family: var(--font-display); font-size: 1.5rem; padding: 8px 0; border-bottom: 1px solid var(--border); }
+
+    .view { display: none; animation: obsFade 0.4s var(--ease); }
+    .view.active { display: block; }
+    @keyframes obsFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .hero { padding: 72px 0 60px; border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 4.4vw, 3.8rem); margin-bottom: 18px; }
+    .hero h1 span { color: var(--emerald); }
+    .hero-sub { color: var(--muted); font-size: 1.04rem; margin-bottom: 28px; max-width: 560px; }
+
+    /* Glass Cards */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      transition: transform 0.3s var(--ease), border-color 0.3s;
+    }
+    .glass-card:hover { transform: translateY(-4px); border-color: rgba(16, 185, 129, 0.45); }
+    .glass-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .glass-card p { color: var(--muted); font-size: 0.92rem; }
+
+    .trust-bar {
+      margin-top: 44px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .partner-chip {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .section { padding: 76px 0; border-bottom: 1px solid var(--border); }
+    .section-alt { background: var(--slate-deep); }
+    .sec-head { max-width: 720px; margin-bottom: 40px; }
+    .sec-head.center { margin: 0 auto 44px; text-align: center; }
+    .sec-title { font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin-bottom: 12px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .tab-btn.active,
+    .tab-btn:hover { background: var(--emerald); color: var(--obsidian); border-color: var(--emerald); }
+
+    .check-list { list-style: none; display: grid; gap: 10px; font-size: 0.9rem; color: var(--muted); }
+    .check-list li::before { content: '▸ '; color: var(--emerald); font-weight: 700; }
+
+    .price-val { font-family: var(--font-mono); font-size: 2.3rem; font-weight: 700; color: var(--emerald); margin: 12px 0; }
+    .comp-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); background: var(--glass); border-radius: 16px; overflow: hidden; }
+    .comp-table th, .comp-table td { padding: 16px 20px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.9rem; }
+    .comp-table th { background: rgba(255,255,255,0.04); color: var(--amber); font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; }
+    .comp-table td.good { color: var(--emerald); font-weight: 600; }
+
+    .faq-item { background: var(--glass); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; }
+    .faq-q { width: 100%; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; text-align: left; font-weight: 600; gap: 16px; }
+    .faq-a { display: none; padding: 0 22px 18px; color: var(--muted); font-size: 0.9rem; }
+    .faq-item.open .faq-a { display: block; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .f-label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 6px; }
+    .f-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 18, 0.75);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .f-input:focus { border-color: var(--emerald); }
+
+    footer { background: #04070C; padding: 64px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 38px; border-bottom: 1px solid var(--border); }
+    footer h5 { font-family: var(--font-mono); font-size: 0.74rem; color: var(--amber); text-transform: uppercase; margin-bottom: 14px; }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+    footer li button { font-size: 0.86rem; color: var(--muted); text-align: left; }
+    footer li button:hover { color: var(--emerald); }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(4, 7, 12, 0.8); backdrop-filter: blur(8px); z-index: 120; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-card { background: var(--slate-deep); border: 1px solid var(--emerald); border-radius: 18px; max-width: 680px; width: 100%; padding: 34px; position: relative; max-height: 86vh; overflow-y: auto; }
+
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-4, .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .mob-btn { display: block; }
+      .grid-2, .grid-3, .grid-4, .form-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="exec-bar">
+    <div class="exec-bar-inner">
+      <span><span class="mono" style="color:var(--emerald);">OBSIDIAN CFO //</span> Executive Tax Strategy &amp; Fractional CFO Advisory</span>
+      <span class="mono" style="color:var(--amber);">256-BIT AES PORTAL · 2FA · SOC 2</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <button class="brand" onclick="goView('home')">
+        <div class="brand-mark">OC</div>
+        <div>
+          <strong style="font-family:var(--font-display); font-size:1rem; display:block;">Obsidian CFO</strong>
+          <span class="mono" style="font-size:0.64rem; color:var(--emerald);">EXECUTIVE ADVISORY</span>
+        </div>
+      </button>
+
+      <ul class="nav-links">
+        <li><button data-v="home" class="active" onclick="goView('home')">Home</button></li>
+        <li><button data-v="services" onclick="goView('services')">Services</button></li>
+        <li><button data-v="pricing" onclick="goView('pricing')">Pricing</button></li>
+        <li><button data-v="industries" onclick="goView('industries')">Industries</button></li>
+        <li><button data-v="about" onclick="goView('about')">About</button></li>
+        <li><button data-v="resources" onclick="goView('resources')">Resources</button></li>
+        <li><button data-v="contact" onclick="goView('contact')">Contact &amp; FAQ</button></li>
+      </ul>
+
+      <button class="btn btn-em nav-cta" style="padding:9px 18px; font-size:0.8rem;" onclick="goView('contact')">Free Discovery Call</button>
+      <button class="mob-btn" onclick="document.getElementById('mobDrawer').classList.add('open')" aria-label="Menu">
+        <svg width="24" height="24" stroke="currentColor" fill="none" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mob-drawer" id="mobDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong class="mono" style="color:var(--emerald);">OBSIDIAN CFO</strong>
+      <button onclick="closeMob()" style="font-size:1.8rem;">&times;</button>
+    </div>
+    <button onclick="goView('home'); closeMob()">Home</button>
+    <button onclick="goView('services'); closeMob()">Services</button>
+    <button onclick="goView('pricing'); closeMob()">Pricing</button>
+    <button onclick="goView('industries'); closeMob()">Industries</button>
+    <button onclick="goView('about'); closeMob()">About Us</button>
+    <button onclick="goView('resources'); closeMob()">Resources</button>
+    <button onclick="goView('contact'); closeMob()">Contact &amp; FAQ</button>
+  </div>
+
+  <!-- ==================== HOME ==================== -->
+  <main id="v-home" class="view active">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">CPA / Chartered Accounting &amp; Strategic Tax Advisory</span>
+            <h1>Stop Overpaying in Taxes. Start Making <span>Data-Driven</span> Financial Decisions.</h1>
+            <p class="hero-sub">We combine proactive tax strategy, spotless monthly bookkeeping, and executive-level advisory to help small businesses, entrepreneurs, and high-income earners protect their wealth and scale with confidence.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <button class="btn btn-em" onclick="goView('contact')">Schedule Your Free Discovery Call</button>
+              <button class="btn btn-glass" onclick="document.getElementById('obsProcess').scrollIntoView({behavior:'smooth'})">See How We Work</button>
+            </div>
+          </div>
+
+          <div class="glass-card" style="border-color:rgba(16,185,129,0.35);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <span class="mono" style="font-size:0.72rem; color:var(--amber);">EXECUTIVE TELEMETRY</span>
+              <span class="mono" style="font-size:0.72rem; color:var(--emerald);">● LIVE ADVISORY</span>
+            </div>
+            <div class="grid-2" style="gap:12px; margin-bottom:14px;">
+              <div style="padding:16px; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:12px;">
+                <span style="font-size:0.74rem; color:var(--muted);">S-Corp Tax Savings</span>
+                <strong class="mono" style="display:block; font-size:1.5rem; color:var(--emerald);">$24,500</strong>
+              </div>
+              <div style="padding:16px; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:12px;">
+                <span style="font-size:0.74rem; color:var(--muted);">Credit Line Unlocked</span>
+                <strong class="mono" style="display:block; font-size:1.5rem; color:var(--amber);">$250,000</strong>
+              </div>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted);">13-week rolling cash flow forecasting, Q4 tax projections, and monthly financials delivered by the 15th.</p>
+          </div>
+        </div>
+
+        <div class="trust-bar">
+          <span style="font-size:0.82rem; color:var(--muted);">Trusted Partners &amp; Certified Experts In:</span>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <span class="partner-chip">QuickBooks ProAdvisor</span>
+            <span class="partner-chip">Xero Partner</span>
+            <span class="partner-chip">Gusto Partner</span>
+            <span class="partner-chip">AICPA / State CPA Society</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Problem -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow" style="color:var(--amber); border-color:rgba(245,158,11,0.3); background:var(--amber-soft);">THE PROBLEM</span>
+          <h2 class="sec-title">Does Your Current Accountant Only Call You Once a Year?</h2>
+          <p style="color:var(--muted);">Most business owners and high earners didn't start their journey because they love spreadsheets and tax codes. Yet too many find themselves trapped by:</p>
+        </div>
+        <div class="grid-4" style="margin-bottom:28px;">
+          <div class="glass-card"><span class="mono" style="color:var(--amber);">01</span><h3 style="margin-top:8px;">Surprise Tax Bills</h3><p>Finding out in April that you owe thousands—when it's already too late to do anything about it.</p></div>
+          <div class="glass-card"><span class="mono" style="color:var(--amber);">02</span><h3 style="margin-top:8px;">Flying Blind</h3><p>Making hiring, spending, or investment decisions based on your bank balance rather than accurate financial reports.</p></div>
+          <div class="glass-card"><span class="mono" style="color:var(--amber);">03</span><h3 style="margin-top:8px;">Radio Silence</h3><p>Sending an email to your CPA and waiting weeks for a cryptic, jargon-filled reply (followed by a surprise bill for a 10-minute phone call).</p></div>
+          <div class="glass-card"><span class="mono" style="color:var(--amber);">04</span><h3 style="margin-top:8px;">Messy Books</h3><p>Spending your Sunday nights categorizing receipts instead of growing your business or enjoying time with family.</p></div>
+        </div>
+        <div class="glass-card" style="text-align:center; border-color:rgba(16,185,129,0.35);">
+          <strong style="color:var(--emerald);">You deserve more than a historian who just records last year's numbers. You deserve a financial strategist focused on your future.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Process -->
+    <section class="section section-alt" id="obsProcess">
+      <div class="container">
+        <div class="sec-head center">
+          <span class="eyebrow">HOW IT WORKS</span>
+          <h2 class="sec-title">Financial Clarity in Three Simple Steps</h2>
+        </div>
+        <div class="grid-3">
+          <div class="glass-card"><span class="mono" style="color:var(--emerald);">STEP 01</span><h3 style="margin-top:8px;">Discovery &amp; Financial Diagnostic</h3><p>We start with a complimentary 30-minute consultation to learn about your business, goals, and pain points. Next, we review your prior two years of tax returns and current accounting setup to uncover missed deductions and hidden inefficiencies.</p></div>
+          <div class="glass-card"><span class="mono" style="color:var(--emerald);">STEP 02</span><h3 style="margin-top:8px;">Seamless Onboarding &amp; Clean-Up</h3><p>We handle the heavy lifting. We connect your accounts to modern cloud accounting software, clean up historical messes, and build a customized tax and financial roadmap—even coordinating directly with your previous accountant so you don't have to have an awkward conversation.</p></div>
+          <div class="glass-card"><span class="mono" style="color:var(--emerald);">STEP 03</span><h3 style="margin-top:8px;">Year-Round Partnership &amp; Growth</h3><p>Every month, you receive clean financial statements and plain-English insights. Every quarter, we meet to review your tax projections and optimize your strategy so there are zero surprises at year-end.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">REAL RESULTS</span>
+          <h2 class="sec-title">Measurable Impact for Real Clients</h2>
+        </div>
+        <div class="grid-2">
+          <div class="glass-card">
+            <span class="mono" style="color:var(--emerald); font-size:1.5rem; font-weight:700;">$24,500 Saved / Yr</span>
+            <h3 style="margin:10px 0;">Case Study 1: Tax Savings via Entity Restructuring</h3>
+            <p style="margin-bottom:8px;"><strong>The Challenge:</strong> A growing Marketing Agency / Consulting Firm earning $450k in profit was operating as a sole proprietorship and losing nearly 40% to self-employment and income taxes.</p>
+            <p style="margin-bottom:8px;"><strong>Our Solution:</strong> We restructured them into an S-Corporation, established reasonable compensation, and implemented a Solo 401(k) and Augusta Rule strategy.</p>
+            <p style="color:var(--emerald); font-weight:600;">The Result: $24,500 saved in annual taxes—legally and sustainably.</p>
+          </div>
+          <div class="glass-card">
+            <span class="mono" style="color:var(--amber); font-size:1.5rem; font-weight:700;">$250,000 Credit Line</span>
+            <h3 style="margin:10px 0;">Case Study 2: From Financial Chaos to Acquisition-Ready</h3>
+            <p style="margin-bottom:8px;"><strong>The Challenge:</strong> An e-commerce brand had 18 months of unreconciled books and couldn't get approved for a business line of credit.</p>
+            <p style="margin-bottom:8px;"><strong>Our Solution:</strong> We completed a full historical clean-up in 3 weeks, integrated inventory accounting, and built a 12-month cash flow forecast.</p>
+            <p style="color:var(--emerald); font-weight:600;">The Result: Secured a $250,000 growth line of credit and improved net profit margins by 6%.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lead Magnet -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="glass-card" style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:32px; align-items:center; border-color:rgba(16,185,129,0.35);">
+          <div>
+            <span class="eyebrow">FREE GUIDE</span>
+            <h2 class="sec-title">Not Ready to Talk Yet? Download Our Free Guide.</h2>
+            <p style="font-weight:600; margin-bottom:8px;">The Business Owner's Tax-Savings Checklist: 15 Overlooked Deductions That Could Save You Thousands This Year.</p>
+            <p style="color:var(--muted);">Stop leaving money on the table. Get our plain-English PDF checklist written by our senior tax advisors.</p>
+          </div>
+          <form onsubmit="event.preventDefault(); document.getElementById('leadOk').style.display='block';" style="display:grid; gap:12px;">
+            <input class="f-input" required placeholder="First Name" />
+            <input class="f-input" type="email" required placeholder="Email Address" />
+            <button type="submit" class="btn btn-em" style="width:100%;">Send Me the Free Guide</button>
+            <p id="leadOk" style="display:none; color:var(--emerald); font-size:0.86rem; font-weight:600;">Sent! Check your inbox for the 15-Point Tax-Savings Checklist.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SERVICES ==================== -->
+  <main id="v-services" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">SERVICES</span>
+          <h1 class="sec-title">Deep-Dive Tax, Accounting &amp; CFO Pillars</h1>
+        </div>
+        <div class="tab-row" id="srvTabs"></div>
+        <div class="glass-card" id="srvDetail"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PRICING ==================== -->
+  <main id="v-pricing" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head center">
+          <span class="eyebrow">FIXED-FEE PACKAGES</span>
+          <h1 class="sec-title">Transparent, Fixed-Fee Pricing. No Surprise Hourly Bills.</h1>
+          <p style="color:var(--muted);">We believe you should feel comfortable calling your accountant with a quick question without worrying that a timer just started. All ongoing packages are billed at a predictable monthly flat rate.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
+            <div>
+              <span class="mono" style="color:var(--muted); font-size:0.72rem;">TIER 1 · SOLOPRENEURS</span>
+              <h3 style="margin-top:6px;">Essential Compliance</h3>
+              <p style="font-size:0.84rem;">Best for Solopreneurs &amp; Early-Stage Businesses</p>
+              <div class="price-val">$450<span style="font-size:0.9rem; color:var(--muted);">/mo</span></div>
+              <ul class="check-list">
+                <li>Monthly bookkeeping &amp; reconciliations (up to 3 accounts)</li>
+                <li>Monthly financial statement package</li>
+                <li>Annual Business &amp; Individual Tax Return preparation</li>
+                <li>Cloud software subscription included</li>
+                <li>Unlimited email support (48-hour response time)</li>
+              </ul>
+            </div>
+            <button class="btn btn-glass" style="width:100%;" onclick="goView('contact')">Get a Custom Quote</button>
+          </div>
+
+          <div class="glass-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:20px; border-color:var(--emerald);">
+            <div>
+              <span class="mono" style="color:var(--emerald); font-size:0.72rem;">TIER 2 · MOST POPULAR</span>
+              <h3 style="margin-top:6px;">Growth &amp; Strategy</h3>
+              <p style="font-size:0.84rem;">Best for Established Small Businesses</p>
+              <div class="price-val">$950<span style="font-size:0.9rem; color:var(--muted);">/mo</span></div>
+              <ul class="check-list">
+                <li>Everything in Essential, plus:</li>
+                <li>Bi-weekly bookkeeping &amp; full-service payroll (up to 10 employees)</li>
+                <li>Quarterly Tax Planning &amp; Projection Reviews</li>
+                <li>S-Corp optimization &amp; reasonable compensation analysis</li>
+                <li>Year-end 1099 &amp; W-2 filings</li>
+                <li>Dedicated Slack/Email channel &amp; quarterly strategy video calls</li>
+              </ul>
+            </div>
+            <button class="btn btn-em" style="width:100%;" onclick="goView('contact')">Book a Discovery Call</button>
+          </div>
+
+          <div class="glass-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:20px; border-color:rgba(245,158,11,0.45);">
+            <div>
+              <span class="mono" style="color:var(--amber); font-size:0.72rem;">TIER 3 · $1M+ COMPANIES</span>
+              <h3 style="margin-top:6px;">Scale &amp; CFO Advisory</h3>
+              <p style="font-size:0.84rem;">Best for High-Growth Companies $1M+</p>
+              <div class="price-val" style="color:var(--amber);">$2,200<span style="font-size:0.9rem; color:var(--muted);">/mo</span></div>
+              <ul class="check-list">
+                <li>Everything in Growth, plus:</li>
+                <li>Weekly bookkeeping, AP/AR management, and accrual-basis accounting</li>
+                <li>Monthly 1-on-1 Fractional CFO strategy meetings</li>
+                <li>Custom KPI dashboards, budgeting, and cash flow forecasting</li>
+                <li>Multi-state tax &amp; complex entity structuring</li>
+                <li>Priority same-day support</li>
+              </ul>
+            </div>
+            <button class="btn btn-glass" style="width:100%;" onclick="goView('contact')">Apply for CFO Advisory</button>
+          </div>
+        </div>
+        <p style="text-align:center; margin-top:24px; color:var(--muted); font-size:0.88rem;">Note: Individual Tax Preparation Only packages start at <span class="mono" style="color:var(--emerald);">$500</span>. Custom quotes provided after reviewing prior-year returns.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== INDUSTRIES ==================== -->
+  <main id="v-industries" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">INDUSTRIES WE SERVE</span>
+          <h1 class="sec-title">Specialized Expertise for Your Industry</h1>
+        </div>
+        <div class="grid-2">
+          <div class="glass-card"><span class="mono" style="color:var(--emerald);">01</span><h3 style="margin-top:8px;">Professional Services &amp; Agencies</h3><p style="color:var(--amber); font-size:0.82rem; margin-bottom:8px;">Consultants, Law Firms, Marketing Agencies, Architects, IT Firms</p><p><strong>Key Focus:</strong> Managing project-based cash flow, contractor (1099) vs. employee classification, partner distributions, and maximizing Qualified Business Income (QBI) deductions.</p></div>
+          <div class="glass-card"><span class="mono" style="color:var(--emerald);">02</span><h3 style="margin-top:8px;">Real Estate Investors, Agents &amp; Construction</h3><p style="color:var(--amber); font-size:0.82rem; margin-bottom:8px;">Brokers, Rental Property Owners, Flippers, Developers, Contractors</p><p><strong>Key Focus:</strong> Cost segregation studies, 1031 exchanges, Real Estate Professional Status (REPS) qualification, passive loss rules, job costing, and progress billing.</p></div>
+          <div class="glass-card"><span class="mono" style="color:var(--emerald);">03</span><h3 style="margin-top:8px;">E-Commerce &amp; Retail Brands</h3><p style="color:var(--amber); font-size:0.82rem; margin-bottom:8px;">Shopify, Amazon FBA, Wholesale, Direct-to-Consumer</p><p><strong>Key Focus:</strong> Accrual-based inventory accounting, Cost of Goods Sold (COGS) tracking, multi-state sales tax nexus (Wayfair compliance), and payment processor clearing reconciliations (Stripe/PayPal/Shopify).</p></div>
+          <div class="glass-card"><span class="mono" style="color:var(--emerald);">04</span><h3 style="margin-top:8px;">Healthcare &amp; Medical Practices</h3><p style="color:var(--amber); font-size:0.82rem; margin-bottom:8px;">Dentists, Physicians, Therapists, MedSpas, Private Practices</p><p><strong>Key Focus:</strong> Equipment depreciation (Section 179), practice acquisition/buy-in structuring, insurance reimbursement reconciliation, and high-earner retirement tax shelters.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ABOUT ==================== -->
+  <main id="v-about" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">WHY SWITCH</span>
+          <h1 class="sec-title">Why Switch to Obsidian CFO?</h1>
+        </div>
+        <table class="comp-table" style="margin-bottom:40px;">
+          <thead><tr><th>Feature</th><th>Traditional Accounting Firms</th><th>Obsidian CFO</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Approach</strong></td><td>Reactive (looks backward once a year)</td><td class="good">Proactive (plans ahead every quarter)</td></tr>
+            <tr><td><strong>Pricing</strong></td><td>Unpredictable hourly billing</td><td class="good">Transparent flat monthly packages</td></tr>
+            <tr><td><strong>Communication</strong></td><td>Slow responses &amp; confusing jargon</td><td class="good">Fast, plain-English guidance</td></tr>
+            <tr><td><strong>Technology</strong></td><td>Paper folders, PDFs, &amp; desktop files</td><td class="good">100% Cloud-based, automated, &amp; mobile-friendly</td></tr>
+            <tr><td><strong>Relationship</strong></td><td>Transactional form-fillers</td><td class="good">Strategic partners invested in your growth</td></tr>
+          </tbody>
+        </table>
+        <div class="glass-card" style="border-color:rgba(16,185,129,0.4);">
+          <span class="eyebrow">DATA SECURITY &amp; CONFIDENTIALITY</span>
+          <h2 style="margin-bottom:10px;">Bank-Level Security for Your Most Sensitive Data</h2>
+          <p style="color:var(--muted);">Protecting your financial privacy is non-negotiable. We never ask you to email sensitive documents like SSNs or bank statements. All files are exchanged via our 256-bit AES encrypted Client Portal, protected by mandatory Two-Factor Authentication (2FA) and SOC 2 compliant cloud infrastructure.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RESOURCES ==================== -->
+  <main id="v-resources" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">RESOURCES</span>
+          <h1 class="sec-title">Financial Insights &amp; Tax Strategies</h1>
+        </div>
+        <div class="grid-3" id="blogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CONTACT & FAQ ==================== -->
+  <main id="v-contact" class="view">
+    <section class="section">
+      <div class="container">
+        <div class="sec-head center">
+          <span class="eyebrow">NEXT STEPS</span>
+          <h1 class="sec-title">What Happens Next?</h1>
+        </div>
+        <div class="grid-3" style="margin-bottom:40px;">
+          <div class="glass-card"><span class="mono" style="color:var(--emerald);">01</span><h3 style="margin-top:8px;">Submit the Form</h3><p>Tell us briefly about your business or personal tax situation.</p></div>
+          <div class="glass-card"><span class="mono" style="color:var(--emerald);">02</span><h3 style="margin-top:8px;">Pick a Time</h3><p>Immediately after submitting, you'll be directed to our calendar to select a 30-minute Discovery Call slot.</p></div>
+          <div class="glass-card"><span class="mono" style="color:var(--emerald);">03</span><h3 style="margin-top:8px;">Get a Clear Plan</h3><p>We'll discuss your goals, answer your questions, and send you a transparent, no-obligation proposal within 48 hours.</p></div>
+        </div>
+        <div class="grid-2" style="align-items:start;">
+          <div class="glass-card">
+            <h2 style="margin-bottom:18px;">Schedule Discovery Call</h2>
+            <form onsubmit="event.preventDefault(); document.getElementById('cOk').style.display='block';" style="display:grid; gap:14px;">
+              <div class="form-grid">
+                <div><label class="f-label">Full Name *</label><input class="f-input" required placeholder="Full Name" /></div>
+                <div><label class="f-label">Email Address *</label><input class="f-input" type="email" required placeholder="you@company.com" /></div>
+              </div>
+              <div><label class="f-label">Preferred Slot</label><select class="f-input"><option>Tomorrow · 10:00 AM EST</option><option>Tomorrow · 2:30 PM EST</option><option>Friday · 11:00 AM EST</option></select></div>
+              <div><label class="f-label">Context &amp; Goals</label><textarea class="f-input" rows="4" placeholder="Tell us about your business or tax goals..."></textarea></div>
+              <button type="submit" class="btn btn-em" style="width:100%;">Confirm Discovery Call</button>
+              <p id="cOk" style="display:none; color:var(--emerald); font-weight:600;">Request confirmed. Calendar link &amp; proposal timeline sent.</p>
+            </form>
+          </div>
+          <div>
+            <h2 style="margin-bottom:16px;">Detailed FAQ</h2>
+            <div id="faqBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><strong style="font-family:var(--font-display); font-size:1.15rem; display:block; margin-bottom:10px;">Obsidian CFO</strong><p style="font-size:0.86rem; color:var(--muted);">Executive tax strategy, monthly cloud accounting, and fractional CFO leadership.</p></div>
+        <div><h5>Navigation</h5><ul><li><button onclick="goView('home')">Home</button></li><li><button onclick="goView('services')">Services</button></li><li><button onclick="goView('pricing')">Pricing</button></li><li><button onclick="goView('industries')">Industries</button></li></ul></div>
+        <div><h5>Firm</h5><ul><li><button onclick="goView('about')">About Us</button></li><li><button onclick="goView('resources')">Resources</button></li><li><button onclick="goView('contact')">Contact &amp; FAQ</button></li></ul></div>
+        <div><h5>Security</h5><p style="font-size:0.84rem; color:var(--muted);">256-bit AES Encrypted Client Portal · Mandatory 2FA · SOC 2 Compliant.</p></div>
+      </div>
+      <div style="padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.78rem; color:var(--muted);">
+        <span>&copy; 2026 Obsidian CFO. All Rights Reserved.</span>
+        <span>Obsidian CFO Dark Mode Executive · Accountant Portfolio</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-card">
+      <button onclick="document.getElementById('modalBg').classList.remove('open')" style="position:absolute; top:16px; right:20px; font-size:1.6rem;">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const SERVICES = {
+      tax: { title: 'Service Pillar 1: Strategic Tax Planning & Preparation', tag: 'Turn tax season from a source of anxiety into a competitive advantage.', overview: 'Tax preparation is simply putting the right numbers in the right boxes after the year is over. Tax planning is legally engineering your finances throughout the year to minimize what you owe. We do both.', items: ['Comprehensive preparation of Federal, State, and Local returns (Forms 1040, 1120, 1120-S, 1065, 1041).', 'Mid-year and Q4 Tax Projection Meetings (know what you owe months before it’s due).', 'Entity structure optimization (LLC vs. S-Corp vs. C-Corp analysis).', 'Retirement & wealth-building tax strategies (SEP IRA, Solo 401(k), Defined Benefit Plans, HSA optimization).', 'Multi-state nexus and sales tax compliance.', 'Proactive IRS notice response and audit defense.'] },
+      bookkeeping: { title: 'Service Pillar 2: Outsourced Accounting & Monthly Bookkeeping', tag: 'Spotless, audit-ready financials delivered like clockwork every month.', overview: 'Accurate bookkeeping is the foundation of every smart business decision. We become your dedicated virtual accounting department, automating tedious workflows so you always know exactly where your money is going.', items: ['Dedicated account manager and cloud software setup (QuickBooks Online or Xero).', 'Weekly transaction categorization and monthly bank/credit card/loan reconciliations.', 'Accounts Payable (bill pay management) and Accounts Receivable tracking.', 'Monthly Financial Reporting Package (Profit & Loss, Balance Sheet, Statement of Cash Flows) delivered by the 15th of every month.', 'Full-service Payroll management, payroll tax filings, and year-end W-2/1099 preparation.', 'Receipt capture automation via Dext or Hubdoc (no more shoeboxes of paper).'] },
+      cfo: { title: 'Service Pillar 3: Fractional CFO & Business Advisory', tag: 'Executive financial leadership without the $200,000/year salary.', overview: 'Designed for growing businesses generating $500k–$10M+ in revenue that need high-level financial strategy to break through revenue plateaus, manage cash flow crunches, or prepare for investors.', items: ['Rolling 13-week cash flow forecasting and annual budgeting.', 'Custom KPI dashboards tailored to your industry (gross margin, customer acquisition cost, burn rate, runway).', 'Pricing strategy and service/product profitability analysis.', 'Bank financing, investor pitch deck financials, and due diligence support.', 'Monthly 1-on-1 strategy calls with a Senior Advisor.'] },
+      cleanup: { title: 'Service Pillar 4: Catch-Up, Clean-Up & Tax Resolution', tag: 'Behind on your books or taxes? We’ll fix it—zero judgment.', overview: 'Whether you’ve missed a few months of bookkeeping or haven’t filed tax returns in three years, avoiding the problem only makes penalties grow. We step in to untangle the mess, reconstruct missing records, and negotiate directly with tax authorities on your behalf.', items: ['Historical bookkeeping clean-up and reconciliation.', 'Unfiled multi-year tax return preparation.', 'IRS / state tax authority negotiation and penalty abatement.', 'Seamless transition into a monthly routine.'] }
+    };
+    const ARTICLES = [
+      { title: 'LLC vs. S-Corp: At What Income Level Does Switching Actually Save You Money?', cat: 'TAX STRATEGY', summary: 'Evaluate self-employment tax thresholds and reasonable salary rules to maximize annual savings.' },
+      { title: 'The Complete Small Business Tax Deduction Checklist for 2026', cat: 'CHECKLIST', summary: 'Every legitimate business deduction—from Section 179 to Solo 401(k) and Augusta Rule strategies.' },
+      { title: 'Cash vs. Accrual Accounting: Which Method Is Right for Your Growing Business?', cat: 'ACCOUNTING', summary: 'Choose the right reporting method for inventory, project billing, and institutional financing.' },
+      { title: 'How to Switch Accountants Smoothly (Without Losing Data or Stressing Out)', cat: 'ADVISORY', summary: 'How we coordinate directly with your prior CPA to transfer returns and depreciation schedules.' },
+      { title: '5 Cash Flow Mistakes That Sink Profitable Businesses—and How to Fix Them', cat: 'CFO ADVISORY', summary: 'Build a 13-week rolling cash flow forecast to eliminate working capital surprises.' }
+    ];
+    const FAQS = [
+      ['Is it difficult to switch from my current accountant to you?', 'Not at all—and you don’t even have to wait until the end of the year to switch. With your written permission, we contact your previous accountant directly to request your historical tax returns, depreciation schedules, and accounting files. Most transitions are completely seamless and take less than two weeks.'],
+      ['What if my books are a total mess right now?', 'Take a deep breath—we’ve seen it all, and there is zero judgment here. Many of our best long-term clients came to us with years of unfiled taxes or disorganized spreadsheets. We’ll start with a fixed-fee Clean-Up Project to get everything accurate and compliant before moving you into a smooth monthly routine.'],
+      ['Do I need to live near your office to work with you?', 'No. While we love meeting local clients in person, our entire workflow is built on secure cloud technology and video conferencing. We actively serve clients across all 50 states.'],
+      ['What happens if I get audited by the IRS?', 'Because we maintain thorough, audit-ready documentation for every return we file, audits are rare. However, if you ever receive a notice from the IRS or state tax board, you don’t have to face it alone. Simply upload the notice to your portal, and our team will review it and represent you directly.'],
+      ['When is the best time of year to hire a new accountant?', 'Honestly, the earlier the better. Tax strategies (like changing entity elections, adjusting payroll, or funding certain retirement plans) must be executed before December 31st. Hiring us outside of peak tax season gives us maximum runway to save you money this year.']
+    ];
+    function closeMob() { document.getElementById('mobDrawer').classList.remove('open'); }
+    function goView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('v-' + id).classList.add('active');
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.v === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openSrv(key = 'tax') {
+      document.getElementById('srvTabs').innerHTML = Object.keys(SERVICES).map(k => `<button class="tab-btn ${k===key?'active':''}" onclick="openSrv('${k}')">${SERVICES[k].title.split(':')[0]}</button>`).join('');
+      const s = SERVICES[key];
+      document.getElementById('srvDetail').innerHTML = `<span class="eyebrow">${s.tag}</span><h2 style="font-size:1.85rem; margin-bottom:12px;">${s.title}</h2><p style="color:var(--muted); margin-bottom:20px; max-width:780px;">${s.overview}</p><ul class="check-list" style="margin-bottom:24px;">${s.items.map(i => `<li>${i}</li>`).join('')}</ul><button class="btn btn-em" onclick="goView('contact')">Schedule Free Discovery Call</button>`;
+    }
+    document.getElementById('blogGrid').innerHTML = ARTICLES.map(a => `
+      <div class="glass-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+        <div><span class="eyebrow">${a.cat}</span><h3>${a.title}</h3><p style="margin-top:8px;">${a.summary}</p></div>
+        <button class="btn btn-glass" style="width:100%;" onclick="openArticle('${a.title.replace(/'/g,"\\'")}', '${a.summary.replace(/'/g,"\\'")}')">Read Guide &rarr;</button>
+      </div>
+    `).join('');
+    function openArticle(title, summary) {
+      document.getElementById('modalContent').innerHTML = `<span class="eyebrow">EXECUTIVE BRIEFING</span><h2 style="margin-bottom:12px;">${title}</h2><p style="color:var(--muted); margin-bottom:20px;">${summary}</p><button class="btn btn-em" onclick="document.getElementById('modalBg').classList.remove('open'); goView('contact');">Book Discovery Call</button>`;
+      document.getElementById('modalBg').classList.add('open');
+    }
+    document.getElementById('faqBox').innerHTML = FAQS.map((f, i) => `
+      <div class="faq-item ${i===0?'open':''}">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${f[0]}</span><span style="color:var(--emerald);">+</span></button>
+        <div class="faq-a">${f[1]}</div>
+      </div>
+    `).join('');
+    openSrv('tax');
+  </script>
+</body>
+</html>
