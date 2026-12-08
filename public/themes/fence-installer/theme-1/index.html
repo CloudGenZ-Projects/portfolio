@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>vFence Installer | Architectural Wood, Aluminum & Privacy Perimeters</title>
-  <meta name="description" content="Wood, aluminum, and privacy fencing thoughtfully designed and expertly installed. Define your space with vFence Installer.">
-  
+  <meta name="description"
+    content="Wood, aluminum, and privacy fencing thoughtfully designed and expertly installed. Define your space with vFence Installer.">
+
   <!-- Typography: Manrope (Headings) & DM Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <style>
     /* ==========================================================================
@@ -17,11 +21,16 @@
        ========================================================================== */
     :root {
       /* Color System */
-      --color-charcoal: #202522; /* Primary */
-      --color-limestone: #F5F3EE; /* Background */
-      --color-sage: #7C8A72; /* Secondary */
-      --color-oak: #B88A61; /* Tertiary */
-      --color-stone: #DCD8CE; /* Surface Container */
+      --color-charcoal: #202522;
+      /* Primary */
+      --color-limestone: #F5F3EE;
+      /* Background */
+      --color-sage: #7C8A72;
+      /* Secondary */
+      --color-oak: #B88A61;
+      /* Tertiary */
+      --color-stone: #DCD8CE;
+      /* Surface Container */
       --color-graphite: #343B37;
       --color-surface: #FFFFFF;
       --color-outline: #D1CEC7;
@@ -29,9 +38,15 @@
       --color-success: #2E593F;
 
       /* Spacing System (8-point rhythm) */
-      --space-1: 4px;   --space-2: 8px;   --space-3: 12px;
-      --space-4: 16px;  --space-6: 24px;  --space-8: 32px;
-      --space-12: 48px; --space-16: 64px; --space-24: 96px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-24: 96px;
 
       /* Typography System */
       --font-display: 'Manrope', sans-serif;
@@ -41,8 +56,10 @@
       --radius-sm: 4px;
       --radius-md: 8px;
       --radius-lg: 12px;
+      --radius-pill: 999px;
       --shadow-soft: 0 4px 24px rgba(32, 37, 34, 0.06);
-      
+      --shadow-nav: 0 12px 36px rgba(32, 37, 34, 0.09);
+
       /* Transitions */
       --ease-micro: 150ms cubic-bezier(0.2, 0, 0, 1);
       --ease-standard: 250ms cubic-bezier(0.2, 0, 0, 1);
@@ -52,69 +69,205 @@
     /* ==========================================================================
        2. RESET & BASE STYLES
        ========================================================================== */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      scroll-padding-top: 108px;
+    }
+
     body {
       font-family: var(--font-body);
       background-color: var(--color-limestone);
       color: var(--color-charcoal);
       line-height: 1.6;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    img { max-width: 100%; height: auto; display: block; object-fit: cover; }
-    a { text-decoration: none; color: inherit; transition: color var(--ease-micro); }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; }
-    ul { list-style: none; }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: color var(--ease-micro);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
 
     /* ==========================================================================
        3. TYPOGRAPHY
        ========================================================================== */
-    h1, h2, h3, .display {
+    h1,
+    h2,
+    h3,
+    h4,
+    .display {
       font-family: var(--font-display);
       font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--color-charcoal);
     }
-    .display { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.0; }
-    h1 { font-size: clamp(2.25rem, 4vw, 3.75rem); line-height: 1.1; }
-    h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.2; }
-    h3 { font-size: 1.5rem; line-height: 1.3; }
+
+    .display {
+      font-size: clamp(2.35rem, 5vw, 4.5rem);
+      line-height: 1.02;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.75rem);
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3vw, 2.5rem);
+      line-height: 1.18;
+    }
+
+    h3 {
+      font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+      line-height: 1.3;
+    }
+
     .eyebrow {
       font-family: var(--font-body);
       font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.11em;
       font-weight: 600;
       color: var(--color-graphite);
       margin-bottom: var(--space-4);
-      display: block;
+      display: inline-block;
     }
-    .body-large { font-size: 1.125rem; line-height: 1.7; color: var(--color-graphite); }
-    .text-center { text-align: center; }
+
+    .body-large {
+      font-size: clamp(1rem, 1.3vw, 1.125rem);
+      line-height: 1.7;
+      color: var(--color-graphite);
+    }
+
+    .text-center {
+      text-align: center;
+    }
 
     /* ==========================================================================
        4. LAYOUT & GRID
        ========================================================================== */
     .container {
       width: 100%;
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 0 var(--space-6);
+      padding: 0 var(--space-4);
     }
-    .section-padding { padding: var(--space-16) 0; }
-    @media (min-width: 768px) {
-      .container { padding: 0 var(--space-12); }
-      .section-padding { padding: var(--space-24) 0; }
+
+    .section-padding {
+      padding: var(--space-12) 0;
     }
-    .grid { display: grid; gap: var(--space-6); }
-    @media (min-width: 768px) {
-      .grid-2 { grid-template-columns: repeat(2, 1fr); gap: var(--space-12); }
-      .grid-3 { grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
-      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 var(--space-6);
+      }
+
+      .section-padding {
+        padding: var(--space-16) 0;
+      }
     }
-    .editorial-grid { display: grid; gap: var(--space-12); }
+
     @media (min-width: 1024px) {
-      .editorial-grid { grid-template-columns: 5fr 7fr; align-items: center; }
+      .container {
+        padding: 0 var(--space-12);
+      }
+
+      .section-padding {
+        padding: var(--space-24) 0;
+      }
+    }
+
+    .grid {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-6);
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-6);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-8);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-6);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-12);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-8);
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-6);
+      }
+    }
+
+    .editorial-grid {
+      display: grid;
+      gap: var(--space-8);
+    }
+
+    @media (min-width: 1024px) {
+      .editorial-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: var(--space-12);
+        align-items: center;
+      }
+
+      .editorial-grid-reverse {
+        grid-template-columns: 7fr 5fr;
+      }
     }
 
     /* ==========================================================================
@@ -122,30 +275,85 @@
        ========================================================================== */
     /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 0 var(--space-6); height: 48px;
-      font-weight: 500; font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 var(--space-6);
+      min-height: 48px;
+      font-weight: 500;
+      font-size: 0.95rem;
       border-radius: var(--radius-md);
       transition: all var(--ease-micro);
+      white-space: nowrap;
     }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0 var(--space-4);
+      font-size: 0.875rem;
+    }
+
     .btn-primary {
-      background-color: var(--color-charcoal); color: var(--color-surface);
+      background-color: var(--color-charcoal);
+      color: var(--color-surface);
     }
+
     .btn-primary:hover {
-      background-color: var(--color-graphite); transform: translateY(-1px);
+      background-color: var(--color-graphite);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(32, 37, 34, 0.14);
     }
+
     .btn-secondary {
-      background-color: transparent; border: 1px solid var(--color-outline);
+      background-color: transparent;
+      border: 1px solid var(--color-outline);
       color: var(--color-charcoal);
     }
+
     .btn-secondary:hover {
-      border-color: var(--color-charcoal); background-color: var(--color-surface);
+      border-color: var(--color-charcoal);
+      background-color: var(--color-surface);
     }
+
+    .btn-light {
+      background-color: var(--color-surface);
+      color: var(--color-charcoal);
+    }
+
+    .btn-light:hover {
+      background-color: var(--color-limestone);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--color-surface);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--color-surface);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
     .btn-text {
-      color: var(--color-charcoal); border-bottom: 1px solid transparent;
-      padding: 0; height: auto; border-radius: 0;
+      color: var(--color-charcoal);
+      border-bottom: 1px solid transparent;
+      padding: 2px 0;
+      height: auto;
+      border-radius: 0;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all var(--ease-micro);
     }
-    .btn-text:hover { border-bottom-color: var(--color-charcoal); }
+
+    .btn-text:hover {
+      border-bottom-color: var(--color-charcoal);
+      color: var(--color-oak);
+    }
 
     /* Cards */
     .card {
@@ -153,226 +361,1526 @@
       border: 1px solid var(--color-outline);
       border-radius: var(--radius-md);
       overflow: hidden;
-      transition: border-color var(--ease-standard);
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--ease-standard), transform var(--ease-standard), box-shadow var(--ease-standard);
     }
-    .card:hover { border-color: var(--color-charcoal); }
-    .card-img { height: 280px; width: 100%; border-bottom: 1px solid var(--color-outline); }
-    .card-content { padding: var(--space-6); }
+
+    .card:hover {
+      border-color: var(--color-charcoal);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-img-wrap {
+      overflow: hidden;
+      border-bottom: 1px solid var(--color-outline);
+      aspect-ratio: 16 / 11;
+    }
+
+    .card-img {
+      height: 100%;
+      width: 100%;
+      transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .card:hover .card-img {
+      transform: scale(1.04);
+    }
+
+    .card-content {
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-content .card-footer-action {
+      margin-top: auto;
+      padding-top: var(--space-3);
+    }
+
+    /* Pills & Badges */
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-limestone);
+      color: var(--color-graphite);
+      border: 1px solid var(--color-outline);
+    }
 
     /* Forms */
-    .input-group { margin-bottom: var(--space-4); }
-    .input-label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: var(--space-2); }
+    .input-group {
+      margin-bottom: var(--space-4);
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: var(--space-2);
+    }
+
     .input-field {
-      width: 100%; height: 48px; padding: 0 var(--space-3);
-      border: 1px solid var(--color-outline); border-radius: var(--radius-md);
-      background-color: var(--color-surface); font-family: inherit; font-size: 1rem;
+      width: 100%;
+      height: 48px;
+      padding: 0 var(--space-3);
+      border: 1px solid var(--color-outline);
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface);
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--color-charcoal);
       transition: all var(--ease-micro);
     }
+
     .input-field:focus {
-      outline: none; border-color: var(--color-charcoal); box-shadow: 0 0 0 2px rgba(32,37,34,0.1);
+      outline: none;
+      border-color: var(--color-charcoal);
+      box-shadow: 0 0 0 3px rgba(32, 37, 34, 0.1);
     }
-    .radio-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-4); }
+
+    .radio-card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    @media (min-width: 480px) {
+      .radio-card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     .radio-card {
-      border: 1px solid var(--color-outline); border-radius: var(--radius-md);
-      padding: var(--space-4); cursor: pointer; text-align: center; font-weight: 500;
-      transition: all var(--ease-micro); background: var(--color-surface);
+      border: 1px solid var(--color-outline);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      cursor: pointer;
+      text-align: center;
+      font-weight: 500;
+      transition: all var(--ease-micro);
+      background: var(--color-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
     }
-    .radio-card input { display: none; }
-    .radio-card:hover { border-color: var(--color-sage); }
-    .radio-card.selected { border-color: var(--color-charcoal); background-color: var(--color-stone); }
+
+    .radio-card input {
+      display: none;
+    }
+
+    .radio-card:hover {
+      border-color: var(--color-sage);
+    }
+
+    .radio-card.selected {
+      border-color: var(--color-charcoal);
+      background-color: var(--color-stone);
+      box-shadow: inset 0 0 0 1px var(--color-charcoal);
+    }
 
     /* Animations (Motion System) */
-    .reveal { opacity: 0; transform: translateY(20px); transition: all var(--ease-reveal); }
-    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--ease-reveal), transform var(--ease-reveal);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
 
     /* ==========================================================================
-       6. SECTION SPECIFIC STYLES
+       6. REDESIGNED ARCHITECTURAL NAVBAR & MOBILE DRAWER
        ========================================================================== */
-    
-    /* Header & Nav */
-    header {
-      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
-      height: 80px; display: flex; align-items: center;
-      transition: background-color var(--ease-standard), border-bottom var(--ease-standard);
-      border-bottom: 1px solid transparent;
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: padding var(--ease-standard);
     }
-    header.scrolled {
-      background-color: rgba(245, 243, 238, 0.95); /* Limestone with opacity */
-      backdrop-filter: blur(12px);
+
+    /* Top Architectural Utility Strip (Desktop) */
+    .nav-utility {
+      background-color: var(--color-charcoal);
+      color: var(--color-stone);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      max-height: 40px;
+      transition: max-height var(--ease-standard), opacity var(--ease-standard);
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-utility {
+        display: block;
+      }
+    }
+
+    .site-header.scrolled .nav-utility {
+      max-height: 0;
+      opacity: 0;
+    }
+
+    .nav-utility-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 36px;
+    }
+
+    .utility-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .utility-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--color-oak);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .utility-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .utility-links a:hover {
+      color: var(--color-surface);
+    }
+
+    /* Main Floating Architectural Navigation Frame */
+    .nav-shell-wrap {
+      padding: var(--space-3) var(--space-4) 0;
+      transition: padding var(--ease-standard);
+    }
+
+    @media (min-width: 1024px) {
+      .nav-shell-wrap {
+        padding: var(--space-4) var(--space-8) 0;
+      }
+
+      .site-header.scrolled .nav-shell-wrap {
+        padding: var(--space-3) var(--space-8) 0;
+      }
+    }
+
+    .nav-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      height: 68px;
+      padding: 0 var(--space-4);
+      background-color: rgba(245, 243, 238, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(209, 206, 199, 0.9);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      transition: all var(--ease-standard);
+    }
+
+    @media (min-width: 1024px) {
+      .nav-shell {
+        height: 74px;
+        padding: 0 var(--space-6);
+      }
+    }
+
+    .site-header.scrolled .nav-shell {
+      background-color: rgba(255, 255, 255, 0.94);
+      border-color: var(--color-outline);
+      box-shadow: var(--shadow-nav);
+    }
+
+    /* Architectural Brand Mark */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-charcoal);
+      color: var(--color-limestone);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+
+    .logo span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      color: var(--color-graphite);
+      margin-top: 2px;
+    }
+
+    /* Center Desktop Links with Hairline Dividers */
+    .nav-center {
+      display: none;
+      align-items: center;
+      gap: var(--space-1);
+      padding: 4px;
+      background-color: rgba(220, 216, 206, 0.42);
+      border: 1px solid rgba(209, 206, 199, 0.65);
+      border-radius: var(--radius-md);
+    }
+
+    @media (min-width: 1120px) {
+      .nav-center {
+        display: flex;
+      }
+    }
+
+    .nav-center a {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--color-graphite);
+      padding: 8px 13px;
+      border-radius: 6px;
+      position: relative;
+      transition: all var(--ease-micro);
+    }
+
+    .nav-center a:hover {
+      color: var(--color-charcoal);
+      background-color: rgba(255, 255, 255, 0.72);
+    }
+
+    .nav-center a.active-link {
+      color: var(--color-charcoal);
+      background-color: var(--color-surface);
+      box-shadow: 0 1px 4px rgba(32, 37, 34, 0.08);
+      font-weight: 600;
+    }
+
+    /* Right Nav Action Group */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .nav-commercial-link {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--color-graphite);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      transition: all var(--ease-micro);
+    }
+
+    .nav-commercial-link:hover {
+      border-color: var(--color-outline);
+      background-color: var(--color-surface);
+      color: var(--color-charcoal);
+    }
+
+    @media (min-width: 1240px) {
+      .nav-commercial-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+    }
+
+    .nav-cta-desktop {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .nav-cta-desktop {
+        display: inline-flex;
+      }
+    }
+
+    /* Mobile Hamburger Button */
+    .mobile-menu-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-outline);
+      background-color: var(--color-surface);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all var(--ease-micro);
+    }
+
+    .mobile-menu-btn:hover {
+      border-color: var(--color-charcoal);
+    }
+
+    .mobile-menu-btn span {
+      display: block;
+      width: 18px;
+      height: 1.8px;
+      background-color: var(--color-charcoal);
+      transition: transform var(--ease-standard), opacity var(--ease-standard);
+    }
+
+    .mobile-menu-btn[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(6.8px) rotate(45deg);
+    }
+
+    .mobile-menu-btn[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-menu-btn[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-6.8px) rotate(-45deg);
+    }
+
+    @media (min-width: 1120px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    /* Slide-Over Mobile Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(32, 37, 34, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 1090;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--ease-standard);
+    }
+
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(88vw, 390px);
+      background-color: var(--color-limestone);
+      border-left: 1px solid var(--color-outline);
+      z-index: 1100;
+      transform: translateX(100%);
+      transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-6);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--space-6);
       border-bottom: 1px solid var(--color-outline);
     }
-    .nav-container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-    .logo { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.05em; }
-    .logo span { display: block; font-family: var(--font-body); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; color: var(--color-graphite); }
-    .nav-links { display: none; gap: var(--space-8); }
-    .nav-links a { font-weight: 500; font-size: 0.9rem; }
-    .nav-links a:hover { color: var(--color-oak); }
-    .mobile-menu-btn { display: block; padding: var(--space-2); }
-    @media (min-width: 1024px) {
-      .nav-links { display: flex; align-items: center; }
-      .mobile-menu-btn { display: none; }
+
+    .drawer-close {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-outline);
+      background: var(--color-surface);
+      font-size: 1.4rem;
+      display: grid;
+      place-items: center;
     }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      margin: var(--space-6) 0;
+    }
+
+    .drawer-nav a {
+      padding: 14px 4px;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(209, 206, 199, 0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-nav a span {
+      font-size: 0.78rem;
+      font-family: var(--font-body);
+      color: var(--color-oak);
+    }
+
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--color-outline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    /* ==========================================================================
+       7. SECTION SPECIFIC STYLES
+       ========================================================================== */
 
     /* Hero (Split Composition) */
     .hero {
-      min-height: 100vh; padding-top: 80px; display: flex; align-items: center;
+      min-height: 100vh;
+      padding-top: 112px;
+      padding-bottom: var(--space-12);
+      display: flex;
+      align-items: center;
     }
-    .hero-grid { align-items: center; }
-    .hero-content { padding-right: var(--space-8); }
-    .hero-img-wrapper {
-      height: 60vh; width: 100%; border-radius: var(--radius-sm); overflow: hidden;
-    }
+
     @media (min-width: 1024px) {
-      .hero-img-wrapper { height: 80vh; }
+      .hero {
+        padding-top: 148px;
+        padding-bottom: var(--space-16);
+      }
     }
-    .hero-img { width: 100%; height: 100%; object-position: center; transition: transform 6s ease-out; }
-    .hero:hover .hero-img { transform: scale(1.03); }
-    .hero-ctas { display: flex; gap: var(--space-4); margin-top: var(--space-8); flex-wrap: wrap; }
+
+    .hero-grid {
+      align-items: center;
+    }
+
+    .hero-content {
+      padding-right: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-content {
+        padding-right: var(--space-6);
+      }
+    }
+
+    .hero-img-wrapper {
+      position: relative;
+      height: 46vh;
+      min-height: 320px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--color-outline);
+    }
+
+    @media (min-width: 768px) {
+      .hero-img-wrapper {
+        height: 58vh;
+        min-height: 420px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-img-wrapper {
+        height: 74vh;
+        max-height: 760px;
+      }
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-position: center;
+      transition: transform 6s ease-out;
+    }
+
+    .hero:hover .hero-img {
+      transform: scale(1.03);
+    }
+
+    .hero-caption-card {
+      position: absolute;
+      left: var(--space-4);
+      right: var(--space-4);
+      bottom: var(--space-4);
+      background: rgba(32, 37, 34, 0.84);
+      backdrop-filter: blur(10px);
+      color: var(--color-surface);
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 640px) {
+      .hero-caption-card {
+        left: var(--space-6);
+        right: auto;
+        max-width: 420px;
+      }
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: var(--space-3);
+      margin-top: var(--space-8);
+      flex-wrap: wrap;
+    }
+
+    .hero-ctas .btn {
+      width: 100%;
+    }
+
+    @media (min-width: 480px) {
+      .hero-ctas .btn {
+        width: auto;
+      }
+    }
 
     /* Trust Strip */
-    .trust-strip { background-color: var(--color-stone); padding: var(--space-6) 0; }
-    .trust-items { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
-    .trust-item { flex: 1; min-width: 200px; }
-    .trust-item h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: var(--space-1); }
-    .trust-item p { font-size: 0.8rem; color: var(--color-graphite); }
+    .trust-strip {
+      background-color: var(--color-stone);
+      border-top: 1px solid var(--color-outline);
+      border-bottom: 1px solid var(--color-outline);
+      padding: var(--space-8) 0;
+    }
+
+    .trust-items {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 560px) {
+      .trust-items {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .trust-items {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .trust-item {
+      border-left: 2px solid var(--color-oak);
+      padding-left: var(--space-4);
+    }
+
+    .trust-item h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+
+    .trust-item p {
+      font-size: 0.84rem;
+      color: var(--color-graphite);
+    }
 
     /* Intro Statement */
-    .intro-img { border-radius: var(--radius-sm); height: 100%; min-height: 400px; }
+    .intro-img-stack {
+      display: grid;
+      gap: var(--space-4);
+    }
 
-    /* Portfolio (Asymmetrical) */
-    .portfolio-grid { display: grid; gap: var(--space-6); }
-    .portfolio-item { position: relative; border-radius: var(--radius-sm); overflow: hidden; }
-    .portfolio-item img { transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1); }
-    .portfolio-item:hover img { transform: scale(1.04); }
-    .portfolio-meta {
-      position: absolute; bottom: 0; left: 0; width: 100%;
-      padding: var(--space-6); background: linear-gradient(to top, rgba(32,37,34,0.9), transparent);
+    .intro-img {
+      border-radius: var(--radius-md);
+      width: 100%;
+      height: 340px;
+      border: 1px solid var(--color-outline);
+    }
+
+    @media (min-width: 768px) {
+      .intro-img {
+        height: 440px;
+      }
+    }
+
+    .intro-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    .metric-box {
+      background: var(--color-surface);
+      border: 1px solid var(--color-outline);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+
+    .metric-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      color: var(--color-charcoal);
+    }
+
+    .metric-box span {
+      font-size: 0.76rem;
+      color: var(--color-graphite);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* NEW: Material Library & Technical Specs Tabs */
+    .material-section {
+      background-color: var(--color-stone);
+      border-top: 1px solid var(--color-outline);
+      border-bottom: 1px solid var(--color-outline);
+    }
+
+    .spec-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-8);
+    }
+
+    .spec-tab-btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-outline);
+      background-color: var(--color-limestone);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-graphite);
+      transition: all var(--ease-micro);
+    }
+
+    .spec-tab-btn:hover {
+      border-color: var(--color-charcoal);
+      color: var(--color-charcoal);
+    }
+
+    .spec-tab-btn.active {
+      background-color: var(--color-charcoal);
+      border-color: var(--color-charcoal);
       color: var(--color-surface);
     }
+
+    .spec-panel {
+      display: none;
+      animation: fadeIn var(--ease-standard);
+    }
+
+    .spec-panel.active {
+      display: grid;
+      gap: var(--space-8);
+    }
+
     @media (min-width: 1024px) {
-      .portfolio-grid { grid-template-columns: repeat(12, 1fr); grid-auto-rows: 300px; gap: var(--space-4); }
-      .p-large { grid-column: span 8; grid-row: span 2; }
-      .p-small-1 { grid-column: span 4; grid-row: span 1; }
-      .p-small-2 { grid-column: span 4; grid-row: span 1; }
-      .portfolio-item img { height: 100%; width: 100%; }
+      .spec-panel.active {
+        grid-template-columns: 6fr 6fr;
+        align-items: stretch;
+        gap: var(--space-12);
+      }
+    }
+
+    .spec-media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+
+    .spec-media-main {
+      grid-column: span 2;
+      height: 280px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-outline);
+    }
+
+    .spec-media-sub {
+      height: 160px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-outline);
+    }
+
+    .spec-card-body {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-outline);
+      border-radius: var(--radius-md);
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 768px) {
+      .spec-card-body {
+        padding: var(--space-8);
+      }
+    }
+
+    .spec-list {
+      margin: var(--space-6) 0;
+      border-top: 1px solid var(--color-outline);
+    }
+
+    .spec-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-outline);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 560px) {
+      .spec-row {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: var(--space-4);
+      }
+    }
+
+    .spec-row dt {
+      color: var(--color-graphite);
+      font-weight: 500;
+    }
+
+    .spec-row dd {
+      color: var(--color-charcoal);
+      font-weight: 600;
+      text-align: left;
+    }
+
+    @media (min-width: 560px) {
+      .spec-row dd {
+        text-align: right;
+      }
+    }
+
+    /* NEW: Commercial & Business Solutions Section */
+    .business-section {
+      background-color: var(--color-charcoal);
+      color: var(--color-limestone);
+    }
+
+    .business-section h2,
+    .business-section h3 {
+      color: var(--color-surface);
+    }
+
+    .business-section .eyebrow {
+      color: var(--color-oak);
+    }
+
+    .business-card {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--ease-standard), transform var(--ease-standard);
+    }
+
+    .business-card:hover {
+      border-color: var(--color-oak);
+      transform: translateY(-3px);
+    }
+
+    .business-card-img {
+      height: 230px;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .business-card-body {
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .business-points {
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.87rem;
+      color: var(--color-stone);
+    }
+
+    .business-points li::before {
+      content: "— ";
+      color: var(--color-oak);
+    }
+
+    .business-banner {
+      margin-top: var(--space-12);
+      padding: var(--space-6);
+      border-radius: var(--radius-md);
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      gap: var(--space-6);
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .business-banner {
+        grid-template-columns: 8fr 4fr;
+        padding: var(--space-8);
+      }
+    }
+
+    .capabilities-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    .cap-pill {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--color-limestone);
+    }
+
+    /* Portfolio (Asymmetrical + Filterable Gallery) */
+    .portfolio-grid {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .portfolio-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 280px;
+      border: 1px solid var(--color-outline);
+    }
+
+    .portfolio-item img {
+      height: 100%;
+      width: 100%;
+      transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .portfolio-meta {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: var(--space-6);
+      background: linear-gradient(to top, rgba(32, 37, 34, 0.92), rgba(32, 37, 34, 0.35) 65%, transparent);
+      color: var(--color-surface);
+    }
+
+    @media (min-width: 1024px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(12, 1fr);
+        grid-auto-rows: 290px;
+        gap: var(--space-4);
+      }
+
+      .p-large {
+        grid-column: span 8;
+        grid-row: span 2;
+      }
+
+      .p-small-1 {
+        grid-column: span 4;
+        grid-row: span 1;
+      }
+
+      .p-small-2 {
+        grid-column: span 4;
+        grid-row: span 1;
+      }
+    }
+
+    /* Filterable Extended Gallery */
+    .gallery-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+      margin: var(--space-12) 0 var(--space-6);
+      padding-top: var(--space-8);
+      border-top: 1px solid var(--color-outline);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-outline);
+      background: var(--color-surface);
+      color: var(--color-graphite);
+      transition: all var(--ease-micro);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--color-charcoal);
+      color: var(--color-charcoal);
+    }
+
+    .filter-btn.active {
+      background: var(--color-charcoal);
+      border-color: var(--color-charcoal);
+      color: var(--color-surface);
+    }
+
+    .gallery-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-outline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: all var(--ease-standard);
+    }
+
+    .gallery-card.hidden {
+      display: none;
+    }
+
+    .gallery-card-img {
+      height: 220px;
+      width: 100%;
+      border-bottom: 1px solid var(--color-outline);
+    }
+
+    .gallery-card-body {
+      padding: var(--space-4);
+    }
+
+    /* NEW: Architectural Details & Gates Strip */
+    .detail-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-outline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-card img {
+      height: 200px;
+      width: 100%;
+      border-bottom: 1px solid var(--color-outline);
+    }
+
+    .detail-card-body {
+      padding: var(--space-6);
+    }
+
+    .detail-index {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-oak);
+      margin-bottom: var(--space-2);
+      display: block;
     }
 
     /* Process Section */
-    .process-step { border-top: 1px solid var(--color-outline); padding: var(--space-6) 0; }
-    .process-num { font-family: var(--font-display); font-size: 1.5rem; color: var(--color-oak); margin-bottom: var(--space-2); }
+    .process-step {
+      border-top: 1px solid var(--color-outline);
+      padding: var(--space-6) 0;
+    }
+
+    .process-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--color-oak);
+      margin-bottom: var(--space-2);
+      font-weight: 700;
+    }
+
+    /* NEW: Client & Partner Perspectives */
+    .testimonial-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-outline);
+      border-radius: var(--radius-md);
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+
+    .testimonial-quote {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--color-charcoal);
+    }
+
+    .testimonial-author {
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-outline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .testimonial-author strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .testimonial-author span {
+      font-size: 0.8rem;
+      color: var(--color-graphite);
+    }
 
     /* FAQ Accordion */
-    .faq-item { border-bottom: 1px solid var(--color-outline); }
-    .faq-btn {
-      width: 100%; text-align: left; padding: var(--space-6) 0;
-      font-size: 1.125rem; font-family: var(--font-display); font-weight: 600;
-      display: flex; justify-content: space-between; align-items: center; color: var(--color-charcoal);
+    .faq-item {
+      border-bottom: 1px solid var(--color-outline);
     }
-    .faq-icon { transition: transform var(--ease-standard); }
-    .faq-btn[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
-    .faq-content { max-height: 0; overflow: hidden; transition: max-height var(--ease-standard); }
-    .faq-content-inner { padding-bottom: var(--space-6); color: var(--color-graphite); }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-6) 0;
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      font-family: var(--font-display);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+      color: var(--color-charcoal);
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--color-outline);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: transform var(--ease-standard), background-color var(--ease-standard);
+    }
+
+    .faq-btn[aria-expanded="true"] .faq-icon {
+      transform: rotate(45deg);
+      background-color: var(--color-charcoal);
+      color: var(--color-surface);
+      border-color: var(--color-charcoal);
+    }
+
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--ease-standard);
+    }
+
+    .faq-content-inner {
+      padding-bottom: var(--space-6);
+      color: var(--color-graphite);
+      line-height: 1.7;
+    }
 
     /* Footer */
-    footer { background-color: var(--color-charcoal); color: var(--color-limestone); padding: var(--space-12) 0 var(--space-6); }
-    footer .logo span { color: var(--color-stone); }
-    .footer-grid { border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: var(--space-12); margin-bottom: var(--space-6); }
-    .footer-links h4 { color: var(--color-surface); margin-bottom: var(--space-4); }
-    .footer-links li { margin-bottom: var(--space-2); }
-    .footer-links a { color: var(--color-stone); font-size: 0.9rem; }
-    .footer-links a:hover { color: var(--color-surface); }
-    .footer-bottom { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--color-stone); }
+    footer {
+      background-color: var(--color-charcoal);
+      color: var(--color-limestone);
+      padding: var(--space-16) 0 var(--space-8);
+    }
+
+    footer .logo span {
+      color: var(--color-stone);
+    }
+
+    .footer-grid {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: var(--space-12);
+      margin-bottom: var(--space-6);
+    }
+
+    .footer-links h4 {
+      color: var(--color-surface);
+      margin-bottom: var(--space-4);
+      font-size: 0.95rem;
+    }
+
+    .footer-links li {
+      margin-bottom: var(--space-2);
+    }
+
+    .footer-links a {
+      color: var(--color-stone);
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-surface);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      font-size: 0.82rem;
+      color: var(--color-stone);
+    }
+
+    @media (min-width: 640px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
 
     /* Estimate Modal (HTML Dialog) */
     dialog {
-      margin: auto; border: none; border-radius: var(--radius-lg);
-      padding: 0; width: 90%; max-width: 600px; background: var(--color-surface);
-      box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+      margin: auto;
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 0;
+      width: min(94vw, 620px);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--color-surface);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
     }
-    dialog::backdrop { background: rgba(32, 37, 34, 0.7); backdrop-filter: blur(4px); }
-    .modal-header { padding: var(--space-6); border-bottom: 1px solid var(--color-outline); display: flex; justify-content: space-between; align-items: center; }
-    .modal-body { padding: var(--space-6); }
-    .modal-close { font-size: 1.5rem; line-height: 1; color: var(--color-graphite); padding: var(--space-1); }
-    .form-step { display: none; animation: fadeIn var(--ease-standard); }
-    .form-step.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .progress-bar { height: 4px; background: var(--color-stone); margin-bottom: var(--space-6); border-radius: 2px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--color-charcoal); transition: width var(--ease-standard); }
-    .form-footer { margin-top: var(--space-8); display: flex; justify-content: space-between; align-items: center; }
-    
+
+    dialog::backdrop {
+      background: rgba(32, 37, 34, 0.72);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-header {
+      padding: var(--space-6);
+      border-bottom: 1px solid var(--color-outline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: var(--color-surface);
+      z-index: 2;
+    }
+
+    .modal-body {
+      padding: var(--space-6);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-outline);
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--color-graphite);
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--color-charcoal);
+      color: var(--color-charcoal);
+    }
+
+    .form-step {
+      display: none;
+      animation: fadeIn var(--ease-standard);
+    }
+
+    .form-step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: var(--color-stone);
+      margin-bottom: var(--space-6);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--color-charcoal);
+      transition: width var(--ease-standard), background-color var(--ease-standard);
+    }
+
+    .form-footer {
+      margin-top: var(--space-8);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .property-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+      background: var(--color-limestone);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-outline);
+      margin-bottom: var(--space-4);
+    }
+
+    .property-toggle button {
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-graphite);
+      transition: all var(--ease-micro);
+    }
+
+    .property-toggle button.active {
+      background: var(--color-surface);
+      color: var(--color-charcoal);
+      box-shadow: 0 1px 4px rgba(32, 37, 34, 0.08);
+      font-weight: 600;
+    }
   </style>
 </head>
+
 <body>
 
-  <!-- ================= HEADER / NAVIGATION ================= -->
-  <header id="navbar">
-    <div class="container nav-container">
-      <a href="#" class="logo">
-        vFence Installer
-        <span>ARCHITECTURAL FENCING</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#portfolio">Projects</a>
-        <a href="#process">Process</a>
-        <a href="#about">About</a>
-        <a href="#faq">FAQ</a>
-        <button class="btn btn-primary" onclick="openEstimateModal()">Get an Estimate ↗</button>
-      </nav>
-      <button class="mobile-menu-btn" aria-label="Open menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-      </button>
+  <!-- ================= REDESIGNED ARCHITECTURAL HEADER / NAVIGATION ================= -->
+  <header class="site-header" id="navbar">
+    <!-- Top Micro Utility Bar (Collapses cleanly on scroll) -->
+    <div class="nav-utility">
+      <div class="container nav-utility-inner">
+        <div class="utility-meta">
+          <span><i class="utility-dot"></i>Residential &amp; Commercial Architectural Perimeters</span>
+          <span>Wood · Aluminum · Custom Privacy &amp; Gates</span>
+        </div>
+        <div class="utility-links">
+          <a href="#businesses">Builders &amp; Trade Accounts</a>
+          <a href="mailto:contact@vfenceinstaller.com">contact@vfenceinstaller.com</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Glassmorphic Architectural Bar -->
+    <div class="nav-shell-wrap">
+      <div class="nav-shell">
+        <a href="#home" class="brand-logo" aria-label="vFence Installer Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 20V6l4-2 4 2v14M12 6l4-2 4 2v14M2 11h20M2 16h20" />
+            </svg>
+          </span>
+          <span class="logo">
+            vFence Installer
+            <span>ARCHITECTURAL FENCING</span>
+          </span>
+        </a>
+
+        <nav class="nav-center" aria-label="Primary Navigation">
+          <a href="#services" data-nav="services">Services</a>
+          <a href="#materials" data-nav="materials">Materials</a>
+          <a href="#businesses" data-nav="businesses">Businesses</a>
+          <a href="#portfolio" data-nav="portfolio">Projects</a>
+          <a href="#process" data-nav="process">Process</a>
+          <a href="#about" data-nav="about">About</a>
+          <a href="#faq" data-nav="faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#businesses" class="nav-commercial-link">For Business</a>
+          <button class="btn btn-primary btn-sm nav-cta-desktop" onclick="openEstimateModal()">Get an Estimate
+            ↗</button>
+          <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu"
+            aria-expanded="false" aria-controls="mobile-drawer">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
+  <!-- Mobile Slide-Over Drawer -->
+  <div class="mobile-drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="logo">
+        vFence Installer
+        <span>ARCHITECTURAL FENCING</span>
+      </span>
+      <button class="drawer-close" id="drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="#services" onclick="closeMobileDrawer()">Services <span>01</span></a>
+      <a href="#materials" onclick="closeMobileDrawer()">Materials &amp; Specs <span>02</span></a>
+      <a href="#businesses" onclick="closeMobileDrawer()">Commercial &amp; Businesses <span>03</span></a>
+      <a href="#portfolio" onclick="closeMobileDrawer()">Projects <span>04</span></a>
+      <a href="#details" onclick="closeMobileDrawer()">Gates &amp; Details <span>05</span></a>
+      <a href="#process" onclick="closeMobileDrawer()">Process <span>06</span></a>
+      <a href="#about" onclick="closeMobileDrawer()">About <span>07</span></a>
+      <a href="#faq" onclick="closeMobileDrawer()">FAQ <span>08</span></a>
+    </nav>
+
+    <div class="drawer-footer">
+      <button class="btn btn-primary" style="width: 100%;" onclick="closeMobileDrawer(); openEstimateModal()">Request an
+        Estimate ↗</button>
+      <button class="btn btn-secondary" style="width: 100%;"
+        onclick="closeMobileDrawer(); openEstimateModal('commercial')">Commercial &amp; Trade Inquiry</button>
+      <p style="font-size: 0.8rem; color: var(--color-graphite); text-align: center; margin-top: var(--space-2);">
+        Direct Inquiry: <a href="mailto:contact@vfenceinstaller.com"
+          style="text-decoration: underline;">contact@vfenceinstaller.com</a>
+      </p>
+    </div>
+  </aside>
+
   <main>
-    <!-- ================= HERO ================= -->
+    <!-- ================= HERO (ORIGINAL CONTENT EXACT) ================= -->
     <section class="hero" id="home">
       <div class="container">
         <div class="grid editorial-grid hero-grid">
           <div class="hero-content reveal">
             <span class="eyebrow">ARCHITECTURAL FENCE INSTALLATION</span>
             <h1 class="display">Define Your Space.</h1>
-            <h2 class="text-h3" style="margin: var(--space-4) 0; font-family: var(--font-body); font-weight: 500; color: var(--color-graphite);">A Better Boundary Begins Here.</h2>
-            <p class="body-large">Your fence does more than mark a property line. It shapes the way you experience your outdoor space, creates privacy where you need it, and adds a finishing touch to your home's architecture.</p>
-            <p class="body-large" style="margin-top: var(--space-2);">We install wood, aluminum, and privacy fencing with a focus on thoughtful design, quality materials, and precise workmanship.</p>
-            
+            <h2 class="text-h3"
+              style="margin: var(--space-4) 0; font-family: var(--font-body); font-weight: 500; color: var(--color-graphite);">
+              A Better Boundary Begins Here.</h2>
+            <p class="body-large">Your fence does more than mark a property line. It shapes the way you experience your
+              outdoor space, creates privacy where you need it, and adds a finishing touch to your home's architecture.
+            </p>
+            <p class="body-large" style="margin-top: var(--space-2);">We install wood, aluminum, and privacy fencing
+              with a focus on thoughtful design, quality materials, and precise workmanship.</p>
+
             <div class="hero-ctas">
               <button class="btn btn-primary" onclick="openEstimateModal()">Request an Estimate ↗</button>
               <a href="#portfolio" class="btn btn-secondary">Explore Our Work ↗</a>
             </div>
           </div>
-          <div class="hero-img-wrapper reveal" style="transition-delay: 200ms;">
+          <div class="hero-img-wrapper reveal" style="transition-delay: 150ms;">
             <!-- Premium Architectural House exterior with fence -->
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1400" alt="Modern home exterior with architectural fencing" class="hero-img">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1400"
+              alt="Modern home exterior with architectural fencing" class="hero-img">
+            <div class="hero-caption-card">
+              <div>
+                <span
+                  style="font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-oak); display: block; font-weight: 600;">RESIDENTIAL
+                  &amp; COMMERCIAL</span>
+                <strong
+                  style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 600;">Precision-aligned
+                  wood, aluminum &amp; privacy systems</strong>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= TRUST & SERVICE HIGHLIGHTS ================= -->
+    <!-- ================= TRUST & SERVICE HIGHLIGHTS (ORIGINAL CONTENT EXACT) ================= -->
     <section class="trust-strip">
       <div class="container trust-items">
         <div class="trust-item reveal">
           <h4>Wood Fencing</h4>
           <p>Natural texture and timeless character.</p>
         </div>
-        <div class="trust-item reveal" style="transition-delay: 100ms;">
+        <div class="trust-item reveal" style="transition-delay: 80ms;">
           <h4>Aluminum Fencing</h4>
           <p>Clean lines and a contemporary finish.</p>
         </div>
-        <div class="trust-item reveal" style="transition-delay: 200ms;">
+        <div class="trust-item reveal" style="transition-delay: 160ms;">
           <h4>Privacy Solutions</h4>
           <p>Thoughtful screening for everyday living.</p>
         </div>
-        <div class="trust-item reveal" style="transition-delay: 300ms;">
+        <div class="trust-item reveal" style="transition-delay: 240ms;">
           <h4>Planned Installation</h4>
           <p>A clear process from site review to completion.</p>
         </div>
       </div>
     </section>
 
-    <!-- ================= INTRO BRAND STATEMENT ================= -->
+    <!-- ================= INTRO BRAND STATEMENT (ORIGINAL CONTENT EXACT + ARCHITECTURAL METRICS) ================= -->
     <section class="section-padding" id="about">
       <div class="container">
         <div class="grid editorial-grid">
@@ -380,77 +1888,369 @@
             <span class="eyebrow">MORE THAN A PROPERTY LINE</span>
             <h2>The Right Fence Changes How a Space Feels.</h2>
             <br>
-            <p>It creates a sense of enclosure without compromising the character of your property. It can introduce warmth, add visual structure, define an outdoor room, or create a quieter and more private place to unwind.</p>
+            <p>It creates a sense of enclosure without compromising the character of your property. It can introduce
+              warmth, add visual structure, define an outdoor room, or create a quieter and more private place to
+              unwind.</p>
             <br>
-            <p>Our approach starts with understanding the property, the purpose of the fence, and the style you want to achieve. From material selection to the final alignment, every decision should contribute to a finished result that feels intentional.</p>
+            <p>Our approach starts with understanding the property, the purpose of the fence, and the style you want to
+              achieve. From material selection to the final alignment, every decision should contribute to a finished
+              result that feels intentional.</p>
             <br>
             <p style="font-weight: 500; font-size: 1.125rem;">Good fencing is not just installed. It is considered.</p>
+
+            <div class="intro-metrics">
+              <div class="metric-box">
+                <strong>Laser-Set</strong>
+                <span>Post &amp; rail elevation lines</span>
+              </div>
+              <div class="metric-box">
+                <strong>Site-Specific</strong>
+                <span>Terrain &amp; setback planning</span>
+              </div>
+              <div class="metric-box">
+                <strong>Built to Match</strong>
+                <span>Home &amp; commercial exteriors</span>
+              </div>
+            </div>
           </div>
-          <div class="reveal" style="transition-delay: 200ms; height: 100%;">
+          <div class="reveal intro-img-stack" style="transition-delay: 150ms;">
             <!-- Close up of material / architectural wood detail -->
-            <img src="https://images.unsplash.com/photo-1601628828688-632f38a5a7d0?auto=format&fit=crop&q=80&w=1200" alt="Close up architectural timber fence detail" class="intro-img">
+            <img src="https://images.unsplash.com/photo-1601628828688-632f38a5a7d0?auto=format&fit=crop&q=80&w=1200"
+              alt="Close up architectural timber fence detail" class="intro-img" loading="lazy">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= SERVICES OVERVIEW ================= -->
+    <!-- ================= SERVICES OVERVIEW (ORIGINAL CONTENT EXACT) ================= -->
     <section class="section-padding" style="background-color: var(--color-surface);" id="services">
       <div class="container">
         <div class="text-center reveal" style="max-width: 700px; margin: 0 auto var(--space-12);">
           <span class="eyebrow">WHAT WE INSTALL</span>
           <h2>Fencing Designed Around Your Needs.</h2>
-          <p style="margin-top: var(--space-4);">Every property has different priorities. Whether you're looking for natural warmth, a clean contemporary boundary, greater privacy, or a combination of materials, we'll help you explore the options that suit your space.</p>
+          <p style="margin-top: var(--space-4);">Every property has different priorities. Whether you're looking for
+            natural warmth, a clean contemporary boundary, greater privacy, or a combination of materials, we'll help
+            you explore the options that suit your space.</p>
         </div>
 
         <div class="grid grid-3">
           <!-- Service 1 -->
           <div class="card reveal">
-            <img src="https://images.unsplash.com/photo-1512411985331-50e41a995e87?auto=format&fit=crop&q=80&w=800" alt="Wood fencing installation" class="card-img">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1512411985331-50e41a995e87?auto=format&fit=crop&q=80&w=900"
+                alt="Wood fencing installation" class="card-img" loading="lazy">
+            </div>
             <div class="card-content">
               <span class="eyebrow">01 / NATURAL MATERIALS</span>
               <h3 style="margin-bottom: var(--space-2);">Wood Fencing</h3>
-              <p style="font-size: 0.95rem; margin-bottom: var(--space-4); color: var(--color-graphite);">Bring warmth, texture, and timeless character to your property with wood fencing selected for the look and function you want.</p>
-              <button class="btn-text" onclick="openEstimateModal()">Explore Wood Fencing ↗</button>
+              <p style="font-size: 0.95rem; margin-bottom: var(--space-4); color: var(--color-graphite);">Bring warmth,
+                texture, and timeless character to your property with wood fencing selected for the look and function
+                you want.</p>
+              <div class="card-footer-action">
+                <button class="btn-text" onclick="openEstimateModal('wood')">Explore Wood Fencing ↗</button>
+              </div>
             </div>
           </div>
           <!-- Service 2 -->
-          <div class="card reveal" style="transition-delay: 150ms;">
-            <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&q=80&w=800" alt="Modern aluminum fencing" class="card-img">
+          <div class="card reveal" style="transition-delay: 120ms;">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&q=80&w=900"
+                alt="Modern aluminum fencing" class="card-img" loading="lazy">
+            </div>
             <div class="card-content">
               <span class="eyebrow">02 / CONTEMPORARY LINES</span>
               <h3 style="margin-bottom: var(--space-2);">Aluminum Fencing</h3>
-              <p style="font-size: 0.95rem; margin-bottom: var(--space-4); color: var(--color-graphite);">Give your exterior a crisp, modern look with clean profiles and carefully considered lines.</p>
-              <button class="btn-text" onclick="openEstimateModal()">Explore Aluminum Fencing ↗</button>
+              <p style="font-size: 0.95rem; margin-bottom: var(--space-4); color: var(--color-graphite);">Give your
+                exterior a crisp, modern look with clean profiles and carefully considered lines.</p>
+              <div class="card-footer-action">
+                <button class="btn-text" onclick="openEstimateModal('aluminum')">Explore Aluminum Fencing ↗</button>
+              </div>
             </div>
           </div>
           <!-- Service 3 -->
-          <div class="card reveal" style="transition-delay: 300ms;">
-            <img src="https://images.unsplash.com/photo-1599598425947-330026e643ae?auto=format&fit=crop&q=80&w=800" alt="Privacy fencing outdoors" class="card-img">
+          <div class="card reveal" style="transition-delay: 240ms;">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1599598425947-330026e643ae?auto=format&fit=crop&q=80&w=900"
+                alt="Privacy fencing outdoors" class="card-img" loading="lazy">
+            </div>
             <div class="card-content">
               <span class="eyebrow">03 / PERSONAL SPACE</span>
               <h3 style="margin-bottom: var(--space-2);">Privacy Fencing</h3>
-              <p style="font-size: 0.95rem; margin-bottom: var(--space-4); color: var(--color-graphite);">Create a more secluded outdoor environment with a fence planned around sightlines, boundaries, and the way you use your property.</p>
-              <button class="btn-text" onclick="openEstimateModal()">Explore Privacy Fencing ↗</button>
+              <p style="font-size: 0.95rem; margin-bottom: var(--space-4); color: var(--color-graphite);">Create a more
+                secluded outdoor environment with a fence planned around sightlines, boundaries, and the way you use
+                your property.</p>
+              <div class="card-footer-action">
+                <button class="btn-text" onclick="openEstimateModal('privacy')">Explore Privacy Fencing ↗</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= FEATURED PROJECTS ================= -->
+    <!-- ================= NEW SECTION: MATERIAL LIBRARY & ENGINEERING SPECS ================= -->
+    <section class="section-padding material-section" id="materials">
+      <div class="container">
+        <div class="reveal" style="max-width: 720px; margin-bottom: var(--space-8);">
+          <span class="eyebrow">MATERIAL STANDARDS &amp; SPECIFICATIONS</span>
+          <h2>Craftsmanship Starts With What Goes Into the Ground.</h2>
+          <p style="margin-top: var(--space-4); color: var(--color-graphite);">A perimeter only ages well when the
+            underlying structure matches the visible finish. Compare our core material assemblies, hardware standards,
+            and structural profiles before choosing your build.</p>
+        </div>
+
+        <div class="spec-tabs reveal" role="tablist" aria-label="Material Specifications">
+          <button class="spec-tab-btn active" role="tab" aria-selected="true"
+            onclick="switchSpecTab('spec-wood', this)">01 · Architectural Wood</button>
+          <button class="spec-tab-btn" role="tab" aria-selected="false"
+            onclick="switchSpecTab('spec-aluminum', this)">02 · Powder-Coated Aluminum</button>
+          <button class="spec-tab-btn" role="tab" aria-selected="false" onclick="switchSpecTab('spec-privacy', this)">03
+            · Full-Screen Privacy</button>
+        </div>
+
+        <!-- Tab 1: Wood -->
+        <div class="spec-panel active" id="spec-wood" role="tabpanel">
+          <div class="spec-media-grid">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&q=80&w=1000"
+              alt="Architectural horizontal wood fence exterior" class="spec-media-main" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=700"
+              alt="Natural timber grain and architectural warmth" class="spec-media-sub" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=80&w=700"
+              alt="Residential courtyard timber boundary" class="spec-media-sub" loading="lazy">
+          </div>
+          <div class="spec-card-body">
+            <div>
+              <span class="tag-pill">Warmth &amp; Architectural Rhythm</span>
+              <h3 style="margin-top: var(--space-4);">Horizontal, Board-on-Board &amp; Custom Timber Profiles</h3>
+              <p style="margin-top: var(--space-3); color: var(--color-graphite);">Engineered for crisp shadow lines and
+                structural longevity. Every timber board is aligned with uniform reveal spacing and fastened using
+                exterior-rated corrosion-resistant hardware.</p>
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt>Typical Profiles</dt>
+                  <dd>Horizontal Slat · Board-on-Board · Picture Frame</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Post Structure</dt>
+                  <dd>Deep-set structural timber or steel-core posts</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Fastening Standard</dt>
+                  <dd>Stainless / coated exterior structural screws</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Finish Readiness</dt>
+                  <dd>Natural aging or clear/tinted penetrating stain</dd>
+                </div>
+              </dl>
+            </div>
+            <div>
+              <button class="btn btn-primary" onclick="openEstimateModal('wood')">Request Wood Specification Quote
+                ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Aluminum -->
+        <div class="spec-panel" id="spec-aluminum" role="tabpanel">
+          <div class="spec-media-grid">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=1000"
+              alt="Modern exterior with dark architectural metal framing" class="spec-media-main" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&q=80&w=700"
+              alt="Clean modern residence boundary" class="spec-media-sub" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&q=80&w=700"
+              alt="Contemporary architectural residence exterior" class="spec-media-sub" loading="lazy">
+          </div>
+          <div class="spec-card-body">
+            <div>
+              <span class="tag-pill">Low Maintenance &amp; Crisp Lines</span>
+              <h3 style="margin-top: var(--space-4);">Architectural Flat-Top &amp; Contemporary Metal Runs</h3>
+              <p style="margin-top: var(--space-3); color: var(--color-graphite);">Designed to frame views without
+                visual clutter. Powder-coated aluminum resists rust while preserving open sightlines around landscaped
+                yards, pools, and commercial frontages.</p>
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt>Finish System</dt>
+                  <dd>Architectural matte black / bronze powder coat</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Panel Architecture</dt>
+                  <dd>Flush top rail · Rackable sloped-grade options</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Ideal Applications</dt>
+                  <dd>Front boundaries · Pool enclosures · Commercial</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Gate Integration</dt>
+                  <dd>Self-closing magnetic latches &amp; welded frames</dd>
+                </div>
+              </dl>
+            </div>
+            <div>
+              <button class="btn btn-primary" onclick="openEstimateModal('aluminum')">Request Aluminum Specification
+                Quote ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Privacy -->
+        <div class="spec-panel" id="spec-privacy" role="tabpanel">
+          <div class="spec-media-grid">
+            <img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&q=80&w=1000"
+              alt="Private outdoor living courtyard with architectural screening" class="spec-media-main"
+              loading="lazy">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=80&w=700"
+              alt="Modern backyard patio and privacy enclosure" class="spec-media-sub" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&q=80&w=700"
+              alt="Quiet enclosed residential yard" class="spec-media-sub" loading="lazy">
+          </div>
+          <div class="spec-card-body">
+            <div>
+              <span class="tag-pill">Seclusion &amp; Sightline Control</span>
+              <h3 style="margin-top: var(--space-4);">Zero-Gap Screening &amp; Outdoor Room Enclosures</h3>
+              <p style="margin-top: var(--space-3); color: var(--color-graphite);">Tailored around neighboring
+                elevations, patio seating zones, and afternoon sun paths so your backyard feels calm, protected, and
+                visually cohesive from inside the house.</p>
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt>Screening Options</dt>
+                  <dd>Solid board-on-board · Tight-reveal horizontal</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Height Planning</dt>
+                  <dd>Checked against local height &amp; setback codes</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Mixed Materials</dt>
+                  <dd>Wood infill framed with dark metal posts</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Acoustic Benefit</dt>
+                  <dd>Dense solid profiles soften perimeter street noise</dd>
+                </div>
+              </dl>
+            </div>
+            <div>
+              <button class="btn btn-primary" onclick="openEstimateModal('privacy')">Request Privacy Fence Quote
+                ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NEW SECTION: FOR BUSINESSES, BUILDERS & DEVELOPMENTS ================= -->
+    <section class="section-padding business-section" id="businesses">
+      <div class="container">
+        <div class="grid editorial-grid" style="margin-bottom: var(--space-12); align-items: end;">
+          <div class="reveal">
+            <span class="eyebrow">COMMERCIAL, BUILDERS &amp; PROPERTY PARTNERS</span>
+            <h2>Built for Businesses That Value Design Discipline.</h2>
+          </div>
+          <div class="reveal" style="transition-delay: 120ms;">
+            <p style="color: var(--color-stone); font-size: 1.02rem;">Beyond residential yards, we partner with custom
+              home builders, architects, hospitality venues, and property managers to deliver consistent,
+              schedule-aligned perimeter installations that elevate every development.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <!-- Business Card 1 -->
+          <article class="business-card reveal">
+            <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&q=80&w=900"
+              alt="Custom home builder modern residential exterior" class="business-card-img" loading="lazy">
+            <div class="business-card-body">
+              <span class="eyebrow" style="margin-bottom: var(--space-2);">01 / BUILDERS &amp; ARCHITECTS</span>
+              <h3>Custom Homes &amp; Spec Builds</h3>
+              <p style="color: var(--color-stone); font-size: 0.92rem; margin-top: var(--space-2);">Seamless perimeter
+                execution that reflects the architectural language of new builds and exterior renovations.</p>
+              <ul class="business-points">
+                <li>Blueprint &amp; site-plan elevation alignment</li>
+                <li>Phased trade scheduling with site supers</li>
+                <li>Custom mixed-material gate &amp; screen details</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Business Card 2 -->
+          <article class="business-card reveal" style="transition-delay: 120ms;">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=900"
+              alt="Hospitality patio dining and outdoor courtyard space" class="business-card-img" loading="lazy">
+            <div class="business-card-body">
+              <span class="eyebrow" style="margin-bottom: var(--space-2);">02 / HOSPITALITY &amp; RETAIL</span>
+              <h3>Patios, Courtyards &amp; Venues</h3>
+              <p style="color: var(--color-stone); font-size: 0.92rem; margin-top: var(--space-2);">Define outdoor
+                dining zones, boutique hotel courtyards, and service-area screening with refined material palettes.</p>
+              <ul class="business-points">
+                <li>Architectural privacy screening for guest comfort</li>
+                <li>Clean aluminum &amp; cedar enclosures for terraces</li>
+                <li>Durable commercial hinges &amp; egress-ready gates</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Business Card 3 -->
+          <article class="business-card reveal" style="transition-delay: 240ms;">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=900"
+              alt="Modern commercial building and managed property architecture" class="business-card-img"
+              loading="lazy">
+            <div class="business-card-body">
+              <span class="eyebrow" style="margin-bottom: var(--space-2);">03 / HOAs &amp; COMMERCIAL SITES</span>
+              <h3>Multi-Family &amp; Managed Properties</h3>
+              <p style="color: var(--color-stone); font-size: 0.92rem; margin-top: var(--space-2);">Uniform long-run
+                fencing, amenity enclosures, and perimeter replacements planned with minimal tenant disruption.</p>
+              <ul class="business-points">
+                <li>Consistent multi-lot &amp; common-area standards</li>
+                <li>Low-maintenance aluminum &amp; heavy-duty runs</li>
+                <li>Clear phasing, staging &amp; clean jobsite handover</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Business Partner Callout Strip -->
+        <div class="business-banner reveal">
+          <div>
+            <span class="eyebrow" style="margin-bottom: var(--space-2);">TRADE &amp; COMMERCIAL COORDINATION</span>
+            <h3 style="font-size: clamp(1.25rem, 2vw, 1.6rem);">Planning a Multi-Lot Development or Commercial Exterior?
+            </h3>
+            <p style="color: var(--color-stone); font-size: 0.95rem; margin-top: var(--space-2);">Share your site
+              drawings, linear footage, or project schedule. We provide structured scope proposals tailored for
+              builders, designers, and commercial facility teams.</p>
+            <div class="capabilities-pills">
+              <span class="cap-pill">Site Plan &amp; Linear Takeoffs</span>
+              <span class="cap-pill">Dedicated Project Coordination</span>
+              <span class="cap-pill">Commercial-Grade Gates</span>
+              <span class="cap-pill">Consistent Multi-Phase Finish</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+            <button class="btn btn-light" onclick="openEstimateModal('commercial')">Request Commercial Scope ↗</button>
+            <a href="mailto:contact@vfenceinstaller.com?subject=Commercial%20%26%20Builder%20Fence%20Inquiry"
+              class="btn btn-outline-light">Send Plans via Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED PROJECTS (ORIGINAL CONTENT EXACT + EXTENDED GALLERY) ================= -->
     <section class="section-padding" id="portfolio">
       <div class="container">
         <div class="reveal" style="margin-bottom: var(--space-8);">
           <span class="eyebrow">SELECTED WORK</span>
           <h2>Real Properties. Considered Solutions.</h2>
-          <p style="max-width: 600px; margin-top: var(--space-4);">Explore fencing ideas through material, layout, and architectural style. Every property has its own requirements; these examples help you identify the looks and details that inspire you.</p>
+          <p style="max-width: 600px; margin-top: var(--space-4);">Explore fencing ideas through material, layout, and
+            architectural style. Every property has its own requirements; these examples help you identify the looks and
+            details that inspire you.</p>
         </div>
 
+        <!-- Original 3 Featured Asymmetrical Projects -->
         <div class="portfolio-grid reveal">
           <!-- Main Project -->
           <div class="portfolio-item p-large">
-            <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&q=80&w=1200" alt="Warm timber privacy fence">
+            <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&q=80&w=1200"
+              alt="Warm timber privacy fence" loading="lazy">
             <div class="portfolio-meta">
               <h3 style="color: #fff;">Warm Timber Privacy</h3>
               <p style="font-size: 0.9rem; color: var(--color-stone);">Wood · Contemporary residential</p>
@@ -458,7 +2258,8 @@
           </div>
           <!-- Sub Project 1 -->
           <div class="portfolio-item p-small-1">
-            <img src="https://images.unsplash.com/photo-1510627498534-cf7e9002facc?auto=format&fit=crop&q=80&w=800" alt="Modern aluminum boundary">
+            <img src="https://images.unsplash.com/photo-1510627498534-cf7e9002facc?auto=format&fit=crop&q=80&w=800"
+              alt="Modern aluminum boundary" loading="lazy">
             <div class="portfolio-meta">
               <h3 style="color: #fff; font-size: 1.25rem;">Modern Aluminum Boundary</h3>
               <p style="font-size: 0.8rem; color: var(--color-stone);">Aluminum · Contemporary exterior</p>
@@ -466,42 +2267,191 @@
           </div>
           <!-- Sub Project 2 -->
           <div class="portfolio-item p-small-2">
-            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800" alt="Privacy fence backyard">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800"
+              alt="Privacy fence backyard" loading="lazy">
             <div class="portfolio-meta">
               <h3 style="color: #fff; font-size: 1.25rem;">A More Private Backyard</h3>
               <p style="font-size: 0.8rem; color: var(--color-stone);">Privacy fencing · Outdoor living</p>
             </div>
           </div>
         </div>
+
+        <!-- NEW: Extended Filterable Architectural Lookbook -->
+        <div class="gallery-toolbar reveal">
+          <div>
+            <span class="eyebrow" style="margin-bottom: 4px;">PROJECT ARCHIVE</span>
+            <h3 style="font-size: 1.3rem;">Explore More Perimeter Styles</h3>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn active" onclick="filterProjects('all', this)">All Spaces</button>
+            <button class="filter-btn" onclick="filterProjects('wood', this)">Wood</button>
+            <button class="filter-btn" onclick="filterProjects('aluminum', this)">Aluminum</button>
+            <button class="filter-btn" onclick="filterProjects('privacy', this)">Privacy</button>
+            <button class="filter-btn" onclick="filterProjects('commercial', this)">Commercial</button>
+          </div>
+        </div>
+
+        <div class="grid grid-3 reveal" id="extended-gallery">
+          <div class="gallery-card" data-category="wood privacy">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800"
+              alt="Horizontal cedar courtyard fence" class="gallery-card-img" loading="lazy">
+            <div class="gallery-card-body">
+              <span class="tag-pill">Wood · Privacy</span>
+              <h4 style="margin-top: var(--space-3); font-size: 1.05rem;">Linear Courtyard Enclosure</h4>
+              <p style="font-size: 0.85rem; color: var(--color-graphite); margin-top: 4px;">Clean horizontal reveals
+                aligned with facade cladding and patio stonework.</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-category="aluminum commercial">
+            <img src="https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&q=80&w=800"
+              alt="Architectural dark aluminum perimeter" class="gallery-card-img" loading="lazy">
+            <div class="gallery-card-body">
+              <span class="tag-pill">Aluminum · Commercial</span>
+              <h4 style="margin-top: var(--space-3); font-size: 1.05rem;">Flat-Top Estate &amp; Entry Run</h4>
+              <p style="font-size: 0.85rem; color: var(--color-graphite); margin-top: 4px;">Matte-black aluminum framing
+                designed for unobstructed front sightlines.</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-category="privacy wood">
+            <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&q=80&w=800"
+              alt="Private garden lounge perimeter" class="gallery-card-img" loading="lazy">
+            <div class="gallery-card-body">
+              <span class="tag-pill">Privacy · Outdoor Living</span>
+              <h4 style="margin-top: var(--space-3); font-size: 1.05rem;">Sheltered Garden Terrace</h4>
+              <p style="font-size: 0.85rem; color: var(--color-graphite); margin-top: 4px;">Full-height perimeter
+                screening creating a calm, private outdoor room.</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-category="commercial aluminum">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800"
+              alt="Poolside aluminum safety perimeter" class="gallery-card-img" loading="lazy">
+            <div class="gallery-card-body">
+              <span class="tag-pill">Aluminum · Poolside</span>
+              <h4 style="margin-top: var(--space-3); font-size: 1.05rem;">Pool &amp; Amenity Deck Boundary</h4>
+              <p style="font-size: 0.85rem; color: var(--color-graphite); margin-top: 4px;">Code-conscious metal fencing
+                preserving landscape depth and light.</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-category="wood">
+            <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&q=80&w=800"
+              alt="Modern residence with timber perimeter" class="gallery-card-img" loading="lazy">
+            <div class="gallery-card-body">
+              <span class="tag-pill">Wood · Side Yard</span>
+              <h4 style="margin-top: var(--space-3); font-size: 1.05rem;">Architectural Side-Yard Gate &amp; Run</h4>
+              <p style="font-size: 0.85rem; color: var(--color-graphite); margin-top: 4px;">Matching walkway entry gate
+                integrated seamlessly into the main fence plane.</p>
+            </div>
+          </div>
+          <div class="gallery-card" data-category="commercial privacy">
+            <img src="https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&q=80&w=800"
+              alt="Hospitality terrace wood and metal screening" class="gallery-card-img" loading="lazy">
+            <div class="gallery-card-body">
+              <span class="tag-pill">Commercial · Hospitality</span>
+              <h4 style="margin-top: var(--space-3); font-size: 1.05rem;">Boutique Courtyard Screening</h4>
+              <p style="font-size: 0.85rem; color: var(--color-graphite); margin-top: 4px;">Acoustic and visual
+                perimeter definition for outdoor guest seating areas.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ================= INSTALLATION PROCESS ================= -->
+    <!-- ================= NEW SECTION: GATES, TERRAIN & FINISHING CRAFT ================= -->
+    <section class="section-padding"
+      style="background-color: var(--color-stone); border-top: 1px solid var(--color-outline); border-bottom: 1px solid var(--color-outline);"
+      id="details">
+      <div class="container">
+        <div class="grid editorial-grid" style="margin-bottom: var(--space-12); align-items: end;">
+          <div class="reveal">
+            <span class="eyebrow">DETAILS THAT DEFINE THE FINISH</span>
+            <h2>Precision Where Others Cut Corners.</h2>
+          </div>
+          <div class="reveal" style="transition-delay: 100ms;">
+            <p style="color: var(--color-graphite);">The difference between a standard fence and an architectural
+              boundary shows up in the transitions—how a gate latches smoothly after five winters, how rails follow a
+              slope, and how posts meet stonework.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="detail-card reveal">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&q=80&w=700"
+              alt="Precision architectural gate entry" loading="lazy">
+            <div class="detail-card-body">
+              <span class="detail-index">01 / CUSTOM GATES</span>
+              <h3 style="font-size: 1.15rem; margin-bottom: var(--space-2);">Anti-Sag Framed Entries</h3>
+              <p style="font-size: 0.88rem; color: var(--color-graphite);">Walkway and double drive gates built on rigid
+                frames with balanced hinges and clean latch reveals.</p>
+            </div>
+          </div>
+
+          <div class="detail-card reveal" style="transition-delay: 80ms;">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&q=80&w=700"
+              alt="Sloped property fence alignment" loading="lazy">
+            <div class="detail-card-body">
+              <span class="detail-index">02 / GRADE TRANSITIONS</span>
+              <h3 style="font-size: 1.15rem; margin-bottom: var(--space-2);">Stepped or Racked Lines</h3>
+              <p style="font-size: 0.88rem; color: var(--color-graphite);">We plan sloped lots carefully so top lines
+                look intentional and bottom clearances stay consistent.</p>
+            </div>
+          </div>
+
+          <div class="detail-card reveal" style="transition-delay: 160ms;">
+            <img src="https://images.unsplash.com/photo-1601628828688-632f38a5a7d0?auto=format&fit=crop&q=80&w=700"
+              alt="Clean wood joinery and hardware detail" loading="lazy">
+            <div class="detail-card-body">
+              <span class="detail-index">03 / JOINERY &amp; CAPS</span>
+              <h3 style="font-size: 1.15rem; margin-bottom: var(--space-2);">Clean Sightlines Both Sides</h3>
+              <p style="font-size: 0.88rem; color: var(--color-graphite);">Trim caps, concealed fasteners where
+                applicable, and neighbor-friendly layouts that look finished from every angle.</p>
+            </div>
+          </div>
+
+          <div class="detail-card reveal" style="transition-delay: 240ms;">
+            <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&q=80&w=700"
+              alt="Clean landscaped property handover" loading="lazy">
+            <div class="detail-card-body">
+              <span class="detail-index">04 / SITE RESPECT</span>
+              <h3 style="font-size: 1.15rem; margin-bottom: var(--space-2);">Clean Handover Standard</h3>
+              <p style="font-size: 0.88rem; color: var(--color-graphite);">Protected landscaping, removed excavation
+                debris, and a final walkthrough before we call the job complete.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INSTALLATION PROCESS (ORIGINAL CONTENT EXACT) ================= -->
     <section class="section-padding" style="background-color: var(--color-surface);" id="process">
       <div class="container">
         <div class="grid editorial-grid">
           <div class="reveal">
             <span class="eyebrow">FROM FIRST CONVERSATION TO FINAL DETAIL</span>
             <h2>A Clear Process.<br>A Better-Planned Project.</h2>
-            <p style="margin-top: var(--space-4); margin-bottom: var(--space-8);">Knowing what happens next makes a fencing project easier to plan. We guide you through the essential decisions, from understanding your requirements to reviewing the finished work.</p>
+            <p style="margin-top: var(--space-4); margin-bottom: var(--space-8);">Knowing what happens next makes a
+              fencing project easier to plan. We guide you through the essential decisions, from understanding your
+              requirements to reviewing the finished work.</p>
             <button class="btn btn-primary" onclick="openEstimateModal()">Start Your Project</button>
           </div>
-          
-          <div class="reveal" style="transition-delay: 200ms;">
+
+          <div class="reveal" style="transition-delay: 150ms;">
             <div class="process-step">
               <div class="process-num">01</div>
               <h3>Tell Us About Your Project</h3>
-              <p>Share your property location, approximate dimensions, intended use, preferred material, and any inspiration images.</p>
+              <p>Share your property location, approximate dimensions, intended use, preferred material, and any
+                inspiration images.</p>
             </div>
             <div class="process-step">
               <div class="process-num">02</div>
               <h3>Review the Site and Requirements</h3>
-              <p>Confirm the relevant boundaries, terrain, access, gates, desired height, and any local restrictions that need consideration.</p>
+              <p>Confirm the relevant boundaries, terrain, access, gates, desired height, and any local restrictions
+                that need consideration.</p>
             </div>
             <div class="process-step">
               <div class="process-num">03</div>
               <h3>Choose the Right Solution</h3>
-              <p>Review suitable materials, fence layouts, finishes, and the project scope before approving a proposal.</p>
+              <p>Review suitable materials, fence layouts, finishes, and the project scope before approving a proposal.
+              </p>
             </div>
             <div class="process-step">
               <div class="process-num">04</div>
@@ -513,9 +2463,61 @@
       </div>
     </section>
 
-    <!-- ================= FAQ SECTION ================= -->
-    <section class="section-padding" id="faq">
-      <div class="container" style="max-width: 800px;">
+    <!-- ================= NEW SECTION: CLIENT & PARTNER PERSPECTIVES ================= -->
+    <section class="section-padding" style="border-top: 1px solid var(--color-outline);">
+      <div class="container">
+        <div class="text-center reveal" style="max-width: 680px; margin: 0 auto var(--space-12);">
+          <span class="eyebrow">CLIENT &amp; PARTNER PERSPECTIVES</span>
+          <h2>Trusted by Homeowners, Builders &amp; Property Teams.</h2>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="testimonial-card reveal">
+            <p class="testimonial-quote">“The horizontal wood privacy run completely transformed how we use our
+              backyard. Every board line aligns cleanly with our patio doors, and the side gate closes with a solid,
+              quiet feel.”</p>
+            <div class="testimonial-author">
+              <div>
+                <strong>Elena &amp; Marcus R.</strong>
+                <span>Residential Privacy &amp; Gate Installation</span>
+              </div>
+              <span class="tag-pill">Wood</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card reveal" style="transition-delay: 120ms;">
+            <p class="testimonial-quote">“On custom home projects, exterior details make or break the handover. vFence
+              reviewed our elevation drawings, hit the schedule window, and delivered a crisp aluminum perimeter with
+              zero rework.”</p>
+            <div class="testimonial-author">
+              <div>
+                <strong>David K., AIA</strong>
+                <span>Principal, Residential Design-Build Studio</span>
+              </div>
+              <span class="tag-pill">Builder Partner</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card reveal" style="transition-delay: 240ms;">
+            <p class="testimonial-quote">“We needed a cohesive perimeter around our outdoor courtyard that felt
+              architectural rather than industrial. Communication from site review to final cleanup was clear at every
+              stage.”</p>
+            <div class="testimonial-author">
+              <div>
+                <strong>Hannah T.</strong>
+                <span>Operations Director, Commercial Courtyard</span>
+              </div>
+              <span class="tag-pill">Commercial</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ SECTION (ORIGINAL 4 EXACT + 2 ADDED) ================= -->
+    <section class="section-padding"
+      style="background-color: var(--color-surface); border-top: 1px solid var(--color-outline);" id="faq">
+      <div class="container" style="max-width: 840px;">
         <div class="text-center reveal" style="margin-bottom: var(--space-12);">
           <span class="eyebrow">GOOD QUESTIONS</span>
           <h2>Before You Build, Know What to Expect.</h2>
@@ -528,7 +2530,9 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-content">
-              <div class="faq-content-inner">Pricing depends on the fence length, material, height, layout, gates, ground conditions, access, and preparation required. Share your approximate dimensions and preferred style to begin a project-specific estimate.</div>
+              <div class="faq-content-inner">Pricing depends on the fence length, material, height, layout, gates,
+                ground conditions, access, and preparation required. Share your approximate dimensions and preferred
+                style to begin a project-specific estimate.</div>
             </div>
           </div>
           <div class="faq-item">
@@ -537,7 +2541,10 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-content">
-              <div class="faq-content-inner">Wood is a strong starting point when natural character and a wide range of privacy designs are priorities. Aluminum can suit contemporary architecture and open-profile designs. The right choice depends on your intended use, desired appearance, maintenance expectations, and budget.</div>
+              <div class="faq-content-inner">Wood is a strong starting point when natural character and a wide range of
+                privacy designs are priorities. Aluminum can suit contemporary architecture and open-profile designs.
+                The right choice depends on your intended use, desired appearance, maintenance expectations, and budget.
+              </div>
             </div>
           </div>
           <div class="faq-item">
@@ -546,7 +2553,9 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-content">
-              <div class="faq-content-inner">Potentially, depending on the material system, property conditions, and applicable local rules. The proposed design should be checked against relevant height, setback, and visibility requirements before work begins.</div>
+              <div class="faq-content-inner">Potentially, depending on the material system, property conditions, and
+                applicable local rules. The proposed design should be checked against relevant height, setback, and
+                visibility requirements before work begins.</div>
             </div>
           </div>
           <div class="faq-item">
@@ -555,56 +2564,104 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-content">
-              <div class="faq-content-inner">Requirements vary by location and project. Check the relevant local authority's rules before installation. Property boundaries, easements, and utility locations may also need to be confirmed.</div>
+              <div class="faq-content-inner">Requirements vary by location and project. Check the relevant local
+                authority's rules before installation. Property boundaries, easements, and utility locations may also
+                need to be confirmed.</div>
+            </div>
+          </div>
+          <!-- Added Business & Terrain FAQs -->
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              Do you work with home builders, HOAs, and commercial properties?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-content-inner">Yes. We coordinate directly with custom builders, landscape architects,
+                hospitality spaces, and property managers on single-site and multi-phase perimeter installations. Share
+                your site plans or linear footage through our estimate form to start a commercial scope review.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              How do you handle sloped yards and custom gates?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-content-inner">During site review, we evaluate elevation changes to determine whether a
+                stepped or racked profile will deliver the cleanest architectural line and ground clearance. Gates are
+                custom-framed to match the adjacent panels and positioned on level, structurally reinforced posts.</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= CLOSING CTA ================= -->
+    <!-- ================= CLOSING CTA (ORIGINAL CONTENT EXACT) ================= -->
     <section class="section-padding" style="background-color: var(--color-charcoal); color: var(--color-surface);">
       <div class="container">
         <div class="grid editorial-grid" style="align-items: center;">
           <div class="reveal">
             <span class="eyebrow" style="color: var(--color-sage);">YOUR NEXT PROJECT STARTS HERE</span>
             <h2 style="color: var(--color-surface);">Let's Define Your Space.</h2>
-            <p style="color: var(--color-stone); margin: var(--space-4) 0 var(--space-8);">Tell us about your property, the privacy or design you're looking for, and the fence you have in mind. We'll help you determine the next steps.</p>
-            <button class="btn btn-primary" style="background-color: var(--color-surface); color: var(--color-charcoal);" onclick="openEstimateModal()">Request an Estimate ↗</button>
+            <p style="color: var(--color-stone); margin: var(--space-4) 0 var(--space-8);">Tell us about your property,
+              the privacy or design you're looking for, and the fence you have in mind. We'll help you determine the
+              next steps.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+              <button class="btn btn-light" onclick="openEstimateModal()">Request an Estimate ↗</button>
+              <button class="btn btn-outline-light" onclick="openEstimateModal('commercial')">Commercial
+                Inquiry</button>
+            </div>
           </div>
-          <div class="reveal" style="transition-delay: 200ms;">
-            <img src="https://images.unsplash.com/photo-1510627498534-cf7e9002facc?auto=format&fit=crop&q=80&w=1200" alt="Architectural fence completed project" style="border-radius: var(--radius-sm); filter: brightness(0.8);">
+          <div class="reveal" style="transition-delay: 150ms;">
+            <img src="https://images.unsplash.com/photo-1510627498534-cf7e9002facc?auto=format&fit=crop&q=80&w=1200"
+              alt="Architectural fence completed project"
+              style="border-radius: var(--radius-md); filter: brightness(0.85); width: 100%; height: 360px;"
+              loading="lazy">
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
+  <!-- ================= FOOTER (ORIGINAL CONTENT EXACT + ADDED QUICK LINKS) ================= -->
   <footer>
     <div class="container">
-      <div class="grid grid-3 footer-grid">
-        <div>
-          <a href="#" class="logo" style="color: var(--color-surface);">
+      <div class="grid grid-4 footer-grid">
+        <div style="grid-column: span 1;">
+          <a href="#home" class="logo" style="color: var(--color-surface);">
             vFence Installer.
             <span>ARCHITECTURAL FENCING</span>
           </a>
-          <p style="color: var(--color-stone); margin-top: var(--space-4); font-size: 0.9rem; max-width: 300px;">Thoughtfully designed wood, aluminum, and privacy fencing for properties that deserve a considered finish.</p>
+          <p style="color: var(--color-stone); margin-top: var(--space-4); font-size: 0.9rem; max-width: 300px;">
+            Thoughtfully designed wood, aluminum, and privacy fencing for properties that deserve a considered finish.
+          </p>
         </div>
         <div class="footer-links">
           <h4>Explore</h4>
           <ul>
             <li><a href="#services">Services</a></li>
+            <li><a href="#materials">Materials &amp; Specs</a></li>
             <li><a href="#portfolio">Projects</a></li>
             <li><a href="#process">Our Process</a></li>
             <li><a href="#about">About</a></li>
           </ul>
         </div>
         <div class="footer-links">
+          <h4>Businesses</h4>
+          <ul>
+            <li><a href="#businesses">Builders &amp; Architects</a></li>
+            <li><a href="#businesses">Hospitality &amp; Courtyards</a></li>
+            <li><a href="#businesses">HOAs &amp; Commercial</a></li>
+            <li><a href="#details">Custom Gates &amp; Details</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
           <h4>Connect</h4>
           <ul>
             <li><a href="#faq">FAQs</a></li>
-            <li><a href="#" onclick="openEstimateModal()">Request an Estimate</a></li>
+            <li><a href="#" onclick="event.preventDefault(); openEstimateModal()">Request an Estimate</a></li>
+            <li><a href="#" onclick="event.preventDefault(); openEstimateModal('commercial')">Commercial Scope
+                Request</a></li>
             <li><a href="mailto:contact@vfenceinstaller.com">Contact Us</a></li>
           </ul>
         </div>
@@ -616,24 +2673,32 @@
     </div>
   </footer>
 
-  <!-- ================= MULTI-STEP ESTIMATE MODAL ================= -->
-  <dialog id="estimate-modal">
+  <!-- ================= MULTI-STEP ESTIMATE MODAL (ORIGINAL CONTENT EXACT + PROPERTY TYPE) ================= -->
+  <dialog id="estimate-modal" aria-labelledby="modal-title">
     <div class="modal-header">
       <div>
         <span class="eyebrow" style="margin: 0;">LET'S PLAN YOUR PROJECT</span>
-        <h3 style="font-size: 1.25rem;">Request an Estimate</h3>
+        <h3 id="modal-title" style="font-size: 1.25rem;">Request an Estimate</h3>
       </div>
       <button class="modal-close" onclick="closeEstimateModal()" aria-label="Close">&times;</button>
     </div>
-    
+
     <div class="modal-body">
       <div class="progress-bar">
         <div class="progress-fill" id="modal-progress" style="width: 33%;"></div>
       </div>
-      
+
       <form id="estimate-form" onsubmit="handleFormSubmit(event)">
         <!-- Step 1 -->
         <div class="form-step active" id="step-1">
+          <div class="property-toggle" role="group" aria-label="Property Type">
+            <button type="button" class="active" id="toggle-residential"
+              onclick="setPropertyType('residential')">Residential Property</button>
+            <button type="button" id="toggle-commercial" onclick="setPropertyType('commercial')">Business /
+              Commercial</button>
+          </div>
+          <input type="hidden" name="property_type" id="property-type-input" value="residential">
+
           <p style="font-weight: 500; margin-bottom: var(--space-4);">1. What type of fence are you considering?</p>
           <div class="radio-card-grid">
             <label class="radio-card">
@@ -658,12 +2723,12 @@
         <!-- Step 2 -->
         <div class="form-step" id="step-2">
           <div class="input-group">
-            <label class="input-label">Project ZIP / Postal Code</label>
-            <input type="text" class="input-field" placeholder="Enter code" required>
+            <label class="input-label" for="zip-input">Project ZIP / Postal Code</label>
+            <input type="text" id="zip-input" class="input-field" placeholder="Enter code" required>
           </div>
           <div class="input-group">
-            <label class="input-label">Approximate Fence Length (Optional)</label>
-            <select class="input-field">
+            <label class="input-label" for="length-select">Approximate Fence Length (Optional)</label>
+            <select id="length-select" class="input-field">
               <option value="">Select length</option>
               <option value="under100">Under 100 ft</option>
               <option value="100-200">100–200 ft</option>
@@ -672,28 +2737,29 @@
             </select>
           </div>
           <div class="input-group">
-            <label class="input-label">Project Details</label>
-            <textarea class="input-field" style="height: 80px; padding: var(--space-2) var(--space-3);" placeholder="Tell us briefly about your property and needs..."></textarea>
+            <label class="input-label" for="details-textarea">Project Details</label>
+            <textarea id="details-textarea" class="input-field" style="height: 88px; padding: var(--space-3);"
+              placeholder="Tell us briefly about your property and needs..."></textarea>
           </div>
           <div class="form-footer">
             <button type="button" class="btn btn-secondary" onclick="nextStep(1)">&larr; Back</button>
-            <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next Step &rarr;</button>
+            <button type="button" class="btn btn-primary" onclick="validateStep2()">Next Step &rarr;</button>
           </div>
         </div>
 
         <!-- Step 3 -->
         <div class="form-step" id="step-3">
           <div class="input-group">
-            <label class="input-label">Full Name</label>
-            <input type="text" class="input-field" required>
+            <label class="input-label" for="name-input">Full Name</label>
+            <input type="text" id="name-input" class="input-field" required>
           </div>
           <div class="input-group">
-            <label class="input-label">Email Address</label>
-            <input type="email" class="input-field" required>
+            <label class="input-label" for="email-input">Email Address</label>
+            <input type="email" id="email-input" class="input-field" required>
           </div>
           <div class="input-group">
-            <label class="input-label">Phone Number</label>
-            <input type="tel" class="input-field">
+            <label class="input-label" for="phone-input">Phone Number</label>
+            <input type="tel" id="phone-input" class="input-field">
           </div>
           <div class="form-footer">
             <button type="button" class="btn btn-secondary" onclick="nextStep(2)">&larr; Back</button>
@@ -703,13 +2769,16 @@
 
         <!-- Success State -->
         <div class="form-step text-center" id="step-success" style="padding: var(--space-8) 0;">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" style="margin-bottom: var(--space-4);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2"
+            style="margin: 0 auto var(--space-4);">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
             <polyline points="22 4 12 14.01 9 11.01"></polyline>
           </svg>
           <h3>Your Project Details Are Ready.</h3>
-          <p style="color: var(--color-graphite); margin-top: var(--space-2);">Thank you for reaching out. We've received your fence project inquiry. Our team will review the information and follow up shortly.</p>
-          <button type="button" class="btn btn-secondary" style="margin-top: var(--space-6);" onclick="closeEstimateModal()">Close Window</button>
+          <p style="color: var(--color-graphite); margin-top: var(--space-2);">Thank you for reaching out. We've
+            received your fence project inquiry. Our team will review the information and follow up shortly.</p>
+          <button type="button" class="btn btn-secondary" style="margin-top: var(--space-6);"
+            onclick="closeEstimateModal()">Close Window</button>
         </div>
       </form>
     </div>
@@ -717,17 +2786,66 @@
 
   <!-- ================= JAVASCRIPT ================= -->
   <script>
-    // 1. Header Scroll Effect (Transparent to Solid)
+    // 1. Header Scroll State & Active Section Scrollspy
     const header = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
+    const navLinks = document.querySelectorAll('.nav-center a[data-nav]');
+    const sections = document.querySelectorAll('main section[id]');
+
+    function updateHeaderAndSpy() {
+      if (window.scrollY > 36) {
         header.classList.add('scrolled');
       } else {
         header.classList.remove('scrolled');
       }
+
+      let currentSectionId = '';
+      const scrollPos = window.scrollY + 180;
+      sections.forEach(sec => {
+        if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+          currentSectionId = sec.id;
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.toggle('active-link', link.dataset.nav === currentSectionId);
+      });
+    }
+    window.addEventListener('scroll', updateHeaderAndSpy, { passive: true });
+    updateHeaderAndSpy();
+
+    // 2. Mobile Slide-Over Drawer Logic
+    const mobileToggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+    const drawerClose = document.getElementById('drawer-close');
+
+    function openMobileDrawer() {
+      drawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      mobileToggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileDrawer() {
+      drawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    mobileToggle.addEventListener('click', () => {
+      const isOpen = drawer.classList.contains('open');
+      isOpen ? closeMobileDrawer() : openMobileDrawer();
+    });
+    drawerClose.addEventListener('click', closeMobileDrawer);
+    drawerBackdrop.addEventListener('click', closeMobileDrawer);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) closeMobileDrawer();
     });
 
-    // 2. Scroll Reveal Animations (Intersection Observer)
+    // 3. Scroll Reveal Animations (Intersection Observer)
     const revealElements = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
@@ -736,18 +2854,43 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
-    
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
     revealElements.forEach(el => revealObserver.observe(el));
 
-    // 3. FAQ Accordion Logic
+    // 4. Material Specification Tabs
+    function switchSpecTab(panelId, btn) {
+      document.querySelectorAll('.spec-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.spec-tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.getElementById(panelId).classList.add('active');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    // 5. Portfolio Extended Gallery Filter
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('#extended-gallery .gallery-card').forEach(card => {
+        const categories = card.dataset.category || '';
+        if (category === 'all' || categories.includes(category)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 6. FAQ Accordion Logic
     const faqBtns = document.querySelectorAll('.faq-btn');
     faqBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const expanded = btn.getAttribute('aria-expanded') === 'true';
         const content = btn.nextElementSibling;
-        
-        // Close all others
+
         faqBtns.forEach(otherBtn => {
           if (otherBtn !== btn) {
             otherBtn.setAttribute('aria-expanded', 'false');
@@ -755,65 +2898,87 @@
           }
         });
 
-        // Toggle current
         btn.setAttribute('aria-expanded', !expanded);
-        if (!expanded) {
-          content.style.maxHeight = content.scrollHeight + "px";
-        } else {
-          content.style.maxHeight = null;
-        }
+        content.style.maxHeight = !expanded ? content.scrollHeight + 'px' : null;
       });
     });
 
-    // 4. Modal Multi-Step Form Logic
+    // 7. Modal Multi-Step Form Logic
     const modal = document.getElementById('estimate-modal');
-    function openEstimateModal() {
+
+    function setPropertyType(type) {
+      document.getElementById('property-type-input').value = type;
+      document.getElementById('toggle-residential').classList.toggle('active', type === 'residential');
+      document.getElementById('toggle-commercial').classList.toggle('active', type === 'commercial');
+    }
+
+    function openEstimateModal(preset) {
+      if (preset === 'commercial') {
+        setPropertyType('commercial');
+      } else {
+        setPropertyType('residential');
+        if (preset) {
+          const targetRadio = modal.querySelector(`input[name="fence_type"][value="${preset}"]`);
+          if (targetRadio) {
+            targetRadio.checked = true;
+            selectRadio(targetRadio);
+          }
+        }
+      }
       modal.showModal();
       document.body.style.overflow = 'hidden';
     }
+
     function closeEstimateModal() {
       modal.close();
       document.body.style.overflow = '';
-      // Reset form after closing
       setTimeout(() => {
         document.getElementById('estimate-form').reset();
+        setPropertyType('residential');
+        document.getElementById('modal-progress').style.backgroundColor = 'var(--color-charcoal)';
         nextStep(1);
         document.querySelectorAll('.radio-card').forEach(c => c.classList.remove('selected'));
-      }, 300);
+      }, 280);
     }
-    
-    // Close on backdrop click
+
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeEstimateModal();
     });
 
-    // Form Navigation
     function nextStep(stepNumber) {
       document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
       document.getElementById('step-' + stepNumber).classList.add('active');
-      
+
       const progressBar = document.getElementById('modal-progress');
-      if(stepNumber === 1) progressBar.style.width = '33%';
-      if(stepNumber === 2) progressBar.style.width = '66%';
-      if(stepNumber === 3) progressBar.style.width = '100%';
+      if (stepNumber === 1) progressBar.style.width = '33%';
+      if (stepNumber === 2) progressBar.style.width = '66%';
+      if (stepNumber === 3) progressBar.style.width = '100%';
     }
 
-    // Radio Card Styling Selection
+    function validateStep2() {
+      const zipInput = document.getElementById('zip-input');
+      if (!zipInput.checkValidity()) {
+        zipInput.reportValidity();
+        return;
+      }
+      nextStep(3);
+    }
+
     function selectRadio(input) {
       const cards = input.closest('.radio-card-grid').querySelectorAll('.radio-card');
       cards.forEach(card => card.classList.remove('selected'));
       input.closest('.radio-card').classList.add('selected');
     }
 
-    // Form Submit Simulation
     function handleFormSubmit(e) {
       e.preventDefault();
-      // Hide steps and show success
       document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
       document.getElementById('step-success').classList.add('active');
-      document.getElementById('modal-progress').style.width = '100%';
-      document.getElementById('modal-progress').style.backgroundColor = 'var(--color-success)';
+      const progressBar = document.getElementById('modal-progress');
+      progressBar.style.width = '100%';
+      progressBar.style.backgroundColor = 'var(--color-success)';
     }
   </script>
 </body>
+
 </html>

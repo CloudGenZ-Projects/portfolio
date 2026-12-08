@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>VELORA | Copper &amp; Plum Estate Stewardship &amp; CleanScore Platform</title>
+  <meta name="description"
+    content="Private residence stewardship, architectural surface conservation, and CleanScore™ intelligence for notable estates across London, New York, Paris, and Zurich.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* ==========================================================================
@@ -15,8 +20,10 @@
     :root {
       --plum-deep: #1B1417;
       --plum-surface: #261D21;
+      --plum-elevated: #31252B;
       --copper: #C25E36;
       --copper-hover: #A84D29;
+      --copper-light: #E38B67;
       --copper-soft: #F2E6E0;
       --olive: #4E6254;
       --olive-soft: #E8EFEA;
@@ -25,9 +32,10 @@
       --ink-primary: #1F191C;
       --ink-muted: #665B60;
       --border-hairline: rgba(31, 25, 28, 0.1);
+      --border-copper: rgba(194, 94, 54, 0.28);
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --header-height: 76px;
+      --header-height: 112px;
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
@@ -37,120 +45,340 @@
       --transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+      overflow-x: clip;
+    }
+
     body {
       font-family: var(--font-sans);
       background: var(--linen-bg);
       color: var(--ink-primary);
       line-height: 1.6;
       padding-top: var(--header-height);
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    .container { width: 100%; max-width: 1300px; margin: 0 auto; padding: 0 28px; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3.2vw, 28px);
+    }
 
     /* ==========================================================================
-       02. FIXED NAVBAR (SINGLE-LINE, CLEAN GAPS)
+       02. NEW EDITORIAL SYMMETRIC SPLIT-BRAND NAVBAR + CONCIERGE LEDGER BAR
        ========================================================================== */
-    .site-navbar {
+    .velora-header-shell {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: var(--header-height);
-      background: rgba(255, 253, 249, 0.95);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border-hairline);
       z-index: 10000;
-      display: flex;
-      align-items: center;
       transition: var(--transition);
     }
-    .site-navbar.scrolled {
-      background: #FFFFFF;
-      box-shadow: 0 4px 20px rgba(27, 20, 23, 0.07);
+
+    /* Top Hairline Private Desk Ledger */
+    .desk-ledger-bar {
+      height: 36px;
+      background: var(--plum-deep);
+      color: #D5CDD0;
+      border-bottom: 1px solid rgba(194, 94, 54, 0.28);
+      display: flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: height 0.3s ease, opacity 0.25s ease, border-color 0.3s ease;
+      overflow: hidden;
     }
-    .nav-container {
+
+    .velora-header-shell.scrolled .desk-ledger-bar {
+      height: 0;
+      opacity: 0;
+      border-bottom-color: transparent;
+    }
+
+    .ledger-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 16px;
       width: 100%;
     }
-    .brand-wrap {
+
+    .ledger-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .ledger-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #F4D5C6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ledger-status .pulse-copper {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--copper-light);
+      box-shadow: 0 0 0 4px rgba(194, 94, 54, 0.28);
       flex-shrink: 0;
+    }
+
+    .ledger-divider {
+      width: 1px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: none;
+    }
+
+    .ledger-nda-note {
+      display: none;
+      color: #B5A7AD;
       white-space: nowrap;
     }
+
+    .ledger-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .ledger-enclave-select {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(194, 94, 54, 0.4);
+      color: #FFFDF9;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .ledger-enclave-select option {
+      background: var(--plum-deep);
+      color: #FFFFFF;
+    }
+
+    .ledger-desk-phone {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      color: #E38B67;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ledger-desk-phone:hover {
+      color: #FFFFFF;
+    }
+
+    /* Main Architectural Split Navigation Bar */
+    .site-navbar {
+      height: 76px;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .velora-header-shell.scrolled .site-navbar {
+      height: 68px;
+      background: rgba(255, 253, 249, 0.99);
+      box-shadow: 0 10px 30px rgba(27, 20, 23, 0.09);
+      border-bottom-color: rgba(194, 94, 54, 0.22);
+    }
+
+    /* Architectural Copper Reading Hairline */
+    .nav-copper-progress {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--plum-deep), var(--copper), var(--copper-light));
+      transition: width 80ms linear;
+      pointer-events: none;
+    }
+
+    .nav-editorial-grid {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    @media (min-width: 1180px) {
+      .nav-editorial-grid {
+        grid-template-columns: 1fr auto 1fr;
+      }
+    }
+
+    .nav-wing {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-wing-right {
+      justify-content: flex-end;
+    }
+
+    @media (min-width: 1180px) {
+      .nav-wing {
+        display: flex;
+      }
+    }
+
+    .nav-item-link {
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      position: relative;
+      padding: 8px 0;
+      transition: var(--transition);
+    }
+
+    .nav-item-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 0%;
+      height: 1.5px;
+      background: var(--copper);
+      transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-item-link:hover,
+    .nav-item-link.active {
+      color: var(--plum-deep);
+    }
+
+    .nav-item-link:hover::after,
+    .nav-item-link.active::after {
+      width: 100%;
+    }
+
+    /* Centered Architectural Brand Crest */
+    .brand-centerpiece {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-inline: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    @media (min-width: 1180px) {
+      .brand-centerpiece {
+        padding: 4px 24px;
+        border-inline: 1px solid var(--border-hairline);
+      }
+    }
+
     .brand-emblem {
       width: 36px;
       height: 36px;
-      border-radius: 8px;
+      border-radius: 6px;
       background: var(--plum-deep);
-      color: var(--copper);
+      color: var(--copper-light);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 700;
-      border: 1px solid rgba(194, 94, 54, 0.4);
+      border: 1px solid rgba(194, 94, 54, 0.55);
+      box-shadow: 0 4px 12px rgba(27, 20, 23, 0.14);
+      position: relative;
     }
+
+    .brand-emblem::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(194, 94, 54, 0.28);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .brand-wordmark-col {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
     .brand-name {
       font-family: var(--font-serif);
-      font-size: 1.55rem;
+      font-size: 1.58rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
       color: var(--plum-deep);
     }
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-    }
-    .nav-item-link {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      transition: var(--transition);
-      padding: 6px 2px;
-    }
-    .nav-item-link:hover {
+
+    .brand-sub {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
       color: var(--copper);
+      margin-top: 2px;
     }
-    .nav-right-group {
+
+    /* Right Wing Action Controls */
+    .nav-actions-cluster {
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
+      justify-content: flex-end;
+      gap: 10px;
     }
-    .zone-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--copper-soft);
-      color: var(--plum-deep);
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .zone-pill .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--copper);
-    }
+
     .btn-copper {
       display: inline-flex;
       align-items: center;
@@ -158,46 +386,207 @@
       gap: 8px;
       background: var(--copper);
       color: #FFFFFF;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: var(--radius-sm);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      border: none;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
       cursor: pointer;
       white-space: nowrap;
       transition: var(--transition);
     }
+
     .btn-copper:hover {
       background: var(--copper-hover);
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(194, 94, 54, 0.28);
     }
-    .hamburger-btn {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 22px;
+
+    .btn-outline-plum {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
       color: var(--plum-deep);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(27, 20, 23, 0.22);
       cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
     }
+
+    .btn-outline-plum:hover {
+      border-color: var(--copper);
+      color: var(--copper);
+      background: var(--copper-soft);
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--linen-bg);
+      border: 1px solid var(--border-hairline);
+      color: var(--plum-deep);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .hamburger-btn:hover {
+      border-color: var(--copper);
+      color: var(--copper);
+    }
+
+    @media (min-width: 1180px) {
+      .hamburger-btn {
+        display: none;
+      }
+    }
+
+    @media (min-width: 768px) {
+
+      .ledger-divider,
+      .ledger-nda-note {
+        display: inline-block;
+      }
+
+      .ledger-desk-phone {
+        display: inline-flex;
+      }
+    }
+
+    /* Full-Width Editorial Curtain Drawer for Tablet & Mobile */
+    .mobile-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 20, 23, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 9998;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .mobile-drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
     .mobile-drawer {
       position: fixed;
-      top: var(--header-height);
+      top: 0;
       left: 0;
       width: 100%;
-      background: var(--cream-card);
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 20px 28px;
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      z-index: 9999;
-      box-shadow: var(--shadow-card);
+      max-height: 100dvh;
+      overflow-y: auto;
+      background: var(--plum-deep);
+      color: #FFFDF9;
+      border-bottom: 2px solid var(--copper);
+      padding: 22px clamp(18px, 4vw, 36px) 32px;
+      z-index: 10001;
+      transform: translateY(-105%);
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
     }
-    .mobile-drawer.open { display: flex; }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+    }
+
+    .drawer-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 20px;
+    }
+
+    .drawer-close-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      border: 1px solid rgba(194, 94, 54, 0.5);
+      background: rgba(194, 94, 54, 0.14);
+      color: #FFFDF9;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .drawer-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 520px) {
+      .drawer-links-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .drawer-link-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #F6F2EC;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .drawer-link-tile:hover {
+      border-color: var(--copper);
+      background: rgba(194, 94, 54, 0.18);
+      color: #FFFFFF;
+    }
+
+    .drawer-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (max-width: 440px) {
+      .brand-sub {
+        display: none;
+      }
+
+      .brand-name {
+        font-size: 1.32rem;
+        letter-spacing: 0.1em;
+      }
+
+      .nav-reserve-desktop {
+        display: none;
+      }
+    }
 
     /* ==========================================================================
-       03. DARK ESPRESSO PLUM COMMAND HERO + INTERACTIVE BOOKING WIDGET
+       03. DARK ESPRESSO PLUM COMMAND HERO + INTERACTIVE BOOKING WIDGET (EXISTING)
        ========================================================================== */
     .command-hero {
       background-color: var(--plum-deep);
@@ -205,16 +594,18 @@
         linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
       background-size: 46px 46px;
-      padding: 64px 0 80px;
+      padding: clamp(44px, 6vw, 72px) 0 clamp(56px, 7vw, 84px);
       color: #FFFFFF;
       position: relative;
     }
+
     .command-hero-grid {
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px;
+      gap: clamp(32px, 4.5vw, 52px);
       align-items: center;
     }
+
     .hero-live-badge {
       display: inline-flex;
       align-items: center;
@@ -227,21 +618,25 @@
       font-weight: 600;
       color: #F4D5C6;
       margin-bottom: 20px;
+      max-width: 100%;
     }
+
     .command-h1 {
       font-family: var(--font-serif);
-      font-size: clamp(2.9rem, 4.8vw, 4.3rem);
+      font-size: clamp(2.55rem, 4.8vw, 4.3rem);
       line-height: 1.05;
       font-weight: 600;
       margin-bottom: 18px;
     }
+
     .command-h1 span {
       color: var(--copper);
       font-style: italic;
     }
+
     .command-sub {
       color: #D5CDD0;
-      font-size: 1.02rem;
+      font-size: clamp(0.95rem, 1.5vw, 1.04rem);
       max-width: 520px;
       margin-bottom: 28px;
     }
@@ -253,12 +648,14 @@
       gap: 12px;
       margin-bottom: 28px;
     }
+
     .hero-kpi-box {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-md);
       padding: 14px;
     }
+
     .hero-kpi-box small {
       display: block;
       font-size: 0.65rem;
@@ -267,16 +664,19 @@
       color: #B5A7AD;
       margin-bottom: 4px;
     }
+
     .hero-kpi-box strong {
-      font-size: 1.45rem;
+      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
       font-weight: 800;
       color: #FFFFFF;
     }
+
     .hero-kpi-box span {
       font-size: 0.72rem;
       color: #E38B67;
       margin-left: 4px;
     }
+
     .hero-pillars-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -286,6 +686,7 @@
       font-size: 0.72rem;
       color: #C7B9BF;
     }
+
     .hero-pillars-4 i {
       color: var(--copper);
       margin-bottom: 4px;
@@ -298,10 +699,11 @@
       background: var(--cream-card);
       color: var(--ink-primary);
       border-radius: var(--radius-lg);
-      padding: 26px;
+      padding: clamp(18px, 3vw, 26px);
       box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
       border: 1px solid rgba(194, 94, 54, 0.25);
     }
+
     .calc-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -311,22 +713,25 @@
       border-radius: var(--radius-sm);
       margin-bottom: 18px;
     }
+
     .calc-tab {
       background: none;
       border: none;
       padding: 9px 6px;
       border-radius: 4px;
       font-family: var(--font-sans);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--ink-muted);
       cursor: pointer;
       transition: var(--transition);
     }
+
     .calc-tab.active {
       background: var(--plum-deep);
       color: #FFFFFF;
     }
+
     .calc-label {
       display: block;
       font-size: 0.66rem;
@@ -336,12 +741,14 @@
       color: var(--ink-muted);
       margin-bottom: 8px;
     }
+
     .calc-svc-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
       margin-bottom: 16px;
     }
+
     .calc-svc-btn {
       border: 1.5px solid var(--border-hairline);
       background: #FFFFFF;
@@ -351,34 +758,42 @@
       cursor: pointer;
       transition: var(--transition);
     }
+
     .calc-svc-btn i {
       display: block;
       font-size: 14px;
       color: var(--plum-deep);
       margin-bottom: 4px;
     }
+
     .calc-svc-btn strong {
       display: block;
       font-size: 0.66rem;
       color: var(--ink-primary);
     }
+
     .calc-svc-btn span {
       font-size: 0.62rem;
       color: var(--ink-muted);
     }
+
     .calc-svc-btn.active {
       border-color: var(--copper);
       background: var(--copper-soft);
     }
-    .calc-svc-btn.active i, .calc-svc-btn.active strong {
+
+    .calc-svc-btn.active i,
+    .calc-svc-btn.active strong {
       color: var(--copper);
     }
+
     .calc-inputs-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 12px;
     }
+
     .calc-field {
       width: 100%;
       padding: 9px 12px;
@@ -389,11 +804,19 @@
       background: #FFFFFF;
       color: var(--ink-primary);
     }
+
+    .calc-field:focus {
+      outline: none;
+      border-color: var(--copper);
+      box-shadow: 0 0 0 3px rgba(194, 94, 54, 0.14);
+    }
+
     .calc-promo-row {
       display: flex;
       gap: 8px;
       margin-bottom: 14px;
     }
+
     .calc-promo-apply {
       padding: 9px 16px;
       border-radius: var(--radius-sm);
@@ -403,7 +826,9 @@
       font-weight: 700;
       font-size: 0.78rem;
       cursor: pointer;
+      white-space: nowrap;
     }
+
     .calc-total-bar {
       display: flex;
       justify-content: space-between;
@@ -411,26 +836,46 @@
       padding-top: 12px;
       border-top: 1px solid var(--border-hairline);
       margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .booking-confirm-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--olive-soft);
+      border: 1px solid rgba(78, 98, 84, 0.35);
+      color: var(--plum-deep);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .booking-confirm-banner.show {
+      display: block;
     }
 
     /* ==========================================================================
-       04. BLUSH CLAY 5-PILLAR TRUST BAR
+       04. BLUSH CLAY 5-PILLAR TRUST BAR (EXISTING)
        ========================================================================== */
     .trust-clay-bar {
       background: var(--copper-soft);
       padding: 22px 0;
       border-bottom: 1px solid rgba(194, 94, 54, 0.15);
     }
+
     .trust-clay-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 16px;
     }
+
     .trust-clay-item {
       display: flex;
       align-items: center;
       gap: 12px;
     }
+
     .trust-clay-item i {
       width: 36px;
       height: 36px;
@@ -443,20 +888,25 @@
       font-size: 14px;
       flex-shrink: 0;
     }
+
     .trust-clay-item strong {
       display: block;
       font-size: 0.82rem;
       color: var(--plum-deep);
     }
+
     .trust-clay-item span {
       font-size: 0.72rem;
       color: var(--ink-muted);
     }
 
     /* ==========================================================================
-       05. ESTATE SHOWCASE CAROUSEL (EDITORIAL HORIZONTAL TRACK)
+       05. SHARED SECTION TYPOGRAPHY & ESTATE SHOWCASE CAROUSEL (EXISTING)
        ========================================================================== */
-    .section-pad { padding: 85px 0; }
+    .section-pad {
+      padding: clamp(60px, 7.5vw, 92px) 0;
+    }
+
     .eyebrow-copper {
       font-size: 0.72rem;
       font-weight: 800;
@@ -468,31 +918,36 @@
       gap: 8px;
       margin-bottom: 10px;
     }
+
     .eyebrow-copper::before {
       content: '';
       width: 18px;
       height: 2px;
       background: var(--copper);
     }
+
     .serif-h2 {
       font-family: var(--font-serif);
-      font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
       line-height: 1.1;
       color: var(--plum-deep);
     }
+
     .carousel-header-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 36px;
+      gap: 20px;
+      margin-bottom: 34px;
       flex-wrap: wrap;
     }
+
     .carousel-controls {
       display: flex;
       align-items: center;
       gap: 12px;
     }
+
     .circle-nav-btn {
       width: 42px;
       height: 42px;
@@ -506,19 +961,23 @@
       justify-content: center;
       transition: var(--transition);
     }
+
     .circle-nav-btn:hover {
       background: var(--copper);
       color: #FFFFFF;
       border-color: var(--copper);
     }
+
     .estate-viewport {
       overflow: hidden;
     }
+
     .estate-track {
       display: flex;
       gap: 24px;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .estate-slide-card {
       flex: 0 0 calc(50% - 12px);
       min-width: calc(50% - 12px);
@@ -528,54 +987,246 @@
       overflow: hidden;
       box-shadow: var(--shadow-soft);
     }
+
     .estate-slide-card img {
       width: 100%;
-      height: 290px;
+      height: clamp(220px, 28vw, 290px);
       object-fit: cover;
     }
+
     .estate-slide-body {
-      padding: 22px 24px;
+      padding: 20px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     /* ==========================================================================
-       06. ARCHITECTURAL ICON-DRIVEN SERVICES GRID ("EVERY CLEAN, EXPERTLY HANDLED.")
+       NEW MODULE 01: CLEANSCORE™ TELEMETRY & SURFACE DIAGNOSTICS LAB
+       ========================================================================== */
+    .cleanscore-lab-section {
+      background: var(--plum-deep);
+      color: #FFFDF9;
+      padding: clamp(64px, 8vw, 96px) 0;
+      position: relative;
+      border-top: 1px solid rgba(194, 94, 54, 0.28);
+      border-bottom: 1px solid rgba(194, 94, 54, 0.28);
+    }
+
+    .cleanscore-lab-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: clamp(28px, 4.5vw, 52px);
+      align-items: start;
+      margin-top: 38px;
+    }
+
+    .cs-tabs-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cs-tab-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #D5CDD0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cs-tab-btn:hover {
+      border-color: rgba(194, 94, 54, 0.55);
+      background: rgba(194, 94, 54, 0.1);
+    }
+
+    .cs-tab-btn.active {
+      background: rgba(194, 94, 54, 0.18);
+      border-color: var(--copper);
+      color: #FFFFFF;
+      transform: translateX(4px);
+    }
+
+    .cs-tab-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cs-tab-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--copper-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cs-tab-btn.active .cs-tab-icon {
+      background: var(--copper);
+      color: #FFFFFF;
+    }
+
+    .cs-telemetry-card {
+      background: var(--plum-surface);
+      border: 1px solid rgba(194, 94, 54, 0.35);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 3.5vw, 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.35);
+    }
+
+    .cs-score-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cs-score-badge {
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(194, 94, 54, 0.18);
+      border: 1px solid var(--copper);
+      text-align: center;
+    }
+
+    .cs-score-badge strong {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      line-height: 1;
+      color: #FFFFFF;
+      display: block;
+    }
+
+    .cs-score-badge span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--copper-light);
+      font-weight: 700;
+    }
+
+    .cs-meters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cs-meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cs-meter-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #E6DCE0;
+    }
+
+    .cs-meter-track {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .cs-meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--copper), var(--copper-light));
+      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cs-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .cs-spec-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .cs-spec-box small {
+      display: block;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #B5A7AD;
+      margin-bottom: 3px;
+    }
+
+    .cs-spec-box strong {
+      font-size: 0.88rem;
+      color: #FFFDF9;
+    }
+
+    /* ==========================================================================
+       06. ARCHITECTURAL ICON-DRIVEN SERVICES GRID (EXISTING)
        ========================================================================== */
     .services-arch-section {
-      padding: 88px 0;
+      padding: clamp(64px, 8vw, 90px) 0;
       background: var(--cream-card);
       border-top: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
     }
+
     .services-arch-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
-      margin-top: 42px;
+      margin-top: 40px;
     }
+
     .arch-svc-card {
       background: #FFFFFF;
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
-      padding: 28px;
+      padding: clamp(22px, 2.8vw, 28px);
       transition: var(--transition);
       position: relative;
       display: flex;
       flex-direction: column;
     }
+
     .arch-svc-card:hover {
       transform: translateY(-4px);
       border-color: var(--copper);
       box-shadow: var(--shadow-card);
     }
+
     .arch-svc-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       margin-bottom: 18px;
     }
+
     .arch-svc-icon {
       width: 44px;
       height: 44px;
@@ -587,6 +1238,7 @@
       justify-content: center;
       font-size: 18px;
     }
+
     .arch-pill-pop {
       background: #FEF3C7;
       color: #92400E;
@@ -595,6 +1247,7 @@
       font-size: 0.7rem;
       font-weight: 700;
     }
+
     .arch-pill-booked {
       background: var(--olive-soft);
       color: var(--olive);
@@ -603,18 +1256,21 @@
       font-size: 0.7rem;
       font-weight: 700;
     }
+
     .arch-svc-card h3 {
       font-size: 1.15rem;
       font-weight: 800;
       color: var(--plum-deep);
       margin-bottom: 8px;
     }
+
     .arch-svc-card p {
       font-size: 0.86rem;
       color: var(--ink-muted);
       margin-bottom: 18px;
       flex: 1;
     }
+
     .arch-svc-foot {
       display: flex;
       justify-content: space-between;
@@ -626,13 +1282,128 @@
     }
 
     /* ==========================================================================
-       07. LINEN 4-STEP HORIZONTAL PROCESS ("SPOTLESS IN 4 STEPS.")
+       NEW MODULE 02: ARCHITECTURAL MATERIAL CONSERVATION LEDGER
+       ========================================================================== */
+    .materials-section {
+      padding: clamp(64px, 8vw, 90px) 0;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .material-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 26px 0 32px;
+    }
+
+    .mat-filter-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--linen-bg);
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mat-filter-btn:hover {
+      border-color: var(--copper);
+      color: var(--plum-deep);
+    }
+
+    .mat-filter-btn.active {
+      background: var(--plum-deep);
+      color: #FFFDF9;
+      border-color: var(--plum-deep);
+    }
+
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .material-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .material-card:hover {
+      border-color: var(--copper);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-3px);
+    }
+
+    .material-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mat-cat-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--copper);
+      background: var(--copper-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .mat-ph-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--olive);
+      background: var(--olive-soft);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .material-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+      line-height: 1.15;
+    }
+
+    .material-card p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .mat-footer-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-hairline);
+      font-size: 0.75rem;
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       07. LINEN 4-STEP HORIZONTAL PROCESS (EXISTING)
        ========================================================================== */
     .process-linen-section {
-      padding: 88px 0;
+      padding: clamp(64px, 8vw, 90px) 0;
       background: var(--linen-bg);
       text-align: center;
     }
+
     .process-4-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -640,6 +1411,7 @@
       margin-top: 48px;
       position: relative;
     }
+
     .process-4-row::before {
       content: '';
       position: absolute;
@@ -650,11 +1422,13 @@
       background: rgba(194, 94, 54, 0.35);
       z-index: 1;
     }
+
     .process-step-box {
       position: relative;
       z-index: 2;
       padding: 0 10px;
     }
+
     .process-num-circle {
       width: 52px;
       height: 52px;
@@ -670,37 +1444,173 @@
       margin: 0 auto 18px;
       box-shadow: 0 0 0 8px var(--linen-bg);
     }
+
     .process-step-box i {
       color: var(--copper);
       font-size: 16px;
       margin-bottom: 8px;
       display: block;
     }
+
     .process-step-box h4 {
       font-size: 1rem;
       font-weight: 800;
       color: var(--plum-deep);
       margin-bottom: 6px;
     }
+
     .process-step-box p {
       font-size: 0.82rem;
       color: var(--ink-muted);
     }
 
     /* ==========================================================================
-       08. 8-CARD ARCHITECTURAL CITY COVERAGE GRID (GRADIENT + LINE-ART)
+       NEW MODULE 03: PRIVATE STEWARDSHIP RETAINERS & FAMILY OFFICE TIERS
+       ========================================================================== */
+    .retainers-section {
+      padding: clamp(64px, 8vw, 94px) 0;
+      background: var(--cream-card);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .retainer-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--linen-bg);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .billing-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .billing-btn.active {
+      background: var(--plum-deep);
+      color: #FFFFFF;
+    }
+
+    .retainers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .retainer-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 3vw, 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .retainer-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .retainer-card.featured {
+      background: var(--plum-deep);
+      color: #FFFDF9;
+      border-color: var(--copper);
+    }
+
+    .retainer-ribbon {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--copper);
+      color: #FFFFFF;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .retainer-name {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .retainer-price {
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .retainer-price span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0.72;
+    }
+
+    .retainer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 6px 0 8px;
+      flex: 1;
+    }
+
+    .retainer-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .retainer-list i {
+      color: var(--copper);
+      margin-top: 4px;
+      font-size: 0.75rem;
+    }
+
+    /* ==========================================================================
+       08. 8-CARD ARCHITECTURAL CITY COVERAGE GRID (EXISTING)
        ========================================================================== */
     .coverage-section {
-      padding: 88px 0;
+      padding: clamp(64px, 8vw, 90px) 0;
       background: #FFFFFF;
       border-top: 1px solid var(--border-hairline);
     }
+
     .coverage-grid-8 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
       margin-top: 40px;
     }
+
     .cov-city-card {
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
@@ -709,10 +1619,12 @@
       box-shadow: var(--shadow-soft);
       transition: var(--transition);
     }
+
     .cov-city-card:hover {
       transform: translateY(-5px);
       box-shadow: var(--shadow-card);
     }
+
     .cov-banner {
       height: 120px;
       padding: 14px;
@@ -722,12 +1634,31 @@
       justify-content: center;
       color: #FFFFFF;
     }
-    .grad-copper { background: linear-gradient(135deg, #9A3412, #C25E36); }
-    .grad-plum { background: linear-gradient(135deg, #1B1417, #4A2535); }
-    .grad-olive { background: linear-gradient(135deg, #2D3E33, #4E6254); }
-    .grad-burgundy { background: linear-gradient(135deg, #6B1D2F, #9F1239); }
-    .grad-slate { background: linear-gradient(135deg, #1E293B, #334155); }
-    .grad-amber { background: linear-gradient(135deg, #78350F, #B45309); }
+
+    .grad-copper {
+      background: linear-gradient(135deg, #9A3412, #C25E36);
+    }
+
+    .grad-plum {
+      background: linear-gradient(135deg, #1B1417, #4A2535);
+    }
+
+    .grad-olive {
+      background: linear-gradient(135deg, #2D3E33, #4E6254);
+    }
+
+    .grad-burgundy {
+      background: linear-gradient(135deg, #6B1D2F, #9F1239);
+    }
+
+    .grad-slate {
+      background: linear-gradient(135deg, #1E293B, #334155);
+    }
+
+    .grad-amber {
+      background: linear-gradient(135deg, #78350F, #B45309);
+    }
+
     .cov-pill {
       position: absolute;
       top: 10px;
@@ -738,9 +1669,11 @@
       font-weight: 700;
       background: rgba(255, 255, 255, 0.2);
     }
+
     .cov-pill.live {
       background: #10B981;
     }
+
     .cov-code {
       position: absolute;
       right: 10px;
@@ -749,19 +1682,23 @@
       font-weight: 800;
       color: rgba(255, 255, 255, 0.22);
     }
+
     .cov-body {
       padding: 15px 16px;
     }
+
     .cov-body h4 {
       font-size: 0.98rem;
       font-weight: 800;
       color: var(--plum-deep);
     }
+
     .cov-body p {
       font-size: 0.74rem;
       color: var(--ink-muted);
       margin: 2px 0 8px;
     }
+
     .cov-body span {
       font-size: 0.72rem;
       font-weight: 700;
@@ -769,24 +1706,122 @@
     }
 
     /* ==========================================================================
-       09. WHY VELORA SPLIT + ESPRESSO MOBILE APP MOCKUP
+       NEW MODULE 04: MASTER STEWARDS & PRIVACY COVENANT
+       ========================================================================== */
+    .stewards-section {
+      padding: clamp(64px, 8vw, 90px) 0;
+      background: var(--cream-card);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .covenant-4-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 34px 0 42px;
+    }
+
+    .covenant-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .covenant-card i {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--plum-deep);
+      color: var(--copper-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .covenant-card h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--plum-deep);
+      margin-bottom: 5px;
+    }
+
+    .covenant-card p {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .stewards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .steward-profile-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .steward-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .steward-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid var(--copper-soft);
+      flex-shrink: 0;
+    }
+
+    .steward-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .steward-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: var(--linen-bg);
+      color: var(--plum-deep);
+    }
+
+    /* ==========================================================================
+       09. WHY VELORA SPLIT + ESPRESSO MOBILE APP MOCKUP (EXISTING)
        ========================================================================== */
     .why-velora-section {
-      padding: 90px 0;
+      padding: clamp(64px, 8vw, 90px) 0;
       background: var(--linen-bg);
     }
+
     .why-split-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
+      gap: clamp(32px, 5vw, 52px);
       align-items: center;
     }
+
     .why-list-cards {
       display: flex;
       flex-direction: column;
       gap: 14px;
       margin-top: 24px;
     }
+
     .why-row-card {
       background: #FFFFFF;
       border: 1px solid var(--border-hairline);
@@ -797,6 +1832,7 @@
       align-items: flex-start;
       box-shadow: var(--shadow-soft);
     }
+
     .why-row-icon {
       width: 40px;
       height: 40px;
@@ -808,17 +1844,19 @@
       justify-content: center;
       flex-shrink: 0;
     }
+
     .velora-app-mockup {
       background: var(--plum-deep);
       color: #FFFFFF;
       border-radius: 22px;
-      padding: 26px;
+      padding: clamp(20px, 3vw, 26px);
       box-shadow: 0 28px 60px rgba(27, 20, 23, 0.28);
       border: 1px solid rgba(194, 94, 54, 0.3);
       max-width: 440px;
       margin: 0 auto;
       width: 100%;
     }
+
     .app-active-box {
       background: rgba(194, 94, 54, 0.16);
       border: 1px solid rgba(194, 94, 54, 0.45);
@@ -826,6 +1864,7 @@
       padding: 14px;
       margin: 16px 0;
     }
+
     .app-bar-bg {
       height: 5px;
       background: rgba(255, 255, 255, 0.12);
@@ -833,17 +1872,20 @@
       margin-top: 10px;
       overflow: hidden;
     }
+
     .app-bar-fill {
       width: 78%;
       height: 100%;
       background: var(--copper);
     }
+
     .app-quick-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-bottom: 16px;
     }
+
     .app-q-item {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -853,12 +1895,14 @@
       font-size: 0.68rem;
       color: #E2D9DD;
     }
+
     .app-q-item i {
       display: block;
       color: var(--copper);
       font-size: 14px;
       margin-bottom: 4px;
     }
+
     .app-log-row {
       display: flex;
       justify-content: space-between;
@@ -868,18 +1912,160 @@
       border-radius: 10px;
       margin-bottom: 8px;
       font-size: 0.76rem;
+      gap: 10px;
     }
-    .pill-done { background: rgba(78, 98, 84, 0.35); color: #A7F3D0; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; }
-    .pill-soon { background: rgba(194, 94, 54, 0.3); color: #FDBA74; padding: 2px 8px; border-radius: 99px; font-size: 0.65rem; font-weight: 700; }
+
+    .pill-done {
+      background: rgba(78, 98, 84, 0.35);
+      color: #A7F3D0;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-soon {
+      background: rgba(194, 94, 54, 0.3);
+      color: #FDBA74;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
 
     /* ==========================================================================
-       10. FOOTER
+       NEW MODULE 05: DISCREET ENDORSEMENTS & ESTATE FAQ ACCORDION
+       ========================================================================== */
+    .endorsements-section {
+      padding: clamp(64px, 8vw, 90px) 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .endorsements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 38px;
+    }
+
+    .endorsement-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .endorsement-quote {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--plum-deep);
+    }
+
+    .endorsement-meta {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-section {
+      padding: clamp(64px, 8vw, 90px) 0;
+      background: var(--linen-bg);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .faq-split-layout {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: clamp(28px, 4.5vw, 52px);
+      align-items: start;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--cream-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--copper);
+    }
+
+    .faq-btn {
+      width: 100%;
+      padding: 18px 22px;
+      background: none;
+      border: none;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+      cursor: pointer;
+    }
+
+    .faq-btn i {
+      color: var(--copper);
+      transition: transform 0.28s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-btn i {
+      transform: rotate(180deg);
+    }
+
+    .faq-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .faq-item.open .faq-body-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-body-inner {
+      overflow: hidden;
+    }
+
+    .faq-body-text {
+      padding: 0 22px 20px;
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       10. FOOTER (EXISTING + NEW LINKS)
        ========================================================================== */
     .velora-footer {
       background: var(--plum-deep);
       color: #D5CDD0;
-      padding: 65px 0 30px;
+      padding: clamp(50px, 6vw, 68px) 0 30px;
     }
+
     .footer-4col {
       display: grid;
       grid-template-columns: 1.5fr 1fr 1fr 1fr;
@@ -887,69 +2073,283 @@
       padding-bottom: 40px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
+
+    .velora-footer a:hover {
+      color: var(--copper-light);
+    }
+
     .footer-bottom {
       padding-top: 24px;
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
       font-size: 0.8rem;
       color: #8C7E84;
     }
 
-    @media (max-width: 1080px) {
-      .nav-menu, .zone-pill { display: none; }
-      .hamburger-btn { display: block; }
-      .command-hero-grid, .why-split-grid { grid-template-columns: 1fr; }
-      .services-arch-grid, .coverage-grid-8 { grid-template-columns: repeat(2, 1fr); }
-      .process-4-row { grid-template-columns: repeat(2, 1fr); }
-      .process-4-row::before { display: none; }
-      .trust-clay-grid { grid-template-columns: repeat(2, 1fr); }
-      .estate-slide-card { flex: 0 0 100%; min-width: 100%; }
+    /* Subtle Back-To-Top Copper Square */
+    .velora-top-btn {
+      position: fixed;
+      right: clamp(14px, 2.5vw, 24px);
+      bottom: clamp(14px, 2.5vw, 24px);
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      background: var(--plum-deep);
+      color: var(--copper-light);
+      border: 1px solid rgba(194, 94, 54, 0.55);
+      box-shadow: 0 10px 26px rgba(27, 20, 23, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 9500;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: var(--transition);
     }
+
+    .velora-top-btn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .velora-top-btn:hover {
+      background: var(--copper);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       END-TO-END RESPONSIVE BREAKPOINTS (320px -> 2560px)
+       ========================================================================== */
+    @media (max-width: 1100px) {
+
+      .command-hero-grid,
+      .why-split-grid,
+      .cleanscore-lab-grid,
+      .faq-split-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .services-arch-grid,
+      .materials-grid,
+      .retainers-grid,
+      .stewards-grid,
+      .endorsements-grid,
+      .coverage-grid-8 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .covenant-4-grid,
+      .process-4-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-4-row::before {
+        display: none;
+      }
+
+      .trust-clay-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .estate-slide-card {
+        flex: 0 0 100%;
+        min-width: 100%;
+      }
+    }
+
     @media (max-width: 768px) {
-      .services-arch-grid, .coverage-grid-8, .process-4-row, .footer-4col { grid-template-columns: 1fr; }
-      .calc-svc-grid { grid-template-columns: repeat(3, 1fr); }
-      .hero-kpi-strip { grid-template-columns: 1fr; }
-      .hero-pillars-4 { grid-template-columns: repeat(2, 1fr); }
+
+      .services-arch-grid,
+      .materials-grid,
+      .retainers-grid,
+      .stewards-grid,
+      .endorsements-grid,
+      .coverage-grid-8,
+      .process-4-row,
+      .covenant-4-grid,
+      .footer-4col {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-clay-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .calc-svc-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero-pillars-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cs-specs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .trust-clay-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-kpi-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-inputs-2col {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-promo-row {
+        flex-direction: column;
+      }
+
+      .app-quick-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 390px) {
+      .calc-svc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .calc-tabs {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <!-- FIXED NAVBAR -->
-  <header class="site-navbar" id="siteNavbar">
-    <div class="container nav-container">
-      <a href="#" class="brand-wrap">
-        <div class="brand-emblem">V</div>
-        <span class="brand-name">VELORA</span>
-      </a>
-
-      <ul class="nav-menu">
-        <li><a href="#booking" class="nav-item-link">CleanScore</a></li>
-        <li><a href="#estates" class="nav-item-link">Estates</a></li>
-        <li><a href="#services" class="nav-item-link">Services</a></li>
-        <li><a href="#process" class="nav-item-link">How It Works</a></li>
-        <li><a href="#cities" class="nav-item-link">Cities</a></li>
-        <li><a href="#why-velora" class="nav-item-link">Why Velora</a></li>
-      </ul>
-
-      <div class="nav-right-group">
-        <div class="zone-pill"><span class="dot"></span> Mayfair <i class="fas fa-chevron-down" style="font-size: 9px;"></i></div>
-        <a href="#booking" class="btn-copper">Reserve Slot</a>
-        <button class="hamburger-btn" id="menuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  <!-- ==========================================================================
+       NEW EDITORIAL SYMMETRIC SPLIT-BRAND NAVBAR + PRIVATE DESK LEDGER BAR
+       ========================================================================== -->
+  <div class="velora-header-shell" id="siteNavbar">
+    <!-- Top Concierge Ledger Strip -->
+    <div class="desk-ledger-bar">
+      <div class="container ledger-inner">
+        <div class="ledger-left">
+          <span class="ledger-status">
+            <span class="pulse-copper"></span>
+            Private Desk Online · Same-day dispatch active
+          </span>
+          <span class="ledger-divider"></span>
+          <span class="ledger-nda-note"><i class="fas fa-lock"
+              style="color:var(--copper-light); margin-right:5px;"></i>$10M Fine Art &amp; NDA Covenant</span>
+        </div>
+        <div class="ledger-right">
+          <label for="headerEnclaveSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;">Active
+            Enclave</label>
+          <select id="headerEnclaveSelect" class="ledger-enclave-select" onchange="syncHeaderEnclave(this.value)">
+            <option value="London|Mayfair W1">Enclave: Mayfair W1</option>
+            <option value="New York|Tribeca NY">Enclave: Tribeca NY</option>
+            <option value="Paris|8th Arr. Paris">Enclave: 8th Arr.</option>
+            <option value="Zurich|Bahnhofstrasse">Enclave: Zurich</option>
+          </select>
+          <a href="tel:18005558356" class="ledger-desk-phone">
+            <i class="fas fa-phone-alt"></i> (800) 555-VELORA
+          </a>
+        </div>
       </div>
     </div>
-  </header>
 
-  <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#booking" class="nav-item-link" onclick="toggleMenu()">CleanScore Booking</a>
-    <a href="#estates" class="nav-item-link" onclick="toggleMenu()">Estate Showcase</a>
-    <a href="#services" class="nav-item-link" onclick="toggleMenu()">Services</a>
-    <a href="#process" class="nav-item-link" onclick="toggleMenu()">How It Works</a>
-    <a href="#cities" class="nav-item-link" onclick="toggleMenu()">Cities</a>
-    <a href="#why-velora" class="nav-item-link" onclick="toggleMenu()">Why Velora</a>
+    <!-- Main Centered-Crest Editorial Navigation -->
+    <header class="site-navbar">
+      <div class="container nav-editorial-grid">
+        <!-- Left Wing Links -->
+        <ul class="nav-wing">
+          <li><a href="#booking" class="nav-item-link">CleanScore</a></li>
+          <li><a href="#estates" class="nav-item-link">Estates</a></li>
+          <li><a href="#cleanscore-lab" class="nav-item-link">Diagnostics</a></li>
+          <li><a href="#services" class="nav-item-link">Services</a></li>
+          <li><a href="#materials" class="nav-item-link">Materials</a></li>
+        </ul>
+
+        <!-- Centered Architectural Crest -->
+        <a href="#booking" class="brand-centerpiece" aria-label="VELORA Home">
+          <div class="brand-emblem">V</div>
+          <div class="brand-wordmark-col">
+            <span class="brand-name">VELORA</span>
+            <span class="brand-sub">Estate Stewardship</span>
+          </div>
+        </a>
+
+        <!-- Right Wing Links + CTA -->
+        <div class="nav-actions-cluster">
+          <ul class="nav-wing nav-wing-right" style="margin-right: 8px;">
+            <li><a href="#process" class="nav-item-link">Process</a></li>
+            <li><a href="#retainers" class="nav-item-link">Retainers</a></li>
+            <li><a href="#cities" class="nav-item-link">Cities</a></li>
+            <li><a href="#why-velora" class="nav-item-link">Why Velora</a></li>
+            <li><a href="#faq" class="nav-item-link">FAQ</a></li>
+          </ul>
+          <a href="#booking" class="btn-copper nav-reserve-desktop">Reserve Slot</a>
+          <button class="hamburger-btn" id="menuBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+            <i class="fas fa-bars"></i><span>Menu</span>
+          </button>
+        </div>
+      </div>
+      <div class="nav-copper-progress" id="navCopperProgress"></div>
+    </header>
   </div>
 
-  <!-- 01. DARK ESPRESSO PLUM COMMAND HERO + INTERACTIVE BOOKING CALCULATOR -->
+  <!-- Editorial Top Curtain Drawer (Tablet & Mobile) -->
+  <div class="mobile-drawer-overlay" id="mobileOverlay" onclick="toggleMenu(false)"></div>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="drawer-top-row">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="brand-emblem" style="width:32px; height:32px; font-size:1.1rem;">V</div>
+        <span class="brand-name" style="color:#FFFDF9; font-size:1.3rem;">VELORA</span>
+      </div>
+      <button class="drawer-close-btn" onclick="toggleMenu(false)" aria-label="Close Menu"><i
+          class="fas fa-times"></i></button>
+    </div>
+
+    <div class="drawer-links-grid">
+      <a href="#booking" class="drawer-link-tile" onclick="toggleMenu(false)"><span>CleanScore Booking</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+      <a href="#estates" class="drawer-link-tile" onclick="toggleMenu(false)"><span>Estate Showcase</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+      <a href="#cleanscore-lab" class="drawer-link-tile" onclick="toggleMenu(false)"><span>CleanScore™ Lab</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+      <a href="#services" class="drawer-link-tile" onclick="toggleMenu(false)"><span>Services</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+      <a href="#materials" class="drawer-link-tile" onclick="toggleMenu(false)"><span>Material Care Ledger</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+      <a href="#process" class="drawer-link-tile" onclick="toggleMenu(false)"><span>How It Works</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+      <a href="#retainers" class="drawer-link-tile" onclick="toggleMenu(false)"><span>Stewardship Retainers</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+      <a href="#cities" class="drawer-link-tile" onclick="toggleMenu(false)"><span>Global Enclaves</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+      <a href="#stewards" class="drawer-link-tile" onclick="toggleMenu(false)"><span>Master Stewards &amp; NDA</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+      <a href="#why-velora" class="drawer-link-tile" onclick="toggleMenu(false)"><span>Why Velora</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+      <a href="#endorsements" class="drawer-link-tile" onclick="toggleMenu(false)"><span>Principal Reviews</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+      <a href="#faq" class="drawer-link-tile" onclick="toggleMenu(false)"><span>Private Desk FAQ</span><i
+          class="fas fa-arrow-right" style="color:var(--copper-light); font-size:0.75rem;"></i></a>
+    </div>
+
+    <div class="drawer-footer-bar">
+      <div style="font-size:0.78rem; color:#B5A7AD;">
+        <strong style="color:#FFFDF9;">Private Desk:</strong> (800) 555-VELORA
+      </div>
+      <a href="#booking" class="btn-copper" onclick="toggleMenu(false)">Reserve Private Slot <i
+          class="fas fa-arrow-right"></i></a>
+    </div>
+  </nav>
+
+  <!-- 01. DARK ESPRESSO PLUM COMMAND HERO + INTERACTIVE BOOKING CALCULATOR (EXACT EXISTING CONTENT) -->
   <section class="command-hero" id="booking">
     <div class="container command-hero-grid">
       <div>
@@ -962,7 +2362,8 @@
           Intelligent Care.<br><span>Notable Estates.</span>
         </h1>
         <p class="command-sub">
-          Book private residence stewardship, marble restoration, and deep hygiene in 60 seconds — every appointment verified and scored by Velora CleanScore™.
+          Book private residence stewardship, marble restoration, and deep hygiene in 60 seconds — every appointment
+          verified and scored by Velora CleanScore™.
         </p>
 
         <div class="hero-kpi-strip">
@@ -1037,15 +2438,15 @@
           </div>
           <div>
             <span class="calc-label">Enclave / Zone</span>
-            <input type="text" class="calc-field" value="Mayfair W1">
+            <input type="text" class="calc-field" id="vEnclave" value="Mayfair W1">
           </div>
           <div>
             <span class="calc-label">Date</span>
-            <input type="date" class="calc-field" value="2026-11-29">
+            <input type="date" class="calc-field" id="vDate" value="2026-11-29">
           </div>
           <div>
             <span class="calc-label">Arrival Window</span>
-            <select class="calc-field">
+            <select class="calc-field" id="vWindow">
               <option>Morning (8–11 AM)</option>
               <option>Midday (12–3 PM)</option>
               <option>Evening (4–7 PM)</option>
@@ -1061,7 +2462,8 @@
         <div class="calc-total-bar">
           <div>
             <div style="font-size: 0.78rem; color: var(--ink-muted);">Estimated total</div>
-            <div style="font-size: 0.72rem; color: var(--copper); font-weight: 700;" id="vPromoStatus">Use VELORA25 for $25 off</div>
+            <div style="font-size: 0.72rem; color: var(--copper); font-weight: 700;" id="vPromoStatus">Use VELORA25 for
+              $25 off</div>
           </div>
           <div style="font-size: 1.65rem; font-weight: 800; color: var(--plum-deep);" id="vTotal">$195</div>
         </div>
@@ -1069,11 +2471,12 @@
         <button class="btn-copper" style="width: 100%; padding: 14px;" onclick="submitVBooking()">
           Confirm Private Reservation <i class="fas fa-arrow-right"></i>
         </button>
+        <div class="booking-confirm-banner" id="vConfirmBanner" role="status"></div>
       </div>
     </div>
   </section>
 
-  <!-- 02. BLUSH CLAY 5-PILLAR TRUST BAR -->
+  <!-- 02. BLUSH CLAY 5-PILLAR TRUST BAR (EXACT EXISTING CONTENT) -->
   <section class="trust-clay-bar">
     <div class="container trust-clay-grid">
       <div class="trust-clay-item">
@@ -1099,7 +2502,7 @@
     </div>
   </section>
 
-  <!-- 03. ESTATE SHOWCASE CAROUSEL -->
+  <!-- 03. ESTATE SHOWCASE CAROUSEL (EXACT EXISTING CONTENT) -->
   <section class="section-pad" id="estates">
     <div class="container">
       <div class="carousel-header-row">
@@ -1109,41 +2512,54 @@
         </div>
         <div class="carousel-controls">
           <span style="font-size: 0.82rem; font-weight: 700; color: var(--ink-muted);" id="estateCount">01 / 04</span>
-          <button class="circle-nav-btn" onclick="moveEstate(-1)" aria-label="Previous"><i class="fas fa-arrow-left"></i></button>
-          <button class="circle-nav-btn" onclick="moveEstate(1)" aria-label="Next"><i class="fas fa-arrow-right"></i></button>
+          <button class="circle-nav-btn" onclick="moveEstate(-1)" aria-label="Previous"><i
+              class="fas fa-arrow-left"></i></button>
+          <button class="circle-nav-btn" onclick="moveEstate(1)" aria-label="Next"><i
+              class="fas fa-arrow-right"></i></button>
         </div>
       </div>
 
       <div class="estate-viewport">
         <div class="estate-track" id="estateTrack">
           <div class="estate-slide-card">
-            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Kensington Residence">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+              alt="Kensington Residence" loading="lazy">
             <div class="estate-slide-body">
-              <div><strong style="font-size: 1.05rem;">Kensington Palace Gardens</strong><br><span style="font-size: 0.8rem; color: var(--ink-muted);">London W8 · Walnut Parquet &amp; Fine Art</span></div>
+              <div><strong style="font-size: 1.05rem;">Kensington Palace Gardens</strong><br><span
+                  style="font-size: 0.8rem; color: var(--ink-muted);">London W8 · Walnut Parquet &amp; Fine Art</span>
+              </div>
               <span style="color: var(--copper); font-weight: 800; font-size: 0.85rem;">Score: 99/100</span>
             </div>
           </div>
 
           <div class="estate-slide-card">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Cap d'Antibes Villa">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+              alt="Cap d'Antibes Villa" loading="lazy">
             <div class="estate-slide-body">
-              <div><strong style="font-size: 1.05rem;">Cap d'Antibes Coastal Villa</strong><br><span style="font-size: 0.8rem; color: var(--ink-muted);">Riviera · Travertine &amp; Belgian Glass</span></div>
+              <div><strong style="font-size: 1.05rem;">Cap d'Antibes Coastal Villa</strong><br><span
+                  style="font-size: 0.8rem; color: var(--ink-muted);">Riviera · Travertine &amp; Belgian Glass</span>
+              </div>
               <span style="color: var(--copper); font-weight: 800; font-size: 0.85rem;">Score: 98/100</span>
             </div>
           </div>
 
           <div class="estate-slide-card">
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Tribeca Loft">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+              alt="Tribeca Loft" loading="lazy">
             <div class="estate-slide-body">
-              <div><strong style="font-size: 1.05rem;">Tribeca Duplex Penthouse</strong><br><span style="font-size: 0.8rem; color: var(--ink-muted);">Manhattan · Honed Limestone &amp; Brass</span></div>
+              <div><strong style="font-size: 1.05rem;">Tribeca Duplex Penthouse</strong><br><span
+                  style="font-size: 0.8rem; color: var(--ink-muted);">Manhattan · Honed Limestone &amp; Brass</span>
+              </div>
               <span style="color: var(--copper); font-weight: 800; font-size: 0.85rem;">Score: 97/100</span>
             </div>
           </div>
 
           <div class="estate-slide-card">
-            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="Zurich Villa">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"
+              alt="Zurich Villa" loading="lazy">
             <div class="estate-slide-body">
-              <div><strong style="font-size: 1.05rem;">Zürichberg Forest Estate</strong><br><span style="font-size: 0.8rem; color: var(--ink-muted);">Zurich · Quartzite &amp; Cedar Suite</span></div>
+              <div><strong style="font-size: 1.05rem;">Zürichberg Forest Estate</strong><br><span
+                  style="font-size: 0.8rem; color: var(--ink-muted);">Zurich · Quartzite &amp; Cedar Suite</span></div>
               <span style="color: var(--copper); font-weight: 800; font-size: 0.85rem;">Score: 99/100</span>
             </div>
           </div>
@@ -1152,7 +2568,88 @@
     </div>
   </section>
 
-  <!-- 04. ARCHITECTURAL ICON-DRIVEN SERVICES GRID -->
+  <!-- ==========================================================================
+       NEW SECTION 01: CLEANSCORE™ 5-DIMENSION TELEMETRY & SURFACE INSPECTOR
+       ========================================================================== -->
+  <section class="cleanscore-lab-section" id="cleanscore-lab">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow-copper" style="color: var(--copper-light);">CleanScore™ Intelligence</div>
+          <h2 class="serif-h2" style="color: #FFFDF9;">Quantified conservation, every visit.</h2>
+        </div>
+        <p style="max-width:460px; color:#C7B9BF; font-size:0.92rem;">
+          Unlike conventional cleaning checklists, Velora measures microscopic residue, indoor particulate count, and
+          stone pH balance before issuing your signed CleanScore™ dossier.
+        </p>
+      </div>
+
+      <div class="cleanscore-lab-grid">
+        <div class="cs-tabs-stack" role="tablist" aria-label="CleanScore Diagnostic Dimensions">
+          <button class="cs-tab-btn active" data-cs="marble" role="tab" aria-selected="true">
+            <div class="cs-tab-left">
+              <span class="cs-tab-icon"><i class="fas fa-gem"></i></span>
+              <div>
+                <strong style="display:block; font-size:0.9rem;">Fine Marble &amp; Onyx Suites</strong>
+                <span style="font-size:0.74rem; opacity:0.75;">Deionized zero-acid stone protocol</span>
+              </div>
+            </div>
+            <strong style="color:var(--copper-light);">99</strong>
+          </button>
+
+          <button class="cs-tab-btn" data-cs="parquet" role="tab" aria-selected="false">
+            <div class="cs-tab-left">
+              <span class="cs-tab-icon"><i class="fas fa-layer-group"></i></span>
+              <div>
+                <strong style="display:block; font-size:0.9rem;">Heritage Parquet &amp; Millwork</strong>
+                <span style="font-size:0.74rem; opacity:0.75;">Low-moisture beeswax &amp; oak balance</span>
+              </div>
+            </div>
+            <strong style="color:var(--copper-light);">98</strong>
+          </button>
+
+          <button class="cs-tab-btn" data-cs="air" role="tab" aria-selected="false">
+            <div class="cs-tab-left">
+              <span class="cs-tab-icon"><i class="fas fa-wind"></i></span>
+              <div>
+                <strong style="display:block; font-size:0.9rem;">Indoor Air &amp; VOC Telemetry</strong>
+                <span style="font-size:0.74rem; opacity:0.75;">PM2.5 &amp; HEPA-14 filtration audit</span>
+              </div>
+            </div>
+            <strong style="color:var(--copper-light);">99</strong>
+          </button>
+
+          <button class="cs-tab-btn" data-cs="textiles" role="tab" aria-selected="false">
+            <div class="cs-tab-left">
+              <span class="cs-tab-icon"><i class="fas fa-couch"></i></span>
+              <div>
+                <strong style="display:block; font-size:0.9rem;">Couture Textiles &amp; Salons</strong>
+                <span style="font-size:0.74rem; opacity:0.75;">Dry-vapor cashmere &amp; silk care</span>
+              </div>
+            </div>
+            <strong style="color:var(--copper-light);">97</strong>
+          </button>
+
+          <button class="cs-tab-btn" data-cs="culinary" role="tab" aria-selected="false">
+            <div class="cs-tab-left">
+              <span class="cs-tab-icon"><i class="fas fa-utensils"></i></span>
+              <div>
+                <strong style="display:block; font-size:0.9rem;">Chef Kitchen &amp; Cold Storage</strong>
+                <span style="font-size:0.74rem; opacity:0.75;">ATP microbial swab verification</span>
+              </div>
+            </div>
+            <strong style="color:var(--copper-light);">99</strong>
+          </button>
+        </div>
+
+        <div class="cs-telemetry-card" id="csTelemetryPanel">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. ARCHITECTURAL ICON-DRIVEN SERVICES GRID (EXACT EXISTING CONTENT) -->
   <section class="services-arch-section" id="services">
     <div class="container">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;">
@@ -1161,7 +2658,8 @@
           <h2 class="serif-h2">Every clean, expertly handled.</h2>
         </div>
         <p style="max-width: 440px; color: var(--ink-muted); font-size: 0.94rem;">
-          Professional stewardship for residences, marble suites, couture closets, and private offices — transparent rates, guaranteed outcomes.
+          Professional stewardship for residences, marble suites, couture closets, and private offices — transparent
+          rates, guaranteed outcomes.
         </p>
       </div>
 
@@ -1172,7 +2670,8 @@
             <span class="arch-pill-pop">Most Popular</span>
           </div>
           <h3>Estate Deep Cleaning</h3>
-          <p>Full-residence conservation including baseboards, timber conditioning, art-wall micro-dusting, and HEPA air scrub.</p>
+          <p>Full-residence conservation including baseboards, timber conditioning, art-wall micro-dusting, and HEPA air
+            scrub.</p>
           <div class="arch-svc-foot">
             <span>From $195</span>
             <a href="#booking" style="color: var(--copper);">Reserve &rarr;</a>
@@ -1185,7 +2684,8 @@
             <span class="arch-pill-booked">Most Booked</span>
           </div>
           <h3>Climate &amp; Vent Detailing</h3>
-          <p>Coil sanitization, linear slot diffuser extraction, and pure botanical misting for crisp indoor air quality.</p>
+          <p>Coil sanitization, linear slot diffuser extraction, and pure botanical misting for crisp indoor air
+            quality.</p>
           <div class="arch-svc-foot">
             <span>From $95</span>
             <a href="#booking" style="color: var(--copper);">Reserve &rarr;</a>
@@ -1209,7 +2709,8 @@
             <div class="arch-svc-icon"><i class="fas fa-bath"></i></div>
           </div>
           <h3>Marble Spa &amp; Bath Reset</h3>
-          <p>Zero-acid deionization for Calacatta &amp; Onyx surfaces, unlacquered brass waxing, and steam sanitization.</p>
+          <p>Zero-acid deionization for Calacatta &amp; Onyx surfaces, unlacquered brass waxing, and steam sanitization.
+          </p>
           <div class="arch-svc-foot">
             <span>From $110</span>
             <a href="#booking" style="color: var(--copper);">Reserve &rarr;</a>
@@ -1243,7 +2744,37 @@
     </div>
   </section>
 
-  <!-- 05. LINEN 4-STEP HORIZONTAL PROCESS -->
+  <!-- ==========================================================================
+       NEW SECTION 02: ARCHITECTURAL MATERIAL CONSERVATION LEDGER
+       ========================================================================== -->
+  <section class="materials-section" id="materials">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow-copper">Surface Conservation Archive</div>
+          <h2 class="serif-h2">Formulated for rare finishes.</h2>
+        </div>
+        <p style="max-width:450px; font-size:0.92rem; color:var(--ink-muted);">
+          Generic household sprays permanently etch natural stone and strip artisanal patina. Filter our material ledger
+          to inspect every protocol.
+        </p>
+      </div>
+
+      <div class="material-filters" role="group" aria-label="Filter materials">
+        <button class="mat-filter-btn active" data-mat="all">All Finishes (6)</button>
+        <button class="mat-filter-btn" data-mat="stone">Natural Stone</button>
+        <button class="mat-filter-btn" data-mat="metal">Artisanal Metals</button>
+        <button class="mat-filter-btn" data-mat="timber">Heritage Timber</button>
+        <button class="mat-filter-btn" data-mat="textile">Walls &amp; Textiles</button>
+      </div>
+
+      <div class="materials-grid" id="materialsGrid">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. LINEN 4-STEP HORIZONTAL PROCESS (EXACT EXISTING CONTENT) -->
   <section class="process-linen-section" id="process">
     <div class="container">
       <div class="eyebrow-copper" style="justify-content: center;">How It Works</div>
@@ -1282,7 +2813,91 @@
     </div>
   </section>
 
-  <!-- 06. 8-CARD ARCHITECTURAL CITY COVERAGE GRID -->
+  <!-- ==========================================================================
+       NEW SECTION 03: PRIVATE STEWARDSHIP RETAINERS & FAMILY OFFICE TIERS
+       ========================================================================== -->
+  <section class="retainers-section" id="retainers">
+    <div class="container">
+      <div class="retainer-header-flex">
+        <div>
+          <div class="eyebrow-copper">Stewardship Retainers</div>
+          <h2 class="serif-h2">Continuous estate readiness.</h2>
+        </div>
+        <div class="billing-toggle" role="group" aria-label="Retainer Billing Cadence">
+          <button class="billing-btn active" id="billMonthly" onclick="setRetainerBilling('monthly')">Monthly
+            Cadence</button>
+          <button class="billing-btn" id="billAnnual" onclick="setRetainerBilling('annual')">Annual Patron (Save
+            15%)</button>
+        </div>
+      </div>
+
+      <div class="retainers-grid">
+        <article class="retainer-card">
+          <div>
+            <div
+              style="font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--copper); margin-bottom:6px;">
+              Tier I · Pied-à-Terre</div>
+            <h3 class="retainer-name">Townhouse Cadence</h3>
+          </div>
+          <div class="retainer-price" data-monthly="$680" data-annual="$578">$680 <span>/ month</span></div>
+          <p style="font-size:0.84rem; color:var(--ink-muted);">Ideal for city apartments, penthouses, and seasonal
+            arrival preparation.</p>
+          <ul class="retainer-list">
+            <li><i class="fas fa-check"></i> 4 scheduled stewardship visits per month</li>
+            <li><i class="fas fa-check"></i> Dedicated primary steward &amp; encrypted key custody</li>
+            <li><i class="fas fa-check"></i> Full CleanScore™ digital dossier after every reset</li>
+            <li><i class="fas fa-check"></i> Complimentary pre-arrival linen &amp; floral staging</li>
+          </ul>
+          <a href="#booking" class="btn-outline-plum" style="width:100%;"
+            onclick="selectRetainerBooking(195, 'Townhouse Cadence Retainer')">Inquire for Tier I</a>
+        </article>
+
+        <article class="retainer-card featured">
+          <span class="retainer-ribbon">Preferred</span>
+          <div>
+            <div
+              style="font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--copper-light); margin-bottom:6px;">
+              Tier II · Primary Residence</div>
+            <h3 class="retainer-name" style="color:#FFFFFF;">Residence Stewardship</h3>
+          </div>
+          <div class="retainer-price" style="color:#FFFFFF;" data-monthly="$1,490" data-annual="$1,265">$1,490 <span>/
+              month</span></div>
+          <p style="font-size:0.84rem; color:#C7B9BF;">Comprehensive twice-weekly care with quarterly stone sealing and
+            valet support.</p>
+          <ul class="retainer-list" style="color:#E6DCE0;">
+            <li><i class="fas fa-check"></i> 8 stewardship visits + 2-hour urgent event dispatch</li>
+            <li><i class="fas fa-check"></i> Quarterly marble deionization &amp; brass waxing</li>
+            <li><i class="fas fa-check"></i> Sub-Zero, wine cellar &amp; couture wardrobe rotation</li>
+            <li><i class="fas fa-check"></i> Direct WhatsApp Estate Desk &amp; $10M fine-art bond</li>
+          </ul>
+          <a href="#booking" class="btn-copper" style="width:100%;"
+            onclick="selectRetainerBooking(195, 'Residence Stewardship Retainer')">Reserve Tier II</a>
+        </article>
+
+        <article class="retainer-card">
+          <div>
+            <div
+              style="font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--copper); margin-bottom:6px;">
+              Tier III · Multi-Property</div>
+            <h3 class="retainer-name">Family Office Portfolio</h3>
+          </div>
+          <div class="retainer-price" data-monthly="Custom" data-annual="Custom">Custom <span>/ portfolio</span></div>
+          <p style="font-size:0.84rem; color:var(--ink-muted);">Unified stewardship across global estates, private
+            galleries, and corporate suites.</p>
+          <ul class="retainer-list">
+            <li><i class="fas fa-check"></i> Multi-city team synchronization (LDN · NYC · PAR · ZRH)</li>
+            <li><i class="fas fa-check"></i> Dedicated House Director &amp; consolidated billing</li>
+            <li><i class="fas fa-check"></i> Pre-flight arrival turnover &amp; yacht/villa handoffs</li>
+            <li><i class="fas fa-check"></i> Custom NDA &amp; private security clearance protocols</li>
+          </ul>
+          <a href="#booking" class="btn-outline-plum" style="width:100%;"
+            onclick="selectRetainerBooking(240, 'Family Office Portfolio Inquiry')">Request Private Brief</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. 8-CARD ARCHITECTURAL CITY COVERAGE GRID (EXACT EXISTING CONTENT) -->
   <section class="coverage-section" id="cities">
     <div class="container">
       <div class="eyebrow-copper">Coverage</div>
@@ -1396,14 +3011,121 @@
     </div>
   </section>
 
-  <!-- 07. WHY VELORA SPLIT + ESPRESSO MOBILE APP MOCKUP -->
+  <!-- ==========================================================================
+       NEW SECTION 04: MASTER STEWARDS & THE PRIVACY COVENANT
+       ========================================================================== -->
+  <section class="stewards-section" id="stewards">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow-copper">Discretion &amp; Craft</div>
+          <h2 class="serif-h2">The Velora Privacy Covenant.</h2>
+        </div>
+        <p style="max-width:450px; font-size:0.92rem; color:var(--ink-muted);">
+          We recruit exclusively from five-star European hospitality and museum conservation backgrounds. Fewer than 2%
+          of applicants earn the Velora crest.
+        </p>
+      </div>
+
+      <div class="covenant-4-grid">
+        <div class="covenant-card">
+          <i class="fas fa-file-signature"></i>
+          <h4>Bilateral NDA Included</h4>
+          <p>Every engagement is governed by strict non-disclosure covenants before keys are ever exchanged.</p>
+        </div>
+        <div class="covenant-card">
+          <i class="fas fa-shield-alt"></i>
+          <h4>$10M Fine Art Bond</h4>
+          <p>Specialized underwriting covering rare antiquities, sculptural stone, and museum-grade collections.</p>
+        </div>
+        <div class="covenant-card">
+          <i class="fas fa-camera-retro"></i>
+          <h4>Zero-Device Discretion</h4>
+          <p>Personal phones remain sealed in Faraday pouches; CleanScore™ sensors log only anonymized metrics.</p>
+        </div>
+        <div class="covenant-card">
+          <i class="fas fa-key"></i>
+          <h4>Biometric Key Vault</h4>
+          <p>Physical residence keys carry coded tags with zero address markings and audited chain-of-custody logs.</p>
+        </div>
+      </div>
+
+      <div class="stewards-grid">
+        <article class="steward-profile-card">
+          <div class="steward-head">
+            <img class="steward-avatar"
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=240&q=80"
+              alt="Claire Beaumont, Senior House Steward" loading="lazy">
+            <div>
+              <strong style="font-size:1.02rem; color:var(--plum-deep); display:block;">Claire Beaumont</strong>
+              <span style="font-size:0.78rem; color:var(--ink-muted);">Senior House Steward · London W1</span>
+              <div style="font-size:0.74rem; color:var(--copper); font-weight:700; margin-top:2px;">Avg CleanScore™ 99.2
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--ink-muted);">Former head housekeeper at a Mayfair private members'
+            club. Certified in Calacatta stone deionization and gallery framing dust protocols.</p>
+          <div class="steward-tags">
+            <span class="steward-tag">Fine Stone</span>
+            <span class="steward-tag">Couture Valet</span>
+            <span class="steward-tag">EN / FR</span>
+          </div>
+        </article>
+
+        <article class="steward-profile-card">
+          <div class="steward-head">
+            <img class="steward-avatar"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80"
+              alt="Henrik Lindqvist, Technical Conservation Lead" loading="lazy">
+            <div>
+              <strong style="font-size:1.02rem; color:var(--plum-deep); display:block;">Henrik Lindqvist</strong>
+              <span style="font-size:0.78rem; color:var(--ink-muted);">Conservation Specialist · New York</span>
+              <div style="font-size:0.74rem; color:var(--copper); font-weight:700; margin-top:2px;">Avg CleanScore™ 98.9
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--ink-muted);">Leads architectural loft resets across Tribeca and Fifth
+            Avenue, specializing in smoked oak parquet, bronze patinas, and HEPA air calibration.</p>
+          <div class="steward-tags">
+            <span class="steward-tag">Timber &amp; Brass</span>
+            <span class="steward-tag">HVAC Telemetry</span>
+            <span class="steward-tag">EN / SV</span>
+          </div>
+        </article>
+
+        <article class="steward-profile-card">
+          <div class="steward-head">
+            <img class="steward-avatar"
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=240&q=80"
+              alt="Sofia Marchetti, Estate Turnaround Director" loading="lazy">
+            <div>
+              <strong style="font-size:1.02rem; color:var(--plum-deep); display:block;">Sofia Marchetti</strong>
+              <span style="font-size:0.78rem; color:var(--ink-muted);">Estate Turnaround Lead · Zurich / LDN</span>
+              <div style="font-size:0.74rem; color:var(--copper); font-weight:700; margin-top:2px;">Avg CleanScore™ 99.5
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--ink-muted);">Directs seasonal villa openings, Sub-Zero culinary
+            sanitization, and bespoke wardrobe packing for international principals.</p>
+          <div class="steward-tags">
+            <span class="steward-tag">Villa Openings</span>
+            <span class="steward-tag">Chef Kitchens</span>
+            <span class="steward-tag">EN / IT / DE</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. WHY VELORA SPLIT + ESPRESSO MOBILE APP MOCKUP (EXACT EXISTING CONTENT) -->
   <section class="why-velora-section" id="why-velora">
     <div class="container why-split-grid">
       <div>
         <div class="eyebrow-copper">Why Velora</div>
         <h2 class="serif-h2">Built different.<br>For private homes.</h2>
         <p style="color: var(--ink-muted); margin-top: 12px;">
-          We unite European estate-steward craft with instant digital tracking so every surface receives calm, consistent mastery.
+          We unite European estate-steward craft with instant digital tracking so every surface receives calm,
+          consistent mastery.
         </p>
 
         <div class="why-list-cards">
@@ -1411,7 +3133,8 @@
             <div class="why-row-icon"><i class="fas fa-bolt"></i></div>
             <div>
               <h4 style="font-size: 0.96rem; margin-bottom: 2px;">Instant WhatsApp &amp; Portal Concierge</h4>
-              <p style="font-size: 0.82rem; color: var(--ink-muted);">Book, adjust, and monitor arrival windows seamlessly — zero app download required.</p>
+              <p style="font-size: 0.82rem; color: var(--ink-muted);">Book, adjust, and monitor arrival windows
+                seamlessly — zero app download required.</p>
             </div>
           </div>
 
@@ -1419,7 +3142,8 @@
             <div class="why-row-icon"><i class="fas fa-shield-alt"></i></div>
             <div>
               <h4 style="font-size: 0.96rem; margin-bottom: 2px;">100% NDA-Vetted Stewards</h4>
-              <p style="font-size: 0.82rem; color: var(--ink-muted);">Every specialist is career-trained, uniformed, insured, and bound by strict privacy covenants.</p>
+              <p style="font-size: 0.82rem; color: var(--ink-muted);">Every specialist is career-trained, uniformed,
+                insured, and bound by strict privacy covenants.</p>
             </div>
           </div>
 
@@ -1427,7 +3151,8 @@
             <div class="why-row-icon"><i class="fas fa-leaf"></i></div>
             <div>
               <h4 style="font-size: 0.96rem; margin-bottom: 2px;">Museum-Safe Botanicals Only</h4>
-              <p style="font-size: 0.82rem; color: var(--ink-muted);">Biodegradable, pH-neutral formulas formulated for natural marble, lacquer, and fine art rooms.</p>
+              <p style="font-size: 0.82rem; color: var(--ink-muted);">Biodegradable, pH-neutral formulas formulated for
+                natural marble, lacquer, and fine art rooms.</p>
             </div>
           </div>
         </div>
@@ -1435,20 +3160,25 @@
 
       <div class="velora-app-mockup">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-          <span style="font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700;">VELO<span style="color: var(--copper);">RA</span></span>
+          <span style="font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700;">VELO<span
+              style="color: var(--copper);">RA</span></span>
           <i class="far fa-bell" style="color: #B5A7AD;"></i>
         </div>
         <div style="font-size: 0.72rem; color: #B5A7AD;">Good evening,</div>
         <div style="font-size: 1.05rem; font-weight: 700;">Arthur Pendelton</div>
 
         <div class="app-active-box">
-          <div style="font-size: 0.65rem; font-weight: 800; color: #E38B67; letter-spacing: 0.08em;">ACTIVE STEWARDSHIP</div>
+          <div style="font-size: 0.65rem; font-weight: 800; color: #E38B67; letter-spacing: 0.08em;">ACTIVE STEWARDSHIP
+          </div>
           <div style="font-size: 0.92rem; font-weight: 700; margin-top: 2px;">Estate Deep Clean · Mayfair</div>
           <div style="font-size: 0.72rem; color: #D5CDD0;">Today · 10:00 AM · CleanScore 99</div>
-          <div class="app-bar-bg"><div class="app-bar-fill"></div></div>
+          <div class="app-bar-bg">
+            <div class="app-bar-fill"></div>
+          </div>
         </div>
 
-        <div style="font-size: 0.65rem; font-weight: 700; color: #9E8E95; letter-spacing: 0.08em; margin-bottom: 8px;">QUICK RESERVE</div>
+        <div style="font-size: 0.65rem; font-weight: 700; color: #9E8E95; letter-spacing: 0.08em; margin-bottom: 8px;">
+          QUICK RESERVE</div>
         <div class="app-quick-4">
           <div class="app-q-item"><i class="fas fa-home"></i>Estate</div>
           <div class="app-q-item"><i class="fas fa-bath"></i>Marble</div>
@@ -1457,24 +3187,115 @@
         </div>
 
         <div class="app-log-row">
-          <div><strong>Kensington Salon Reset</strong><br><span style="color: #9E8E95; font-size: 0.68rem;">14 Nov 2026</span></div>
+          <div><strong>Kensington Salon Reset</strong><br><span style="color: #9E8E95; font-size: 0.68rem;">14 Nov
+              2026</span></div>
           <span class="pill-done">Done</span>
         </div>
         <div class="app-log-row">
-          <div><strong>Marble Spa Polishing</strong><br><span style="color: #9E8E95; font-size: 0.68rem;">29 Nov 2026</span></div>
+          <div><strong>Marble Spa Polishing</strong><br><span style="color: #9E8E95; font-size: 0.68rem;">29 Nov
+              2026</span></div>
           <span class="pill-soon">Soon</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- ==========================================================================
+       NEW SECTION 05: DISCREET ENDORSEMENTS & PRINCIPAL REVIEWS
+       ========================================================================== -->
+  <section class="endorsements-section" id="endorsements">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow-copper">Principal Endorsements</div>
+          <h2 class="serif-h2">Quietly trusted by discerning households.</h2>
+        </div>
+        <div style="font-size:0.84rem; font-weight:700; color:var(--copper);">
+          <i class="fas fa-star"></i> 4.98 / 5.0 across 1,420 verified dossiers
+        </div>
+      </div>
+
+      <div class="endorsements-grid">
+        <article class="endorsement-card">
+          <p class="endorsement-quote">“Velora is the first house-care firm we trusted with our honed Calacatta bath
+            suites and bronze hardware. Their CleanScore™ report lets our London estate manager verify every detail
+            remotely.”</p>
+          <div class="endorsement-meta">
+            <div>
+              <strong style="font-size:0.88rem; color:var(--plum-deep); display:block;">A. Sterling-Vance</strong>
+              <span style="font-size:0.75rem; color:var(--ink-muted);">Family Office Director · Mayfair W1</span>
+            </div>
+            <span style="font-size:0.74rem; font-weight:800; color:var(--copper);">Score 99</span>
+          </div>
+        </article>
+
+        <article class="endorsement-card">
+          <p class="endorsement-quote">“Our Tribeca loft opens directly to private collectors twice a month. Velora’s
+            after-hours stewards leave the limestone, lighting tracks, and linen walls museum-quiet with zero chemical
+            scent.”</p>
+          <div class="endorsement-meta">
+            <div>
+              <strong style="font-size:0.88rem; color:var(--plum-deep); display:block;">M. Delacroix</strong>
+              <span style="font-size:0.75rem; color:var(--ink-muted);">Contemporary Art Advisor · NYC</span>
+            </div>
+            <span style="font-size:0.74rem; font-weight:800; color:var(--copper);">Score 98</span>
+          </div>
+        </article>
+
+        <article class="endorsement-card">
+          <p class="endorsement-quote">“Between Zurich and London, having one unified stewardship retainer with
+            encrypted key custody and Savile Row wardrobe prep eliminated an entire layer of domestic friction.”</p>
+          <div class="endorsement-meta">
+            <div>
+              <strong style="font-size:0.88rem; color:var(--plum-deep); display:block;">Dr. K. Halvorsen</strong>
+              <span style="font-size:0.75rem; color:var(--ink-muted);">Managing Partner · Zürichberg</span>
+            </div>
+            <span style="font-size:0.74rem; font-weight:800; color:var(--copper);">Score 99</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       NEW SECTION 06: PRIVATE DESK FAQ ACCORDION
+       ========================================================================== -->
+  <section class="faq-section" id="faq">
+    <div class="container faq-split-layout">
+      <div>
+        <div class="eyebrow-copper">Private Desk FAQ</div>
+        <h2 class="serif-h2">Clarity before we step inside.</h2>
+        <p style="font-size:0.9rem; color:var(--ink-muted); margin:14px 0 24px;">
+          Questions on NDA execution, fine art insurance, surface chemistry, or multi-residence synchronization? Our
+          senior desk is available seven days a week.
+        </p>
+        <div
+          style="background:var(--cream-card); border:1px solid var(--border-hairline); border-radius:var(--radius-md); padding:20px;">
+          <div
+            style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:var(--copper); margin-bottom:6px;">
+            Direct Concierge Line</div>
+          <div style="font-size:1.1rem; font-weight:800; color:var(--plum-deep); margin-bottom:4px;">(800) 555-VELORA
+          </div>
+          <div style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:14px;">desk@velora-estates.com · Avg reply
+            under 8 minutes</div>
+          <a href="#booking" class="btn-copper" style="width:100%;">Schedule Private Walkthrough</a>
+        </div>
+      </div>
+
+      <div class="faq-list" id="veloraFaqList">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (EXACT EXISTING CONTENT + NEW SECTION LINKS) -->
   <footer class="velora-footer">
     <div class="container">
       <div class="footer-4col">
         <div>
           <div class="brand-name" style="color: #FFFFFF; margin-bottom: 10px;">VELORA</div>
-          <p style="font-size: 0.85rem; color: #B5A7AD; max-width: 280px;">Private residence stewardship and CleanScore™ conservation for notable homes.</p>
+          <p style="font-size: 0.85rem; color: #B5A7AD; max-width: 280px;">Private residence stewardship and CleanScore™
+            conservation for notable homes.</p>
         </div>
         <div>
           <h4 style="color: #FFFFFF; font-size: 0.85rem; margin-bottom: 12px;">Disciplines</h4>
@@ -1483,6 +3304,8 @@
             <a href="#services">Marble Spa Reset</a>
             <a href="#services">Chef Kitchen Care</a>
             <a href="#services">Wardrobe Valet</a>
+            <a href="#materials">Surface Conservation Ledger</a>
+            <a href="#retainers">Stewardship Retainers</a>
           </div>
         </div>
         <div>
@@ -1492,6 +3315,8 @@
             <a href="#cities">New York · Tribeca</a>
             <a href="#cities">Paris · 8th Arr.</a>
             <a href="#cities">Zurich · Bahnhofstrasse</a>
+            <a href="#stewards">Privacy Covenant &amp; Stewards</a>
+            <a href="#faq">Private Desk FAQ</a>
           </div>
         </div>
         <div>
@@ -1506,19 +3331,70 @@
     </div>
   </footer>
 
+  <!-- Subtle Back-To-Top Button -->
+  <button class="velora-top-btn" id="veloraTopBtn" aria-label="Scroll to top"
+    onclick="window.scrollTo({top:0, behavior:'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
   <script>
+    /* ==========================================================================
+       NAVBAR SCROLL, PROGRESS HAIRLINE, ACTIVE SPY & EDITORIAL DRAWER
+       ========================================================================== */
     const siteNavbar = document.getElementById('siteNavbar');
-    window.addEventListener('scroll', () => {
-      siteNavbar.classList.toggle('scrolled', window.scrollY > 20);
-    }, { passive: true });
+    const navCopperProgress = document.getElementById('navCopperProgress');
+    const veloraTopBtn = document.getElementById('veloraTopBtn');
+    const desktopNavLinks = document.querySelectorAll('.nav-wing .nav-item-link');
+
+    function handleVeloraScroll() {
+      const y = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? (y / maxScroll) * 100 : 0;
+
+      if (siteNavbar) siteNavbar.classList.toggle('scrolled', y > 24);
+      if (navCopperProgress) navCopperProgress.style.width = pct + '%';
+      if (veloraTopBtn) veloraTopBtn.classList.toggle('show', y > 500);
+
+      // Scroll Spy
+      const sections = document.querySelectorAll('section[id]');
+      let activeId = 'booking';
+      sections.forEach(sec => {
+        if (y >= sec.offsetTop - 150) activeId = sec.id;
+      });
+      desktopNavLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + activeId);
+      });
+    }
+    window.addEventListener('scroll', handleVeloraScroll, { passive: true });
+    handleVeloraScroll();
 
     const menuBtn = document.getElementById('menuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
-    function toggleMenu() {
-      mobileDrawer.classList.toggle('open');
-    }
-    if (menuBtn) menuBtn.addEventListener('click', toggleMenu);
+    const mobileOverlay = document.getElementById('mobileOverlay');
 
+    function toggleMenu(forceState) {
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : !mobileDrawer.classList.contains('open');
+      mobileDrawer.classList.toggle('open', shouldOpen);
+      mobileOverlay.classList.toggle('open', shouldOpen);
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      document.body.style.overflow = shouldOpen ? 'hidden' : '';
+    }
+    if (menuBtn) menuBtn.addEventListener('click', () => toggleMenu());
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) toggleMenu(false);
+    });
+
+    function syncHeaderEnclave(val) {
+      const [city, enclave] = val.split('|');
+      const cityEl = document.getElementById('vCity');
+      const enclaveEl = document.getElementById('vEnclave');
+      if (cityEl && city) cityEl.value = city;
+      if (enclaveEl && enclave) enclaveEl.value = enclave;
+    }
+
+    /* ==========================================================================
+       EXISTING INTERACTIVE BOOKING WIDGET LOGIC (PRESERVED & ENHANCED)
+       ========================================================================== */
     let vBase = 195;
     let vDisc = 0;
 
@@ -1551,24 +3427,359 @@
       document.getElementById('vTotal').textContent = '$' + Math.max(0, vBase - vDisc);
     }
 
-    function submitVBooking() {
-      const city = document.getElementById('vCity').value;
-      const total = document.getElementById('vTotal').textContent;
-      alert('Velora Private Reservation Received!\nCity: ' + city + '\nEstimated Total: ' + total + '\nYour dedicated estate desk will confirm shortly.');
+    function selectRetainerBooking(price, label) {
+      vBase = price;
+      renderVTotal();
+      const banner = document.getElementById('vConfirmBanner');
+      if (banner) {
+        banner.innerHTML = '<strong>' + label + ' pre-selected.</strong> Adjust your enclave and preferred arrival window above, then confirm.';
+        banner.classList.add('show');
+      }
     }
 
-    // Estate Carousel
+    function submitVBooking() {
+      const city = document.getElementById('vCity').value;
+      const enclave = document.getElementById('vEnclave').value || 'Primary Zone';
+      const date = document.getElementById('vDate').value;
+      const total = document.getElementById('vTotal').textContent;
+      const banner = document.getElementById('vConfirmBanner');
+      if (banner) {
+        banner.innerHTML =
+          '<strong><i class="fas fa-check-circle" style="color:var(--olive);"></i> Velora Private Reservation Logged</strong><br>' +
+          'City: <strong>' + city + ' (' + enclave + ')</strong> · Date: <strong>' + date + '</strong> · Estimate: <strong>' + total + '</strong><br>' +
+          'Your dedicated estate desk will dispatch NDA steward credentials shortly.';
+        banner.classList.add('show');
+      }
+    }
+
+    /* ==========================================================================
+       EXISTING ESTATE CAROUSEL (RESPONSIVE RESIZE-SAFE)
+       ========================================================================== */
     let estateIdx = 0;
-    function moveEstate(dir) {
+    function updateEstateTransform() {
       const track = document.getElementById('estateTrack');
       const cards = document.querySelectorAll('.estate-slide-card');
       if (!track || !cards.length) return;
-      estateIdx = (estateIdx + dir + cards.length) % cards.length;
       const w = cards[0].getBoundingClientRect().width + 24;
-      const maxShift = window.innerWidth <= 1080 ? estateIdx : Math.min(estateIdx, 2);
+      const maxShift = window.innerWidth <= 1100 ? estateIdx : Math.min(estateIdx, 2);
       track.style.transform = `translateX(-${maxShift * w}px)`;
       document.getElementById('estateCount').textContent = `0${estateIdx + 1} / 0${cards.length}`;
     }
+    function moveEstate(dir) {
+      const cards = document.querySelectorAll('.estate-slide-card');
+      if (!cards.length) return;
+      estateIdx = (estateIdx + dir + cards.length) % cards.length;
+      updateEstateTransform();
+    }
+    window.addEventListener('resize', updateEstateTransform, { passive: true });
+
+    /* ==========================================================================
+       NEW MODULE 01: CLEANSCORE™ 5-DIMENSION DIAGNOSTIC TELEMETRY
+       ========================================================================== */
+    const cleanScoreData = {
+      marble: {
+        title: 'Fine Marble & Onyx Conservation',
+        subtitle: 'Calacatta Viola · Travertine · Honed Limestone',
+        score: '99/100',
+        meters: [
+          { label: 'Calcium Mineral Deionization', val: 99 },
+          { label: 'Zero-Etch pH Neutrality Index', val: 100 },
+          { label: 'Hydrophobic Sealer Integrity', val: 97 }
+        ],
+        specs: [
+          { k: 'Agent pH', v: '7.0 Neutral' },
+          { k: 'Water Purity', v: '0 PPM Deionized' },
+          { k: 'Verification', v: 'Glossmeter Log' }
+        ],
+        note: 'Eliminates hard-water bloom and soap residue without acidic descalers that permanently dull natural vein polish.'
+      },
+      parquet: {
+        title: 'Heritage Parquet & Architectural Millwork',
+        subtitle: 'Versailles Oak · Smoked Walnut · Hand-Waxed Doors',
+        score: '98/100',
+        meters: [
+          { label: 'Moisture Control Precision', val: 99 },
+          { label: 'Grain & Oil-Finish Preservation', val: 98 },
+          { label: 'Micro-Grit Abrasion Removal', val: 97 }
+        ],
+        specs: [
+          { k: 'Moisture Cap', v: '< 6% Damp Micro' },
+          { k: 'Conditioner', v: 'Carnauba & Beeswax' },
+          { k: 'Vacuum Grade', v: 'Soft-Bristle HEPA' }
+        ],
+        note: 'Extracts microscopic street grit from parquet bevels before applying an ultra-fine botanical oil mist that prevents warping.'
+      },
+      air: {
+        title: 'Indoor Air Quality & VOC Telemetry',
+        subtitle: 'Linear Diffusers · Gallery Rooms · Master Suites',
+        score: '99/100',
+        meters: [
+          { label: 'PM2.5 Particulate Capture', val: 99 },
+          { label: 'Zero Synthetic VOC Release', val: 100 },
+          { label: 'HVAC Diffuser Dust Clearance', val: 98 }
+        ],
+        specs: [
+          { k: 'Filtration', v: 'Sealed HEPA-14' },
+          { k: 'Particle Floor', v: '0.12 Microns' },
+          { k: 'Aroma Profile', v: 'Unscented / Cedar' }
+        ],
+        note: 'Logged via handheld laser particle counters pre- and post-stewardship, ideal for allergy-sensitive principals and art storage.'
+      },
+      textiles: {
+        title: 'Couture Textiles & Salon Furnishings',
+        subtitle: 'Bouclé Sofas · Belgian Linen Walls · Silk Rugs',
+        score: '97/100',
+        meters: [
+          { label: 'Dry-Vapor Allergen Extraction', val: 98 },
+          { label: 'Fiber Pigment Protection', val: 99 },
+          { label: 'Static & Lint Neutralization', val: 96 }
+        ],
+        specs: [
+          { k: 'Thermal Temp', v: '145°C Dry Vapor' },
+          { k: 'Brush Type', v: 'Natural Horsehair' },
+          { k: 'Drying Time', v: '< 15 Minutes' }
+        ],
+        note: 'Refreshes delicate upholstery and upholstered wall panels without soaking backing foams or altering woven dye lots.'
+      },
+      culinary: {
+        title: 'Chef Kitchen & Cold-Storage Hygiene',
+        subtitle: 'Sub-Zero · La Cornue Ranges · Copper Cookware',
+        score: '99/100',
+        meters: [
+          { label: 'ATP Surface Sterility Score', val: 99 },
+          { label: 'Hood & Baffle Carbon Extraction', val: 98 },
+          { label: 'Food-Contact Botanical Safety', val: 100 }
+        ],
+        specs: [
+          { k: 'Degreaser', v: 'Cold Citrus Terpene' },
+          { k: 'Sanitization', v: 'Food-Safe Enzyme' },
+          { k: 'Audit Tool', v: 'ATP Luminometer' }
+        ],
+        note: 'Restores show-kitchen brass, stainless interiors, and sealed stone prep islands to private-chef inspection readiness.'
+      }
+    };
+
+    const csPanel = document.getElementById('csTelemetryPanel');
+    const csButtons = document.querySelectorAll('.cs-tab-btn');
+
+    function renderCleanScore(key) {
+      const d = cleanScoreData[key];
+      if (!d || !csPanel) return;
+      csPanel.innerHTML = `
+        <div class="cs-score-header">
+          <div>
+            <div style="font-size:0.7rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--copper-light); margin-bottom:4px;">Live Dossier Sample</div>
+            <h3 style="font-family:var(--font-serif); font-size:1.7rem; font-weight:700; line-height:1.15; color:#FFFFFF;">${d.title}</h3>
+            <div style="font-size:0.8rem; color:#B5A7AD; margin-top:4px;">${d.subtitle}</div>
+          </div>
+          <div class="cs-score-badge">
+            <strong>${d.score}</strong>
+            <span>CleanScore™</span>
+          </div>
+        </div>
+
+        <div class="cs-meters-list">
+          ${d.meters.map(m => `
+            <div class="cs-meter-row">
+              <div class="cs-meter-labels">
+                <span>${m.label}</span>
+                <span style="color:var(--copper-light);">${m.val}%</span>
+              </div>
+              <div class="cs-meter-track">
+                <div class="cs-meter-fill" style="width:${m.val}%;"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="cs-specs-grid">
+          ${d.specs.map(s => `
+            <div class="cs-spec-box">
+              <small>${s.k}</small>
+              <strong>${s.v}</strong>
+            </div>
+          `).join('')}
+        </div>
+
+        <p style="font-size:0.84rem; color:#C7B9BF; line-height:1.6;">${d.note}</p>
+      `;
+    }
+
+    renderCleanScore('marble');
+    csButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        csButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderCleanScore(btn.getAttribute('data-cs'));
+      });
+    });
+
+    /* ==========================================================================
+       NEW MODULE 02: MATERIAL CONSERVATION ARCHIVE
+       ========================================================================== */
+    const materialsData = [
+      {
+        cat: 'stone',
+        catLabel: 'Natural Stone',
+        ph: 'pH 7.0',
+        name: 'Calacatta Viola & Onyx',
+        desc: 'Deionized zero-mineral misting with ultra-plush 400 GSM microfiber; prevents acid etching and cloudy rings.',
+        cadence: 'Weekly Care',
+        risk: 'Zero Acid Etch'
+      },
+      {
+        cat: 'metal',
+        catLabel: 'Artisanal Metals',
+        ph: 'Wax Shield',
+        name: 'Unlacquered Brass & Bronze',
+        desc: 'Preserves living architectural patina while removing hand oils and oxidation streaks using microcrystalline wax.',
+        cadence: 'Bi-Weekly Buff',
+        risk: 'Patina Preserved'
+      },
+      {
+        cat: 'timber',
+        catLabel: 'Heritage Timber',
+        ph: 'Low Moisture',
+        name: 'Smoked European Oak Parquet',
+        desc: 'Dry electrostatic dust capture followed by controlled botanical oil conditioning tailored to matte finishes.',
+        cadence: 'Weekly Pass',
+        risk: 'Zero Warping'
+      },
+      {
+        cat: 'textile',
+        catLabel: 'Walls & Textiles',
+        ph: 'Dry Vapor',
+        name: 'Belgian Linen & Silk Wallcoverings',
+        desc: 'Feather-light HEPA suction with natural goat-hair attachments to lift dust without bruising delicate weaves.',
+        cadence: 'Monthly Detail',
+        risk: 'Zero Water Marks'
+      },
+      {
+        cat: 'stone',
+        catLabel: 'Natural Stone',
+        ph: 'pH 7.2',
+        name: 'Venetian Lime Plaster',
+        desc: 'Dry chamois buffing and localized breathable-soap touchups protecting hand-troweled mineral sheen.',
+        cadence: 'Bi-Weekly Care',
+        risk: 'Breathable Seal'
+      },
+      {
+        cat: 'metal',
+        catLabel: 'Artisanal Metals',
+        ph: 'Anti-Static',
+        name: 'Murano Glass & Crystal Fixtures',
+        desc: 'Distilled botanical vapor and lint-free cotton gloves restoring gallery-grade refraction without harsh ammonia.',
+        cadence: 'Quarterly Detail',
+        risk: 'Zero Residue'
+      }
+    ];
+
+    const materialsGrid = document.getElementById('materialsGrid');
+    const matBtns = document.querySelectorAll('.mat-filter-btn');
+
+    function renderMaterials(filter) {
+      if (!materialsGrid) return;
+      const list = filter === 'all' ? materialsData : materialsData.filter(m => m.cat === filter);
+      materialsGrid.innerHTML = list.map(m => `
+        <article class="material-card">
+          <div class="material-card-top">
+            <span class="mat-cat-tag">${m.catLabel}</span>
+            <span class="mat-ph-tag">${m.ph}</span>
+          </div>
+          <h3>${m.name}</h3>
+          <p>${m.desc}</p>
+          <div class="mat-footer-meta">
+            <span><i class="far fa-clock" style="color:var(--copper); margin-right:5px;"></i>${m.cadence}</span>
+            <span style="color:var(--olive);">${m.risk}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderMaterials('all');
+
+    matBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        matBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMaterials(btn.getAttribute('data-mat'));
+      });
+    });
+
+    /* ==========================================================================
+       NEW MODULE 03: RETAINER BILLING TOGGLE
+       ========================================================================== */
+    function setRetainerBilling(mode) {
+      document.getElementById('billMonthly').classList.toggle('active', mode === 'monthly');
+      document.getElementById('billAnnual').classList.toggle('active', mode === 'annual');
+      document.querySelectorAll('.retainer-price').forEach(el => {
+        const price = el.getAttribute('data-' + mode);
+        const suffix = price === 'Custom' ? '/ portfolio' : (mode === 'annual' ? '/ mo · billed annually' : '/ month');
+        el.innerHTML = `${price} <span>${suffix}</span>`;
+      });
+    }
+
+    /* ==========================================================================
+       NEW MODULE 06: PRIVATE DESK FAQ ACCORDION
+       ========================================================================== */
+    const veloraFaqs = [
+      {
+        q: 'How is confidentiality guaranteed inside private residences?',
+        a: 'Every Velora steward signs a bilateral NDA upon employment, undergoes multi-jurisdictional background vetting, and places personal mobile devices into sealed pouches prior to entering your enclave.'
+      },
+      {
+        q: 'What does Velora CleanScore™ actually measure?',
+        a: 'Each visit logs surface-specific benchmarks—including ATP hygiene checks in kitchens, PM2.5 indoor particulate readings, stone pH neutrality verification, and room-by-room visual checklists—delivered as a private digital dossier.'
+      },
+      {
+        q: 'Do you carry insurance adequate for fine art and rare stone?',
+        a: 'Yes. All retainers and single appointments are backed by our $10,000,000 fine-art, architectural finish, and keyholder fidelity policy, with Certificates of Insurance issued directly to your family office upon request.'
+      },
+      {
+        q: 'Can we keep the same dedicated steward across weekly visits?',
+        a: 'Yes. Both Tier I and Tier II Stewardship Retainers assign a primary House Steward and one briefed backup steward so your estate’s preferences, alarm sequences, and delicate surfaces are always known.'
+      },
+      {
+        q: 'Can Velora coordinate across our residences in London and New York?',
+        a: 'Our Family Office Portfolio synchronizes CleanScore™ logs, linen standards, fragrance preferences, and arrival turnovers seamlessly across London, New York, Paris, Zurich, and upcoming seasonal enclaves.'
+      }
+    ];
+
+    const faqListEl = document.getElementById('veloraFaqList');
+    if (faqListEl) {
+      faqListEl.innerHTML = veloraFaqs.map((item, idx) => `
+        <div class="faq-item ${idx === 0 ? 'open' : ''}">
+          <button class="faq-btn" aria-expanded="${idx === 0}">
+            <span>${item.q}</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-body-wrap">
+            <div class="faq-body-inner">
+              <div class="faq-body-text">${item.a}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      faqListEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.faq-btn');
+        if (!btn) return;
+        const card = btn.parentElement;
+        const wasOpen = card.classList.contains('open');
+        faqListEl.querySelectorAll('.faq-item').forEach(item => {
+          item.classList.remove('open');
+          item.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          card.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    }
   </script>
 </body>
+
 </html>
