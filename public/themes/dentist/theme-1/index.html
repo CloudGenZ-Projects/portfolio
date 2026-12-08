@@ -1,45 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>everwell. Dental Studio | Modern & Gentle Care</title>
+    <title>everwell. Dental Studio | Modern, Cosmetic & Gentle Care</title>
+    <meta name="description"
+        content="Thoughtful dental care, modern treatments, and a team that puts your comfort first. Explore cosmetic dentistry, clear aligners, teeth whitening, restorative and routine care at everwell. Dental Studio.">
+    <meta name="theme-color" content="#244C3D">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Playfair Display for elegant serif headlines, Outfit for clean sans-serif UI -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
+
     <style>
         /* ==========================================================================
-           1. Design Tokens & Setup
+           1. DESIGN SYSTEM & TOKENS
            ========================================================================== */
         :root {
-            /* Colors */
+            /* Core Palette (Evolved from original Porcelain, Sage, Forest, Ink, Sand) */
             --porcelain: #FAF9F6;
+            --porcelain-deep: #F2EFE8;
             --sage: #DCE7DD;
+            --sage-mid: #C4D6C6;
             --forest: #244C3D;
+            --forest-dark: #1A382D;
             --ink: #202923;
+            --ink-soft: rgba(32, 41, 35, 0.72);
+            --ink-muted: rgba(32, 41, 35, 0.52);
             --sand: #E9DDCC;
+            --sand-soft: #F4EDE2;
             --white: #FFFFFF;
-            
+            --border-subtle: rgba(32, 41, 35, 0.09);
+            --border-light: rgba(255, 255, 255, 0.16);
+
             /* Typography */
-            --font-serif: 'Playfair Display', serif;
-            --font-sans: 'Outfit', sans-serif;
-            
-            /* UI Elements */
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            /* Layout & Radii */
+            --container-max: 1380px;
+            --radius-sm: 10px;
             --radius-md: 16px;
             --radius-lg: 24px;
-            --radius-pill: 99px;
-            --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
-            
-            /* Animation */
-            --transition-standard: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            --radius-xl: 32px;
+            --radius-pill: 999px;
+
+            /* Shadows & Motion */
+            --shadow-soft: 0 10px 40px -10px rgba(26, 56, 45, 0.06);
+            --shadow-elevated: 0 24px 60px -16px rgba(26, 56, 45, 0.14);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 96px;
+            overflow-x: clip;
         }
 
         body {
@@ -47,19 +73,28 @@
             background-color: var(--porcelain);
             color: var(--ink);
             line-height: 1.6;
-            overflow-x: hidden;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
         }
 
-        h1, h2, h3, h4 {
+        h1,
+        h2,
+        h3,
+        h4 {
             font-family: var(--font-serif);
             font-weight: 500;
-            line-height: 1.1;
+            line-height: 1.12;
             color: var(--ink);
+            letter-spacing: -0.015em;
         }
 
         a {
             text-decoration: none;
             color: inherit;
+        }
+
+        button {
+            font-family: inherit;
         }
 
         img {
@@ -68,70 +103,148 @@
             object-fit: cover;
         }
 
-        section {
-            padding: 6rem 5%;
+        :focus-visible {
+            outline: 2px solid var(--forest);
+            outline-offset: 3px;
         }
 
-        @media (max-width: 768px) {
-            section { padding: 4rem 5%; }
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-inline: auto;
+        }
+
+        section {
+            padding: clamp(3.75rem, 6.5vw, 6.75rem) clamp(1.25rem, 5vw, 4rem);
+            position: relative;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: -100px;
+            left: 16px;
+            z-index: 999;
+            background: var(--forest);
+            color: var(--white);
+            padding: 10px 18px;
+            border-radius: var(--radius-pill);
+            font-size: 0.9rem;
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: 16px;
         }
 
         /* ==========================================================================
-           2. Reusable Components
+           2. REUSABLE COMPONENTS & TYPOGRAPHY UTILITIES
            ========================================================================== */
+        .label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            margin-bottom: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--forest);
+        }
+
+        .label::before {
+            content: "";
+            width: 18px;
+            height: 1px;
+            background: currentColor;
+            opacity: 0.6;
+        }
+
+        .section-heading {
+            font-size: clamp(2rem, 3.6vw, 3.1rem);
+            margin-bottom: 1.25rem;
+        }
+
+        .section-sub {
+            font-size: clamp(1rem, 1.3vw, 1.125rem);
+            color: var(--ink-soft);
+            max-width: 62ch;
+        }
+
         .btn-primary {
             background-color: var(--forest);
             color: var(--white);
-            padding: 12px 24px;
+            padding: 13px 26px;
             border-radius: var(--radius-pill);
             font-weight: 500;
+            font-size: 0.98rem;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            transition: all 0.25s ease;
+            transition: all 0.28s var(--ease-out);
             border: 1px solid var(--forest);
             cursor: pointer;
+            min-height: 46px;
         }
 
         .btn-primary:hover {
-            background-color: transparent;
-            color: var(--forest);
+            background-color: var(--forest-dark);
+            border-color: var(--forest-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -8px rgba(36, 76, 61, 0.35);
         }
 
         .btn-secondary {
             background-color: transparent;
             color: var(--ink);
-            padding: 12px 24px;
+            padding: 13px 26px;
             border-radius: var(--radius-pill);
             font-weight: 500;
+            font-size: 0.98rem;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            transition: all 0.25s ease;
-            border: 1px solid rgba(32, 41, 35, 0.2);
+            transition: all 0.28s var(--ease-out);
+            border: 1px solid rgba(32, 41, 35, 0.22);
             cursor: pointer;
+            min-height: 46px;
         }
 
         .btn-secondary:hover {
             border-color: var(--ink);
+            background-color: rgba(32, 41, 35, 0.04);
+            transform: translateY(-2px);
         }
 
-        .label {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+        .btn-ghost-link {
             font-weight: 500;
-            margin-bottom: 1rem;
-            display: block;
-            color: var(--forest);
+            font-size: 0.96rem;
+            border-bottom: 1px solid currentColor;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding-bottom: 3px;
+            transition: opacity 0.2s ease, gap 0.2s ease;
+            cursor: pointer;
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            color: inherit;
         }
 
-        /* Animation Classes (Controlled via JS) */
+        .btn-ghost-link:hover {
+            gap: 10px;
+            opacity: 0.85;
+        }
+
+        /* Scroll Animation */
         .animate-on-scroll {
             opacity: 0;
-            transform: translateY(28px);
-            filter: blur(8px);
-            transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease;
+            transform: translateY(24px);
+            filter: blur(6px);
+            transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out), filter 0.75s var(--ease-out);
             will-change: opacity, transform, filter;
         }
 
@@ -141,170 +254,513 @@
             filter: blur(0);
         }
 
-        .delay-1 { transition-delay: 100ms; }
-        .delay-2 { transition-delay: 200ms; }
-        .delay-3 { transition-delay: 300ms; }
+        .delay-1 {
+            transition-delay: 90ms;
+        }
+
+        .delay-2 {
+            transition-delay: 180ms;
+        }
+
+        .delay-3 {
+            transition-delay: 270ms;
+        }
 
         /* ==========================================================================
-           3. Layout & Sections
+           3. ANNOUNCEMENT & ADVANCED MEGA-MENU NAVIGATION
            ========================================================================== */
-        
-        /* Header & Navigation */
         .announcement {
             background-color: var(--forest);
             color: var(--sage);
             text-align: center;
-            padding: 8px 5%;
-            font-size: 0.9rem;
+            padding: 9px clamp(1rem, 4vw, 3rem);
+            font-size: 0.86rem;
             font-weight: 300;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
         }
 
-        header {
+        .announcement a {
+            color: var(--white);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        .site-header {
             position: sticky;
             top: 0;
-            z-index: 100;
-            padding: 1.5rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s ease;
+            z-index: 120;
+            padding: 1.1rem clamp(1.25rem, 5vw, 4rem);
+            transition: background-color 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+            border-bottom: 1px solid transparent;
         }
 
-        header.scrolled {
-            background-color: rgba(250, 249, 246, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 1rem 5%;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
+        .site-header.scrolled {
+            background-color: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 0.85rem clamp(1.25rem, 5vw, 4rem);
+            border-bottom-color: var(--border-subtle);
+            box-shadow: 0 8px 30px -15px rgba(0, 0, 0, 0.08);
+        }
+
+        .scroll-progress {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            width: 0%;
+            background: var(--forest);
+            transition: width 0.1s linear;
+        }
+
+        .header-inner {
+            max-width: var(--container-max);
+            margin-inline: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
         }
 
         .logo {
             font-family: var(--font-serif);
-            font-size: 1.5rem;
+            font-size: 1.55rem;
             font-weight: 600;
-            display: flex;
+            display: inline-flex;
             flex-direction: column;
             line-height: 1;
-        }
-        
-        .logo span {
-            font-family: var(--font-sans);
-            font-size: 0.6rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            margin-top: 4px;
+            flex-shrink: 0;
         }
 
-        nav ul {
+        .logo span {
+            font-family: var(--font-sans);
+            font-size: 0.58rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-top: 4px;
+            opacity: 0.72;
+        }
+
+        .desktop-nav {
             display: flex;
-            gap: 2rem;
+            align-items: center;
+            gap: 2.25rem;
+        }
+
+        .nav-list {
+            display: flex;
+            align-items: center;
+            gap: 1.85rem;
             list-style: none;
         }
 
-        nav a {
-            font-size: 1rem;
-            font-weight: 400;
-            opacity: 0.8;
-            transition: opacity 0.2s;
+        .nav-item {
+            position: static;
         }
 
-        nav a:hover { opacity: 1; }
-
-        .mobile-toggle {
-            display: none;
+        .nav-trigger,
+        .nav-link {
             background: none;
             border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
             color: var(--ink);
+            font-size: 0.96rem;
+            font-weight: 400;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 2px;
+            opacity: 0.82;
+            transition: opacity 0.2s ease, color 0.2s ease;
+            position: relative;
         }
 
-        /* Hero Section */
-        .hero {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+        .nav-trigger:hover,
+        .nav-link:hover,
+        .nav-link.active,
+        .nav-trigger[aria-expanded="true"] {
+            opacity: 1;
+            color: var(--forest);
+        }
+
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 2px;
+            height: 1.5px;
+            background: var(--forest);
+        }
+
+        .nav-chevron {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-trigger[aria-expanded="true"] .nav-chevron {
+            transform: rotate(180deg);
+        }
+
+        .header-actions {
+            display: flex;
             align-items: center;
-            min-height: 80vh;
-            padding-top: 2rem;
+            gap: 1rem;
+        }
+
+        .header-phone {
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            display: none;
+        }
+
+        @media (min-width: 1220px) {
+            .header-phone {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+        }
+
+        /* Full-Width Mega Menu */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(250, 249, 246, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-elevated);
+            padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s var(--ease-out), visibility 0.25s;
+            z-index: 115;
+        }
+
+        .mega-menu.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mega-grid {
+            max-width: var(--container-max);
+            margin-inline: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1.2fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .mega-col-title {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--forest);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .mega-links {
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .mega-link-card {
+            display: block;
+            padding: 0.75rem 0.9rem;
+            border-radius: var(--radius-sm);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .mega-link-card:hover {
+            background-color: var(--sage);
+            transform: translateX(3px);
+        }
+
+        .mega-link-card strong {
+            display: block;
+            font-weight: 500;
+            font-size: 0.98rem;
+            margin-bottom: 2px;
+        }
+
+        .mega-link-card span {
+            display: block;
+            font-size: 0.84rem;
+            color: var(--ink-soft);
+        }
+
+        .mega-feature {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .mega-feature img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .mega-feature-body {
+            padding: 1.2rem;
+        }
+
+        .mega-feature-body h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .mega-feature-body p {
+            font-size: 0.86rem;
+            color: var(--ink-soft);
+            margin-bottom: 0.9rem;
+        }
+
+        /* Mobile Toggle & Drawer */
+        .mobile-toggle {
+            display: none;
+            background: var(--white);
+            border: 1px solid var(--border-subtle);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--ink);
+            z-index: 140;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            inset: 0;
+            background: var(--porcelain);
+            z-index: 130;
+            padding: 5.5rem 1.5rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 0.35s var(--ease-out);
+            visibility: hidden;
+        }
+
+        .mobile-drawer.open {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .mobile-nav-group {
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.9rem 0;
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            padding: 0.4rem 0;
+            background: none;
+            border: none;
+            color: var(--ink);
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .mobile-sublinks {
+            display: none;
+            padding: 0.5rem 0 0.5rem 0.75rem;
+            gap: 0.55rem;
+            flex-direction: column;
+        }
+
+        .mobile-sublinks.open {
+            display: flex;
+        }
+
+        .mobile-sublinks a {
+            font-size: 0.95rem;
+            color: var(--ink-soft);
+            padding: 0.3rem 0;
+        }
+
+        /* ==========================================================================
+           4. IMMERSIVE HERO EXPERIENCE
+           ========================================================================== */
+        .hero {
+            padding-top: clamp(2rem, 4vw, 3.75rem);
+            padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+            background:
+                radial-gradient(circle at 88% 18%, rgba(220, 231, 221, 0.75) 0%, transparent 45%),
+                radial-gradient(circle at 12% 85%, rgba(233, 221, 204, 0.5) 0%, transparent 42%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: clamp(2.5rem, 5vw, 5rem);
+            align-items: center;
         }
 
         .hero-content h1 {
-            font-size: clamp(3rem, 5vw, 4.5rem);
-            margin-bottom: 1.5rem;
+            font-size: clamp(2.65rem, 5.2vw, 4.7rem);
+            margin-bottom: 1.35rem;
+            line-height: 1.04;
         }
 
         .hero-content p {
-            font-size: 1.125rem;
-            opacity: 0.8;
+            font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+            color: var(--ink-soft);
             margin-bottom: 2rem;
-            max-width: 80%;
+            max-width: 48ch;
         }
 
         .hero-actions {
             display: flex;
-            gap: 1rem;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-bottom: 2.25rem;
         }
 
-        .hero-image {
-            border-radius: var(--radius-lg);
+        .hero-pillars {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-image-frame {
+            border-radius: var(--radius-xl);
             overflow: hidden;
-            height: 100%;
-            min-height: 500px;
+            aspect-ratio: 4 / 4.6;
+            max-height: 620px;
+            width: 100%;
+            box-shadow: var(--shadow-elevated);
+            position: relative;
         }
 
-        .hero-image img {
+        .hero-image-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transform: scale(1.04);
-            animation: imageZoomIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: imageZoomIn 1.4s var(--ease-out) forwards;
         }
 
         @keyframes imageZoomIn {
-            to { transform: scale(1); }
+            to {
+                transform: scale(1);
+            }
         }
 
-        /* Bento Grid Treatments */
+        .hero-floating-card {
+            position: absolute;
+            left: -1.75rem;
+            bottom: 1.75rem;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.35rem;
+            max-width: 280px;
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .hero-floating-card span {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--forest);
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-floating-card p {
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            line-height: 1.45;
+        }
+
+        /* ==========================================================================
+           5. ASYMMETRIC BENTO GRID (PRESERVED + ENHANCED)
+           ========================================================================== */
+        .section-header-split {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
         .bento-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1.5rem;
         }
 
         .bento-card {
             background: var(--white);
             border-radius: var(--radius-lg);
-            padding: 2.5rem;
+            padding: clamp(1.75rem, 3vw, 2.6rem);
             box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-subtle);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out);
             position: relative;
             overflow: hidden;
         }
 
         .bento-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 15px 45px -10px rgba(0, 0, 0, 0.08);
+            box-shadow: var(--shadow-elevated);
         }
 
         .bento-card h3 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
+            font-size: clamp(1.45rem, 2.2vw, 2rem);
+            margin-bottom: 0.85rem;
         }
-        
+
         .bento-card p {
-            opacity: 0.7;
-            margin-bottom: 2rem;
+            opacity: 0.8;
+            margin-bottom: 1.85rem;
         }
 
         .bento-large {
             grid-column: span 2;
             background-color: var(--sage);
         }
-        
+
         .bento-full {
             grid-column: span 3;
             background-color: var(--sand);
@@ -312,550 +768,2511 @@
             flex-direction: row;
             align-items: center;
             justify-content: space-between;
+            gap: 2rem;
         }
 
-        .bento-full > div { max-width: 50%; }
+        .bento-full>div {
+            max-width: 56%;
+        }
 
-        /* Treatment Detail Slider */
+        /* ==========================================================================
+           6. INTERACTIVE SERVICE EXPLORER (DEEP BUSINESS & CLINICAL CAPABILITIES)
+           ========================================================================== */
+        .explorer-section {
+            background-color: var(--porcelain-deep);
+        }
+
+        .explorer-shell {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 320px minmax(0, 1fr);
+        }
+
+        .explorer-tabs {
+            background: var(--porcelain);
+            padding: 1.5rem;
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .explorer-tab {
+            text-align: left;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: var(--radius-md);
+            padding: 1rem 1.15rem;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            color: var(--ink);
+        }
+
+        .explorer-tab:hover {
+            background: rgba(220, 231, 221, 0.45);
+        }
+
+        .explorer-tab.active {
+            background: var(--forest);
+            color: var(--white);
+            box-shadow: 0 12px 24px -10px rgba(36, 76, 61, 0.4);
+        }
+
+        .explorer-tab small {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.72;
+            margin-bottom: 0.25rem;
+        }
+
+        .explorer-tab strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .explorer-panel {
+            padding: clamp(1.75rem, 3.5vw, 3.25rem);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .explorer-detail h3 {
+            font-size: clamp(1.8rem, 2.5vw, 2.35rem);
+            margin-bottom: 0.9rem;
+        }
+
+        .explorer-lead {
+            color: var(--ink-soft);
+            font-size: 1.05rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .explorer-blocks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .explorer-block {
+            background: var(--porcelain);
+            padding: 1.15rem 1.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .explorer-block h4 {
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--forest);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .explorer-block p,
+        .explorer-block li {
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+        }
+
+        .explorer-block ul {
+            padding-left: 1rem;
+            display: grid;
+            gap: 0.35rem;
+        }
+
+        .explorer-aside {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .explorer-photo {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+        }
+
+        .explorer-photo img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .explorer-comfort-box {
+            background: var(--sage);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+        }
+
+        .explorer-comfort-box strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .explorer-comfort-box p {
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+        }
+
+        /* ==========================================================================
+           7. TREATMENT EDITORIAL SLIDER (PRESERVED + ENHANCED CONTROLS)
+           ========================================================================== */
         .slider-section {
             background-color: var(--white);
         }
 
+        .slider-controls {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .slider-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: var(--porcelain);
+            color: var(--ink);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+        }
+
+        .slider-btn:hover {
+            background: var(--forest);
+            color: var(--white);
+            border-color: var(--forest);
+        }
+
         .slider-container {
             display: flex;
-            gap: 2rem;
+            gap: 1.75rem;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
-            padding-bottom: 2rem;
-            scrollbar-width: none; /* Firefox */
+            padding-bottom: 1rem;
+            scrollbar-width: none;
         }
-        
-        .slider-container::-webkit-scrollbar { display: none; }
+
+        .slider-container::-webkit-scrollbar {
+            display: none;
+        }
 
         .slider-card {
-            min-width: 350px;
+            min-width: min(350px, 84vw);
+            flex: 0 0 auto;
             scroll-snap-align: start;
-            border-radius: var(--radius-md);
+            border-radius: var(--radius-lg);
             overflow: hidden;
             background: var(--porcelain);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s var(--ease-out);
+        }
+
+        .slider-card:hover {
+            transform: translateY(-4px);
         }
 
         .slider-card img {
-            height: 250px;
+            height: 240px;
             width: 100%;
         }
 
         .slider-content {
-            padding: 1.5rem;
+            padding: 1.65rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
         }
 
-        /* Lead Capture Form */
-        .form-section {
-            background-color: var(--ink);
-            color: var(--porcelain);
-            border-radius: var(--radius-lg);
-            margin: 0 5%;
-            padding: 5rem;
-        }
-
-        .form-section .label { color: var(--sage); }
-        .form-section h2 { color: var(--porcelain); margin-bottom: 3rem; font-size: 2.5rem; }
-
-        .form-grid {
+        /* ==========================================================================
+           8. PHILOSOPHY, COMFORT MENU & CARE COMPARISON
+           ========================================================================== */
+        .philosophy-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+            grid-template-columns: 1fr 1.05fr;
+            gap: clamp(2.5rem, 5vw, 5rem);
+            align-items: center;
         }
 
-        .form-group {
-            margin-bottom: 2rem;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-            font-family: var(--font-serif);
+        .philosophy-media {
+            position: relative;
         }
 
-        .radio-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
+        .philosophy-media img {
+            border-radius: var(--radius-xl);
+            aspect-ratio: 4 / 4.4;
+            width: 100%;
+            box-shadow: var(--shadow-soft);
         }
 
-        .radio-label {
-            display: block;
-            padding: 1rem;
-            border: 1px solid rgba(255,255,255,0.2);
+        .philosophy-caption-card {
+            position: absolute;
+            right: -1.5rem;
+            bottom: 2rem;
+            background: var(--forest);
+            color: var(--white);
+            padding: 1.35rem 1.5rem;
             border-radius: var(--radius-md);
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: center;
+            max-width: 280px;
+            box-shadow: var(--shadow-elevated);
         }
 
-        .radio-label:hover { background: rgba(255,255,255,0.05); }
-        .radio-grid input:checked + .radio-label {
+        .philosophy-caption-card span {
+            color: var(--sage);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        .value-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+            margin-top: 3.5rem;
+        }
+
+        .value-pillar {
+            background: var(--white);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.65rem;
+        }
+
+        .value-pillar h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-pillar p {
+            font-size: 0.94rem;
+            color: var(--ink-soft);
+        }
+
+        /* Comfort Menu Interactive Band */
+        .comfort-section {
+            background: var(--forest);
+            color: var(--porcelain);
+        }
+
+        .comfort-section .label {
+            color: var(--sage);
+        }
+
+        .comfort-section h2,
+        .comfort-section h3,
+        .comfort-section h4 {
+            color: var(--porcelain);
+        }
+
+        .comfort-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: clamp(2rem, 4vw, 4rem);
+            align-items: start;
+        }
+
+        .comfort-pills {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem;
+        }
+
+        .comfort-item {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            cursor: pointer;
+            text-align: left;
+            color: var(--porcelain);
+            transition: all 0.25s ease;
+        }
+
+        .comfort-item:hover {
+            background: rgba(255, 255, 255, 0.11);
+        }
+
+        .comfort-item.selected {
             background: var(--sage);
             color: var(--ink);
             border-color: var(--sage);
         }
 
-        .radio-grid input { display: none; }
-
-        .form-footer { margin-top: 2rem; display: flex; justify-content: flex-end;}
-        
-        .btn-form {
-            background: var(--porcelain);
-            color: var(--ink);
-            padding: 12px 32px;
-            border-radius: var(--radius-pill);
-            border: none;
-            font-weight: 500;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: 0.2s;
+        .comfort-item strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            margin-bottom: 0.3rem;
         }
-        .btn-form:hover { background: var(--sage); }
 
-        /* Philosophy & Timeline */
-        .philosophy-grid {
+        .comfort-item span {
+            font-size: 0.88rem;
+            opacity: 0.82;
+            display: block;
+        }
+
+        /* Comparison Section (Rushed vs Comfort-Led) */
+        .comparison-section {
+            background: var(--sand-soft);
+        }
+
+        .comparison-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
+            gap: 1.75rem;
+            margin-top: 2.5rem;
+        }
+
+        .comparison-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: clamp(1.75rem, 3vw, 2.5rem);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .comparison-card.highlight {
+            background: var(--white);
+            border: 1.5px solid var(--forest);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .comparison-list {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .comparison-list li {
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+            font-size: 0.96rem;
+            color: var(--ink-soft);
+        }
+
+        /* ==========================================================================
+           9. FIRST VISIT TIMELINE (PRESERVED + INTERACTIVE)
+           ========================================================================== */
+        .timeline-section {
+            background-color: var(--white);
         }
 
         .timeline {
-            display: flex;
-            gap: 2rem;
-            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.75rem;
+            margin-top: 3.5rem;
         }
 
         .timeline-step {
-            flex: 1;
             padding-top: 1.5rem;
-            border-top: 1px solid rgba(0,0,0,0.1);
+            border-top: 2px solid var(--border-subtle);
+            transition: border-color 0.25s ease;
+        }
+
+        .timeline-step:hover {
+            border-top-color: var(--forest);
         }
 
         .step-number {
             font-family: var(--font-serif);
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             color: var(--forest);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
             display: block;
         }
 
-        /* Footer */
-        footer {
-            background-color: var(--ink);
-            color: var(--porcelain);
-            padding: 6rem 5% 2rem;
-        }
-
-        .footer-grid {
+        /* ==========================================================================
+           10. CARE STANDARDS & PATIENT EXPERIENCE (#reviews)
+           ========================================================================== */
+        .standards-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 2rem;
-            margin-bottom: 4rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
         }
 
-        footer h3 { color: var(--porcelain); font-size: 1.2rem; margin-bottom: 1.5rem; }
-        footer ul { list-style: none; }
-        footer li { margin-bottom: 0.8rem; opacity: 0.7; }
-        footer a:hover { opacity: 1; }
-        
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 2rem;
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.9rem;
-            opacity: 0.5;
+        .standard-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .standard-card h3 {
+            font-size: 1.45rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .standard-card p {
+            color: var(--ink-soft);
+            font-size: 0.95rem;
         }
 
         /* ==========================================================================
-           4. Responsive Design (Mobile)
+           11. PATIENT GUIDES & INTERACTIVE FAQS (#resources)
            ========================================================================== */
-        @media (max-width: 1024px) {
-            .hero h1 { font-size: 3rem; }
-            .bento-full { flex-direction: column; text-align: center; gap: 2rem; }
-            .bento-full > div { max-width: 100%; }
-            .form-grid { grid-template-columns: 1fr; gap: 2rem; }
-            .form-section { padding: 3rem 2rem; }
+        .resources-section {
+            background: var(--porcelain-deep);
         }
 
-        @media (max-width: 768px) {
-            header { padding: 1rem 5%; }
-            nav ul {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                height: 100vh;
-                width: 80%;
-                background: var(--porcelain);
-                flex-direction: column;
-                padding: 6rem 2rem;
-                transition: 0.3s ease;
-                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
-            }
-            nav ul.active { right: 0; }
-            .mobile-toggle { display: block; z-index: 101; position: relative; }
-            
-            .hero { grid-template-columns: 1fr; min-height: auto; text-align: center; gap: 2rem; }
-            .hero-content p { max-width: 100%; }
-            .hero-actions { justify-content: center; }
-            .hero-image { min-height: 400px; }
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 2rem;
+        }
 
-            .bento-grid { grid-template-columns: 1fr; }
-            .bento-large, .bento-full { grid-column: span 1; }
-            
-            .philosophy-grid { grid-template-columns: 1fr; }
-            .timeline { flex-direction: column; }
-            
-            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
-            
-            .radio-grid { grid-template-columns: 1fr; }
+        .filter-pill {
+            padding: 9px 18px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-subtle);
+            background: var(--white);
+            color: var(--ink-soft);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .filter-pill.active,
+        .filter-pill:hover {
+            background: var(--forest);
+            color: var(--white);
+            border-color: var(--forest);
+        }
+
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .guide-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.85rem;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .guide-tag {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--forest);
+            font-weight: 600;
+        }
+
+        .guide-card h3 {
+            font-size: 1.38rem;
+            margin: 0.45rem 0 0.65rem;
+        }
+
+        .guide-card p {
+            font-size: 0.93rem;
+            color: var(--ink-soft);
+        }
+
+        .faq-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .faq-list {
+            display: grid;
+            gap: 0.85rem;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            text-align: left;
+            padding: 1.25rem 1.4rem;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            font-family: var(--font-serif);
+            font-size: 1.18rem;
+            color: var(--ink);
+        }
+
+        .faq-icon {
+            font-family: var(--font-sans);
+            font-size: 1.3rem;
+            line-height: 1;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-trigger[aria-expanded="true"] .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-panel {
+            display: none;
+            padding: 0 1.4rem 1.35rem;
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+        }
+
+        .faq-panel.open {
+            display: block;
+        }
+
+        /* ==========================================================================
+           12. MULTI-STEP INTERACTIVE LEAD CAPTURE & BOOKING FLOW (#book)
+           ========================================================================== */
+        .booking-wrapper {
+            padding: clamp(3rem, 5vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+        }
+
+        .form-section {
+            background-color: var(--ink);
+            color: var(--porcelain);
+            border-radius: var(--radius-xl);
+            padding: clamp(2rem, 5vw, 4.75rem);
+            max-width: var(--container-max);
+            margin-inline: auto;
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .form-section .label {
+            color: var(--sage);
+        }
+
+        .form-section h2 {
+            color: var(--porcelain);
+            margin-bottom: 1rem;
+            font-size: clamp(2rem, 3.5vw, 2.85rem);
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .step-badge {
+            font-size: 0.82rem;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .step-badge.active {
+            background: var(--sage);
+            color: var(--ink);
+            border-color: var(--sage);
+            font-weight: 500;
+        }
+
+        .step-badge.done {
+            border-color: var(--sage);
+            color: var(--sage);
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: clamp(2rem, 4vw, 4rem);
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-group>label,
+        .form-group-title {
+            display: block;
+            margin-bottom: 1rem;
+            font-size: 1.18rem;
+            font-family: var(--font-serif);
+            color: var(--porcelain);
+        }
+
+        .radio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+        }
+
+        .radio-label {
+            display: block;
+            padding: 0.95rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .radio-label:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .radio-grid input:checked+.radio-label {
+            background: var(--sage);
+            color: var(--ink);
+            border-color: var(--sage);
+            font-weight: 500;
+        }
+
+        .radio-grid input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .dark-input,
+        .dark-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1rem;
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.98rem;
+        }
+
+        .dark-input::placeholder,
+        .dark-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .dark-input:focus,
+        .dark-textarea:focus {
+            outline: none;
+            border-color: var(--sage);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-footer {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-form {
+            background: var(--porcelain);
+            color: var(--ink);
+            padding: 13px 30px;
+            border-radius: var(--radius-pill);
+            border: none;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s ease;
+            min-height: 46px;
+        }
+
+        .btn-form:hover {
+            background: var(--sage);
+        }
+
+        .btn-form-ghost {
+            background: transparent;
+            color: var(--porcelain);
+            padding: 12px 22px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            min-height: 46px;
+        }
+
+        .form-error {
+            color: #F4B4B4;
+            font-size: 0.88rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .booking-summary-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(220, 231, 221, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .summary-item small {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--sage);
+        }
+
+        /* ==========================================================================
+           13. FOOTER & MODALS
+           ========================================================================== */
+        footer {
+            background-color: var(--ink);
+            color: var(--porcelain);
+            padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 4rem) 2rem;
+        }
+
+        .footer-grid {
+            max-width: var(--container-max);
+            margin-inline: auto;
+            display: grid;
+            grid-template-columns: 1.7fr 1fr 1fr 1.1fr;
+            gap: 2.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        footer h3 {
+            color: var(--porcelain);
+            font-size: 1.15rem;
+            margin-bottom: 1.25rem;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 0.72rem;
+            opacity: 0.76;
+            font-size: 0.94rem;
+        }
+
+        footer a:hover,
+        footer button:hover {
+            opacity: 1;
+            color: var(--sage);
+        }
+
+        .footer-link-btn {
+            background: none;
+            border: none;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            padding: 0;
+            text-align: left;
+        }
+
+        .footer-bottom {
+            max-width: var(--container-max);
+            margin-inline: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.88rem;
+            opacity: 0.65;
+            flex-wrap: wrap;
+        }
+
+        /* Accessible Modal Dialog */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 26, 22, 0.65);
+            backdrop-filter: blur(6px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            background: var(--porcelain);
+            color: var(--ink);
+            border-radius: var(--radius-lg);
+            max-width: 680px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+            box-shadow: var(--shadow-elevated);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.1rem;
+            right: 1.1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: var(--white);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           14. COMPREHENSIVE RESPONSIVE DESIGN (320px TO 2560px)
+           ========================================================================== */
+        @media (max-width: 1120px) {
+            .explorer-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .explorer-tabs {
+                flex-direction: row;
+                overflow-x: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+
+            .explorer-tab {
+                min-width: 195px;
+            }
+
+            .explorer-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .desktop-nav {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: inline-flex;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-floating-card {
+                left: 1rem;
+                bottom: 1rem;
+            }
+
+            .bento-full {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .bento-full>div {
+                max-width: 100%;
+            }
+
+            .philosophy-grid,
+            .comfort-grid,
+            .comparison-grid,
+            .faq-layout,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .philosophy-caption-card {
+                right: 1rem;
+                bottom: 1rem;
+            }
+
+            .timeline {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .value-pillars,
+            .standards-grid,
+            .guides-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .announcement {
+                flex-direction: column;
+                gap: 0.25rem;
+                font-size: 0.8rem;
+            }
+
+            .bento-grid,
+            .value-pillars,
+            .standards-grid,
+            .guides-grid,
+            .timeline,
+            .comfort-pills,
+            .explorer-blocks,
+            .summary-grid,
+            .radio-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-large,
+            .bento-full {
+                grid-column: span 1;
+            }
+
+            .hero-floating-card,
+            .philosophy-caption-card {
+                position: static;
+                margin-top: 1rem;
+                max-width: 100%;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-actions .btn-primary,
+            .hero-actions .btn-secondary {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .animate-on-scroll,
+            .hero-image-frame img {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- Announcement Bar -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Announcement Bar (Original Copy Preserved) -->
     <div class="announcement">
-        A gentler approach to a healthier smile · Now welcoming new patients
+        <span>A gentler approach to a healthier smile · Now welcoming new patients</span>
+        <a href="#book">Request your first visit →</a>
     </div>
 
-    <!-- Glass Navigation -->
-    <header id="header">
-        <a href="#" class="logo">
-            everwell.
-            <span>Dental Studio</span>
-        </a>
-        <nav>
-            <ul id="nav-links">
-                <li><a href="#treatments">Treatments</a></li>
-                <li><a href="#approach">Our approach</a></li>
-                <li><a href="#reviews">Reviews</a></li>
-                <li><a href="#book" class="btn-primary" style="padding: 8px 16px; margin-top:-8px;">Book a visit ↗</a></li>
-            </ul>
-        </nav>
-        <button class="mobile-toggle" id="mobile-toggle">☰</button>
+    <!-- Sticky Glass Navigation with Full-Width Mega Menus -->
+    <header class="site-header" id="header">
+        <div class="header-inner">
+            <a href="#top" class="logo" aria-label="everwell Dental Studio home">
+                everwell.
+                <span>Dental Studio</span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Primary Navigation">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <button type="button" class="nav-trigger" data-mega-trigger="treatments" aria-expanded="false"
+                            aria-controls="mega-treatments">
+                            Treatments
+                            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button type="button" class="nav-trigger" data-mega-trigger="approach" aria-expanded="false"
+                            aria-controls="mega-approach">
+                            Our approach
+                            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#resources">Guides &amp; FAQs</a></li>
+                </ul>
+
+                <div class="header-actions">
+                    <a href="tel:+442079460958" class="header-phone">+44 (0) 20 7946 0958</a>
+                    <a href="#book" class="btn-primary" style="padding: 10px 20px; min-height: 42px;">Book a visit ↗</a>
+                </div>
+            </nav>
+
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false"
+                aria-controls="mobile-drawer">☰</button>
+        </div>
+
+        <!-- Mega Menu: Treatments -->
+        <div class="mega-menu" id="mega-treatments" role="region" aria-label="Treatments Menu">
+            <div class="mega-grid">
+                <div>
+                    <div class="mega-col-title">Cosmetic &amp; Alignment</div>
+                    <div class="mega-links">
+                        <a href="#service-explorer" class="mega-link-card" data-select-service="cosmetic">
+                            <strong>Cosmetic dentistry</strong>
+                            <span>Tailored aesthetic plans for natural-looking harmony.</span>
+                        </a>
+                        <a href="#service-explorer" class="mega-link-card" data-select-service="aligners">
+                            <strong>Clear aligners</strong>
+                            <span>Discreet options for straightening teeth at your pace.</span>
+                        </a>
+                        <a href="#service-explorer" class="mega-link-card" data-select-service="whitening">
+                            <strong>Teeth whitening</strong>
+                            <span>Professional dentist-supervised brightening options.</span>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <div class="mega-col-title">Preventive &amp; Restorative</div>
+                    <div class="mega-links">
+                        <a href="#service-explorer" class="mega-link-card" data-select-service="general">
+                            <strong>Routine dental care</strong>
+                            <span>Personalised preventive check-ups and gentle hygiene.</span>
+                        </a>
+                        <a href="#service-explorer" class="mega-link-card" data-select-service="restorative">
+                            <strong>Restorative dentistry</strong>
+                            <span>Thoughtful care for damaged or missing teeth.</span>
+                        </a>
+                        <a href="#treatments" class="mega-link-card">
+                            <strong>All studio services</strong>
+                            <span>View the complete care overview.</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="mega-feature">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1974&auto=format&fit=crop"
+                        alt="Patient smiling comfortably at everwell Dental Studio">
+                    <div class="mega-feature-body">
+                        <h4>Not sure where to start?</h4>
+                        <p>Tell us what matters to you and we'll guide you through clear, pressure-free options.</p>
+                        <a href="#book" class="btn-ghost-link">Start your visit request ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mega Menu: Our Approach -->
+        <div class="mega-menu" id="mega-approach" role="region" aria-label="Our Approach Menu">
+            <div class="mega-grid">
+                <div>
+                    <div class="mega-col-title">Philosophy &amp; Experience</div>
+                    <div class="mega-links">
+                        <a href="#approach" class="mega-link-card">
+                            <strong>Our philosophy</strong>
+                            <span>Dentistry that sees the person behind the smile.</span>
+                        </a>
+                        <a href="#comfort-menu" class="mega-link-card">
+                            <strong>Comfort menu</strong>
+                            <span>Sensory details designed for calm, unhurried visits.</span>
+                        </a>
+                        <a href="#first-visit" class="mega-link-card">
+                            <strong>Your first visit</strong>
+                            <span>A four-step walkthrough so you know what comes next.</span>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <div class="mega-col-title">Standards &amp; Guidance</div>
+                    <div class="mega-links">
+                        <a href="#reviews" class="mega-link-card">
+                            <strong>Patient care standards</strong>
+                            <span>Personalised plans, clear explanations, comfort-led care.</span>
+                        </a>
+                        <a href="#resources" class="mega-link-card">
+                            <strong>Care guides &amp; FAQs</strong>
+                            <span>Answers on sensitivity, timelines and first visits.</span>
+                        </a>
+                        <a href="#book" class="mega-link-card" data-modal-trigger="emergency">
+                            <strong>Emergency guidance</strong>
+                            <span>What to do if you need urgent dental advice.</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="mega-feature">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fea5c5ce870b?q=80&w=2070&auto=format&fit=crop"
+                        alt="Dentist listening to a patient during a calm consultation">
+                    <div class="mega-feature-body">
+                        <h4>Care without pressure</h4>
+                        <p>Understand your options, expected steps and costs before deciding anything.</p>
+                        <a href="#approach" class="btn-ghost-link">Discover our approach ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </header>
 
-    <!-- Split Editorial Hero -->
-    <section class="hero">
-        <div class="hero-content">
-            <span class="label animate-on-scroll">Cosmetic Dentistry · Gentle Care</span>
-            <h1 class="animate-on-scroll delay-1">Feel good about your smile.</h1>
-            <p class="animate-on-scroll delay-2">Thoughtful dental care, modern treatments, and a team that puts your comfort first.</p>
-            <div class="hero-actions animate-on-scroll delay-3">
-                <a href="#book" class="btn-primary">Book a consultation ↗</a>
-                <a href="#treatments" class="btn-secondary">Explore treatments</a>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div>
+            <div class="mobile-nav-group">
+                <button type="button" class="mobile-nav-link" data-mobile-accordion="mob-treatments">
+                    Treatments <span>+</span>
+                </button>
+                <div class="mobile-sublinks" id="mob-treatments">
+                    <a href="#treatments">Overview</a>
+                    <a href="#service-explorer" data-select-service="cosmetic">Cosmetic dentistry</a>
+                    <a href="#service-explorer" data-select-service="aligners">Clear aligners</a>
+                    <a href="#service-explorer" data-select-service="whitening">Teeth whitening</a>
+                    <a href="#service-explorer" data-select-service="general">Routine dental care</a>
+                    <a href="#service-explorer" data-select-service="restorative">Restorative dentistry</a>
+                </div>
             </div>
-            <div style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.6;" class="animate-on-scroll delay-3">
-                Personalised plans · Clear explanations · Comfort-led care
+            <div class="mobile-nav-group">
+                <button type="button" class="mobile-nav-link" data-mobile-accordion="mob-approach">
+                    Our approach <span>+</span>
+                </button>
+                <div class="mobile-sublinks" id="mob-approach">
+                    <a href="#approach">Our philosophy</a>
+                    <a href="#comfort-menu">Comfort menu</a>
+                    <a href="#first-visit">What to expect</a>
+                </div>
+            </div>
+            <div class="mobile-nav-group">
+                <a href="#reviews" class="mobile-nav-link">Reviews &amp; Standards</a>
+            </div>
+            <div class="mobile-nav-group">
+                <a href="#resources" class="mobile-nav-link">Guides &amp; FAQs</a>
             </div>
         </div>
-        <div class="hero-image animate-on-scroll delay-2">
-            <!-- Using Unsplash for premium editorial look -->
-            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1974&auto=format&fit=crop" alt="Smiling patient in modern dental clinic">
+        <div style="display: grid; gap: 0.9rem; padding-top: 1.5rem;">
+            <a href="#book" class="btn-primary">Book a consultation ↗</a>
+            <p style="font-size: 0.88rem; color: var(--ink-soft); text-align: center;">123 Studio Way, Design District ·
+                +44 (0) 20 7946 0958</p>
         </div>
-    </section>
+    </div>
 
-    <!-- Asymmetric Bento Grid -->
-    <section id="treatments">
-        <span class="label animate-on-scroll">Our Services</span>
-        <h2 style="font-size: 2.5rem; margin-bottom: 3rem;" class="animate-on-scroll delay-1">Comprehensive care tailored to you.</h2>
-        
-        <div class="bento-grid">
-            <!-- Large Editorial Card -->
-            <div class="bento-card bento-large animate-on-scroll">
-                <div>
-                    <span class="label">01 / Cosmetic</span>
-                    <h3>A smile that feels like you.</h3>
-                    <p>Explore whitening and aesthetic treatments tailored to your goals.</p>
-                </div>
-                <a href="#" class="btn-primary" style="align-self: flex-start; background: var(--ink); border-color: var(--ink);">Explore cosmetic care ↗</a>
-            </div>
-            
-            <!-- Compact Card 1 -->
-            <div class="bento-card animate-on-scroll delay-1">
-                <div>
-                    <span class="label">Aligners</span>
-                    <h3 style="font-size: 1.5rem;">Clear aligners</h3>
-                    <p>Discover discreet options for straightening teeth.</p>
-                </div>
-                <a href="#" style="font-weight: 500; border-bottom: 1px solid var(--ink); display: inline-block; padding-bottom: 2px;">Explore aligners ↗</a>
-            </div>
+    <main id="main-content">
 
-            <!-- Compact Card 2 -->
-            <div class="bento-card animate-on-scroll delay-2" style="background: var(--forest); color: var(--white);">
-                <div>
-                    <span class="label" style="color: var(--sage);">Philosophy</span>
-                    <h3 style="font-size: 1.5rem; color: var(--white);">Gentle by design.</h3>
-                    <p style="opacity: 0.8;">A calm, judgement-free approach with time for questions.</p>
-                </div>
-                <a href="#" style="font-weight: 500; border-bottom: 1px solid var(--white); display: inline-block; padding-bottom: 2px; color: var(--white);">Discover our approach ↗</a>
-            </div>
-
-            <!-- Full Width Conversion Card -->
-            <div class="bento-card bento-full animate-on-scroll delay-1">
-                <div>
-                    <span class="label">Your first visit</span>
-                    <h3>Let's start with a conversation.</h3>
-                    <p style="margin-bottom: 0;">Tell us what matters to you. We'll help you understand the next steps.</p>
-                </div>
-                <a href="#book" class="btn-primary">Request an appointment ↗</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Treatment Slider -->
-    <section class="slider-section">
-        <div class="slider-container animate-on-scroll">
-            <div class="slider-card">
-                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=2070&auto=format&fit=crop" alt="Teeth whitening">
-                <div class="slider-content">
-                    <h4 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Teeth whitening</h4>
-                    <p style="opacity: 0.7; margin-bottom: 1rem;">Discuss professional options for a brighter smile.</p>
-                    <a href="#" style="font-weight: 500;">Learn more ↗</a>
-                </div>
-            </div>
-            <div class="slider-card">
-                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop" alt="Clear Aligners">
-                <div class="slider-content">
-                    <h4 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Clear aligners</h4>
-                    <p style="opacity: 0.7; margin-bottom: 1rem;">Explore discreet orthodontic treatment options.</p>
-                    <a href="#" style="font-weight: 500;">Learn more ↗</a>
-                </div>
-            </div>
-            <div class="slider-card">
-                <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?q=80&w=1974&auto=format&fit=crop" alt="Routine Care">
-                <div class="slider-content">
-                    <h4 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Routine dental care</h4>
-                    <p style="opacity: 0.7; margin-bottom: 1rem;">Build a personalised preventive care plan.</p>
-                    <a href="#" style="font-weight: 500;">Learn more ↗</a>
-                </div>
-            </div>
-            <div class="slider-card">
-                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2080&auto=format&fit=crop" alt="Restorative">
-                <div class="slider-content">
-                    <h4 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Restorative dentistry</h4>
-                    <p style="opacity: 0.7; margin-bottom: 1rem;">Discuss options for damaged or missing teeth.</p>
-                    <a href="#" style="font-weight: 500;">Learn more ↗</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Editorial Split Section (Philosophy) -->
-    <section id="approach">
-        <div class="philosophy-grid">
-            <div class="animate-on-scroll">
-                <img src="https://images.unsplash.com/photo-1598256989800-fea5c5ce870b?q=80&w=2070&auto=format&fit=crop" alt="Dentist consulting with patient" style="border-radius: var(--radius-lg);">
-            </div>
-            <div class="animate-on-scroll delay-1">
-                <span class="label">Our Philosophy</span>
-                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Dentistry that sees the person behind the smile.</h2>
-                <p style="opacity: 0.8; margin-bottom: 1.5rem; font-size: 1.1rem;">Your smile is personal. Your dental care should be, too. We take time to understand your concerns, explain your options, and create a plan that respects your goals, comfort and long-term oral health.</p>
-                <div style="margin-bottom: 1rem;">
-                    <strong>We listen first.</strong><br>
-                    <span style="opacity: 0.7;">Your questions, preferences and concerns shape the conversation.</span>
-                </div>
-                <div style="margin-bottom: 2rem;">
-                    <strong>Care without pressure.</strong><br>
-                    <span style="opacity: 0.7;">Understand your options and make informed decisions at your own pace.</span>
-                </div>
-                <a href="#" class="btn-secondary">Discover our approach ↗</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Horizontal Timeline (First Visit) -->
-    <section style="background-color: var(--white);">
-        <div class="animate-on-scroll">
-            <span class="label">What to expect</span>
-            <h2 style="font-size: 2.5rem;">A little less uncertainty. A lot more clarity.</h2>
-            <p style="opacity: 0.7; max-width: 600px;">From your first hello to understanding your options, we'll help you know what comes next.</p>
-        </div>
-        
-        <div class="timeline">
-            <div class="timeline-step animate-on-scroll delay-1">
-                <span class="step-number">01</span>
-                <h4>Tell us what brings you in</h4>
-                <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 0.5rem;">Share your concerns, smile goals or questions. There's no need to have everything figured out beforehand.</p>
-            </div>
-            <div class="timeline-step animate-on-scroll delay-2">
-                <span class="step-number">02</span>
-                <h4>Get to know your oral health</h4>
-                <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 0.5rem;">Your dentist will discuss your dental history and carry out an appropriate assessment, with your consent.</p>
-            </div>
-            <div class="timeline-step animate-on-scroll delay-3">
-                <span class="step-number">03</span>
-                <h4>Understand your options</h4>
-                <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 0.5rem;">Explore suitable treatments, expected steps, potential risks, timelines and costs before deciding.</p>
-            </div>
-            <div class="timeline-step animate-on-scroll delay-3">
-                <span class="step-number">04</span>
-                <h4>Choose your next step</h4>
-                <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 0.5rem;">Move forward with a plan that you understand and feel comfortable discussing with your dental team.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Lead Capture Form (Step 1) -->
-    <section id="book" style="padding: 6rem 0;">
-        <div class="form-section animate-on-scroll">
-            <span class="label">Your first visit</span>
-            <h2>Let's find the right next step.</h2>
-            
-            <!-- Prototype Note -->
-            <p style="font-size: 0.8rem; opacity: 0.5; margin-bottom: 2rem;">Step 1 of 3 (Interactive Prototype Only)</p>
-
-            <form id="booking-form" onsubmit="event.preventDefault(); alert('In a production environment, this would validate intent and load Step 2 (Scheduling fetch).');">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>What would you like help with?</label>
-                        <div class="radio-grid">
-                            <label><input type="radio" name="treatment" value="aligners"> <span class="radio-label">Clear aligners</span></label>
-                            <label><input type="radio" name="treatment" value="whitening"> <span class="radio-label">Teeth whitening</span></label>
-                            <label><input type="radio" name="treatment" value="cosmetic"> <span class="radio-label">Cosmetic dentistry</span></label>
-                            <label><input type="radio" name="treatment" value="general" checked> <span class="radio-label">General dental care</span></label>
-                            <label><input type="radio" name="treatment" value="restorative"> <span class="radio-label">Restorative dentistry</span></label>
-                            <label><input type="radio" name="treatment" value="unsure"> <span class="radio-label">I'm not sure yet</span></label>
-                        </div>
+        <!-- 1. IMMERSIVE SPLIT EDITORIAL HERO (ORIGINAL COPY PRESERVED) -->
+        <section class="hero" id="top">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="label animate-on-scroll">Cosmetic Dentistry · Gentle Care</span>
+                    <h1 class="animate-on-scroll delay-1">Feel good about your smile.</h1>
+                    <p class="animate-on-scroll delay-2">Thoughtful dental care, modern treatments, and a team that puts
+                        your comfort first.</p>
+                    <div class="hero-actions animate-on-scroll delay-3">
+                        <a href="#book" class="btn-primary">Book a consultation ↗</a>
+                        <a href="#treatments" class="btn-secondary">Explore treatments</a>
                     </div>
-                    
-                    <div class="form-group">
-                        <label>Are you a new patient?</label>
-                        <div class="radio-grid" style="grid-template-columns: 1fr;">
-                            <label><input type="radio" name="patient_status" value="new" checked> <span class="radio-label">Yes, I'm a new patient</span></label>
-                            <label><input type="radio" name="patient_status" value="returning"> <span class="radio-label">No, I've visited before</span></label>
-                        </div>
-                        
-                        <div class="form-footer">
-                            <button type="submit" class="btn-form">Continue →</button>
-                        </div>
+                    <div class="hero-pillars animate-on-scroll delay-3">
+                        <span>Personalised plans</span>
+                        <span>·</span>
+                        <span>Clear explanations</span>
+                        <span>·</span>
+                        <span>Comfort-led care</span>
                     </div>
                 </div>
-            </form>
-        </div>
-    </section>
 
-    <!-- Footer -->
+                <div class="hero-visual animate-on-scroll delay-2">
+                    <div class="hero-image-frame">
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1974&auto=format&fit=crop"
+                            alt="Smiling patient in modern dental clinic">
+                    </div>
+                    <div class="hero-floating-card">
+                        <span>Designed for calm</span>
+                        <p>Unhurried appointments, clear step-by-step conversations, and judgement-free support from
+                            hello.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ASYMMETRIC BENTO GRID (ALL ORIGINAL CARDS PRESERVED) -->
+        <section id="treatments">
+            <div class="container">
+                <div class="section-header-split">
+                    <div>
+                        <span class="label animate-on-scroll">Our Services</span>
+                        <h2 class="section-heading animate-on-scroll delay-1" style="margin-bottom: 0;">Comprehensive
+                            care tailored to you.</h2>
+                    </div>
+                    <a href="#service-explorer" class="btn-ghost-link animate-on-scroll delay-1">Compare treatments in
+                        detail ↗</a>
+                </div>
+
+                <div class="bento-grid">
+                    <div class="bento-card bento-large animate-on-scroll">
+                        <div>
+                            <span class="label">01 / Cosmetic</span>
+                            <h3>A smile that feels like you.</h3>
+                            <p>Explore whitening and aesthetic treatments tailored to your goals.</p>
+                        </div>
+                        <a href="#service-explorer" data-select-service="cosmetic" class="btn-primary"
+                            style="align-self: flex-start; background: var(--ink); border-color: var(--ink);">Explore
+                            cosmetic care ↗</a>
+                    </div>
+
+                    <div class="bento-card animate-on-scroll delay-1">
+                        <div>
+                            <span class="label">Aligners</span>
+                            <h3>Clear aligners</h3>
+                            <p>Discover discreet options for straightening teeth.</p>
+                        </div>
+                        <a href="#service-explorer" data-select-service="aligners" class="btn-ghost-link"
+                            style="align-self: flex-start;">Explore aligners ↗</a>
+                    </div>
+
+                    <div class="bento-card animate-on-scroll delay-2"
+                        style="background: var(--forest); color: var(--white);">
+                        <div>
+                            <span class="label" style="color: var(--sage);">Philosophy</span>
+                            <h3 style="color: var(--white);">Gentle by design.</h3>
+                            <p style="opacity: 0.85;">A calm, judgement-free approach with time for questions.</p>
+                        </div>
+                        <a href="#approach" class="btn-ghost-link"
+                            style="align-self: flex-start; color: var(--white);">Discover our approach ↗</a>
+                    </div>
+
+                    <div class="bento-card bento-full animate-on-scroll delay-1">
+                        <div>
+                            <span class="label">Your first visit</span>
+                            <h3>Let's start with a conversation.</h3>
+                            <p style="margin-bottom: 0;">Tell us what matters to you. We'll help you understand the next
+                                steps.</p>
+                        </div>
+                        <a href="#book" class="btn-primary">Request an appointment ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE SERVICE EXPLORER (NEW EXPANDED CAPABILITIES) -->
+        <section class="explorer-section" id="service-explorer">
+            <div class="container">
+                <span class="label animate-on-scroll">Treatment Guide</span>
+                <h2 class="section-heading animate-on-scroll delay-1">Understand every option before you decide.</h2>
+                <p class="section-sub animate-on-scroll delay-2" style="margin-bottom: 2.5rem;">
+                    Select a treatment area below to see what it involves, who it may suit, and how we keep your
+                    appointment comfortable and unhurried.
+                </p>
+
+                <div class="explorer-shell animate-on-scroll">
+                    <div class="explorer-tabs" role="tablist" aria-label="Treatment Categories">
+                        <button type="button" class="explorer-tab active" role="tab" aria-selected="true"
+                            data-service-tab="cosmetic">
+                            <small>01 / Aesthetics</small>
+                            <strong>Cosmetic dentistry</strong>
+                        </button>
+                        <button type="button" class="explorer-tab" role="tab" aria-selected="false"
+                            data-service-tab="aligners">
+                            <small>02 / Orthodontics</small>
+                            <strong>Clear aligners</strong>
+                        </button>
+                        <button type="button" class="explorer-tab" role="tab" aria-selected="false"
+                            data-service-tab="whitening">
+                            <small>03 / Brightening</small>
+                            <strong>Teeth whitening</strong>
+                        </button>
+                        <button type="button" class="explorer-tab" role="tab" aria-selected="false"
+                            data-service-tab="general">
+                            <small>04 / Prevention</small>
+                            <strong>Routine dental care</strong>
+                        </button>
+                        <button type="button" class="explorer-tab" role="tab" aria-selected="false"
+                            data-service-tab="restorative">
+                            <small>05 / Function</small>
+                            <strong>Restorative dentistry</strong>
+                        </button>
+                    </div>
+
+                    <div class="explorer-panel" id="explorer-panel" role="tabpanel">
+                        <!-- Dynamically populated via JS with initial content matching Cosmetic -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TREATMENT SLIDER (ORIGINAL CARDS PRESERVED + CONTROLS) -->
+        <section class="slider-section">
+            <div class="container">
+                <div class="section-header-split">
+                    <div>
+                        <span class="label animate-on-scroll">Explore Treatments</span>
+                        <h2 class="section-heading animate-on-scroll delay-1" style="margin-bottom: 0;">Focused care for
+                            every stage of your smile.</h2>
+                    </div>
+                    <div class="slider-controls animate-on-scroll">
+                        <button type="button" class="slider-btn" id="slider-prev"
+                            aria-label="Scroll treatments left">←</button>
+                        <button type="button" class="slider-btn" id="slider-next"
+                            aria-label="Scroll treatments right">→</button>
+                    </div>
+                </div>
+
+                <div class="slider-container animate-on-scroll" id="treatment-slider">
+                    <div class="slider-card">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=2070&auto=format&fit=crop"
+                            alt="Teeth whitening" loading="lazy">
+                        <div class="slider-content">
+                            <div>
+                                <h4 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Teeth whitening</h4>
+                                <p style="opacity: 0.75; margin-bottom: 1.2rem;">Discuss professional options for a
+                                    brighter smile.</p>
+                            </div>
+                            <a href="#service-explorer" data-select-service="whitening" class="btn-ghost-link"
+                                style="align-self: flex-start;">Learn more ↗</a>
+                        </div>
+                    </div>
+                    <div class="slider-card">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop"
+                            alt="Clear Aligners" loading="lazy">
+                        <div class="slider-content">
+                            <div>
+                                <h4 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Clear aligners</h4>
+                                <p style="opacity: 0.75; margin-bottom: 1.2rem;">Explore discreet orthodontic treatment
+                                    options.</p>
+                            </div>
+                            <a href="#service-explorer" data-select-service="aligners" class="btn-ghost-link"
+                                style="align-self: flex-start;">Learn more ↗</a>
+                        </div>
+                    </div>
+                    <div class="slider-card">
+                        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?q=80&w=1974&auto=format&fit=crop"
+                            alt="Routine Care" loading="lazy">
+                        <div class="slider-content">
+                            <div>
+                                <h4 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Routine dental care</h4>
+                                <p style="opacity: 0.75; margin-bottom: 1.2rem;">Build a personalised preventive care
+                                    plan.</p>
+                            </div>
+                            <a href="#service-explorer" data-select-service="general" class="btn-ghost-link"
+                                style="align-self: flex-start;">Learn more ↗</a>
+                        </div>
+                    </div>
+                    <div class="slider-card">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2080&auto=format&fit=crop"
+                            alt="Restorative" loading="lazy">
+                        <div class="slider-content">
+                            <div>
+                                <h4 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Restorative dentistry</h4>
+                                <p style="opacity: 0.75; margin-bottom: 1.2rem;">Discuss options for damaged or missing
+                                    teeth.</p>
+                            </div>
+                            <a href="#service-explorer" data-select-service="restorative" class="btn-ghost-link"
+                                style="align-self: flex-start;">Learn more ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EDITORIAL PHILOSOPHY & BRAND VALUES (ORIGINAL COPY PRESERVED + EXPANDED) -->
+        <section id="approach">
+            <div class="container">
+                <div class="philosophy-grid">
+                    <div class="philosophy-media animate-on-scroll">
+                        <img src="https://images.unsplash.com/photo-1598256989800-fea5c5ce870b?q=80&w=2070&auto=format&fit=crop"
+                            alt="Dentist consulting with patient" loading="lazy">
+                        <div class="philosophy-caption-card">
+                            <span>Our Studio Promise</span>
+                            <p style="font-size: 0.92rem; opacity: 0.92;">Every appointment begins with a
+                                conversation—never a rushed examination.</p>
+                        </div>
+                    </div>
+
+                    <div class="animate-on-scroll delay-1">
+                        <span class="label">Our Philosophy</span>
+                        <h2 class="section-heading">Dentistry that sees the person behind the smile.</h2>
+                        <p style="opacity: 0.84; margin-bottom: 1.65rem; font-size: 1.08rem;">Your smile is personal.
+                            Your dental care should be, too. We take time to understand your concerns, explain your
+                            options, and create a plan that respects your goals, comfort and long-term oral health.</p>
+
+                        <div style="margin-bottom: 1.1rem;">
+                            <strong>We listen first.</strong><br>
+                            <span style="opacity: 0.75;">Your questions, preferences and concerns shape the
+                                conversation.</span>
+                        </div>
+                        <div style="margin-bottom: 2rem;">
+                            <strong>Care without pressure.</strong><br>
+                            <span style="opacity: 0.75;">Understand your options and make informed decisions at your own
+                                pace.</span>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                            <a href="#comfort-menu" class="btn-secondary">Explore our comfort menu ↗</a>
+                            <a href="#book" class="btn-primary">Book a consultation ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="value-pillars">
+                    <div class="value-pillar animate-on-scroll">
+                        <span class="label">01 / Transparency</span>
+                        <h4>Plain-language guidance</h4>
+                        <p>We walk through findings, alternatives, risks and costs clearly so nothing feels hidden or
+                            confusing.</p>
+                    </div>
+                    <div class="value-pillar animate-on-scroll delay-1">
+                        <span class="label">02 / Pacing</span>
+                        <h4>You set the tempo</h4>
+                        <p>Whether you need pauses during treatment or time to think between visits, your comfort leads
+                            the schedule.</p>
+                    </div>
+                    <div class="value-pillar animate-on-scroll delay-2">
+                        <span class="label">03 / Continuity</span>
+                        <h4>Long-term oral health</h4>
+                        <p>Cosmetic and restorative choices are always planned alongside healthy gums, enamel and
+                            everyday function.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. STUDIO COMFORT MENU (INTERACTIVE PREFERENCE BUILDER) -->
+        <section class="comfort-section" id="comfort-menu">
+            <div class="container comfort-grid">
+                <div class="animate-on-scroll">
+                    <span class="label">Comfort Menu</span>
+                    <h2 class="section-heading">Small details that change how a dental visit feels.</h2>
+                    <p style="opacity: 0.82; margin-bottom: 1.5rem; max-width: 46ch;">
+                        Feeling anxious or unsure about dental appointments is completely normal. Tap any comfort
+                        preferences on the right—we'll automatically carry them into your consultation request below.
+                    </p>
+                    <p id="comfort-selection-summary"
+                        style="font-size: 0.92rem; color: var(--sage); margin-bottom: 1.5rem;">
+                        Selected for your visit: None selected yet (optional).
+                    </p>
+                    <a href="#book" class="btn-form">Carry preferences to booking →</a>
+                </div>
+
+                <div class="comfort-pills animate-on-scroll delay-1" id="comfort-pills">
+                    <button type="button" class="comfort-item" data-comfort="Unhurried pacing &amp; break signal">
+                        <strong>Hand-raise pause signal</strong>
+                        <span>Pause at any moment during assessment or treatment—no explanation needed.</span>
+                    </button>
+                    <button type="button" class="comfort-item" data-comfort="Noise-cancelling headphones">
+                        <strong>Noise-cancelling audio</strong>
+                        <span>Listen to calming playlists or your own audio throughout your visit.</span>
+                    </button>
+                    <button type="button" class="comfort-item" data-comfort="Step-by-step narration">
+                        <strong>Gentle narration</strong>
+                        <span>Tell us if you prefer every step explained beforehand, or minimal chatter.</span>
+                    </button>
+                    <button type="button" class="comfort-item" data-comfort="Warm blanket &amp; neck support">
+                        <strong>Warmth &amp; ergonomic support</strong>
+                        <span>Soft blanket and cushioned support so you can settle in comfortably.</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. WORKFLOW COMPARISON (TRADITIONAL VS EVERWELL) -->
+        <section class="comparison-section">
+            <div class="container">
+                <span class="label animate-on-scroll">A Different Experience</span>
+                <h2 class="section-heading animate-on-scroll delay-1">How a comfort-led studio feels different.</h2>
+
+                <div class="comparison-grid">
+                    <div class="comparison-card animate-on-scroll">
+                        <span class="label" style="color: var(--ink-muted);">What people often dislike</span>
+                        <h3>A rushed clinical experience</h3>
+                        <ul class="comparison-list">
+                            <li><span>—</span><span>Straight into the chair before discussing what actually brought you
+                                    in.</span></li>
+                            <li><span>—</span><span>Technical jargon and rushed explanations of what you supposedly
+                                    need.</span></li>
+                            <li><span>—</span><span>Feeling judged if it has been a while since your last
+                                    check-up.</span></li>
+                            <li><span>—</span><span>Unclear pricing or pressure to commit on the spot.</span></li>
+                        </ul>
+                    </div>
+                    <div class="comparison-card highlight animate-on-scroll delay-1">
+                        <span class="label">The everwell. approach</span>
+                        <h3>Calm, collaborative &amp; clear</h3>
+                        <ul class="comparison-list">
+                            <li><span>✓</span><span>Conversation first—we listen to your goals, sensitivities and
+                                    questions.</span></li>
+                            <li><span>✓</span><span>Plain-English explanations of suitable options, risks and
+                                    timelines.</span></li>
+                            <li><span>✓</span><span>Judgement-free care regardless of how long it has been since your
+                                    last visit.</span></li>
+                            <li><span>✓</span><span>Written plan and clear costs so you can decide at your own
+                                    pace.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. HORIZONTAL TIMELINE: FIRST VISIT (ALL 4 ORIGINAL STEPS PRESERVED) -->
+        <section class="timeline-section" id="first-visit">
+            <div class="container">
+                <div class="animate-on-scroll">
+                    <span class="label">What to expect</span>
+                    <h2 class="section-heading">A little less uncertainty. A lot more clarity.</h2>
+                    <p class="section-sub">From your first hello to understanding your options, we'll help you know what
+                        comes next.</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-step animate-on-scroll delay-1">
+                        <span class="step-number">01</span>
+                        <h4>Tell us what brings you in</h4>
+                        <p style="font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.5rem;">Share your concerns,
+                            smile goals or questions. There's no need to have everything figured out beforehand.</p>
+                    </div>
+                    <div class="timeline-step animate-on-scroll delay-2">
+                        <span class="step-number">02</span>
+                        <h4>Get to know your oral health</h4>
+                        <p style="font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.5rem;">Your dentist will
+                            discuss your dental history and carry out an appropriate assessment, with your consent.</p>
+                    </div>
+                    <div class="timeline-step animate-on-scroll delay-3">
+                        <span class="step-number">03</span>
+                        <h4>Understand your options</h4>
+                        <p style="font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.5rem;">Explore suitable
+                            treatments, expected steps, potential risks, timelines and costs before deciding.</p>
+                    </div>
+                    <div class="timeline-step animate-on-scroll delay-3">
+                        <span class="step-number">04</span>
+                        <h4>Choose your next step</h4>
+                        <p style="font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.5rem;">Move forward with a
+                            plan that you understand and feel comfortable discussing with your dental team.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. PATIENT EXPERIENCE & CARE STANDARDS (#reviews) -->
+        <section id="reviews">
+            <div class="container">
+                <span class="label animate-on-scroll">Patient Experience</span>
+                <h2 class="section-heading animate-on-scroll delay-1">What shapes every visit at everwell.</h2>
+                <p class="section-sub animate-on-scroll delay-2">
+                    Trust is built in how you are heard, treated and informed. Here are the three commitments our studio
+                    is built around for every patient.
+                </p>
+
+                <div class="standards-grid">
+                    <div class="standard-card animate-on-scroll">
+                        <span class="label">01 / Comfort-led care</span>
+                        <h3>Gentle pacing from arrival</h3>
+                        <p>From a quiet waiting space to unhurried clinical time, appointments are structured so you
+                            never feel rushed or overwhelmed.</p>
+                    </div>
+                    <div class="standard-card animate-on-scroll delay-1">
+                        <span class="label">02 / Informed consent</span>
+                        <h3>Nothing without your agreement</h3>
+                        <p>Before any assessment or treatment step, your dentist explains why it is recommended, what it
+                            feels like, and what alternatives exist.</p>
+                    </div>
+                    <div class="standard-card animate-on-scroll delay-2">
+                        <span class="label">03 / Personalised plans</span>
+                        <h3>Tailored to your life</h3>
+                        <p>Whether you are booking a routine check-up or exploring aligners and whitening,
+                            recommendations match your goals, timeline and oral health.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. PATIENT GUIDES & INTERACTIVE FAQS (#resources) -->
+        <section class="resources-section" id="resources">
+            <div class="container">
+                <span class="label animate-on-scroll">Knowledge &amp; Clarity</span>
+                <h2 class="section-heading animate-on-scroll delay-1">Helpful guides before you visit.</h2>
+
+                <div class="filter-row animate-on-scroll" role="group" aria-label="Filter care guides">
+                    <button type="button" class="filter-pill active" data-guide-filter="all">All guides</button>
+                    <button type="button" class="filter-pill" data-guide-filter="first-visit">First visits</button>
+                    <button type="button" class="filter-pill" data-guide-filter="cosmetic">Cosmetic &amp;
+                        whitening</button>
+                    <button type="button" class="filter-pill" data-guide-filter="aligners">Clear aligners</button>
+                </div>
+
+                <div class="guides-grid" id="guides-grid">
+                    <article class="guide-card animate-on-scroll" data-guide-cat="first-visit">
+                        <div>
+                            <span class="guide-tag">First visits</span>
+                            <h3>What if it's been years since my last check-up?</h3>
+                            <p>You are always welcome without judgement. Learn how we ease back into care with gentle
+                                assessment and clear priorities.</p>
+                        </div>
+                        <button type="button" class="btn-ghost-link" data-modal-trigger="guide-returning">Read guide
+                            ↗</button>
+                    </article>
+
+                    <article class="guide-card animate-on-scroll delay-1" data-guide-cat="cosmetic">
+                        <div>
+                            <span class="guide-tag">Cosmetic &amp; whitening</span>
+                            <h3>Choosing dentist-supervised whitening safely</h3>
+                            <p>Why clinical assessment comes first, how sensitivity is managed, and what realistic shade
+                                expectations look like.</p>
+                        </div>
+                        <button type="button" class="btn-ghost-link" data-modal-trigger="guide-whitening">Read guide
+                            ↗</button>
+                    </article>
+
+                    <article class="guide-card animate-on-scroll delay-2" data-guide-cat="aligners">
+                        <div>
+                            <span class="guide-tag">Clear aligners</span>
+                            <h3>How clear aligner planning works</h3>
+                            <p>From oral health suitability checks to daily wear habits and retention, see what goes
+                                into predictable alignment.</p>
+                        </div>
+                        <button type="button" class="btn-ghost-link" data-modal-trigger="guide-aligners">Read guide
+                            ↗</button>
+                    </article>
+                </div>
+
+                <div class="faq-layout" id="faqs">
+                    <div class="animate-on-scroll">
+                        <span class="label">FAQs</span>
+                        <h3 style="font-size: clamp(1.75rem, 2.8vw, 2.3rem); margin-bottom: 1rem;">Common questions
+                            answered clearly.</h3>
+                        <p style="color: var(--ink-soft); margin-bottom: 1.5rem;">Still have a question? Include it in
+                            your appointment request below or email <a href="mailto:hello@everwelldental.com"
+                                style="border-bottom: 1px solid currentColor;">hello@everwelldental.com</a>.</p>
+                        <a href="#book" class="btn-secondary">Ask us during booking ↗</a>
+                    </div>
+
+                    <div class="faq-list animate-on-scroll delay-1">
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger" aria-expanded="true">
+                                <span>Do I need to know which treatment I want before booking?</span>
+                                <span class="faq-icon">+</span>
+                            </button>
+                            <div class="faq-panel open">
+                                Not at all. You can select "I'm not sure yet" in the consultation request form below.
+                                Your first visit is designed to listen to your goals, assess your oral health, and talk
+                                through suitable options together.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger" aria-expanded="false">
+                                <span>What happens if I feel anxious about dental visits?</span>
+                                <span class="faq-icon">+</span>
+                            </button>
+                            <div class="faq-panel">
+                                Let us know in advance or choose preferences in our Comfort Menu above. We allow extra
+                                time for questions, agree on a pause signal before starting, and move strictly at a pace
+                                you feel comfortable with.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger" aria-expanded="false">
+                                <span>Will I know the costs and steps before any treatment starts?</span>
+                                <span class="faq-icon">+</span>
+                            </button>
+                            <div class="faq-panel">
+                                Yes. After your assessment, your dentist explains suitable options, expected timelines,
+                                potential risks and transparent fees in writing so you can decide without pressure.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger" aria-expanded="false">
+                                <span>Are cosmetic treatments available if I have fillings or sensitivity?</span>
+                                <span class="faq-icon">+</span>
+                            </button>
+                            <div class="faq-panel">
+                                Often yes, though existing restorations and enamel or gum health always need to be
+                                checked first. Your dentist will advise which approaches are safe and effective for your
+                                teeth.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. WORKING 3-STEP INTERACTIVE BOOKING & CONSULTATION FLOW (#book) -->
+        <section id="book" class="booking-wrapper">
+            <div class="form-section animate-on-scroll">
+                <span class="label">Your first visit</span>
+                <h2>Let's find the right next step.</h2>
+
+                <div class="step-indicator" id="step-indicator" aria-live="polite">
+                    <span class="step-badge active" data-step-badge="1">Step 1 of 3 · Treatment &amp; Status</span>
+                    <span class="step-badge" data-step-badge="2">Step 2 of 3 · Comfort &amp; Timing</span>
+                    <span class="step-badge" data-step-badge="3">Step 3 of 3 · Your Details</span>
+                </div>
+
+                <form id="booking-form" novalidate>
+                    <!-- STEP 1 (All Original Inputs & Text Preserved) -->
+                    <div class="form-step active" data-step="1">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <span class="form-group-title">What would you like help with?</span>
+                                <div class="radio-grid">
+                                    <label><input type="radio" name="treatment" value="Clear aligners"> <span
+                                            class="radio-label">Clear aligners</span></label>
+                                    <label><input type="radio" name="treatment" value="Teeth whitening"> <span
+                                            class="radio-label">Teeth whitening</span></label>
+                                    <label><input type="radio" name="treatment" value="Cosmetic dentistry"> <span
+                                            class="radio-label">Cosmetic dentistry</span></label>
+                                    <label><input type="radio" name="treatment" value="General dental care" checked>
+                                        <span class="radio-label">General dental care</span></label>
+                                    <label><input type="radio" name="treatment" value="Restorative dentistry"> <span
+                                            class="radio-label">Restorative dentistry</span></label>
+                                    <label><input type="radio" name="treatment" value="I'm not sure yet"> <span
+                                            class="radio-label">I'm not sure yet</span></label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <span class="form-group-title">Are you a new patient?</span>
+                                <div class="radio-grid" style="grid-template-columns: 1fr;">
+                                    <label><input type="radio" name="patient_status" value="Yes, I'm a new patient"
+                                            checked> <span class="radio-label">Yes, I'm a new patient</span></label>
+                                    <label><input type="radio" name="patient_status" value="No, I've visited before">
+                                        <span class="radio-label">No, I've visited before</span></label>
+                                </div>
+
+                                <div class="form-footer" style="justify-content: flex-end;">
+                                    <button type="button" class="btn-form" id="to-step-2">Continue →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: Comfort & Preferred Timing -->
+                    <div class="form-step" data-step="2">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <span class="form-group-title">Preferred appointment window</span>
+                                <div class="radio-grid">
+                                    <label><input type="radio" name="time_window" value="Morning (8:30 – 12:00)"
+                                            checked> <span class="radio-label">Morning (8:30 – 12:00)</span></label>
+                                    <label><input type="radio" name="time_window" value="Midday (12:00 – 15:00)"> <span
+                                            class="radio-label">Midday (12:00 – 15:00)</span></label>
+                                    <label><input type="radio" name="time_window"
+                                            value="Late afternoon (15:00 – 18:00)"> <span class="radio-label">Late
+                                            afternoon (15:00+)</span></label>
+                                    <label><input type="radio" name="time_window" value="Flexible / First available">
+                                        <span class="radio-label">Flexible / First available</span></label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="visit-notes">Anything you'd like us to know beforehand? (Optional)</label>
+                                <textarea id="visit-notes" name="notes" rows="4" class="dark-textarea"
+                                    placeholder="E.g. sensitive teeth, nervous about visits, or a question you'd like to discuss..."></textarea>
+                                <p id="carried-comfort-note"
+                                    style="font-size: 0.86rem; color: var(--sage); margin-top: 0.75rem;"></p>
+
+                                <div class="form-footer">
+                                    <button type="button" class="btn-form-ghost" id="back-to-1">← Back</button>
+                                    <button type="button" class="btn-form" id="to-step-3">Continue →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Contact Details -->
+                    <div class="form-step" data-step="3">
+                        <div class="form-grid">
+                            <div>
+                                <div class="form-group">
+                                    <label for="patient-name">Full name *</label>
+                                    <input type="text" id="patient-name" name="name" class="dark-input"
+                                        placeholder="Your full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="patient-email">Email address *</label>
+                                    <input type="email" id="patient-email" name="email" class="dark-input"
+                                        placeholder="you@example.com" required>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="form-group">
+                                    <label for="patient-phone">Phone number (Optional)</label>
+                                    <input type="tel" id="patient-phone" name="phone" class="dark-input"
+                                        placeholder="+44 ...">
+                                </div>
+                                <div class="form-group">
+                                    <span class="form-group-title">Preferred way to hear from us</span>
+                                    <div class="radio-grid">
+                                        <label><input type="radio" name="contact_pref" value="Email" checked> <span
+                                                class="radio-label">Email</span></label>
+                                        <label><input type="radio" name="contact_pref" value="Phone call"> <span
+                                                class="radio-label">Phone call</span></label>
+                                    </div>
+                                </div>
+
+                                <p class="form-error" id="step-3-error">Please enter your full name and a valid email
+                                    address.</p>
+
+                                <div class="form-footer">
+                                    <button type="button" class="btn-form-ghost" id="back-to-2">← Back</button>
+                                    <button type="submit" class="btn-form">Prepare appointment request →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: Honest Client-Side Summary & Direct Email Dispatch -->
+                    <div class="form-step" data-step="4" id="booking-confirmation">
+                        <div class="booking-summary-box">
+                            <span class="label">Request Summary Ready</span>
+                            <h3 style="color: var(--white); font-size: 1.9rem; margin-bottom: 0.65rem;">Thank you—your
+                                visit request is prepared.</h3>
+                            <p style="opacity: 0.82; max-width: 62ch;">
+                                Because this interactive studio site runs locally without a live clinic server, please
+                                click <strong>Send via Email App</strong> or <strong>Copy Request Summary</strong> to
+                                send these details directly to our reception team at
+                                <strong>hello@everwelldental.com</strong>.
+                            </p>
+
+                            <div class="summary-grid" id="summary-grid"></div>
+
+                            <div class="form-footer" style="justify-content: flex-start;">
+                                <a href="mailto:hello@everwelldental.com" id="mailto-dispatch" class="btn-form"
+                                    style="display: inline-flex; align-items: center;">Send via Email App ↗</a>
+                                <button type="button" class="btn-form-ghost" id="copy-summary-btn">Copy Request
+                                    Summary</button>
+                                <button type="button" class="btn-form-ghost" id="reset-booking-btn">Start Another
+                                    Request</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Comprehensive Footer (All Original Links, Info & Copyright Preserved) -->
     <footer>
         <div class="footer-grid">
             <div>
-                <a href="#" class="logo" style="color: var(--porcelain); margin-bottom: 1.5rem;">
+                <a href="#top" class="logo" style="color: var(--porcelain); margin-bottom: 1.35rem;">
                     everwell.
                     <span style="color: var(--sage);">Dental Studio</span>
                 </a>
-                <p style="opacity: 0.7; font-size: 0.9rem; max-width: 250px;">A modern dental studio focused on premium cosmetic and gentle family care.</p>
+                <p style="opacity: 0.72; font-size: 0.92rem; max-width: 280px; margin-bottom: 1.25rem;">A modern dental
+                    studio focused on premium cosmetic and gentle family care.</p>
+                <a href="#book" class="btn-ghost-link" style="color: var(--sage);">Book your first visit ↗</a>
             </div>
             <div>
                 <h3>Treatments</h3>
                 <ul>
-                    <li><a href="#">Cosmetic Dentistry</a></li>
-                    <li><a href="#">Clear Aligners</a></li>
-                    <li><a href="#">Teeth Whitening</a></li>
-                    <li><a href="#">Restorative Care</a></li>
-                    <li><a href="#">General Routine</a></li>
+                    <li><a href="#service-explorer" data-select-service="cosmetic">Cosmetic Dentistry</a></li>
+                    <li><a href="#service-explorer" data-select-service="aligners">Clear Aligners</a></li>
+                    <li><a href="#service-explorer" data-select-service="whitening">Teeth Whitening</a></li>
+                    <li><a href="#service-explorer" data-select-service="restorative">Restorative Care</a></li>
+                    <li><a href="#service-explorer" data-select-service="general">General Routine</a></li>
                 </ul>
             </div>
             <div>
                 <h3>Studio</h3>
                 <ul>
-                    <li><a href="#">Our Approach</a></li>
-                    <li><a href="#">Meet the Team</a></li>
-                    <li><a href="#">Patient Reviews</a></li>
-                    <li><a href="#">Comfort Menu</a></li>
-                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#approach">Our Approach</a></li>
+                    <li><a href="#first-visit">Meet the Team &amp; First Visit</a></li>
+                    <li><a href="#reviews">Patient Reviews</a></li>
+                    <li><a href="#comfort-menu">Comfort Menu</a></li>
+                    <li><a href="#faqs">FAQs</a></li>
                 </ul>
             </div>
             <div>
                 <h3>Contact</h3>
                 <ul>
                     <li>123 Studio Way, Design District</li>
-                    <li>hello@everwelldental.com</li>
-                    <li>+44 (0) 20 7946 0958</li>
-                    <li style="margin-top: 1rem;"><a href="#book" style="color: var(--sage); border-bottom: 1px solid var(--sage);">Book an appointment</a></li>
+                    <li><a href="mailto:hello@everwelldental.com">hello@everwelldental.com</a></li>
+                    <li><a href="tel:+442079460958">+44 (0) 20 7946 0958</a></li>
+                    <li style="margin-top: 1rem;"><a href="#book"
+                            style="color: var(--sage); border-bottom: 1px solid var(--sage);">Book an appointment</a>
+                    </li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
             <div>© 2024 Everwell Dental Studio. All rights reserved.</div>
-            <div style="display: flex; gap: 1rem;">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Accessibility</a>
-                <a href="#">Emergency Guidance</a>
+            <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+                <button type="button" class="footer-link-btn" data-modal-trigger="privacy">Privacy Policy</button>
+                <button type="button" class="footer-link-btn" data-modal-trigger="accessibility">Accessibility</button>
+                <button type="button" class="footer-link-btn" data-modal-trigger="emergency">Emergency Guidance</button>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts for Interactions -->
+    <!-- Accessible Dialog Modal for Guides, Privacy, Accessibility & Emergency Guidance -->
+    <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+            <span class="label" id="modal-label">Studio Information</span>
+            <h3 id="modal-title" style="font-size: 1.9rem; margin-bottom: 1rem;"></h3>
+            <div id="modal-body" style="color: var(--ink-soft); display: grid; gap: 0.9rem; font-size: 0.98rem;"></div>
+        </div>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            
-            // 1. Sticky Glass Header logic
+            /* =====================================================================
+               1. STICKY HEADER, SCROLL PROGRESS & ACTIVE LINK HIGHLIGHTING
+               ===================================================================== */
             const header = document.getElementById('header');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    header.classList.add('scrolled');
+            const progressBar = document.getElementById('scroll-progress');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const observedSections = ['treatments', 'approach', 'reviews', 'resources', 'book']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+
+            const updateHeaderScroll = () => {
+                const y = window.scrollY;
+                header.classList.toggle('scrolled', y > 40);
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0;
+                progressBar.style.width = `${pct}%`;
+            };
+            window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+            updateHeaderScroll();
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                        });
+                    }
+                });
+            }, { rootMargin: '-35% 0px -55% 0px' });
+            observedSections.forEach(sec => sectionObserver.observe(sec));
+
+            /* =====================================================================
+               2. FULL-WIDTH MEGA MENU & MOBILE DRAWER
+               ===================================================================== */
+            const megaTriggers = document.querySelectorAll('[data-mega-trigger]');
+            const megaMenus = document.querySelectorAll('.mega-menu');
+
+            const closeAllMegaMenus = () => {
+                megaTriggers.forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+                megaMenus.forEach(menu => menu.classList.remove('open'));
+            };
+
+            megaTriggers.forEach(trigger => {
+                trigger.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const key = trigger.dataset.megaTrigger;
+                    const targetMenu = document.getElementById(`mega-${key}`);
+                    const isOpen = targetMenu.classList.contains('open');
+                    closeAllMegaMenus();
+                    if (!isOpen) {
+                        trigger.setAttribute('aria-expanded', 'true');
+                        targetMenu.classList.add('open');
+                    }
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.site-header')) closeAllMegaMenus();
+            });
+
+            // Mobile Drawer
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+
+            const setDrawerOpen = (open) => {
+                mobileDrawer.classList.toggle('open', open);
+                mobileDrawer.setAttribute('aria-hidden', String(!open));
+                mobileToggle.setAttribute('aria-expanded', String(open));
+                mobileToggle.textContent = open ? '✕' : '☰';
+                document.body.style.overflow = open ? 'hidden' : '';
+            };
+
+            mobileToggle.addEventListener('click', () => {
+                setDrawerOpen(!mobileDrawer.classList.contains('open'));
+            });
+
+            document.querySelectorAll('[data-mobile-accordion]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = document.getElementById(btn.dataset.mobileAccordion);
+                    const open = target.classList.toggle('open');
+                    btn.querySelector('span').textContent = open ? '−' : '+';
+                });
+            });
+
+            mobileDrawer.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => setDrawerOpen(false));
+            });
+
+            /* =====================================================================
+               3. INTERACTIVE SERVICE EXPLORER DATA & RENDERING
+               ===================================================================== */
+            const SERVICES = {
+                cosmetic: {
+                    label: '01 / Cosmetic Dentistry',
+                    title: 'Cosmetic dentistry',
+                    formValue: 'Cosmetic dentistry',
+                    lead: 'Explore whitening and aesthetic treatments tailored to your goals—designed to look natural, balanced, and unmistakably like you.',
+                    who: 'Patients looking to refine tooth shade, minor edge wear, spacing or overall smile harmony without over-treating healthy enamel.',
+                    steps: [
+                        'Conversation about what you like and would gently adjust.',
+                        'Full oral health check to ensure gums and teeth are healthy first.',
+                        'Clear comparison of conservative options, steps, risks and fees.'
+                    ],
+                    comfort: 'We plan conservatively, prioritise enamel preservation, and give you space to think before proceeding.',
+                    image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1974&auto=format&fit=crop',
+                    alt: 'Smiling patient after cosmetic dental consultation'
+                },
+                aligners: {
+                    label: '02 / Orthodontics',
+                    title: 'Clear aligners',
+                    formValue: 'Clear aligners',
+                    lead: 'Discover discreet options for straightening teeth with removable clear trays planned around your bite and daily routine.',
+                    who: 'Adults and older teens wanting to address crowding, spacing or bite alignment without fixed brackets.',
+                    steps: [
+                        'Assessment of teeth, gums and bite suitability.',
+                        'Digital smile mapping to preview realistic tooth movement.',
+                        'Regular check-ins plus retention guidance to keep results stable.'
+                    ],
+                    comfort: 'Smooth custom trays, clear wear guidance, and honest discussion of expected timelines.',
+                    image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop',
+                    alt: 'Clear aligner dental studio consultation'
+                },
+                whitening: {
+                    label: '03 / Brightening',
+                    title: 'Teeth whitening',
+                    formValue: 'Teeth whitening',
+                    lead: 'Discuss professional, dentist-supervised options for a brighter smile tailored to your natural tooth sensitivity.',
+                    who: 'Patients noticing coffee, tea or age-related staining who want predictable brightening under clinical supervision.',
+                    steps: [
+                        'Check existing fillings, crowns and enamel health (as restorations do not whiten).',
+                        'Choose a tailored approach that respects sensitivity.',
+                        'Aftercare guidance to maintain brightness comfortably.'
+                    ],
+                    comfort: 'We monitor sensitivity closely and tailor strength and wear times to keep teeth comfortable.',
+                    image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=2070&auto=format&fit=crop',
+                    alt: 'Bright natural smile and teeth whitening care'
+                },
+                general: {
+                    label: '04 / Prevention',
+                    title: 'Routine dental care',
+                    formValue: 'General dental care',
+                    lead: 'Build a personalised preventive care plan focused on comfortable check-ups, gentle hygiene and catching small issues early.',
+                    who: 'Everyone—including returning patients after a long gap who want a calm, judgement-free fresh start.',
+                    steps: [
+                        'Unhurried discussion of your dental history and any sensitivities.',
+                        'Gentle examination of teeth, gums and soft tissues with your consent.',
+                        'Personalised home-care and recall rhythm tailored to you.'
+                    ],
+                    comfort: 'Pause signals, gentle hygiene techniques and zero lectures—ever.',
+                    image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?q=80&w=1974&auto=format&fit=crop',
+                    alt: 'Modern dental care equipment and calm clinic'
+                },
+                restorative: {
+                    label: '05 / Function & Repair',
+                    title: 'Restorative dentistry',
+                    formValue: 'Restorative dentistry',
+                    lead: 'Discuss thoughtful options for damaged, worn or missing teeth so you can eat, speak and smile comfortably.',
+                    who: 'Patients with chipped, cracked, aching or missing teeth seeking natural-looking, durable support.',
+                    steps: [
+                        'Careful clinical assessment to understand the root cause.',
+                        'Clear comparison of conservative repair vs. replacement options.',
+                        'Step-by-step care plan prioritised around your comfort.'
+                    ],
+                    comfort: 'Thorough numbing options, quiet pacing and plain-language explanations at every stage.',
+                    image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2080&auto=format&fit=crop',
+                    alt: 'Gentle dental specialist consultation'
+                }
+            };
+
+            const explorerPanel = document.getElementById('explorer-panel');
+            const serviceTabs = document.querySelectorAll('[data-service-tab]');
+
+            const renderService = (key) => {
+                const s = SERVICES[key] || SERVICES.cosmetic;
+                serviceTabs.forEach(tab => {
+                    const active = tab.dataset.serviceTab === key;
+                    tab.classList.toggle('active', active);
+                    tab.setAttribute('aria-selected', String(active));
+                });
+
+                explorerPanel.innerHTML = `
+                    <div class="explorer-detail">
+                        <span class="label">${s.label}</span>
+                        <h3>${s.title}</h3>
+                        <p class="explorer-lead">${s.lead}</p>
+                        <div class="explorer-blocks">
+                            <div class="explorer-block">
+                                <h4>Who it may suit</h4>
+                                <p>${s.who}</p>
+                            </div>
+                            <div class="explorer-block">
+                                <h4>What to expect</h4>
+                                <ul>
+                                    ${s.steps.map(step => `<li>${step}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.9rem;">
+                            <a href="#book" class="btn-primary" data-prefill-treatment="${s.formValue}">Book ${s.title} consultation ↗</a>
+                            <a href="#first-visit" class="btn-secondary">How first visits work</a>
+                        </div>
+                    </div>
+                    <div class="explorer-aside">
+                        <div class="explorer-photo">
+                            <img src="${s.image}" alt="${s.alt}">
+                        </div>
+                        <div class="explorer-comfort-box">
+                            <strong>Comfort-led approach</strong>
+                            <p>${s.comfort}</p>
+                        </div>
+                    </div>
+                `;
+
+                const prefillBtn = explorerPanel.querySelector('[data-prefill-treatment]');
+                if (prefillBtn) {
+                    prefillBtn.addEventListener('click', () => {
+                        const targetRadio = document.querySelector(`input[name="treatment"][value="${s.formValue}"]`);
+                        if (targetRadio) targetRadio.checked = true;
+                    });
+                }
+            };
+
+            serviceTabs.forEach(tab => {
+                tab.addEventListener('click', () => renderService(tab.dataset.serviceTab));
+            });
+
+            document.querySelectorAll('[data-select-service]').forEach(link => {
+                link.addEventListener('click', () => {
+                    renderService(link.dataset.selectService);
+                    closeAllMegaMenus();
+                });
+            });
+
+            renderService('cosmetic');
+
+            /* =====================================================================
+               4. SLIDER CONTROLS
+               ===================================================================== */
+            const slider = document.getElementById('treatment-slider');
+            document.getElementById('slider-prev').addEventListener('click', () => {
+                slider.scrollBy({ left: -370, behavior: 'smooth' });
+            });
+            document.getElementById('slider-next').addEventListener('click', () => {
+                slider.scrollBy({ left: 370, behavior: 'smooth' });
+            });
+
+            /* =====================================================================
+               5. COMFORT MENU PREFERENCES (CARRIED INTO BOOKING)
+               ===================================================================== */
+            const selectedComfort = new Set();
+            const comfortSummaryEl = document.getElementById('comfort-selection-summary');
+            const carriedComfortEl = document.getElementById('carried-comfort-note');
+
+            const syncComfortText = () => {
+                const list = Array.from(selectedComfort);
+                if (list.length === 0) {
+                    comfortSummaryEl.textContent = 'Selected for your visit: None selected yet (optional).';
+                    carriedComfortEl.textContent = '';
                 } else {
-                    header.classList.remove('scrolled');
+                    comfortSummaryEl.textContent = `Selected for your visit: ${list.join(' · ')}`;
+                    carriedComfortEl.textContent = `Comfort preferences included: ${list.join(', ')}`;
+                }
+            };
+
+            document.querySelectorAll('.comfort-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const val = btn.dataset.comfort;
+                    if (selectedComfort.has(val)) {
+                        selectedComfort.delete(val);
+                        btn.classList.remove('selected');
+                    } else {
+                        selectedComfort.add(val);
+                        btn.classList.add('selected');
+                    }
+                    syncComfortText();
+                });
+            });
+
+            /* =====================================================================
+               6. GUIDE FILTERS & FAQ ACCORDION
+               ===================================================================== */
+            const filterPills = document.querySelectorAll('[data-guide-filter]');
+            const guideCards = document.querySelectorAll('[data-guide-cat]');
+
+            filterPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const cat = pill.dataset.guideFilter;
+                    filterPills.forEach(p => p.classList.toggle('active', p === pill));
+                    guideCards.forEach(card => {
+                        card.style.display = (cat === 'all' || card.dataset.guideCat === cat) ? 'flex' : 'none';
+                    });
+                });
+            });
+
+            document.querySelectorAll('.faq-trigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const panel = trigger.nextElementSibling;
+                    const expanded = trigger.getAttribute('aria-expanded') === 'true';
+                    trigger.setAttribute('aria-expanded', String(!expanded));
+                    panel.classList.toggle('open', !expanded);
+                });
+            });
+
+            /* =====================================================================
+               7. MULTI-STEP INTERACTIVE BOOKING FLOW (#book)
+               ===================================================================== */
+            const form = document.getElementById('booking-form');
+            const steps = document.querySelectorAll('.form-step');
+            const badges = document.querySelectorAll('[data-step-badge]');
+            const step3Error = document.getElementById('step-3-error');
+
+            const goToStep = (num) => {
+                steps.forEach(s => s.classList.toggle('active', Number(s.dataset.step) === num));
+                badges.forEach(b => {
+                    const bNum = Number(b.dataset.stepBadge);
+                    b.classList.toggle('active', bNum === num);
+                    b.classList.toggle('done', bNum < num);
+                });
+            };
+
+            document.getElementById('to-step-2').addEventListener('click', () => goToStep(2));
+            document.getElementById('back-to-1').addEventListener('click', () => goToStep(1));
+            document.getElementById('to-step-3').addEventListener('click', () => goToStep(3));
+            document.getElementById('back-to-2').addEventListener('click', () => goToStep(2));
+
+            let latestSummaryText = '';
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('patient-name').value.trim();
+                const email = document.getElementById('patient-email').value.trim();
+                const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+                if (!name || !emailOk) {
+                    step3Error.style.display = 'block';
+                    return;
+                }
+                step3Error.style.display = 'none';
+
+                const data = new FormData(form);
+                const treatment = data.get('treatment') || 'General dental care';
+                const status = data.get('patient_status') || "Yes, I'm a new patient";
+                const windowPref = data.get('time_window') || 'Flexible';
+                const phone = data.get('phone')?.trim() || 'Not provided';
+                const contactPref = data.get('contact_pref') || 'Email';
+                const notes = data.get('notes')?.trim() || 'None added';
+                const comfortList = selectedComfort.size ? Array.from(selectedComfort).join(', ') : 'None selected';
+
+                const items = [
+                    ['Treatment interest', treatment],
+                    ['Patient status', status],
+                    ['Preferred window', windowPref],
+                    ['Comfort preferences', comfortList],
+                    ['Name', name],
+                    ['Email & Phone', `${email} · ${phone}`],
+                    ['Preferred contact', contactPref],
+                    ['Notes', notes]
+                ];
+
+                const summaryGrid = document.getElementById('summary-grid');
+                summaryGrid.innerHTML = items.map(([k, v]) => `
+                    <div class="summary-item">
+                        <small>${k}</small>
+                        <span>${v.replace(/</g, '&lt;')}</span>
+                    </div>
+                `).join('');
+
+                latestSummaryText = items.map(([k, v]) => `${k}: ${v}`).join('\n');
+                const mailSubject = encodeURIComponent(`Appointment Request — ${treatment} (${name})`);
+                const mailBody = encodeURIComponent(`Hello everwell. Dental Studio team,\n\nHere are my appointment request details:\n\n${latestSummaryText}\n\nThank you!`);
+                document.getElementById('mailto-dispatch').href = `mailto:hello@everwelldental.com?subject=${mailSubject}&body=${mailBody}`;
+
+                goToStep(4);
+            });
+
+            document.getElementById('copy-summary-btn').addEventListener('click', async (e) => {
+                const btn = e.currentTarget;
+                try {
+                    await navigator.clipboard.writeText(latestSummaryText);
+                    btn.textContent = 'Copied ✓';
+                    setTimeout(() => { btn.textContent = 'Copy Request Summary'; }, 2200);
+                } catch {
+                    btn.textContent = 'Select & copy above';
                 }
             });
 
-            // 2. Mobile Menu Toggle
-            const toggle = document.getElementById('mobile-toggle');
-            const nav = document.getElementById('nav-links');
-            
-            toggle.addEventListener('click', () => {
-                nav.classList.toggle('active');
-                toggle.textContent = nav.classList.contains('active') ? '✕' : '☰';
+            document.getElementById('reset-booking-btn').addEventListener('click', () => {
+                form.reset();
+                goToStep(1);
             });
 
-            // Close mobile menu on link click
-            document.querySelectorAll('#nav-links a').forEach(link => {
-                link.addEventListener('click', () => {
-                    nav.classList.remove('active');
-                    toggle.textContent = '☰';
-                });
-            });
-
-            // 3. Scroll Animations (Blur Fade & Stagger) using Intersection Observer
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15 // Trigger when 15% of element is visible
+            /* =====================================================================
+               8. ACCESSIBLE MODAL CONTENT (GUIDES, PRIVACY, ACCESSIBILITY, EMERGENCY)
+               ===================================================================== */
+            const MODAL_CONTENT = {
+                'guide-returning': {
+                    label: 'Patient Guide · First Visits',
+                    title: 'Returning after years away',
+                    paragraphs: [
+                        'It is very common to take a break from dental visits—whether due to a busy schedule, past discomfort, or simply anxiety.',
+                        'At everwell. Dental Studio, your first appointment begins with a relaxed chat away from pressure. We listen to what matters most right now, carry out a gentle assessment with your consent, and prioritise steps clearly.',
+                        'You will always receive plain-language options and clear costs before deciding what comes next.'
+                    ]
+                },
+                'guide-whitening': {
+                    label: 'Patient Guide · Cosmetic',
+                    title: 'Dentist-supervised teeth whitening',
+                    paragraphs: [
+                        'Before any whitening begins, a dentist checks that your teeth and gums are healthy and identifies any existing fillings, veneers or crowns—as these do not change shade.',
+                        'We then discuss gentle brightening options suited to your sensitivity level and natural shade goals, along with simple aftercare advice.'
+                    ]
+                },
+                'guide-aligners': {
+                    label: 'Patient Guide · Aligners',
+                    title: 'Planning clear aligner care',
+                    paragraphs: [
+                        'Clear aligners use a sequence of custom removable trays to guide teeth gradually. Suitability depends on gum health, tooth position and bite balance.',
+                        'During your consultation, we walk through expected timelines, daily wear habits (typically removing trays only to eat, drink anything other than water, and brush), and long-term retention.'
+                    ]
+                },
+                privacy: {
+                    label: 'Studio Policy',
+                    title: 'Privacy Policy',
+                    paragraphs: [
+                        'Everwell Dental Studio respects your privacy. This standalone website does not transmit or store form entries on external tracking servers.',
+                        'When you choose to email our reception team at hello@everwelldental.com or call +44 (0) 20 7946 0958, your enquiry details are used solely to respond to your appointment request and clinical care needs.'
+                    ]
+                },
+                accessibility: {
+                    label: 'Studio Policy',
+                    title: 'Accessibility Statement',
+                    paragraphs: [
+                        'We aim to make both our studio website and physical clinic welcoming and accessible. This page supports keyboard navigation, skip links, visible focus states, semantic landmarks, and reduced-motion preferences.',
+                        'If you have any access requirements for your visit at 123 Studio Way, Design District, please let us know on +44 (0) 20 7946 0958 so we can prepare comfortably for your arrival.'
+                    ]
+                },
+                emergency: {
+                    label: 'Urgent Advice',
+                    title: 'Emergency Dental Guidance',
+                    paragraphs: [
+                        'If you are experiencing severe dental pain, facial swelling, uncontrolled bleeding, or dental trauma, please call us directly on +44 (0) 20 7946 0958 during studio hours for urgent guidance.',
+                        'Outside clinic hours, if you have rapid swelling affecting breathing or swallowing, or severe trauma, seek immediate medical attention via local urgent care or emergency services.'
+                    ]
+                }
             };
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        // Respect prefers-reduced-motion
-                        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                        
-                        if (prefersReducedMotion) {
-                            entry.target.style.transition = 'none';
-                            entry.target.style.opacity = '1';
-                            entry.target.style.transform = 'none';
-                            entry.target.style.filter = 'none';
-                        } else {
-                            entry.target.classList.add('is-visible');
-                        }
-                        
-                        // Stop observing once animated to prevent re-triggering on every scroll
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
+            const modalBackdrop = document.getElementById('info-modal');
+            const modalLabel = document.getElementById('modal-label');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const modalClose = document.getElementById('modal-close');
 
+            const openModal = (key) => {
+                const content = MODAL_CONTENT[key];
+                if (!content) return;
+                modalLabel.textContent = content.label;
+                modalTitle.textContent = content.title;
+                modalBody.innerHTML = content.paragraphs.map(p => `<p>${p}</p>`).join('');
+                modalBackdrop.classList.add('open');
+                modalBackdrop.setAttribute('aria-hidden', 'false');
+                modalClose.focus();
+            };
+
+            const closeModal = () => {
+                modalBackdrop.classList.remove('open');
+                modalBackdrop.setAttribute('aria-hidden', 'true');
+            };
+
+            document.querySelectorAll('[data-modal-trigger]').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    closeAllMegaMenus();
+                    openModal(el.dataset.modalTrigger);
+                });
+            });
+
+            modalClose.addEventListener('click', closeModal);
+            modalBackdrop.addEventListener('click', (e) => {
+                if (e.target === modalBackdrop) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeAllMegaMenus();
+                    closeModal();
+                    if (mobileDrawer.classList.contains('open')) setDrawerOpen(false);
+                }
+            });
+
+            /* =====================================================================
+               9. SCROLL REVEAL OBSERVER (RESPECTING REDUCED MOTION)
+               ===================================================================== */
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const animatedElements = document.querySelectorAll('.animate-on-scroll');
-            animatedElements.forEach(el => observer.observe(el));
+
+            if (prefersReducedMotion) {
+                animatedElements.forEach(el => el.classList.add('is-visible'));
+            } else {
+                const revealObserver = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                animatedElements.forEach(el => revealObserver.observe(el));
+            }
         });
     </script>
 </body>
+
 </html>

@@ -40,12 +40,12 @@
             --font-body: 'Inter', sans-serif;
 
             /* Type Scale (Fluid via clamp) */
-            --text-display-xl: clamp(36px, 6vw, 88px);
+            --text-display-xl: clamp(36px, 5.2vw, 78px);
             --text-display-l: clamp(30px, 4.5vw, 60px);
             --text-h1: clamp(28px, 3.8vw, 48px);
             --text-h2: clamp(24px, 3vw, 38px);
             --text-h3: clamp(19px, 1.8vw, 24px);
-            --text-body-lg: clamp(16px, 1.4vw, 20px);
+            --text-body-lg: clamp(16px, 1.35vw, 19px);
             --text-body: clamp(15px, 1vw, 17px);
             --text-sm: 14px;
             --text-caption: 13px;
@@ -60,8 +60,8 @@
 
             /* Shadows */
             --shadow-sm: 0 4px 16px rgba(23, 25, 24, 0.06);
-            --shadow-md: 0 14px 36px rgba(23, 25, 24, 0.1);
-            --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.28);
+            --shadow-md: 0 14px 36px rgba(23, 25, 24, 0.12);
+            --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.32);
 
             /* Animation Easings */
             --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -202,9 +202,10 @@
         }
 
         .btn-outline {
-            background: transparent;
+            background: rgba(23, 25, 24, 0.35);
+            backdrop-filter: blur(8px);
             color: var(--limestone);
-            border: 1px solid rgba(243, 241, 236, 0.35);
+            border: 1px solid rgba(243, 241, 236, 0.38);
         }
 
         .btn-outline:hover {
@@ -294,7 +295,7 @@
         }
 
         /* ==========================================================================
-           4. COMPLETELY NEW ARCHITECTURAL NAVBAR & MEGA-MENU
+           4. ARCHITECTURAL NAVBAR & MEGA-MENU
            ========================================================================== */
         .site-header {
             position: fixed;
@@ -305,9 +306,8 @@
             transition: background-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
         }
 
-        /* Tier 1: Utility Strip */
         .nav-utility {
-            background: rgba(16, 18, 17, 0.92);
+            background: rgba(14, 16, 15, 0.94);
             border-bottom: 1px solid rgba(243, 241, 236, 0.08);
             color: rgba(243, 241, 236, 0.78);
             font-size: 12.5px;
@@ -367,9 +367,8 @@
             color: var(--burnt-clay);
         }
 
-        /* Tier 2: Main Architectural Navigation Bar */
         .nav-main-wrap {
-            background: rgba(23, 25, 24, 0.56);
+            background: rgba(20, 22, 21, 0.62);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(243, 241, 236, 0.1);
@@ -377,7 +376,7 @@
         }
 
         .site-header.scrolled .nav-main-wrap {
-            background: rgba(23, 25, 24, 0.96);
+            background: rgba(20, 22, 21, 0.96);
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
             border-bottom-color: rgba(243, 241, 236, 0.12);
         }
@@ -399,7 +398,6 @@
             padding-bottom: 11px;
         }
 
-        /* Brand Lockup */
         .brand-lockup {
             display: inline-flex;
             align-items: center;
@@ -445,7 +443,6 @@
             font-weight: 600;
         }
 
-        /* Center Navigation Pill Track */
         .nav-links {
             display: flex;
             align-items: center;
@@ -465,7 +462,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 9px 16px;
+            padding: 9px 15px;
             border-radius: 999px;
             font-size: 14px;
             font-weight: 500;
@@ -501,7 +498,6 @@
             transform: rotate(180deg);
         }
 
-        /* Mega-Menu Dropdown */
         .mega-menu {
             position: absolute;
             top: calc(100% + 14px);
@@ -607,7 +603,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.45;
+            opacity: 0.48;
             transition: transform 0.5s var(--ease-smooth);
         }
 
@@ -643,7 +639,6 @@
             gap: 5px;
         }
 
-        /* Compact Dropdown for Industries */
         .nav-dropdown {
             position: absolute;
             top: calc(100% + 14px);
@@ -703,7 +698,6 @@
             color: rgba(243, 241, 236, 0.65);
         }
 
-        /* Right Action Cluster */
         .nav-actions {
             display: flex;
             align-items: center;
@@ -736,7 +730,6 @@
             font-size: 14px;
         }
 
-        /* Hamburger Button */
         .mobile-toggle {
             display: none;
             width: 44px;
@@ -777,7 +770,6 @@
             transform: translateY(-7px) rotate(-45deg);
         }
 
-        /* Mobile Slide-Over Drawer */
         .mobile-backdrop {
             position: fixed;
             inset: 0;
@@ -927,68 +919,317 @@
         }
 
         /* ==========================================================================
-           5. HERO SECTION (Preserved Visual Signature)
+           5. UPGRADED ARCHITECTURAL HERO SECTION (Interactive Field Showcase)
            ========================================================================== */
         .hero {
             position: relative;
-            min-height: min(95vh, 920px);
+            min-height: min(98vh, 960px);
             background-color: var(--carbon);
             display: flex;
-            align-items: flex-end;
-            padding-top: 150px;
-            padding-bottom: clamp(56px, 8vw, 92px);
+            align-items: center;
+            padding-top: clamp(128px, 14vw, 176px);
+            padding-bottom: clamp(56px, 7vw, 88px);
             overflow: hidden;
+        }
+
+        /* Architectural Grid Overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(243, 241, 236, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(243, 241, 236, 0.04) 1px, transparent 1px);
+            background-size: 72px 72px;
+            z-index: 2;
+            pointer-events: none;
         }
 
         .hero::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(23, 25, 24, 0.55) 0%, rgba(23, 25, 24, 0.32) 45%, rgba(23, 25, 24, 0.88) 100%);
+            background:
+                radial-gradient(circle at 75% 32%, rgba(217, 107, 67, 0.16) 0%, transparent 48%),
+                linear-gradient(105deg, rgba(16, 18, 17, 0.92) 0%, rgba(18, 20, 19, 0.72) 52%, rgba(18, 20, 19, 0.56) 100%);
             z-index: 1;
             pointer-events: none;
         }
 
         .hero-img {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.6;
-            transform: scale(1.08);
-            animation: cinematicReveal 1.4s var(--ease-smooth) forwards;
+            opacity: 0.72;
+            transform: scale(1.04);
+            animation: cinematicReveal 1.2s var(--ease-smooth) forwards;
+            transition: opacity 0.45s ease;
+        }
+
+        .hero-img.fading {
+            opacity: 0.25;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: clamp(32px, 5vw, 64px);
+            align-items: end;
         }
 
         .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 900px;
             color: var(--limestone);
+        }
+
+        .hero-eyebrow-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
         }
 
         .hero .label {
             color: var(--sandstone);
+            margin-bottom: 0;
+        }
+
+        .hero-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--limestone);
+            background: rgba(243, 241, 236, 0.1);
+            border: 1px solid rgba(243, 241, 236, 0.18);
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-live-pill::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #5EEAD4;
+            box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.25);
         }
 
         .hero h1 {
             color: var(--limestone);
             font-size: var(--text-display-xl);
-            margin-bottom: 24px;
+            line-height: 1.03;
+            letter-spacing: -0.03em;
+            margin-bottom: 22px;
         }
 
         .hero p {
             font-size: var(--text-body-lg);
-            max-width: 620px;
-            margin-bottom: 40px;
-            color: var(--mist);
+            max-width: 600px;
+            margin-bottom: 34px;
+            color: rgba(243, 241, 236, 0.88);
         }
 
         .hero-actions {
             display: flex;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
+            margin-bottom: 34px;
+        }
+
+        .hero-trust-row {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            padding-top: 24px;
+            border-top: 1px solid rgba(243, 241, 236, 0.16);
+        }
+
+        .hero-trust-stat strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--limestone);
+        }
+
+        .hero-trust-stat span {
+            font-size: 12.5px;
+            color: var(--sandstone);
+        }
+
+        /* Right Side: Authentic Field Showcase Card */
+        .hero-showcase-card {
+            background: rgba(20, 23, 22, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(243, 241, 236, 0.16);
+            border-radius: 18px;
+            padding: 18px;
+            color: var(--limestone);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-card-media {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            margin-bottom: 16px;
+            background: #101211;
+        }
+
+        .hero-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-smooth), opacity 0.35s ease;
+        }
+
+        .hero-showcase-card:hover .hero-card-media img {
+            transform: scale(1.03);
+        }
+
+        .hero-card-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(23, 25, 24, 0.85);
+            color: var(--burnt-clay);
+            border: 1px solid rgba(217, 107, 67, 0.4);
+        }
+
+        .hero-card-location {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(16, 18, 17, 0.82);
+            font-size: 12px;
+            color: var(--limestone);
+        }
+
+        .hero-card-location span:last-child {
+            color: var(--sandstone);
+            font-weight: 600;
+        }
+
+        .hero-spec-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .hero-spec-cell {
+            background: rgba(243, 241, 236, 0.05);
+            border: 1px solid rgba(243, 241, 236, 0.1);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .hero-spec-cell span {
+            display: block;
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--sandstone);
+            margin-bottom: 2px;
+        }
+
+        .hero-spec-cell strong {
+            font-family: var(--font-display);
+            font-size: 13.5px;
+            color: var(--limestone);
+        }
+
+        .hero-thumb-switcher {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .hero-thumb-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 8px;
+            border-radius: 10px;
+            background: rgba(243, 241, 236, 0.05);
+            border: 1px solid rgba(243, 241, 236, 0.12);
+            color: rgba(243, 241, 236, 0.78);
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.22s ease;
+        }
+
+        .hero-thumb-btn img {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .hero-thumb-btn span {
+            font-size: 11.5px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        .hero-thumb-btn:hover {
+            border-color: rgba(243, 241, 236, 0.35);
+            color: var(--limestone);
+        }
+
+        .hero-thumb-btn.active {
+            background: rgba(217, 107, 67, 0.18);
+            border-color: var(--burnt-clay);
+            color: var(--limestone);
+        }
+
+        @media (max-width: 1080px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .hero-showcase-card {
+                max-width: 620px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .hero-spec-strip {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-spec-cell:last-child {
+                grid-column: span 2;
+            }
+
+            .hero-thumb-switcher {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* ==========================================================================
@@ -1010,7 +1251,7 @@
 
         .proof-item {
             padding-left: 16px;
-            border-left: 2px solid rgba(217, 107, 67, 0.5);
+            border-left: 2px solid rgba(217, 107, 67, 0.55);
         }
 
         .proof-item h4 {
@@ -1039,7 +1280,7 @@
         }
 
         /* ==========================================================================
-           7. NEW SECTION: BUSINESS OVERVIEW & ARCHITECTURAL VISION
+           7. BUSINESS OVERVIEW & ARCHITECTURAL VISION
            ========================================================================== */
         .about-section {
             padding: var(--section-pad) 0;
@@ -1119,13 +1360,12 @@
             line-height: 1.35;
         }
 
-        /* Editorial Dual-Image Composition */
         .about-visuals {
             position: relative;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 18px;
-            align-items: end;
+            align-items: stretch;
         }
 
         .about-img-main {
@@ -1135,6 +1375,20 @@
             aspect-ratio: 16 / 10;
             background: var(--mist);
             box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .img-caption-pill {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: rgba(20, 22, 21, 0.82);
+            backdrop-filter: blur(6px);
+            color: var(--limestone);
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .about-img-sub {
@@ -1142,6 +1396,7 @@
             overflow: hidden;
             aspect-ratio: 4 / 3;
             background: var(--mist);
+            position: relative;
         }
 
         .about-img-main img,
@@ -1165,7 +1420,6 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            height: 100%;
         }
 
         .about-spec-card span {
@@ -1214,7 +1468,7 @@
         }
 
         /* ==========================================================================
-           8. NEW SECTION: PROBLEMS WE SOLVE (Engineered Countermeasures)
+           8. PROBLEMS WE SOLVE + VISUAL FIELD FORENSICS STRIP
            ========================================================================== */
         .challenges-section {
             padding: var(--section-pad) 0;
@@ -1225,6 +1479,56 @@
         .challenges-section h2,
         .challenges-section h3 {
             color: var(--limestone);
+        }
+
+        .field-photo-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .field-photo-card {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            background: var(--carbon-soft);
+            border: 1px solid var(--border-dark);
+        }
+
+        .field-photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+            transition: transform 0.55s var(--ease-smooth);
+        }
+
+        .field-photo-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .field-photo-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 28px 16px 12px;
+            background: linear-gradient(180deg, transparent 0%, rgba(15, 17, 16, 0.9) 100%);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--limestone);
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .field-photo-label span:last-child {
+            color: var(--burnt-clay);
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
         }
 
         .challenges-grid {
@@ -1297,6 +1601,12 @@
             }
         }
 
+        @media (max-width: 720px) {
+            .field-photo-strip {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 640px) {
             .challenges-grid {
                 grid-template-columns: 1fr;
@@ -1304,7 +1614,7 @@
         }
 
         /* ==========================================================================
-           9. PRESERVED SERVICES GRID (Material Hover Effects)
+           9. PRESERVED SERVICES GRID
            ========================================================================== */
         .services {
             padding: var(--section-pad) 0;
@@ -1342,10 +1652,11 @@
 
         .service-img-wrap {
             overflow: hidden;
-            border-radius: 12px;
+            border-radius: 14px;
             margin-bottom: 24px;
             background: var(--mist);
             aspect-ratio: 4/3;
+            box-shadow: var(--shadow-sm);
         }
 
         .service-img-wrap img {
@@ -1356,7 +1667,7 @@
         }
 
         .service-card:hover .service-img-wrap img {
-            transform: scale(1.04);
+            transform: scale(1.05);
         }
 
         .service-card h3 {
@@ -1387,7 +1698,114 @@
         }
 
         /* ==========================================================================
-           10. NEW SECTION: DETAILED SERVICE SPECIFICATIONS (Interactive Tabs)
+           9B. NEW AUTHENTIC SECTION: CONCRETE SURFACE & FINISH LIBRARY
+           ========================================================================== */
+        .finishes-section {
+            padding: clamp(52px, 7vw, 100px) 0;
+            background: var(--mist);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .finishes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .finish-card {
+            background: var(--limestone-pure);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s ease;
+        }
+
+        .finish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .finish-swatch {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: var(--carbon);
+        }
+
+        .finish-swatch img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-smooth);
+        }
+
+        .finish-card:hover .finish-swatch img {
+            transform: scale(1.07);
+        }
+
+        .finish-code {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(23, 25, 24, 0.84);
+            color: var(--sandstone);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .finish-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .finish-body h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .finish-body p {
+            font-size: 13.5px;
+            color: var(--aggregate-dark);
+            margin-bottom: 16px;
+        }
+
+        .finish-meta {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--carbon);
+        }
+
+        .finish-meta span:last-child {
+            color: var(--burnt-clay);
+        }
+
+        @media (max-width: 1120px) {
+            .finishes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 580px) {
+            .finishes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           10. DETAILED SERVICE SPECIFICATIONS (Interactive Tabs)
            ========================================================================== */
         .capabilities-section {
             padding: var(--section-pad) 0;
@@ -1581,7 +1999,7 @@
         }
 
         /* ==========================================================================
-           11. NEW SECTION: INDUSTRIES & SECTORS WE SERVE
+           11. INDUSTRIES & SECTORS WE SERVE
            ========================================================================== */
         .industries-section {
             padding: var(--section-pad) 0;
@@ -1697,7 +2115,7 @@
         }
 
         /* ==========================================================================
-           12. NEW SECTION: FEATURED PROJECTS & CASE STUDIES (#work)
+           12. FEATURED PROJECTS & CASE STUDIES (#work)
            ========================================================================== */
         .work-section {
             padding: var(--section-pad) 0;
@@ -2005,7 +2423,7 @@
         }
 
         /* ==========================================================================
-           13. NEW SECTION: CONCRETE TECHNOLOGY & ENGINEERING EXPERTISE
+           13. CONCRETE TECHNOLOGY & ENGINEERING EXPERTISE
            ========================================================================== */
         .tech-section {
             padding: var(--section-pad) 0;
@@ -2022,34 +2440,52 @@
 
         .tech-media-stack {
             display: grid;
-            gap: 18px;
+            gap: 16px;
         }
 
         .tech-photo-primary {
             border-radius: var(--radius-lg);
             overflow: hidden;
-            aspect-ratio: 16 / 11;
+            aspect-ratio: 16 / 10;
             box-shadow: var(--shadow-md);
             background: var(--mist);
+            position: relative;
         }
 
-        .tech-photo-primary img {
+        .tech-photo-primary img,
+        .tech-photo-secondary img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        .tech-callout-strip {
+        .tech-bottom-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 14px;
         }
 
+        .tech-photo-secondary {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: var(--mist);
+            position: relative;
+        }
+
+        .tech-callout-column {
+            display: grid;
+            gap: 12px;
+        }
+
         .tech-callout {
             background: var(--carbon);
             color: var(--limestone);
-            padding: 18px 20px;
+            padding: 16px 18px;
             border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .tech-callout strong {
@@ -2057,12 +2493,13 @@
             font-family: var(--font-display);
             font-size: 22px;
             color: var(--burnt-clay);
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .tech-callout span {
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--mist);
+            line-height: 1.4;
         }
 
         .tech-list {
@@ -2113,8 +2550,8 @@
             }
         }
 
-        @media (max-width: 480px) {
-            .tech-callout-strip {
+        @media (max-width: 560px) {
+            .tech-bottom-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -2125,7 +2562,7 @@
         }
 
         /* ==========================================================================
-           14. PRESERVED ANIMATED PROCESS LIST (#process)
+           14. PRESERVED PROCESS LIST + AUTHENTIC FIELD STAGE PHOTOGRAPHY (#process)
            ========================================================================== */
         .process-section {
             background-color: var(--mist);
@@ -2133,10 +2570,10 @@
         }
 
         .process-list {
-            margin-top: 64px;
+            margin-top: 56px;
             display: flex;
             flex-direction: column;
-            gap: 48px;
+            gap: 32px;
             position: relative;
         }
 
@@ -2148,18 +2585,57 @@
             bottom: 0;
             width: 1px;
             background: var(--aggregate);
-            opacity: 0.3;
+            opacity: 0.35;
         }
 
         .process-item {
             position: relative;
-            padding-left: 80px;
+            padding-left: 76px;
+        }
+
+        .process-card {
+            background: var(--limestone-pure);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 24px;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .process-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .process-card p {
+            color: var(--aggregate-dark);
+            font-size: 15px;
+        }
+
+        .process-thumb {
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            background: var(--mist);
+        }
+
+        .process-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s var(--ease-smooth);
+        }
+
+        .process-card:hover .process-thumb img {
+            transform: scale(1.05);
         }
 
         .process-number {
             position: absolute;
             left: 0;
-            top: 0;
+            top: 20px;
             width: 48px;
             height: 48px;
             background: var(--carbon);
@@ -2172,11 +2648,19 @@
             font-weight: 700;
             font-size: 18px;
             z-index: 2;
+            box-shadow: 0 6px 16px rgba(23, 25, 24, 0.2);
+        }
+
+        @media (max-width: 720px) {
+            .process-card {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
         }
 
         @media (max-width: 480px) {
             .process-item {
-                padding-left: 64px;
+                padding-left: 58px;
             }
 
             .process-number {
@@ -2191,18 +2675,66 @@
         }
 
         /* ==========================================================================
-           15. NEW SECTION: WHY CHOOSE US & CLIENT SUCCESS STORIES
+           15. WHY CHOOSE US, JOBSITE CREW BANNER & CLIENT SUCCESS STORIES
            ========================================================================== */
         .trust-section {
             padding: var(--section-pad) 0;
             background: var(--limestone);
         }
 
+        .crew-feature-banner {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            min-height: 290px;
+            background: var(--carbon);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: flex-end;
+            box-shadow: var(--shadow-md);
+        }
+
+        .crew-feature-banner img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.55;
+        }
+
+        .crew-feature-overlay {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: clamp(24px, 4vw, 40px);
+            background: linear-gradient(180deg, transparent 0%, rgba(16, 18, 17, 0.92) 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            flex-wrap: wrap;
+            color: var(--limestone);
+        }
+
+        .crew-feature-overlay h3 {
+            color: var(--limestone);
+            font-size: clamp(20px, 2.4vw, 28px);
+            margin-top: 6px;
+        }
+
+        .crew-feature-overlay p {
+            color: rgba(243, 241, 236, 0.82);
+            max-width: 560px;
+            font-size: 15px;
+            margin-top: 6px;
+        }
+
         .advantages-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 22px;
-            margin-bottom: clamp(48px, 6vw, 76px);
+            margin-bottom: clamp(48px, 6vw, 72px);
         }
 
         .advantage-card {
@@ -2264,6 +2796,18 @@
         .testimonial-author {
             padding-top: 18px;
             border-top: 1px solid rgba(243, 241, 236, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .author-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(217, 107, 67, 0.6);
+            flex-shrink: 0;
         }
 
         .testimonial-author strong {
@@ -2295,7 +2839,7 @@
         }
 
         /* ==========================================================================
-           16. NEW SECTION: FAQ ACCORDION (#faq)
+           16. FAQ ACCORDION (#faq) + VISUAL DETAIL CARD
            ========================================================================== */
         .faq-section {
             padding: var(--section-pad) 0;
@@ -2315,6 +2859,22 @@
             background: var(--limestone);
             border: 1px solid var(--border-light);
             border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-aside-photo {
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: var(--mist);
+        }
+
+        .faq-aside-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .faq-aside-body {
             padding: 24px;
         }
 
@@ -2403,7 +2963,7 @@
         }
 
         /* ==========================================================================
-           17. NEW SECTION: PRE-ESTIMATE CONVERSION BANNER
+           17. PRE-ESTIMATE CONVERSION BANNER
            ========================================================================== */
         .cta-band {
             background: linear-gradient(135deg, #212523 0%, #171918 100%);
@@ -2480,7 +3040,7 @@
         }
 
         /* ==========================================================================
-           18. PRESERVED CONVERSION ESTIMATE FORM (#estimate)
+           18. PRESERVED CONVERSION ESTIMATE FORM + ESTIMATOR TRUST CARD (#estimate)
            ========================================================================== */
         .estimate-section {
             background-color: var(--carbon);
@@ -2515,6 +3075,40 @@
             color: var(--mist);
             margin-bottom: 32px;
             font-size: var(--text-body-lg);
+        }
+
+        .estimator-card {
+            margin-top: 32px;
+            padding: 18px 20px;
+            border-radius: 14px;
+            background: rgba(243, 241, 236, 0.05);
+            border: 1px solid rgba(243, 241, 236, 0.14);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            max-width: 440px;
+        }
+
+        .estimator-card img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--burnt-clay);
+            flex-shrink: 0;
+        }
+
+        .estimator-card strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 15px;
+            color: var(--limestone);
+        }
+
+        .estimator-card span {
+            display: block;
+            font-size: 12.5px;
+            color: var(--sandstone);
         }
 
         .custom-form {
@@ -2631,19 +3225,17 @@
         }
 
         /* ==========================================================================
-           20. MODERN ANIMATION SYSTEM (Scroll Reveals + Reduced Motion)
+           20. MODERN ANIMATION SYSTEM
            ========================================================================== */
         @keyframes cinematicReveal {
             0% {
-                clip-path: inset(10% 10% 10% 10%);
-                transform: scale(1.08);
-                opacity: 0;
+                transform: scale(1.06);
+                opacity: 0.2;
             }
 
             100% {
-                clip-path: inset(0 0 0 0);
                 transform: scale(1);
-                opacity: 0.6;
+                opacity: 0.72;
             }
         }
 
@@ -2729,10 +3321,9 @@
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- ========================================================================
-         SECTION 01: COMPLETELY NEW ARCHITECTURAL NAVBAR & MEGA-MENU
+         SECTION 01: ARCHITECTURAL NAVBAR & MEGA-MENU
          ======================================================================== -->
     <header id="site-header" class="site-header">
-        <!-- Top Architectural Utility Bar -->
         <div class="nav-utility">
             <div class="nav-utility-inner">
                 <div class="utility-left">
@@ -2749,10 +3340,8 @@
             </div>
         </div>
 
-        <!-- Main Glass / Architectural Navigation Bar -->
         <div class="nav-main-wrap">
             <div class="nav-container">
-                <!-- Brand Lockup -->
                 <a href="#" class="brand-lockup" aria-label="Stoneform Home">
                     <span class="brand-mark" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -2766,9 +3355,7 @@
                     </span>
                 </a>
 
-                <!-- Center Pill Navigation -->
                 <nav class="nav-links" aria-label="Primary Navigation">
-                    <!-- Mega-Menu Item: Services -->
                     <div class="nav-item" data-dropdown>
                         <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
                             Services
@@ -2809,16 +3396,15 @@
                                     <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80"
                                         alt="Architectural concrete courtyard" loading="lazy">
                                     <div class="mega-feature-content">
-                                        <span>Featured Specification</span>
-                                        <h4>Explore Full Division Specs &amp; PSI Standards</h4>
-                                        <a href="#services">View All Services ↗</a>
+                                        <span>Surface Finishes</span>
+                                        <h4>Inspect Real Concrete Textures &amp; PSI Standards</h4>
+                                        <a href="#finishes">Explore Finish Library ↗</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Dropdown Item: Industries -->
                     <div class="nav-item" data-dropdown>
                         <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
                             Industries
@@ -2847,13 +3433,13 @@
                         </div>
                     </div>
 
+                    <a href="#finishes" class="nav-link" data-nav-section="finishes">Finishes</a>
                     <a href="#work" class="nav-link" data-nav-section="work">Our Work</a>
                     <a href="#technology" class="nav-link" data-nav-section="technology">Engineering</a>
                     <a href="#process" class="nav-link" data-nav-section="process">Process</a>
                     <a href="#faq" class="nav-link" data-nav-section="faq">FAQ</a>
                 </nav>
 
-                <!-- Right Actions & Mobile Trigger -->
                 <div class="nav-actions">
                     <a href="tel:5551234567" class="nav-phone-btn" aria-label="Call Stoneform at 555-123-4567">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -2901,6 +3487,7 @@
                 </div>
             </div>
             <a href="#about" class="mobile-nav-link mobile-close-trigger">About Stoneform</a>
+            <a href="#finishes" class="mobile-nav-link mobile-close-trigger">Finish Library</a>
             <a href="#challenges" class="mobile-nav-link mobile-close-trigger">Problems We Solve</a>
             <a href="#industries" class="mobile-nav-link mobile-close-trigger">Industries Served</a>
             <a href="#work" class="mobile-nav-link mobile-close-trigger">Our Work</a>
@@ -2921,14 +3508,21 @@
     <main id="main-content">
 
         <!-- ====================================================================
-             SECTION 02: HERO (Preserved Original Content & Visual Signature)
+             SECTION 02: UPGRADED ARCHITECTURAL HERO + LIVE FIELD SHOWCASE
              ==================================================================== -->
         <section class="hero">
-            <img src="https://images.unsplash.com/photo-1541888092876-0ceeb638e411?auto=format&fit=crop&w=1920&q=80"
-                alt="Premium decorative concrete patio finish" class="hero-img">
-            <div class="container">
+            <img id="hero-bg-img"
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85"
+                alt="Architectural concrete residence and custom outdoor patio surface" class="hero-img"
+                fetchpriority="high">
+
+            <div class="container hero-grid">
+                <!-- Left Column: Preserved Signature Hero Copy -->
                 <div class="hero-content stagger-children is-visible">
-                    <span class="label">Decorative Concrete / Precision Flatwork</span>
+                    <div class="hero-eyebrow-row">
+                        <span class="label">Decorative Concrete / Precision Flatwork</span>
+                        <span class="hero-live-pill">Booking Spring &amp; Summer Pours</span>
+                    </div>
                     <h1>BUILT ON SOLID GROUND.</h1>
                     <p>Designed with intention. Finished with precision. From custom stamped patios and architectural
                         driveways to commercial slabs and industrial flatwork, we create concrete surfaces built around
@@ -2936,6 +3530,67 @@
                     <div class="hero-actions">
                         <a href="#estimate" class="btn btn-primary">Request an Estimate ↗</a>
                         <a href="#work" class="btn btn-outline">Explore Our Work ↓</a>
+                    </div>
+                    <div class="hero-trust-row">
+                        <div class="hero-trust-stat">
+                            <strong>1.4M+ Sq Ft</strong>
+                            <span>Precision Concrete Placed</span>
+                        </div>
+                        <div class="hero-trust-stat">
+                            <strong>ACI 301 / 302</strong>
+                            <span>Certified Field Crews</span>
+                        </div>
+                        <div class="hero-trust-stat">
+                            <strong>4,000–6,000 PSI</strong>
+                            <span>Climate-Engineered Mixes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Real-Project Field Showcase -->
+                <div class="hero-showcase-card reveal-up is-visible" aria-label="Featured Concrete Project Preview">
+                    <div class="hero-card-media">
+                        <img id="hero-card-img"
+                            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                            alt="Oakridge Estate Stamped Concrete Courtyard">
+                        <span id="hero-card-tag" class="hero-card-tag">Decorative Patio</span>
+                        <div class="hero-card-location">
+                            <span id="hero-card-title">Oakridge Estate Courtyard Terrace</span>
+                            <span id="hero-card-area">2,450 Sq Ft</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-spec-strip">
+                        <div class="hero-spec-cell">
+                            <span>Mix Strength</span>
+                            <strong id="hero-spec-psi">4,000 PSI Air</strong>
+                        </div>
+                        <div class="hero-spec-cell">
+                            <span>Reinforcement</span>
+                            <strong id="hero-spec-rebar">#4 Rebar Grid</strong>
+                        </div>
+                        <div class="hero-spec-cell">
+                            <span>Grade Spec</span>
+                            <strong id="hero-spec-grade">±1/8" Laser</strong>
+                        </div>
+                    </div>
+
+                    <div class="hero-thumb-switcher" role="group" aria-label="Switch featured concrete project">
+                        <button type="button" class="hero-thumb-btn active" data-hero-slide="0">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=160&q=75"
+                                alt="Stamped patio thumbnail">
+                            <span>Stamped Terrace</span>
+                        </button>
+                        <button type="button" class="hero-thumb-btn" data-hero-slide="1">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=160&q=75"
+                                alt="Architectural driveway thumbnail">
+                            <span>Modern Drive</span>
+                        </button>
+                        <button type="button" class="hero-thumb-btn" data-hero-slide="2">
+                            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=160&q=75"
+                                alt="Industrial slab thumbnail">
+                            <span>Industrial Slab</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -2968,7 +3623,7 @@
         </section>
 
         <!-- ====================================================================
-             NEW SECTION: BUSINESS OVERVIEW & ARCHITECTURAL VISION (#about)
+             BUSINESS OVERVIEW & ARCHITECTURAL VISION (#about)
              ==================================================================== -->
         <section id="about" class="about-section">
             <div class="container about-grid">
@@ -3018,12 +3673,13 @@
 
                 <div class="about-visuals reveal-up" style="transition-delay: 0.15s;">
                     <div class="about-img-main">
-                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
                             alt="Modern residence featuring architectural concrete walkway and patio" loading="lazy">
+                        <span class="img-caption-pill">Custom Residential · Multi-Elevation Terrace</span>
                     </div>
                     <div class="about-img-sub">
-                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80"
-                            alt="Concrete field engineering team reviewing site plans and elevations" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+                            alt="Concrete construction engineers verifying structural site preparation" loading="lazy">
                     </div>
                     <div class="about-spec-card">
                         <span>Quality Standard</span>
@@ -3036,7 +3692,7 @@
         </section>
 
         <!-- ====================================================================
-             NEW SECTION: PROBLEMS WE SOLVE (#challenges)
+             PROBLEMS WE SOLVE + VISUAL FIELD FORENSICS STRIP (#challenges)
              ==================================================================== -->
         <section id="challenges" class="challenges-section dark-surface">
             <div class="container">
@@ -3044,7 +3700,35 @@
                     <span class="label">Problems We Solve / Root-Cause Engineering</span>
                     <h2>WHY CONVENTIONAL CONCRETE FAILS—AND HOW WE PREVENT IT.</h2>
                     <p>Most premature cracking, pooling, and surface flaking happen before concrete even leaves the
-                        mixer truck. We engineer out the five most costly flatwork failures at the source.</p>
+                        mixer truck. We engineer out the most costly flatwork failures at the source.</p>
+                </div>
+
+                <!-- Authentic Field Photo Evidence Strip -->
+                <div class="field-photo-strip stagger-children">
+                    <div class="field-photo-card">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80"
+                            alt="Subgrade grading and blueprint verification before concrete formwork" loading="lazy">
+                        <div class="field-photo-label">
+                            <span>Subgrade &amp; Elevation Verification</span>
+                            <span>95%+ Proctor</span>
+                        </div>
+                    </div>
+                    <div class="field-photo-card">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80"
+                            alt="Concrete crew reinforcing and finishing structural commercial slab" loading="lazy">
+                        <div class="field-photo-label">
+                            <span>Reinforcement &amp; Precision Placement</span>
+                            <span>#4 Rebar Matrix</span>
+                        </div>
+                    </div>
+                    <div class="field-photo-card">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80"
+                            alt="Finished architectural concrete patio with positive drainage slope" loading="lazy">
+                        <div class="field-photo-label">
+                            <span>Sealed Weather-Resistant Finish</span>
+                            <span>Freeze-Thaw Ready</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="challenges-grid stagger-children">
@@ -3154,7 +3838,7 @@
         </section>
 
         <!-- ====================================================================
-             SECTION 04: PRESERVED SERVICES OVERVIEW (#services)
+             SECTION 04: PRESERVED SERVICES OVERVIEW (With Verified Real Photos)
              ==================================================================== -->
         <section id="services" class="services">
             <div class="container">
@@ -3167,8 +3851,8 @@
                     <!-- Service 1 -->
                     <a href="#capabilities" class="service-card" data-select-tab="stamped">
                         <div class="service-img-wrap reveal-mask">
-                            <img src="https://images.unsplash.com/photo-1602028682046-6085a6ba433c?auto=format&fit=crop&w=800&q=80"
-                                alt="Stamped Concrete Patio">
+                            <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=80"
+                                alt="Stamped Concrete Patio" loading="lazy">
                         </div>
                         <h3>Stamped Concrete</h3>
                         <p>Stone-inspired textures, pattern options and decorative finishes for outdoor spaces.</p>
@@ -3178,8 +3862,8 @@
                     <!-- Service 2 -->
                     <a href="#capabilities" class="service-card" data-select-tab="driveways">
                         <div class="service-img-wrap reveal-mask" style="transition-delay: 0.1s;">
-                            <img src="https://images.unsplash.com/photo-1590495392686-2775791c53b2?auto=format&fit=crop&w=800&q=80"
-                                alt="Concrete Driveway">
+                            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80"
+                                alt="Concrete Driveway" loading="lazy">
                         </div>
                         <h3>Concrete Driveways</h3>
                         <p>New installations and replacements designed around site conditions and everyday use.</p>
@@ -3189,8 +3873,8 @@
                     <!-- Service 3 -->
                     <a href="#capabilities" class="service-card" data-select-tab="industrial">
                         <div class="service-img-wrap reveal-mask" style="transition-delay: 0.2s;">
-                            <img src="https://images.unsplash.com/photo-1582218659102-140b938fccdb?auto=format&fit=crop&w=800&q=80"
-                                alt="Industrial Flatwork">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80"
+                                alt="Industrial Flatwork" loading="lazy">
                         </div>
                         <h3>Industrial Flatwork</h3>
                         <p>Large-area concrete floors and slabs planned for stringent operational requirements.</p>
@@ -3201,7 +3885,94 @@
         </section>
 
         <!-- ====================================================================
-             NEW SECTION: DETAILED SERVICE CAPABILITIES & TECHNICAL SPECS
+             NEW AUTHENTIC VISUAL SECTION: CONCRETE FINISH & TEXTURE LIBRARY
+             ==================================================================== -->
+        <section id="finishes" class="finishes-section">
+            <div class="container">
+                <div class="section-header-split">
+                    <div class="section-intro reveal-up">
+                        <span class="label">Material Library / Real Surface Finishes</span>
+                        <h2>AUTHENTIC ARCHITECTURAL TEXTURES &amp; FINISH SYSTEMS.</h2>
+                        <p>Every pour is customized to its architectural setting—from textured stone impressions and
+                            exposed mineral aggregates to precision-troweled commercial floors.</p>
+                    </div>
+                    <a href="#estimate" class="btn btn-outline-dark btn-sm">Request On-Site Finish Samples ↗</a>
+                </div>
+
+                <div class="finishes-grid stagger-children">
+                    <article class="finish-card">
+                        <div class="finish-swatch">
+                            <span class="finish-code">SF-01 · Stamped</span>
+                            <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80"
+                                alt="Ashlar Slate stamped concrete patio finish" loading="lazy">
+                        </div>
+                        <div class="finish-body">
+                            <h3>Ashlar Slate &amp; Limestone Stamp</h3>
+                            <p>Multi-tone integral mineral pigment with hand-antiqued release and satin non-slip pool
+                                and patio sealer.</p>
+                            <div class="finish-meta">
+                                <span>Patios &amp; Pool Decks</span>
+                                <span>Slip-Rated</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="finish-card">
+                        <div class="finish-swatch">
+                            <span class="finish-code">SF-02 · Architectural</span>
+                            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
+                                alt="Board-formed architectural concrete detail" loading="lazy">
+                        </div>
+                        <div class="finish-body">
+                            <h3>Architectural Honed &amp; Sandblast</h3>
+                            <p>Clean monolithic geometry with crisp saw-cut grids and exposed fine quartz sand for
+                                modern courtyards and plazas.</p>
+                            <div class="finish-meta">
+                                <span>Modern Homes &amp; Plazas</span>
+                                <span>Matte Seal</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="finish-card">
+                        <div class="finish-swatch">
+                            <span class="finish-code">SF-03 · Driveways</span>
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+                                alt="Broom finish driveway with smooth picture-frame borders" loading="lazy">
+                        </div>
+                        <div class="finish-body">
+                            <h3>Broom &amp; Picture-Frame Border</h3>
+                            <p>High-traction uniform broom texture framed with smooth hand-troweled 6-inch borders for
+                                timeless driveway geometry.</p>
+                            <div class="finish-meta">
+                                <span>Driveways &amp; Walks</span>
+                                <span>Salt-Shield</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="finish-card">
+                        <div class="finish-swatch">
+                            <span class="finish-code">SF-04 · Industrial</span>
+                            <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=800&q=80"
+                                alt="Hard-troweled densified industrial concrete warehouse floor" loading="lazy">
+                        </div>
+                        <div class="finish-body">
+                            <h3>Hard-Trowel Densified Slab</h3>
+                            <p>Ride-on power-troweled, lithium-silicate densified concrete engineered to resist dust,
+                                tire marks, and heavy abrasion.</p>
+                            <div class="finish-meta">
+                                <span>Warehouses &amp; Shops</span>
+                                <span>FF50 Ready</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             DETAILED SERVICE CAPABILITIES & TECHNICAL SPECS
              ==================================================================== -->
         <section id="capabilities" class="capabilities-section">
             <div class="container">
@@ -3212,7 +3983,6 @@
                         surface finish systems, and project deliverables.</p>
                 </div>
 
-                <!-- Tab Controls -->
                 <div class="capability-tabs" role="tablist" aria-label="Concrete Service Divisions">
                     <button type="button" class="cap-tab active" role="tab" aria-selected="true"
                         aria-controls="panel-stamped" data-tab="stamped">01 · Stamped &amp; Decorative</button>
@@ -3390,7 +4160,7 @@
         </section>
 
         <!-- ====================================================================
-             NEW SECTION: INDUSTRIES & SECTORS WE SERVE (#industries)
+             INDUSTRIES & SECTORS WE SERVE (#industries)
              ==================================================================== -->
         <section id="industries" class="industries-section">
             <div class="container">
@@ -3481,7 +4251,7 @@
         </section>
 
         <!-- ====================================================================
-             NEW SECTION: FEATURED PROJECTS & CASE STUDIES (#work)
+             FEATURED PROJECTS & CASE STUDIES (#work)
              ==================================================================== -->
         <section id="work" class="work-section dark-surface">
             <div class="container">
@@ -3650,7 +4420,7 @@
         </section>
 
         <!-- ====================================================================
-             NEW SECTION: CONCRETE TECHNOLOGY, MATERIALS & FIELD EQUIPMENT
+             CONCRETE TECHNOLOGY, MATERIALS & FIELD EQUIPMENT (#technology)
              ==================================================================== -->
         <section id="technology" class="tech-section">
             <div class="container">
@@ -3664,18 +4434,26 @@
                 <div class="tech-layout">
                     <div class="tech-media-stack reveal-up">
                         <div class="tech-photo-primary">
-                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1100&q=80"
-                                alt="Precision concrete engineering plans and structural site elevation work"
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1100&q=80"
+                                alt="Stoneform structural concrete crew coordinating large-scale concrete placement"
                                 loading="lazy">
+                            <span class="img-caption-pill">Laser-Guided Placement &amp; Field QA</span>
                         </div>
-                        <div class="tech-callout-strip">
-                            <div class="tech-callout">
-                                <strong>95%+</strong>
-                                <span>Verified subgrade Proctor compaction before formwork</span>
+                        <div class="tech-bottom-grid">
+                            <div class="tech-photo-secondary">
+                                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=700&q=80"
+                                    alt="Civil engineer inspecting concrete slab tolerance and technical specifications"
+                                    loading="lazy">
                             </div>
-                            <div class="tech-callout">
-                                <strong>4K–6K PSI</strong>
-                                <span>Custom-batched structural &amp; architectural mixes</span>
+                            <div class="tech-callout-column">
+                                <div class="tech-callout">
+                                    <strong>95%+</strong>
+                                    <span>Verified subgrade Proctor compaction before formwork</span>
+                                </div>
+                                <div class="tech-callout">
+                                    <strong>4K–6K PSI</strong>
+                                    <span>Custom-batched structural &amp; architectural mixes</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -3749,48 +4527,85 @@
         </section>
 
         <!-- ====================================================================
-             SECTION 08: PRESERVED PROJECT PROCESS (#process)
+             SECTION 08: PRESERVED PROCESS STEPS + FIELD PHOTOGRAPHY (#process)
              ==================================================================== -->
         <section id="process" class="process-section">
-            <div class="container" style="max-width: 800px; margin: 0 auto;">
-                <div class="reveal-up text-center">
+            <div class="container" style="max-width: 1020px; margin: 0 auto;">
+                <div class="reveal-up">
                     <span class="label">Our Approach</span>
                     <h2>FROM FIRST CONVERSATION TO FINISHED CONCRETE.</h2>
-                    <p>A clear process makes a complex, site-dependent project easier to understand.</p>
+                    <p style="margin-top: 12px; color: var(--aggregate-dark); font-size: var(--text-body-lg);">A clear
+                        process makes a complex, site-dependent project easier to understand.</p>
                 </div>
 
-                <!-- CSS Animated Process List -->
+                <!-- Preserved Process List Enhanced With Authentic Stage Photography -->
                 <ul class="process-list stagger-children">
                     <li class="process-item">
                         <div class="process-number">01</div>
-                        <h3>Site Review & Scope</h3>
-                        <p>Assess site conditions, access, drainage considerations, measurements and finish options
-                            based on architectural requirements.</p>
+                        <div class="process-card">
+                            <div>
+                                <h3>Site Review & Scope</h3>
+                                <p>Assess site conditions, access, drainage considerations, measurements and finish
+                                    options based on architectural requirements.</p>
+                            </div>
+                            <div class="process-thumb">
+                                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=640&q=80"
+                                    alt="On-site concrete scope review and architectural plan inspection"
+                                    loading="lazy">
+                            </div>
+                        </div>
                     </li>
                     <li class="process-item">
                         <div class="process-number">02</div>
-                        <h3>Groundwork & Preparation</h3>
-                        <p>Site assessment, subgrade preparation, formwork, and base work appropriate to the structural
-                            conditions.</p>
+                        <div class="process-card">
+                            <div>
+                                <h3>Groundwork & Preparation</h3>
+                                <p>Site assessment, subgrade preparation, formwork, and base work appropriate to the
+                                    structural conditions.</p>
+                            </div>
+                            <div class="process-thumb">
+                                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=640&q=80"
+                                    alt="Subgrade excavation, compacted base, and structural formwork setup"
+                                    loading="lazy">
+                            </div>
+                        </div>
                     </li>
                     <li class="process-item">
                         <div class="process-number">03</div>
-                        <h3>Finishing & Detailing</h3>
-                        <p>Precise finish execution, stamping layout, jointing, and surface details selected for the
-                            intended application.</p>
+                        <div class="process-card">
+                            <div>
+                                <h3>Finishing & Detailing</h3>
+                                <p>Precise finish execution, stamping layout, jointing, and surface details selected for
+                                    the intended application.</p>
+                            </div>
+                            <div class="process-thumb">
+                                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=640&q=80"
+                                    alt="Precision concrete finishing, detailing, and control joint execution"
+                                    loading="lazy">
+                            </div>
+                        </div>
                     </li>
                     <li class="process-item">
                         <div class="process-number">04</div>
-                        <h3>Curing & Handover</h3>
-                        <p>Appropriate curing protocols, protection details, and care instructions based on the concrete
-                            system used.</p>
+                        <div class="process-card">
+                            <div>
+                                <h3>Curing & Handover</h3>
+                                <p>Appropriate curing protocols, protection details, and care instructions based on the
+                                    concrete system used.</p>
+                            </div>
+                            <div class="process-thumb">
+                                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=640&q=80"
+                                    alt="Completed architectural concrete terrace cured and sealed for handover"
+                                    loading="lazy">
+                            </div>
+                        </div>
                     </li>
                 </ul>
             </div>
         </section>
 
         <!-- ====================================================================
-             NEW SECTION: WHY CHOOSE STONEFORM & CLIENT SUCCESS STORIES (#why-us)
+             WHY CHOOSE STONEFORM + JOBSITE BANNER & CLIENT STORIES (#why-us)
              ==================================================================== -->
         <section id="why-us" class="trust-section">
             <div class="container">
@@ -3799,6 +4614,21 @@
                     <h2>ACCOUNTABILITY YOU CAN MEASURE ON EVERY JOBSITE.</h2>
                     <p>Homeowners, general contractors, and facility managers return to Stoneform because our jobsite
                         discipline matches the quality of our finished surfaces.</p>
+                </div>
+
+                <!-- Real Crew & Jobsite Authenticity Banner -->
+                <div class="crew-feature-banner reveal-up">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80"
+                        alt="Stoneform field crew on an active commercial concrete project" loading="lazy">
+                    <div class="crew-feature-overlay">
+                        <div>
+                            <span class="badge">Dedicated Field Supervision</span>
+                            <h3>Every Pour Led by a Full-Time Stoneform Superintendent</h3>
+                            <p>From morning ready-mix slump testing to final washdown and curing protection, the crew
+                                leader who walks your jobsite before excavation stays until final handover.</p>
+                        </div>
+                        <a href="#estimate" class="btn btn-primary">Schedule a Site Walk ↗</a>
+                    </div>
                 </div>
 
                 <div class="advantages-grid stagger-children">
@@ -3837,8 +4667,12 @@
                                 audit and finished two days ahead of our racking install."</p>
                         </div>
                         <footer class="testimonial-author">
-                            <strong>Marcus Vance</strong>
-                            <span>Director of Facilities · Meridian Logistics Group</span>
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=180&q=80"
+                                alt="Marcus Vance portrait" class="author-avatar" loading="lazy">
+                            <div>
+                                <strong>Marcus Vance</strong>
+                                <span>Director of Facilities · Meridian Logistics Group</span>
+                            </div>
                         </footer>
                     </blockquote>
 
@@ -3850,8 +4684,12 @@
                                 delivered an ashlar stamped terrace that looks like quarried stone."</p>
                         </div>
                         <footer class="testimonial-author">
-                            <strong>Elena &amp; David Halvorsen</strong>
-                            <span>Custom Home Owners · Oakridge Estates</span>
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=180&q=80"
+                                alt="Elena Halvorsen portrait" class="author-avatar" loading="lazy">
+                            <div>
+                                <strong>Elena &amp; David Halvorsen</strong>
+                                <span>Custom Home Owners · Oakridge Estates</span>
+                            </div>
                         </footer>
                     </blockquote>
 
@@ -3863,8 +4701,12 @@
                                 disrupting a single tenant opening."</p>
                         </div>
                         <footer class="testimonial-author">
-                            <strong>Rachel Kim, AIA</strong>
-                            <span>Senior Project Manager · Foundry Commercial Properties</span>
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=180&q=80"
+                                alt="Rachel Kim portrait" class="author-avatar" loading="lazy">
+                            <div>
+                                <strong>Rachel Kim, AIA</strong>
+                                <span>Senior Project Manager · Foundry Commercial Properties</span>
+                            </div>
                         </footer>
                     </blockquote>
                 </div>
@@ -3872,7 +4714,7 @@
         </section>
 
         <!-- ====================================================================
-             NEW SECTION: FREQUENTLY ASKED QUESTIONS (#faq)
+             FREQUENTLY ASKED QUESTIONS (#faq)
              ==================================================================== -->
         <section id="faq" class="faq-section">
             <div class="container faq-layout">
@@ -3884,10 +4726,16 @@
                         property owners and commercial teams ask most often.</p>
 
                     <div class="faq-aside-card">
-                        <h4>Have architectural drawings or a site plan?</h4>
-                        <p>Share your blueprints, square footage, or commercial RFP details during your inquiry and our
-                            estimator will prepare a structured scope review within one business day.</p>
-                        <a href="#estimate" class="btn btn-outline-dark btn-sm">Start Your Scope Review ↗</a>
+                        <div class="faq-aside-photo">
+                            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80"
+                                alt="Architectural concrete residence and driveway elevation review" loading="lazy">
+                        </div>
+                        <div class="faq-aside-body">
+                            <h4>Have architectural drawings or a site plan?</h4>
+                            <p>Share your blueprints, square footage, or commercial RFP details during your inquiry and
+                                our estimator will prepare a structured scope review within one business day.</p>
+                            <a href="#estimate" class="btn btn-outline-dark btn-sm">Start Your Scope Review ↗</a>
+                        </div>
                     </div>
                 </div>
 
@@ -3972,7 +4820,7 @@
         </section>
 
         <!-- ====================================================================
-             NEW SECTION: PRE-ESTIMATE CONVERSION EXPECTATION STRIP
+             PRE-ESTIMATE CONVERSION EXPECTATION STRIP
              ==================================================================== -->
         <section class="cta-band dark-surface">
             <div class="container cta-band-inner">
@@ -4014,14 +4862,24 @@
                     <p>Tell us what you're building. We'll review your project details, evaluate the site requirements,
                         and explain the next step toward a comprehensive estimate.</p>
 
-                    <div style="margin-top: 48px;">
+                    <div style="margin-top: 40px;">
                         <span class="label">Prefer to call?</span>
                         <h3>(555) 123-4567</h3>
+                    </div>
+
+                    <!-- Human Authenticity: Direct Estimator Card -->
+                    <div class="estimator-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=180&q=80"
+                            alt="Ryan Mercer, Senior Flatwork Estimator at Stoneform" loading="lazy">
+                        <div>
+                            <strong>Ryan Mercer · Senior Field Estimator</strong>
+                            <span>ACI Flatwork Finisher · Direct 24-Hour Project Review</span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="estimate-form-wrapper reveal-up" style="transition-delay: 0.2s;">
-                    <!-- Animated Form UI Built Inside (Original Functionality Preserved) -->
+                    <!-- Preserved Form UI & Submit Handler -->
                     <form class="custom-form" id="estimate-form"
                         onsubmit="event.preventDefault(); alert('This is a prototype form. In production, this submits securely.');">
                         <div class="form-group">
@@ -4144,7 +5002,90 @@
         document.addEventListener('DOMContentLoaded', () => {
 
             /* ----------------------------------------------------------------
-               1. Sticky Two-Tier Header Morph & Scroll-Spy Active Nav States
+               0. Resilient Image Fallback Guard (Prevents Broken Images)
+               ---------------------------------------------------------------- */
+            const fallbackConcreteImg = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80';
+            document.querySelectorAll('img').forEach(img => {
+                img.addEventListener('error', () => {
+                    if (img.dataset.fallbackApplied) return;
+                    img.dataset.fallbackApplied = 'true';
+                    img.src = fallbackConcreteImg;
+                });
+            });
+
+            /* ----------------------------------------------------------------
+               1. Interactive Hero Project Showcase Switcher
+               ---------------------------------------------------------------- */
+            const heroSlides = [
+                {
+                    bg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85',
+                    cardImg: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85',
+                    tag: 'Decorative Patio',
+                    title: 'Oakridge Estate Courtyard Terrace',
+                    area: '2,450 Sq Ft',
+                    psi: '4,000 PSI Air',
+                    rebar: '#4 Rebar Grid',
+                    grade: '±1/8" Laser'
+                },
+                {
+                    bg: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=85',
+                    cardImg: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85',
+                    tag: 'Architectural Drive',
+                    title: 'Cedar Crest Residence Drive & Apron',
+                    area: '3,100 Sq Ft',
+                    psi: '4,500 PSI Mix',
+                    rebar: '6" Stone Base',
+                    grade: '2% Runoff'
+                },
+                {
+                    bg: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=85',
+                    cardImg: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85',
+                    tag: 'Industrial Flatwork',
+                    title: 'Meridian Logistics High-Bay Slab',
+                    area: '42,000 Sq Ft',
+                    psi: '5,500 PSI Spec',
+                    rebar: '8" Reinforced',
+                    grade: 'FF52 / FL38'
+                }
+            ];
+
+            const heroBgImg = document.getElementById('hero-bg-img');
+            const heroCardImg = document.getElementById('hero-card-img');
+            const heroCardTag = document.getElementById('hero-card-tag');
+            const heroCardTitle = document.getElementById('hero-card-title');
+            const heroCardArea = document.getElementById('hero-card-area');
+            const heroSpecPsi = document.getElementById('hero-spec-psi');
+            const heroSpecRebar = document.getElementById('hero-spec-rebar');
+            const heroSpecGrade = document.getElementById('hero-spec-grade');
+            const heroThumbBtns = document.querySelectorAll('[data-hero-slide]');
+
+            heroThumbBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.dataset.heroSlide);
+                    const slide = heroSlides[idx];
+                    if (!slide) return;
+
+                    heroThumbBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    heroBgImg.classList.add('fading');
+                    setTimeout(() => {
+                        heroBgImg.src = slide.bg;
+                        heroCardImg.src = slide.cardImg;
+                        heroCardImg.alt = slide.title;
+                        heroCardTag.textContent = slide.tag;
+                        heroCardTitle.textContent = slide.title;
+                        heroCardArea.textContent = slide.area;
+                        heroSpecPsi.textContent = slide.psi;
+                        heroSpecRebar.textContent = slide.rebar;
+                        heroSpecGrade.textContent = slide.grade;
+                        heroBgImg.classList.remove('fading');
+                    }, 180);
+                });
+            });
+
+            /* ----------------------------------------------------------------
+               2. Sticky Two-Tier Header Morph & Scroll-Spy Active Nav States
                ---------------------------------------------------------------- */
             const header = document.getElementById('site-header');
             const navLinks = document.querySelectorAll('[data-nav-section]');
@@ -4159,7 +5100,6 @@
                     header.classList.remove('scrolled');
                 }
 
-                // Active scroll-spy highlight
                 let currentId = '';
                 const scrollPos = window.scrollY + 180;
                 trackedSections.forEach(sec => {
@@ -4176,7 +5116,7 @@
             handleScroll();
 
             /* ----------------------------------------------------------------
-               2. Desktop Dropdown & Mega-Menu Click/Keyboard Support
+               3. Desktop Dropdown & Mega-Menu Click/Keyboard Support
                ---------------------------------------------------------------- */
             const dropdownItems = document.querySelectorAll('[data-dropdown]');
             dropdownItems.forEach(item => {
@@ -4203,7 +5143,7 @@
             });
 
             /* ----------------------------------------------------------------
-               3. Mobile & Tablet Slide-Over Drawer + Accordion
+               4. Mobile & Tablet Slide-Over Drawer + Accordion
                ---------------------------------------------------------------- */
             const mobileToggle = document.getElementById('mobile-menu-toggle');
             const mobileClose = document.getElementById('mobile-menu-close');
@@ -4241,7 +5181,7 @@
             });
 
             /* ----------------------------------------------------------------
-               4. Interactive Capability Tabs & Cross-Link Tab Activation
+               5. Interactive Capability Tabs & Cross-Link Tab Activation
                ---------------------------------------------------------------- */
             const capTabs = document.querySelectorAll('.cap-tab');
             const capPanels = document.querySelectorAll('.cap-panel');
@@ -4268,7 +5208,6 @@
                 });
             });
 
-            // One-click service prefill into Estimate Form
             const serviceSelect = document.getElementById('project-type-select');
             document.querySelectorAll('[data-prefill-service]').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -4279,7 +5218,7 @@
             });
 
             /* ----------------------------------------------------------------
-               5. Portfolio Category Filtering (#work)
+               6. Portfolio Category Filtering (#work)
                ---------------------------------------------------------------- */
             const filterBtns = document.querySelectorAll('.filter-btn');
             const projectCards = document.querySelectorAll('.project-card');
@@ -4298,7 +5237,7 @@
             });
 
             /* ----------------------------------------------------------------
-               6. Case Study Engineering Spec Modal
+               7. Case Study Engineering Spec Modal
                ---------------------------------------------------------------- */
             const caseStudies = {
                 oakridge: {
@@ -4440,7 +5379,7 @@
             });
 
             /* ----------------------------------------------------------------
-               7. FAQ Accordion Interaction
+               8. FAQ Accordion Interaction
                ---------------------------------------------------------------- */
             const faqItems = document.querySelectorAll('.faq-item');
             faqItems.forEach(item => {
@@ -4462,7 +5401,6 @@
                 });
             });
 
-            // Escape key closes modals, mobile drawer, and dropdowns
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closeModal();
@@ -4475,7 +5413,7 @@
             });
 
             /* ----------------------------------------------------------------
-               8. Intersection Observer for Scroll Animations (Preserved)
+               9. Intersection Observer for Scroll Animations
                ---------------------------------------------------------------- */
             const observerOptions = {
                 root: null,
