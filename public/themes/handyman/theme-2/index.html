@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>HANDYMAN™ | Fix It. Done Right. — Navy &amp; Gold Edition</title>
+  <meta name="description"
+    content="Licensed, bonded & insured multi-trade handyman services. Minor plumbing, electrical, carpentry, TV mounting, and drywall restoration with image-verified workmanship and upfront pricing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
@@ -12,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* -------------------------------------------------------------
-       1. FOUNDATION & DESIGN TOKENS
+       1. FOUNDATION & DESIGN TOKENS (NAVY & GOLD EDITION)
        ------------------------------------------------------------- */
     :root {
       --navy: #0B2545;
@@ -20,15 +22,22 @@
       --navy-dark: #071930;
       --gold: #FBBF24;
       --gold-hover: #F59E0B;
+      --gold-soft: #FFFBEB;
+      --gold-border: #FDE68A;
       --surface: #F4F7FB;
+      --surface-alt: #EAF0F7;
       --white: #FFFFFF;
       --ink: #111827;
       --muted: #5B6472;
       --border: #E2E8F0;
+      --success: #15803D;
+      --success-soft: #ECFDF5;
+      --success-border: #A7F3D0;
       --shadow-sm: 0 6px 18px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 14px 34px rgba(11, 37, 69, 0.10);
       --shadow-lg: 0 20px 44px rgba(11, 37, 69, 0.14);
-      --transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-      --header-offset: 88px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --header-offset: 92px;
     }
 
     *,
@@ -65,7 +74,15 @@
       max-width: 100%;
     }
 
-    section[id] {
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    section[id],
+    div[id] {
       scroll-margin-top: var(--header-offset);
     }
 
@@ -87,7 +104,7 @@
     .reveal {
       opacity: 0;
       transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .reveal.visible {
@@ -170,6 +187,7 @@
       font-size: clamp(12.5px, 1.8vw, 14px);
       font-weight: 700;
       color: #FFFFFF;
+      cursor: pointer;
       text-align: center;
       line-height: 1.2;
       transition: var(--transition);
@@ -190,11 +208,12 @@
       gap: 8px;
       border: 1.5px solid var(--border);
       background: var(--white);
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 700;
       color: var(--navy);
+      cursor: pointer;
       white-space: nowrap;
       transition: var(--transition);
     }
@@ -229,7 +248,6 @@
       width: 100%;
     }
 
-    /* Top Utility Bar (Auto-collapses on scroll & hides on mobile) */
     .top-utility-bar {
       background: var(--navy-dark);
       color: #E2E8F0;
@@ -282,7 +300,6 @@
       }
     }
 
-    /* Main Sticky Navbar */
     .main-header {
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
@@ -308,14 +325,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: clamp(8px, 2vw, 20px);
+      gap: clamp(8px, 1.8vw, 18px);
     }
 
     .brand-logo {
       display: inline-flex;
       align-items: center;
       gap: clamp(7px, 1.5vw, 10px);
-      font-size: clamp(16px, 2.6vw, 20px);
+      font-size: clamp(16px, 2.5vw, 20px);
       font-weight: 800;
       color: var(--navy);
       white-space: nowrap;
@@ -340,7 +357,6 @@
       transform: rotate(-14deg) scale(1.06);
     }
 
-    /* Desktop Nav Links + Services Dropdown */
     .desktop-nav {
       display: flex;
       align-items: center;
@@ -352,7 +368,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: clamp(14px, 2vw, 26px);
+      gap: clamp(12px, 1.6vw, 22px);
       list-style: none;
     }
 
@@ -364,7 +380,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: clamp(13px, 1.1vw, 14px);
+      font-size: clamp(12.5px, 1.05vw, 13.8px);
       font-weight: 700;
       color: var(--ink);
       white-space: nowrap;
@@ -373,7 +389,6 @@
       background: none;
       border: none;
       cursor: pointer;
-      font-family: inherit;
       transition: var(--transition);
     }
 
@@ -409,13 +424,12 @@
       transform: rotate(180deg);
     }
 
-    /* Desktop Services Mega-Dropdown */
     .nav-dropdown-menu {
       position: absolute;
       top: calc(100% + 14px);
       left: 50%;
       transform: translateX(-50%) translateY(8px);
-      width: 320px;
+      width: 340px;
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -486,12 +500,30 @@
       color: var(--muted);
     }
 
-    /* Right Nav Action Controls */
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: clamp(6px, 1.2vw, 10px);
+      gap: clamp(6px, 1vw, 10px);
       flex-shrink: 0;
+    }
+
+    .nav-punch-btn {
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+
+    .punch-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
     }
 
     .nav-icon-call {
@@ -515,7 +547,7 @@
     }
 
     .nav-cta-btn {
-      padding: 10px 18px;
+      padding: 10px 16px;
       font-size: 13px;
       white-space: nowrap;
     }
@@ -524,7 +556,6 @@
       display: none;
     }
 
-    /* Animated 3-Line-to-X Hamburger Button (44x44 tap target) */
     .mobile-menu-toggle {
       display: none;
       width: 44px;
@@ -569,7 +600,6 @@
       background: var(--navy-mid);
     }
 
-    /* Gold Scroll Progress Line */
     .nav-scroll-progress {
       position: absolute;
       left: 0;
@@ -581,8 +611,7 @@
       transition: width 0.08s linear;
     }
 
-    /* Navbar Responsive Tiers (4K -> Laptop -> Tablet -> Phone -> 280px Fold) */
-    @media (max-width: 1180px) {
+    @media (max-width: 1240px) {
       .nav-phone-btn {
         display: none;
       }
@@ -592,13 +621,19 @@
       }
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1080px) {
       .desktop-nav {
         display: none;
       }
 
       .mobile-menu-toggle {
         display: inline-flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-punch-btn .punch-label {
+        display: none;
       }
     }
 
@@ -621,7 +656,7 @@
       }
     }
 
-    @media (max-width: 340px) {
+    @media (max-width: 350px) {
       .nav-cta-btn {
         display: none;
       }
@@ -642,7 +677,7 @@
       }
     }
 
-    /* Slide-Over Mobile & Tablet Navigation Drawer */
+    /* Slide-Over Drawer */
     .drawer-overlay {
       position: fixed;
       inset: 0;
@@ -718,8 +753,8 @@
       margin-top: 14px;
       padding: 9px 12px;
       border-radius: 8px;
-      background: #ECFDF5;
-      border: 1px solid #A7F3D0;
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
       color: #065F46;
       font-size: 12px;
       font-weight: 700;
@@ -747,7 +782,6 @@
       background: none;
       border: none;
       cursor: pointer;
-      font-family: inherit;
       text-align: left;
       transition: color 0.18s ease;
     }
@@ -756,16 +790,6 @@
     .mobile-nav-link:hover,
     .mobile-accordion-trigger:hover {
       color: var(--navy-mid);
-    }
-
-    .mobile-nav-link.active::before {
-      content: '';
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold-hover);
-      margin-right: 8px;
     }
 
     .mobile-accordion-panel {
@@ -825,30 +849,18 @@
       text-align: center;
     }
 
-    @media (max-height: 500px) {
-      .mobile-drawer {
-        gap: 12px;
-      }
-
-      .mobile-nav-link,
-      .mobile-accordion-trigger {
-        padding: 9px 4px;
-        font-size: 14px;
-      }
-    }
-
     /* -------------------------------------------------------------
-       3. HERO SECTION
+       3. HERO SECTION + QUICK ZIP AVAILABILITY
        ------------------------------------------------------------- */
     .hero-band {
       background: linear-gradient(108deg, var(--navy-dark) 0%, var(--navy) 58%, #1C4578 100%);
-      padding: clamp(36px, 6vw, 72px) 0 clamp(44px, 7vw, 78px);
+      padding: clamp(36px, 6vw, 68px) 0 clamp(44px, 7vw, 76px);
       color: #FFFFFF;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.72fr) minmax(0, 0.78fr);
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.72fr) minmax(0, 0.78fr);
       gap: clamp(20px, 3vw, 28px);
       align-items: center;
     }
@@ -859,14 +871,14 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero-h1 {
       font-size: clamp(2.1rem, 4.5vw, 3.6rem);
       line-height: 1.06;
       font-weight: 800;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-h1 span {
@@ -877,8 +889,94 @@
     .hero-desc {
       color: #E2E8F0;
       font-size: clamp(14px, 1.7vw, 15.5px);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       max-width: 540px;
+    }
+
+    /* Quick ZIP Availability Bar */
+    .hero-zip-bar {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      max-width: 470px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-zip-bar:focus-within {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-zip-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      padding-left: 10px;
+      min-width: 0;
+    }
+
+    .hero-zip-input-wrap i {
+      color: var(--gold);
+    }
+
+    .hero-zip-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .hero-zip-input::placeholder {
+      color: #CBD5E1;
+    }
+
+    @media (max-width: 460px) {
+      .hero-zip-bar {
+        flex-direction: column;
+        padding: 8px;
+      }
+
+      .hero-zip-input-wrap {
+        padding: 6px 8px;
+      }
+    }
+
+    .hero-zip-status {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      max-width: 470px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-zip-status.show {
+      display: flex;
+    }
+
+    .hero-zip-status.ok {
+      background: rgba(22, 163, 74, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: #DCFCE7;
+    }
+
+    .hero-zip-status.err {
+      background: rgba(220, 38, 38, 0.24);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #FEE2E2;
     }
 
     .hero-actions {
@@ -891,8 +989,8 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(10px, 2vw, 24px);
-      margin-top: 24px;
-      padding-top: 20px;
+      margin-top: 22px;
+      padding-top: 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
 
@@ -916,13 +1014,32 @@
       border-radius: 16px;
       box-shadow: var(--shadow-lg);
       animation: floatSoft 5s ease-in-out infinite;
+      position: relative;
     }
 
     .hero-tech-frame img {
       width: 100%;
-      height: clamp(220px, 38vw, 330px);
+      height: clamp(230px, 38vw, 340px);
       object-fit: cover;
       border-radius: 11px;
+    }
+
+    .hero-tech-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(7, 25, 48, 0.9);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
     }
 
     .hero-cards-stack {
@@ -1014,7 +1131,7 @@
     }
 
     /* -------------------------------------------------------------
-       5. SERVICES 4-TRADE GRID
+       5. SERVICES 4-TRADE GRID & SEARCHABLE RATE DIRECTORY
        ------------------------------------------------------------- */
     .section-pad {
       padding: clamp(46px, 7vw, 78px) 0;
@@ -1026,7 +1143,7 @@
 
     .section-head-center {
       text-align: center;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto clamp(28px, 5vw, 44px);
     }
 
@@ -1114,6 +1231,18 @@
       letter-spacing: 0.04em;
     }
 
+    .svc-rate-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(7, 25, 48, 0.88);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
     .svc-title {
       font-size: 17px;
       font-weight: 800;
@@ -1151,6 +1280,8 @@
       font-size: 12.5px;
       padding: 11px 12px;
       border-radius: 8px;
+      border: none;
+      cursor: pointer;
       text-align: center;
       transition: var(--transition);
     }
@@ -1159,8 +1290,241 @@
       background: var(--gold-hover);
     }
 
+    /* Searchable Rate Directory Panel */
+    .directory-box {
+      margin-top: clamp(34px, 5vw, 52px);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(18px, 3.5vw, 28px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .directory-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .dir-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+    }
+
+    .dir-search-wrap i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--navy-mid);
+      font-size: 14px;
+    }
+
+    .dir-search {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .dir-search:focus {
+      border-color: var(--navy);
+      background: #FFFFFF;
+    }
+
+    .dir-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .dir-tab {
+      padding: 7px 13px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dir-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--gold);
+    }
+
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 1024px) {
+      .dir-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .dir-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: var(--transition);
+    }
+
+    .dir-card:hover {
+      border-color: var(--navy-mid);
+      background: #FFFFFF;
+    }
+
+    .dir-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .dir-trade-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-mid);
+    }
+
+    .dir-price-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--navy-dark);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .dir-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .dir-add-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1.5px solid var(--navy);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dir-add-btn:hover {
+      background: var(--navy);
+      color: var(--gold);
+    }
+
+    .dir-add-btn.added {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    /* Flat-Rate Package Tiers */
+    .packages-3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 2.2vw, 20px);
+      margin-top: 32px;
+    }
+
+    @media (max-width: 920px) {
+      .packages-3-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pkg-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(20px, 3vw, 26px);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pkg-card.featured {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--gold);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pkg-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: var(--surface);
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .pkg-card.featured .pkg-badge {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .pkg-price {
+      font-size: clamp(26px, 3.4vw, 34px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 6px 0 4px;
+    }
+
+    .pkg-price span {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.75;
+    }
+
     /* -------------------------------------------------------------
-       6. INTERACTIVE DIAGNOSTIC MAP
+       6. INTERACTIVE DIAGNOSTIC MAP & SEASONAL PLANNER
        ------------------------------------------------------------- */
     .zone-grid {
       display: grid;
@@ -1191,17 +1555,16 @@
       background: #FFFFFF;
       border: 2px solid var(--border);
       border-radius: 12px;
-      padding: clamp(14px, 2.5vw, 18px);
+      padding: clamp(14px, 2.2vw, 16px);
       text-align: left;
       cursor: pointer;
-      font-family: inherit;
       transition: var(--transition);
       width: 100%;
     }
 
     .zone-btn strong {
       display: block;
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--navy);
       margin-bottom: 3px;
     }
@@ -1218,7 +1581,7 @@
 
     .zone-btn.active {
       border-color: var(--gold-hover);
-      background: #FFFBEB;
+      background: var(--gold-soft);
       box-shadow: 0 8px 20px rgba(245, 158, 11, 0.14);
     }
 
@@ -1246,7 +1609,7 @@
       flex-shrink: 0;
     }
 
-    @media (max-width: 360px) {
+    @media (max-width: 380px) {
       .zone-task-row {
         flex-direction: column;
         align-items: flex-start;
@@ -1254,8 +1617,75 @@
       }
     }
 
+    /* Seasonal Maintenance Bar */
+    .season-card {
+      margin-top: 28px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(18px, 3vw, 24px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .season-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .season-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .season-tab {
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .season-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--gold);
+    }
+
+    .season-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 1024px) {
+      .season-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .season-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .season-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+    }
+
     /* -------------------------------------------------------------
-       7. 3-STEP WORKFLOW
+       7. 3-STEP WORKFLOW + VAN INVENTORY
        ------------------------------------------------------------- */
     .steps-3-grid {
       display: grid;
@@ -1303,16 +1733,97 @@
       margin-bottom: 6px;
     }
 
+    .van-banner {
+      margin-top: 24px;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: clamp(20px, 3vw, 26px);
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .van-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .van-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .van-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 380px) {
+      .van-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .van-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .van-pill strong {
+      display: block;
+      color: var(--gold);
+      font-size: 12.5px;
+    }
+
+    .van-pill span {
+      color: #CBD5E1;
+      font-size: 11px;
+    }
+
     /* -------------------------------------------------------------
-       8. BEFORE / AFTER COMPARISON SLIDER & PORTFOLIO
+       8. IMAGE-BASED PROOFS, TECHNICAL ANALYSIS & BEFORE/AFTER SLIDER
        ------------------------------------------------------------- */
+    .compare-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .compare-tab {
+      padding: 8px 14px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .compare-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--gold);
+    }
+
     .compare-box {
       --pos: 50%;
       position: relative;
-      height: clamp(220px, 48vw, 400px);
+      height: clamp(220px, 48vw, 410px);
       border-radius: 16px;
       overflow: hidden;
-      margin-bottom: clamp(20px, 3vw, 30px);
+      margin-bottom: 16px;
       box-shadow: var(--shadow-lg);
       user-select: none;
       -webkit-user-select: none;
@@ -1327,7 +1838,6 @@
       object-fit: cover;
     }
 
-    /* Clip-path guarantees exact 1:1 image alignment on every screen width */
     .compare-before {
       position: absolute;
       inset: 0;
@@ -1338,7 +1848,7 @@
     }
 
     .compare-before .compare-img {
-      filter: grayscale(85%) contrast(95%) brightness(82%);
+      filter: grayscale(85%) contrast(95%) brightness(80%);
     }
 
     .compare-divider {
@@ -1407,35 +1917,208 @@
       margin: 0;
     }
 
-    .portfolio-2-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(14px, 2.5vw, 22px);
+    .compare-telemetry {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
     }
 
-    @media (max-width: 720px) {
-      .portfolio-2-grid {
+    /* Image-Based Field Proof & Root-Cause Analysis Cards */
+    .proof-analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 24px);
+    }
+
+    @media (max-width: 860px) {
+      .proof-analysis-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .port-card {
+    .proof-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proof-media {
+      position: relative;
+      height: clamp(190px, 28vw, 230px);
+      overflow: hidden;
+    }
+
+    .proof-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .proof-overlay-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .proof-verified-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(7, 25, 48, 0.88);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .proof-body {
+      padding: clamp(18px, 2.8vw, 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .proof-title {
+      font-size: clamp(16px, 2vw, 18px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.28;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.2px;
+    }
+
+    @media (max-width: 440px) {
+      .analysis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .analysis-cell strong {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-mid);
+      margin-bottom: 2px;
+    }
+
+    .proof-metrics-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: auto;
+    }
+
+    /* -------------------------------------------------------------
+       9. REVIEWS + RATING BREAKDOWN
+       ------------------------------------------------------------- */
+    .rating-summary {
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: clamp(18px, 3vw, 24px);
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: auto 1.2fr auto;
+      gap: 22px;
+      align-items: center;
       box-shadow: var(--shadow-sm);
     }
 
-    .port-card h4 {
-      font-size: clamp(15px, 2vw, 16.5px);
-      color: var(--navy);
-      margin: 6px 0;
+    @media (max-width: 900px) {
+      .rating-summary {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* -------------------------------------------------------------
-       9. REVIEWS GRID
-       ------------------------------------------------------------- */
+    .rating-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .rating-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .rating-fill {
+      height: 100%;
+      background: var(--gold-hover);
+      border-radius: 99px;
+    }
+
+    .rev-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .rev-filter-btn {
+      padding: 7px 13px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rev-filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--gold);
+    }
+
     .reviews-4-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1466,6 +2149,10 @@
       justify-content: space-between;
     }
 
+    .rev-card.hidden-card {
+      display: none;
+    }
+
     .rev-author {
       margin-top: 14px;
       padding-top: 12px;
@@ -1473,32 +2160,40 @@
     }
 
     /* -------------------------------------------------------------
-       10. INSTANT ESTIMATION ENGINE
+       10. END-TO-END INSTANT ESTIMATION ENGINE
        ------------------------------------------------------------- */
     .quote-box {
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: clamp(20px, 4vw, 34px);
-      max-width: 780px;
+      max-width: 980px;
       margin: 0 auto;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
+    }
+
+    .est-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.75fr);
+      gap: 24px;
+      margin-top: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .est-layout {
+        grid-template-columns: 1fr;
+      }
     }
 
     .cat-chips {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin: 18px 0 20px;
+      margin-bottom: 18px;
     }
 
-    @media (max-width: 640px) {
-      .cat-chips {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 360px) {
+    @media (max-width: 480px) {
       .cat-chips {
         grid-template-columns: 1fr;
       }
@@ -1509,12 +2204,15 @@
       border-radius: 8px;
       border: 1.5px solid var(--border);
       background: var(--surface);
-      font-size: clamp(12px, 1.6vw, 13px);
+      font-size: 12.8px;
       font-weight: 700;
       color: var(--navy);
       cursor: pointer;
-      font-family: inherit;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
       transition: var(--transition);
     }
 
@@ -1530,27 +2228,35 @@
 
     .quote-form-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 580px) {
       .quote-form-grid {
         grid-template-columns: 1fr;
       }
     }
 
+    .quote-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-mid);
+      margin-bottom: 4px;
+    }
+
     .quote-input {
       width: 100%;
-      padding: 11px 14px;
+      padding: 11px 13px;
       border-radius: 8px;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--ink);
-      font-family: inherit;
-      font-size: 16px;
-      /* Prevents iOS auto-zoom */
+      font-size: 15px;
       transition: border-color 0.2s ease;
     }
 
@@ -1560,10 +2266,56 @@
       background: var(--white);
     }
 
+    .est-telemetry-card {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px;
+      position: sticky;
+      top: var(--header-offset);
+    }
+
+    .est-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    .punch-items-box {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+    }
+
+    .punch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .punch-rm {
+      background: none;
+      border: none;
+      color: #CBD5E1;
+      cursor: pointer;
+    }
+
+    .punch-rm:hover {
+      color: var(--gold);
+    }
+
     .quote-feedback {
       display: none;
       margin-top: 14px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       border-radius: 8px;
       font-size: 13.5px;
       font-weight: 600;
@@ -1584,8 +2336,103 @@
     }
 
     /* -------------------------------------------------------------
-       11. PRIORITY CTA BAND & FOOTER
+       11. FAQ & COVERAGE + CTA BAND & FOOTER
        ------------------------------------------------------------- */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(18px, 3.5vw, 30px);
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .coverage-panel {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: clamp(20px, 3vw, 26px);
+    }
+
+    .area-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .area-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      padding: 15px 18px;
+      background: none;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-btn i {
+      color: var(--navy-mid);
+      transition: transform 0.22s ease;
+    }
+
+    .faq-btn[aria-expanded="true"] i {
+      transform: rotate(45deg);
+      color: var(--gold-hover);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+
+    .faq-item.open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-panel-inner p {
+      padding: 0 18px 15px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
     .navy-cta {
       background: var(--navy);
       color: #FFFFFF;
@@ -1715,7 +2562,6 @@
       font-size: 12.5px;
     }
 
-    /* Reduced Motion Accessibility */
     @media (prefers-reduced-motion: reduce) {
 
       *,
@@ -1745,7 +2591,7 @@
       <div class="container utility-inner">
         <div class="utility-item">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Live Dispatch Active</span>
+          <span>Live Dispatch Active · 6 Vans Ready</span>
         </div>
         <div class="utility-item utility-hide-md">
           <i class="fas fa-envelope" aria-hidden="true"></i>
@@ -1769,7 +2615,6 @@
           <span>HANDYMAN™</span>
         </a>
 
-        <!-- Desktop Navigation -->
         <nav class="desktop-nav" aria-label="Primary Navigation">
           <ul class="nav-links">
             <li class="nav-item nav-dropdown" id="servicesDropdown">
@@ -1807,20 +2652,34 @@
                     <span class="dropdown-sub">Drywall patching, texture &amp; regrouting</span>
                   </span>
                 </a>
+                <a href="#rate-directory" class="dropdown-item" role="menuitem">
+                  <span class="dropdown-icon" aria-hidden="true"><i class="fas fa-list-ul"></i></span>
+                  <span>
+                    <span class="dropdown-title">Upfront Rate Directory</span>
+                    <span class="dropdown-sub">Search tasks &amp; build your punch list</span>
+                  </span>
+                </a>
               </div>
             </li>
             <li class="nav-item"><a href="#interactive-house" class="nav-link" data-section="interactive-house">What We
                 Fix</a></li>
             <li class="nav-item"><a href="#how-it-works" class="nav-link" data-section="how-it-works">How It Works</a>
             </li>
-            <li class="nav-item"><a href="#before-after" class="nav-link" data-section="before-after">Work Proof</a>
+            <li class="nav-item"><a href="#before-after" class="nav-link" data-section="before-after">Proof &amp;
+                Analysis</a>
             </li>
             <li class="nav-item"><a href="#reviews" class="nav-link" data-section="reviews">Reviews</a></li>
+            <li class="nav-item"><a href="#faq" class="nav-link" data-section="faq">FAQ</a></li>
           </ul>
         </nav>
 
-        <!-- Adaptive Right Actions -->
         <div class="nav-actions">
+          <a href="#quote-calculator" class="btn-outline-navy nav-punch-btn" aria-label="View Punch List Quote">
+            <i class="fas fa-clipboard-list" style="color: var(--navy-mid);" aria-hidden="true"></i>
+            <span class="punch-label">Punch List</span>
+            <span class="punch-badge" id="navPunchCount">1</span>
+          </a>
+
           <a href="tel:8005553499" class="btn-outline-navy nav-phone-btn">
             <i class="fas fa-phone-alt" style="color: var(--gold-hover);" aria-hidden="true"></i>
             <span>(800) 555-FIXX</span>
@@ -1844,7 +2703,6 @@
         </div>
       </div>
 
-      <!-- Live Scroll Progress Bar -->
       <div class="nav-scroll-progress" id="navScrollProgress" aria-hidden="true"></div>
     </header>
   </div>
@@ -1872,7 +2730,7 @@
         <li class="mobile-nav-item">
           <button type="button" class="mobile-accordion-trigger" id="mobileServicesBtn" aria-expanded="false"
             aria-controls="mobileServicesPanel">
-            <span>Services</span>
+            <span>Services &amp; Pricing</span>
             <i class="fas fa-chevron-down nav-chevron" aria-hidden="true"></i>
           </button>
           <div class="mobile-accordion-panel" id="mobileServicesPanel">
@@ -1882,6 +2740,7 @@
                 <li><a href="#services" class="drawer-close-trigger">02 / Electrical &amp; Fixtures</a></li>
                 <li><a href="#services" class="drawer-close-trigger">03 / Carpentry &amp; Assembly</a></li>
                 <li><a href="#services" class="drawer-close-trigger">04 / Walls &amp; Surfaces</a></li>
+                <li><a href="#rate-directory" class="drawer-close-trigger">Upfront Rate Directory</a></li>
               </ul>
             </div>
           </div>
@@ -1891,9 +2750,11 @@
         <li class="mobile-nav-item"><a href="#how-it-works" class="mobile-nav-link drawer-close-trigger"
             data-section="how-it-works">How It Works</a></li>
         <li class="mobile-nav-item"><a href="#before-after" class="mobile-nav-link drawer-close-trigger"
-            data-section="before-after">Work Proof</a></li>
+            data-section="before-after">Proof &amp; Analysis</a></li>
         <li class="mobile-nav-item"><a href="#reviews" class="mobile-nav-link drawer-close-trigger"
             data-section="reviews">Reviews</a></li>
+        <li class="mobile-nav-item"><a href="#faq" class="mobile-nav-link drawer-close-trigger"
+            data-section="faq">FAQ</a></li>
       </ul>
     </div>
 
@@ -1919,10 +2780,22 @@
             From nagging plumbing leaks and light fixtures to custom carpentry and seamless wall repairs. We deliver
             master-grade craftsmanship for the jobs you don't have time for.
           </p>
+
+          <form class="hero-zip-bar" id="heroZipForm" novalidate>
+            <div class="hero-zip-input-wrap">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              <input type="text" id="heroZipInput" class="hero-zip-input"
+                placeholder="Check ZIP availability (e.g. 75205)" inputmode="numeric" maxlength="5"
+                aria-label="Enter ZIP code">
+            </div>
+            <button type="submit" class="btn-gold">Check Dispatch</button>
+          </form>
+          <div class="hero-zip-status" id="heroZipStatus" role="status" aria-live="polite"></div>
+
           <div class="hero-actions">
             <a href="#quote-calculator" class="btn-gold">Book a Handyman <i class="fas fa-arrow-right"
                 aria-hidden="true"></i></a>
-            <a href="#how-it-works" class="btn-outline-light">How We Work</a>
+            <a href="#before-after" class="btn-outline-light">Inspect Photo Proofs</a>
           </div>
           <div class="hero-stats-3">
             <div><strong>4,850+</strong><span>Jobs Completed</span></div>
@@ -1934,6 +2807,10 @@
         <div class="hero-tech-frame reveal">
           <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80"
             alt="Precision Workshop Technician">
+          <div class="hero-tech-badge">
+            <span><span class="status-dot" aria-hidden="true"></span> Van #04 · Highland Park</span>
+            <strong style="color: var(--gold);">12-Mo Warranty</strong>
+          </div>
         </div>
 
         <div class="hero-cards-stack reveal">
@@ -1959,20 +2836,20 @@
           <span>★ Transparent Upfront Pricing</span>
           <span>★ Master Craftsmanship Guarantee</span>
           <span>★ Flexible Same-Week Scheduling</span>
-          <span>★ Fully Licensed &amp; Insured</span>
+          <span>★ Fully Licensed &amp; Insured ($2M)</span>
         </div>
         <div class="marquee-group" aria-hidden="true">
           <span>★ Background Checked Technicians</span>
           <span>★ Transparent Upfront Pricing</span>
           <span>★ Master Craftsmanship Guarantee</span>
           <span>★ Flexible Same-Week Scheduling</span>
-          <span>★ Fully Licensed &amp; Insured</span>
+          <span>★ Fully Licensed &amp; Insured ($2M)</span>
         </div>
       </div>
     </div>
 
     <!-- -------------------------------------------------------------
-         SERVICES 4-TRADE GRID
+         SERVICES 4-TRADE GRID + RATE DIRECTORY + PACKAGES
          ------------------------------------------------------------- -->
     <section class="section-pad" id="services">
       <div class="container">
@@ -1987,6 +2864,7 @@
           <article class="svc-card reveal">
             <div class="svc-img-wrap">
               <span class="svc-code">01 / PLUMBING</span>
+              <span class="svc-rate-pill">From $115</span>
               <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=500&q=80"
                 alt="Minor Plumbing" loading="lazy">
             </div>
@@ -1997,14 +2875,17 @@
               <li><i class="fas fa-check" aria-hidden="true"></i><span>Toilet components &amp; wax rings</span></li>
               <li><i class="fas fa-check" aria-hidden="true"></i><span>Under-sink leak seals &amp; shower heads</span>
               </li>
-              <li><i class="fas fa-check" aria-hidden="true"></i><span>Garbage disposals</span></li>
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>Garbage disposals &amp; shutoff valves</span>
+              </li>
             </ul>
-            <a href="#quote-calculator" class="btn-card-book">Book Plumbing Repair</a>
+            <button type="button" class="btn-card-book quick-quote-btn" data-category="Plumbing Repairs">Book Plumbing
+              Repair</button>
           </article>
 
           <article class="svc-card reveal">
             <div class="svc-img-wrap">
               <span class="svc-code">02 / ELECTRICAL</span>
+              <span class="svc-rate-pill">From $110</span>
               <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=500&q=80"
                 alt="Electrical &amp; Fixtures" loading="lazy">
             </div>
@@ -2012,16 +2893,19 @@
             <ul class="svc-list">
               <li><i class="fas fa-check" aria-hidden="true"></i><span>Light fixtures, pendants &amp; ceiling
                   fans</span></li>
-              <li><i class="fas fa-check" aria-hidden="true"></i><span>Smart switches &amp; dimmers</span></li>
-              <li><i class="fas fa-check" aria-hidden="true"></i><span>GFCI outlet upgrades</span></li>
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>Smart switches &amp; Lutron dimmers</span></li>
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>GFCI kitchen &amp; bath outlet upgrades</span>
+              </li>
               <li><i class="fas fa-check" aria-hidden="true"></i><span>Video doorbells &amp; smoke alarms</span></li>
             </ul>
-            <a href="#quote-calculator" class="btn-card-book">Book Electrical Install</a>
+            <button type="button" class="btn-card-book quick-quote-btn" data-category="Lighting & Power">Book Electrical
+              Install</button>
           </article>
 
           <article class="svc-card reveal">
             <div class="svc-img-wrap">
               <span class="svc-code">03 / CARPENTRY</span>
+              <span class="svc-rate-pill">From $125</span>
               <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=500&q=80"
                 alt="Carpentry &amp; Assembly" loading="lazy">
             </div>
@@ -2030,15 +2914,17 @@
               <li><i class="fas fa-check" aria-hidden="true"></i><span>Interior door trimming &amp; hinges</span></li>
               <li><i class="fas fa-check" aria-hidden="true"></i><span>Flat-pack furniture &amp; floating shelves</span>
               </li>
-              <li><i class="fas fa-check" aria-hidden="true"></i><span>Heavy TV wall mounting</span></li>
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>Heavy TV wall mounting (stud/brick)</span></li>
               <li><i class="fas fa-check" aria-hidden="true"></i><span>Cabinet hardware &amp; baseboards</span></li>
             </ul>
-            <a href="#quote-calculator" class="btn-card-book">Book Assembly Job</a>
+            <button type="button" class="btn-card-book quick-quote-btn" data-category="Carpentry & Doors">Book
+              Assembly Job</button>
           </article>
 
           <article class="svc-card reveal">
             <div class="svc-img-wrap">
               <span class="svc-code">04 / SURFACES</span>
+              <span class="svc-rate-pill">From $120</span>
               <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=500&q=80"
                 alt="Walls &amp; Surfaces" loading="lazy">
             </div>
@@ -2051,22 +2937,103 @@
               <li><i class="fas fa-check" aria-hidden="true"></i><span>Tile regrouting &amp; latch adjustments</span>
               </li>
             </ul>
-            <a href="#quote-calculator" class="btn-card-book">Book Surface Fix</a>
+            <button type="button" class="btn-card-book quick-quote-btn" data-category="Drywall & Surfaces">Book Surface
+              Fix</button>
           </article>
+        </div>
+
+        <!-- Interactive Rate Directory -->
+        <div class="directory-box reveal" id="rate-directory">
+          <div
+            style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-end;">
+            <div>
+              <div class="eyebrow-navy">Interactive Service Catalog</div>
+              <h3 style="font-size: clamp(19px, 2.6vw, 24px); font-weight: 800; color: var(--navy);">Upfront Task Rate
+                Directory</h3>
+            </div>
+            <span style="font-size: 12.5px; color: var(--muted);">Add specific repairs directly to your Punch List
+              estimator.</span>
+          </div>
+
+          <div class="directory-controls">
+            <div class="dir-search-wrap">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <input type="search" id="dirSearch" class="dir-search"
+                placeholder="Search repairs (e.g. faucet, TV, drywall, fan)..." aria-label="Search repairs">
+            </div>
+            <div class="dir-tabs" id="dirTabs" role="group" aria-label="Filter catalog by trade">
+              <button type="button" class="dir-tab active" data-trade="all">All Tasks (12)</button>
+              <button type="button" class="dir-tab" data-trade="plumbing">Plumbing</button>
+              <button type="button" class="dir-tab" data-trade="electrical">Electrical</button>
+              <button type="button" class="dir-tab" data-trade="carpentry">Carpentry &amp; TV</button>
+              <button type="button" class="dir-tab" data-trade="surfaces">Surfaces</button>
+            </div>
+          </div>
+
+          <div class="dir-grid" id="dirGrid"></div>
+        </div>
+
+        <!-- Flat-Rate Dispatch Packages -->
+        <div class="packages-3-grid" id="packages">
+          <div class="pkg-card reveal">
+            <span class="pkg-badge">Quick Visit</span>
+            <h4 style="font-size: 18px; color: var(--navy);">2-Hour Punch List</h4>
+            <div class="pkg-price" style="color: var(--navy);">$185 <span>flat block</span></div>
+            <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">Built for 1–3 focused repairs in one
+              home visit.</p>
+            <ul class="svc-list">
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>1 W-2 Craftsman + Stocked Van</span></li>
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>Standard anchors &amp; fasteners included</span>
+              </li>
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>12-Month Workmanship Warranty</span></li>
+            </ul>
+            <button type="button" class="btn-outline-navy btn-full select-tier-btn"
+              data-tier="2-Hour Punch List ($185)">Select 2-Hour Block</button>
+          </div>
+
+          <div class="pkg-card featured reveal">
+            <span class="pkg-badge">Most Popular · Best Value</span>
+            <h4 style="font-size: 18px; color: #FFFFFF;">Half-Day Pro (4 Hours)</h4>
+            <div class="pkg-price" style="color: var(--gold);">$340 <span>flat block</span></div>
+            <p style="font-size: 13px; color: #CBD5E1; margin-bottom: 14px;">Ideal for multi-room punch lists, mounts
+              &amp; fixtures.</p>
+            <ul class="svc-list" style="color: #E2E8F0;">
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>4 full hours of uninterrupted craft</span></li>
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>Zero trip or mileage surcharges</span></li>
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>Priority same-week arrival window</span></li>
+            </ul>
+            <button type="button" class="btn-gold btn-full select-tier-btn" data-tier="Half-Day Pro ($340)">Select
+              Half-Day Pro</button>
+          </div>
+
+          <div class="pkg-card reveal">
+            <span class="pkg-badge">Move-In / Pre-Sale</span>
+            <h4 style="font-size: 18px; color: var(--navy);">Full-Day Master (8 Hours)</h4>
+            <div class="pkg-price" style="color: var(--navy);">$640 <span>flat block</span></div>
+            <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">Covers 6–10 mixed trade repairs in one
+              day.</p>
+            <ul class="svc-list">
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>Full 8-hour dedicated specialist</span></li>
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>Hardware run included if needed</span></li>
+              <li><i class="fas fa-check" aria-hidden="true"></i><span>Photo sign-off inspection report</span></li>
+            </ul>
+            <button type="button" class="btn-outline-navy btn-full select-tier-btn"
+              data-tier="Full-Day Master ($640)">Select Full-Day Master</button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- -------------------------------------------------------------
-         INTERACTIVE DIAGNOSTIC MAP
+         INTERACTIVE 6-ZONE DIAGNOSTIC MAP & SEASONAL PLANNER
          ------------------------------------------------------------- -->
     <section class="section-pad-tight-top" id="interactive-house">
       <div class="container">
         <div class="section-head-center reveal">
-          <div class="eyebrow-navy">Interactive Diagnostic Map</div>
+          <div class="eyebrow-navy">Interactive 6-Zone Diagnostic Map</div>
           <h2 class="section-h2">What Needs Fixing?</h2>
-          <p class="section-sub">Tap any zone below to uncover the common repairs and installations we carry out daily.
-          </p>
+          <p class="section-sub">Tap any interior or exterior zone below to uncover typical repair durations and
+            upfront ranges.</p>
         </div>
 
         <div class="zone-grid">
@@ -2087,6 +3054,14 @@
               <strong>Kitchen</strong>
               <span>Faucets, Disposals, Cabinets</span>
             </button>
+            <button type="button" class="zone-btn" aria-pressed="false" onclick="pickZone('exterior', this)">
+              <strong>Exterior &amp; Entry</strong>
+              <span>Smart Locks, Decking, Seals</span>
+            </button>
+            <button type="button" class="zone-btn" aria-pressed="false" onclick="pickZone('garage', this)">
+              <strong>Garage &amp; Utility</strong>
+              <span>Ceiling Racks, Seals, Sinks</span>
+            </button>
           </div>
 
           <div class="zone-detail-card" aria-live="polite">
@@ -2095,22 +3070,43 @@
             <p id="zDesc" style="font-size: 13.5px; color: var(--muted); margin: 4px 0 14px;">Entertainment setups, wall
               mounting, lighting &amp; structural trims.</p>
             <div id="zTasks">
-              <div class="zone-task-row"><span>Heavy Flat-Screen TV Wall Mounting</span><strong>~ 1.5 hrs</strong></div>
-              <div class="zone-task-row"><span>Drywall Anchor &amp; Patch Repairs</span><strong>~ 1 hr</strong></div>
-              <div class="zone-task-row"><span>Ceiling Fan Installation &amp; Balancing</span><strong>~ 2 hrs</strong>
-              </div>
-              <div class="zone-task-row"><span>Curtain Rod &amp; Floating Shelf Mounts</span><strong>~ 1 hr</strong>
-              </div>
+              <div class="zone-task-row"><span>Heavy Flat-Screen TV Wall Mounting</span><strong>~ 1.5 hrs ·
+                  $135–$185</strong></div>
+              <div class="zone-task-row"><span>Drywall Anchor &amp; Patch Repairs</span><strong>~ 1 hr ·
+                  $120–$175</strong></div>
+              <div class="zone-task-row"><span>Ceiling Fan Installation &amp; Balancing</span><strong>~ 2 hrs ·
+                  $145–$210</strong></div>
+              <div class="zone-task-row"><span>Curtain Rod &amp; Floating Shelf Mounts</span><strong>~ 1 hr ·
+                  $95–$140</strong></div>
             </div>
             <a href="#quote-calculator" class="btn-gold btn-full" style="margin-top: 18px;">Schedule This Zone <i
                 class="fas fa-arrow-right" aria-hidden="true"></i></a>
           </div>
         </div>
+
+        <div class="season-card reveal">
+          <div class="season-top">
+            <div>
+              <div class="eyebrow-navy" style="margin-bottom: 2px;">Preventative Maintenance</div>
+              <h3 style="font-size: 18px; font-weight: 800; color: var(--navy);">Seasonal Home Inspection Checklist</h3>
+            </div>
+            <div class="season-tabs" id="seasonTabs" role="tablist">
+              <button type="button" class="season-tab active" role="tab" aria-selected="true"
+                data-season="spring">Spring</button>
+              <button type="button" class="season-tab" role="tab" aria-selected="false"
+                data-season="summer">Summer</button>
+              <button type="button" class="season-tab" role="tab" aria-selected="false" data-season="fall">Fall</button>
+              <button type="button" class="season-tab" role="tab" aria-selected="false"
+                data-season="winter">Winter</button>
+            </div>
+          </div>
+          <div class="season-grid" id="seasonGrid"></div>
+        </div>
       </div>
     </section>
 
     <!-- -------------------------------------------------------------
-         ZERO FRICTION WORKFLOW
+         ZERO FRICTION WORKFLOW + VAN WORKSHOP
          ------------------------------------------------------------- -->
     <section class="section-pad-tight-top" id="how-it-works">
       <div class="container">
@@ -2122,43 +3118,72 @@
           <div class="step-box reveal">
             <div class="step-num-gold">01</div>
             <h4>Tell Us The Job</h4>
-            <p style="font-size: 13.5px; color: var(--muted);">Use our interactive estimator to list tasks and get an
-              upfront scope of work.</p>
+            <p style="font-size: 13.5px; color: var(--muted);">Use our interactive estimator or rate directory to list
+              tasks and get an upfront scope of work.</p>
           </div>
           <div class="step-box reveal">
             <div class="step-num-gold">02</div>
             <h4>Schedule A Visit</h4>
-            <p style="font-size: 13.5px; color: var(--muted);">Choose a guaranteed arrival window with real-time
-              dispatch updates.</p>
+            <p style="font-size: 13.5px; color: var(--muted);">Choose a guaranteed 60-minute arrival window with live
+              SMS dispatch tracking.</p>
           </div>
           <div class="step-box reveal">
             <div class="step-num-gold">03</div>
             <h4>We Fix It Right</h4>
             <p style="font-size: 13.5px; color: var(--muted);">Master handyman arrives with commercial-grade tools and
-              backs all work.</p>
+              backs all work for 12 months.</p>
+          </div>
+        </div>
+
+        <div class="van-banner reveal">
+          <div>
+            <div class="hero-eyebrow" style="margin-bottom: 4px;">Commercial Mobile Workshop</div>
+            <h3 style="font-size: 20px; font-weight: 800;">98.4% First-Visit Completion</h3>
+            <p style="font-size: 13px; color: #CBD5E1; margin-top: 4px;">Every company van carries 350+ hardware SKUs,
+              valves, switches, and HEPA dust control.</p>
+          </div>
+          <div class="van-grid">
+            <div class="van-pill"><strong>Festool HEPA Vac</strong><span>Dustless sanding &amp; cuts</span></div>
+            <div class="van-pill"><strong>Laser Leveling</strong><span>0.5mm mount accuracy</span></div>
+            <div class="van-pill"><strong>Brass &amp; PEX Kit</strong><span>1/4-turn valves stocked</span></div>
+            <div class="van-pill"><strong>Lutron &amp; GFCI</strong><span>Dimmers &amp; testers</span></div>
+            <div class="van-pill"><strong>250 lb Anchors</strong><span>SnapToggle &amp; Tapcons</span></div>
+            <div class="van-pill"><strong>Surface Care</strong><span>Booties &amp; drop cloths</span></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- -------------------------------------------------------------
-         WORKMANSHIP PROOF & PORTFOLIO
+         IMAGE-BASED PROOFS, TECHNICAL ANALYSIS & BEFORE/AFTER SLIDER
          ------------------------------------------------------------- -->
     <section class="section-pad-tight-top" id="before-after">
       <div class="container">
         <div class="section-head-center reveal">
-          <div class="eyebrow-navy">Workmanship Proof</div>
-          <h2 class="section-h2">See The Difference.</h2>
-          <p class="section-sub">Drag left and right to compare before restoration and after our finished installation.
-          </p>
+          <div class="eyebrow-navy">Image-Based Workmanship Proof &amp; Technical Analysis</div>
+          <h2 class="section-h2">See The Difference. Inspect Every Detail.</h2>
+          <p class="section-sub">Switch projects below and drag the slider to compare pre-repair condition against
+            finished execution, then inspect our field analysis logs.</p>
+        </div>
+
+        <div class="compare-tabs" id="compareTabs" role="tablist">
+          <button type="button" class="compare-tab active" role="tab" aria-selected="true"
+            data-project="kitchen">Kitchen Modernization (#KP-89)</button>
+          <button type="button" class="compare-tab" role="tab" aria-selected="false" data-project="plumbing">Plumbing
+            &amp; Valve Restoration (#PL-52)</button>
+          <button type="button" class="compare-tab" role="tab" aria-selected="false"
+            data-project="electrical">Electrical
+            &amp; Dimmer Upgrade (#EL-34)</button>
+          <button type="button" class="compare-tab" role="tab" aria-selected="false" data-project="carpentry">Carpentry
+            &amp; Door Alignment (#DR-22)</button>
         </div>
 
         <div class="compare-box reveal" id="compareBox">
-          <img class="compare-img"
+          <img class="compare-img" id="compareAfterImg"
             src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80"
             alt="After completed renovation" loading="lazy">
           <div class="compare-before">
-            <img class="compare-img"
+            <img class="compare-img" id="compareBeforeImg"
               src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80"
               alt="Before repair" loading="lazy">
           </div>
@@ -2171,25 +3196,137 @@
             aria-label="Before and after comparison slider">
         </div>
 
-        <div class="portfolio-2-grid">
-          <div class="port-card reveal">
-            <span style="font-size: 11px; font-weight: 800; color: var(--navy-mid); letter-spacing: 0.06em;">BLUEPRINT
-              SCHEMATIC #KP-89</span>
-            <h4>Kitchen Modernization — Commercial Faucet &amp; Floating Walnut Shelf</h4>
-            <p style="font-size: 13px; color: var(--muted);">Highland Park — Completed in 4 hours</p>
+        <div class="compare-telemetry reveal">
+          <div>
+            <strong id="cmpTitle" style="color: var(--navy);">Blueprint Schematic #KP-89 · Highland Park
+              Kitchen</strong>
+            <span id="cmpDesc" style="display: block; color: var(--muted); font-size: 12.5px;">Commercial pull-down
+              faucet, 3/4 HP disposal, soft-close hinge calibration &amp; stud-anchored walnut shelf.</span>
           </div>
-          <div class="port-card reveal">
-            <span style="font-size: 11px; font-weight: 800; color: var(--navy-mid); letter-spacing: 0.06em;">BLUEPRINT
-              #DR-22</span>
-            <h4>Carpentry &amp; Hardware — Solid Core Door Trimming &amp; Mortise Latch</h4>
-            <p style="font-size: 13px; color: var(--muted);">Oakwood District — Completed in 2 hours</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <span class="dir-price-pill" id="cmpTime">4.0 hrs on site</span>
+            <span class="dir-price-pill" style="background: var(--navy); color: var(--gold); border-color: var(--navy);"
+              id="cmpCost">Half-Day Pro ($340)</span>
           </div>
+        </div>
+
+        <!-- 4 Photo-Backed Proof & Root-Cause Analysis Cards -->
+        <div class="proof-analysis-grid">
+          <article class="proof-card reveal">
+            <div class="proof-media">
+              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+                alt="Completed kitchen faucet and floating walnut shelf installation" loading="lazy">
+              <span class="proof-overlay-tag">BLUEPRINT #KP-89 · KITCHEN</span>
+              <span class="proof-verified-pill">✓ Post-Job Inspection Passed</span>
+            </div>
+            <div class="proof-body">
+              <h4 class="proof-title">Kitchen Modernization — Commercial Faucet &amp; Floating Walnut Shelf</h4>
+              <div class="analysis-grid">
+                <div class="analysis-cell">
+                  <strong>Field Diagnosis</strong>
+                  Corroded multi-turn shutoff weeping under sink; sagging drywall shelf anchors.
+                </div>
+                <div class="analysis-cell">
+                  <strong>Technical Resolution</strong>
+                  Upgraded to 1/4-turn brass valves, braided lines &amp; 3/8" lag bolts into twin studs.
+                </div>
+              </div>
+              <div class="proof-metrics-row">
+                <span><i class="fas fa-map-marker-alt" style="color: var(--gold-hover);"></i> Highland Park</span>
+                <span><i class="fas fa-clock" style="color: var(--gold-hover);"></i> 4.0 hrs</span>
+                <span><i class="fas fa-check-circle" style="color: var(--success);"></i> Zero Leak Pressure Test</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-card reveal">
+            <div class="proof-media">
+              <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=900&q=80"
+                alt="Plumbing manifold and under-sink valve repair proof" loading="lazy">
+              <span class="proof-overlay-tag">BLUEPRINT #PL-52 · PLUMBING</span>
+              <span class="proof-verified-pill">✓ 65 PSI Hold Verified</span>
+            </div>
+            <div class="proof-body">
+              <h4 class="proof-title">Under-Sink Trap Re-Pipe &amp; Master Bath Wax Ring Restoration</h4>
+              <div class="analysis-grid">
+                <div class="analysis-cell">
+                  <strong>Field Diagnosis</strong>
+                  Slip-joint P-trap misalignment causing slow drip; rocking toilet breaking wax seal.
+                </div>
+                <div class="analysis-cell">
+                  <strong>Technical Resolution</strong>
+                  Rebuilt Schedule-40 trap assembly, shimmed toilet flange &amp; installed jumbo reinforced wax ring.
+                </div>
+              </div>
+              <div class="proof-metrics-row">
+                <span><i class="fas fa-map-marker-alt" style="color: var(--gold-hover);"></i> Lakewood</span>
+                <span><i class="fas fa-clock" style="color: var(--gold-hover);"></i> 2.0 hrs</span>
+                <span><i class="fas fa-check-circle" style="color: var(--success);"></i> Moisture Meter 0%</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-card reveal">
+            <div class="proof-media">
+              <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80"
+                alt="Electrical dimmer and ceiling fixture installation proof" loading="lazy">
+              <span class="proof-overlay-tag">BLUEPRINT #EL-34 · ELECTRICAL</span>
+              <span class="proof-verified-pill">✓ NEC Load &amp; GFCI Tested</span>
+            </div>
+            <div class="proof-body">
+              <h4 class="proof-title">Smart Lutron Dimmer Bank, Ceiling Fan &amp; GFCI Kitchen Upgrade</h4>
+              <div class="analysis-grid">
+                <div class="analysis-cell">
+                  <strong>Field Diagnosis</strong>
+                  LED flicker from incompatible rotary dimmers; ungrounded wet-zone countertop outlets.
+                </div>
+                <div class="analysis-cell">
+                  <strong>Technical Resolution</strong>
+                  Installed ELV-compatible smart dimmers, balanced 52" fan &amp; wired self-test 20A GFCIs.
+                </div>
+              </div>
+              <div class="proof-metrics-row">
+                <span><i class="fas fa-map-marker-alt" style="color: var(--gold-hover);"></i> Uptown</span>
+                <span><i class="fas fa-clock" style="color: var(--gold-hover);"></i> 2.5 hrs</span>
+                <span><i class="fas fa-check-circle" style="color: var(--success);"></i> Zero Flicker / Trip
+                  Verified</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof-card reveal">
+            <div class="proof-media">
+              <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=80"
+                alt="Precision door trimming and mortise latch carpentry proof" loading="lazy">
+              <span class="proof-overlay-tag">BLUEPRINT #DR-22 · CARPENTRY</span>
+              <span class="proof-verified-pill">✓ 2mm Reveal Tolerance</span>
+            </div>
+            <div class="proof-body">
+              <h4 class="proof-title">Carpentry &amp; Hardware — Solid Core Door Trimming &amp; Mortise Latch</h4>
+              <div class="analysis-grid">
+                <div class="analysis-cell">
+                  <strong>Field Diagnosis</strong>
+                  Seasonal humidity swelled top hinge rail; deadbolt misaligned by 4mm against strike.
+                </div>
+                <div class="analysis-cell">
+                  <strong>Technical Resolution</strong>
+                  Planed edge to 2mm reveal, anchored 3" frame screws &amp; mortised solid brass strike plate.
+                </div>
+              </div>
+              <div class="proof-metrics-row">
+                <span><i class="fas fa-map-marker-alt" style="color: var(--gold-hover);"></i> Oakwood District</span>
+                <span><i class="fas fa-clock" style="color: var(--gold-hover);"></i> 2.0 hrs</span>
+                <span><i class="fas fa-check-circle" style="color: var(--success);"></i> Smooth Single-Finger
+                  Latch</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- -------------------------------------------------------------
-         CRAFT STANDARD & REVIEWS
+         CRAFT STANDARD & VERIFIED REVIEWS
          ------------------------------------------------------------- -->
     <section class="section-pad-tight-top" id="reviews">
       <div class="container">
@@ -2197,8 +3334,43 @@
           <div class="eyebrow-navy">Craft Standard &amp; Client Feedback</div>
           <h2 class="section-h2">The Kind Of Work People Remember.</h2>
         </div>
-        <div class="reviews-4-grid">
-          <article class="rev-card reveal">
+
+        <div class="rating-summary reveal">
+          <div>
+            <div style="font-size: 38px; font-weight: 800; color: var(--navy); line-height: 1;">4.9 <span
+                style="font-size: 20px; color: var(--gold-hover);">★</span></div>
+            <div style="font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 4px;">1,420+ Verified Jobs
+            </div>
+          </div>
+
+          <div class="rating-bars">
+            <div class="rating-row"><span>5★</span>
+              <div class="rating-track">
+                <div class="rating-fill" style="width: 91%;"></div>
+              </div><span>91%</span>
+            </div>
+            <div class="rating-row"><span>4★</span>
+              <div class="rating-track">
+                <div class="rating-fill" style="width: 7%;"></div>
+              </div><span>7%</span>
+            </div>
+            <div class="rating-row"><span>3★</span>
+              <div class="rating-track">
+                <div class="rating-fill" style="width: 2%;"></div>
+              </div><span>2%</span>
+            </div>
+          </div>
+
+          <div class="rev-filters" id="revFilters" role="group" aria-label="Filter reviews">
+            <button type="button" class="rev-filter-btn active" data-trade="all">All Trades</button>
+            <button type="button" class="rev-filter-btn" data-trade="plumbing">Plumbing</button>
+            <button type="button" class="rev-filter-btn" data-trade="carpentry">Carpentry</button>
+            <button type="button" class="rev-filter-btn" data-trade="electrical">Electrical</button>
+          </div>
+        </div>
+
+        <div class="reviews-4-grid" id="reviewsGrid">
+          <article class="rev-card reveal" data-trade="plumbing">
             <div>
               <div style="color: var(--gold-hover); margin-bottom: 8px;" aria-label="5 out of 5 stars">★★★★★</div>
               <p>"Booked them for 4 separate repairs: two leaking faucets, a hanging light, and a stubborn door. Knocked
@@ -2206,11 +3378,11 @@
             </div>
             <div class="rev-author">
               <strong style="display: block; color: var(--navy);">Sarah Jenkins</strong>
-              <span style="font-size: 12px; color: #15803D; font-weight: 700;">✓ Verified Client</span>
+              <span style="font-size: 12px; color: #15803D; font-weight: 700;">✓ Verified Client · Highland Park</span>
             </div>
           </article>
 
-          <article class="rev-card reveal">
+          <article class="rev-card reveal" data-trade="carpentry">
             <div>
               <div style="color: var(--gold-hover); margin-bottom: 8px;" aria-label="5 out of 5 stars">★★★★★</div>
               <p>"Installed a 75-inch TV into concrete brick and patched old drywall anchor tears so clean you can't
@@ -2218,23 +3390,23 @@
             </div>
             <div class="rev-author">
               <strong style="display: block; color: var(--navy);">David Lin</strong>
-              <span style="font-size: 12px; color: #15803D; font-weight: 700;">✓ Verified Client</span>
+              <span style="font-size: 12px; color: #15803D; font-weight: 700;">✓ Verified Client · Uptown</span>
             </div>
           </article>
 
-          <article class="rev-card reveal">
+          <article class="rev-card reveal" data-trade="electrical">
             <div>
               <div style="color: var(--gold-hover); margin-bottom: 8px;" aria-label="5 out of 5 stars">★★★★★</div>
-              <p>"Upfront pricing, on time, and left the work area cleaner than when he arrived. Our go-to handyman
-                service moving forward."</p>
+              <p>"Upfront pricing, on time, and left the work area cleaner than when he arrived. Replaced 3 ceiling fans
+                and smart dimmers effortlessly."</p>
             </div>
             <div class="rev-author">
               <strong style="display: block; color: var(--navy);">Marcus Bennett</strong>
-              <span style="font-size: 12px; color: #15803D; font-weight: 700;">✓ Verified Client</span>
+              <span style="font-size: 12px; color: #15803D; font-weight: 700;">✓ Verified Client · Lakewood</span>
             </div>
           </article>
 
-          <article class="rev-card reveal">
+          <article class="rev-card reveal" data-trade="plumbing">
             <div>
               <div style="color: var(--gold-hover); margin-bottom: 8px;" aria-label="5 out of 5 stars">★★★★★</div>
               <p>"Replaced our kitchen disposal and re-caulked both master baths in a single morning. A+ communication."
@@ -2242,7 +3414,7 @@
             </div>
             <div class="rev-author">
               <strong style="display: block; color: var(--navy);">Elena Rostova</strong>
-              <span style="font-size: 12px; color: #15803D; font-weight: 700;">✓ Verified Client</span>
+              <span style="font-size: 12px; color: #15803D; font-weight: 700;">✓ Verified Client · Oakwood</span>
             </div>
           </article>
         </div>
@@ -2250,35 +3422,190 @@
     </section>
 
     <!-- -------------------------------------------------------------
-         INSTANT ESTIMATION ENGINE
+         END-TO-END INSTANT ESTIMATION ENGINE
          ------------------------------------------------------------- -->
     <section class="section-pad-tight-top" id="quote-calculator">
       <div class="container">
         <div class="quote-box reveal">
           <div class="eyebrow-navy">Instant Estimation Engine</div>
           <h2 class="section-h2">Not Sure What It Will Cost?</h2>
-          <p style="font-size: 13.5px; color: var(--muted);">Step 01: Select all repair areas that apply to your home
-            project, then enter your contact info for a fast quote.</p>
+          <p style="font-size: 13.5px; color: var(--muted);">Step 01: Select repair categories below (or add specific
+            tasks from the Rate Directory). Multi-trade bookings automatically unlock a 12% bundle savings.</p>
 
-          <div class="cat-chips" id="catChips">
-            <button type="button" class="cat-chip selected" aria-pressed="true">Plumbing Repairs</button>
-            <button type="button" class="cat-chip" aria-pressed="false">Lighting &amp; Power</button>
-            <button type="button" class="cat-chip" aria-pressed="false">Carpentry &amp; Doors</button>
-            <button type="button" class="cat-chip" aria-pressed="false">TV &amp; Wall Mounts</button>
-            <button type="button" class="cat-chip" aria-pressed="false">Drywall &amp; Surfaces</button>
-            <button type="button" class="cat-chip" aria-pressed="false">Other General Fix</button>
-          </div>
+          <div class="est-layout">
+            <div>
+              <div class="cat-chips" id="catChips">
+                <button type="button" class="cat-chip selected" aria-pressed="true" data-min="115" data-max="175"
+                  data-hrs="1.5"><span>Plumbing Repairs</span><span>$115–$175</span></button>
+                <button type="button" class="cat-chip" aria-pressed="false" data-min="110" data-max="180"
+                  data-hrs="1.5"><span>Lighting &amp; Power</span><span>$110–$180</span></button>
+                <button type="button" class="cat-chip" aria-pressed="false" data-min="125" data-max="210"
+                  data-hrs="2.0"><span>Carpentry &amp; Doors</span><span>$125–$210</span></button>
+                <button type="button" class="cat-chip" aria-pressed="false" data-min="135" data-max="195"
+                  data-hrs="1.5"><span>TV &amp; Wall Mounts</span><span>$135–$195</span></button>
+                <button type="button" class="cat-chip" aria-pressed="false" data-min="120" data-max="185"
+                  data-hrs="1.5"><span>Drywall &amp; Surfaces</span><span>$120–$185</span></button>
+                <button type="button" class="cat-chip" aria-pressed="false" data-min="95" data-max="150"
+                  data-hrs="1.0"><span>Other General Fix</span><span>$95–$150</span></button>
+              </div>
 
-          <form id="quickQuoteForm" novalidate>
-            <div class="quote-form-grid">
-              <input type="text" class="quote-input" id="qName" placeholder="Full Name" autocomplete="name" required>
-              <input type="tel" class="quote-input" id="qPhone" placeholder="Phone Number" autocomplete="tel" required>
-              <input type="text" class="quote-input" id="qZip" placeholder="ZIP Code" inputmode="numeric" required>
+              <form id="quickQuoteForm" novalidate>
+                <div class="quote-form-grid">
+                  <div>
+                    <label class="quote-label" for="qProp">Property Type</label>
+                    <select class="quote-input" id="qProp">
+                      <option value="Single-Family Home">Single-Family Home</option>
+                      <option value="Condo / Townhome (COI Ready)">Condo / Townhome (COI Ready)</option>
+                      <option value="Commercial / Office">Commercial / Office</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="quote-label" for="qWindow">Arrival Window</label>
+                    <select class="quote-input" id="qWindow">
+                      <option value="Same-Week Morning (8am–11am)">Same-Week Morning (8am–11am)</option>
+                      <option value="Same-Week Afternoon (12pm–4pm)">Same-Week Afternoon (12pm–4pm)</option>
+                      <option value="Next-Day Priority (+$25)">Next-Day Priority (+$25)</option>
+                      <option value="Saturday Dispatch">Saturday Dispatch</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="quote-form-grid">
+                  <div>
+                    <label class="quote-label" for="qName">Full Name</label>
+                    <input type="text" class="quote-input" id="qName" placeholder="Full Name" autocomplete="name"
+                      required>
+                  </div>
+                  <div>
+                    <label class="quote-label" for="qPhone">Phone Number</label>
+                    <input type="tel" class="quote-input" id="qPhone" placeholder="Phone Number" autocomplete="tel"
+                      required>
+                  </div>
+                </div>
+
+                <div class="quote-form-grid">
+                  <div>
+                    <label class="quote-label" for="qZip">ZIP Code</label>
+                    <input type="text" class="quote-input" id="qZip" placeholder="ZIP Code" inputmode="numeric"
+                      maxlength="5" required>
+                  </div>
+                  <div>
+                    <label class="quote-label" for="qNotes">Task Notes (Optional)</label>
+                    <input type="text" class="quote-input" id="qNotes" placeholder="e.g. Faucet swap + 75&quot; TV">
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-gold btn-full">Get Tailored Estimate <i class="fas fa-arrow-right"
+                    aria-hidden="true"></i></button>
+                <div class="quote-feedback" id="quoteFeedback" role="status" aria-live="polite"></div>
+              </form>
             </div>
-            <button type="submit" class="btn-gold btn-full">Get Tailored Estimate <i class="fas fa-arrow-right"
-                aria-hidden="true"></i></button>
-            <div class="quote-feedback" id="quoteFeedback" role="status" aria-live="polite"></div>
-          </form>
+
+            <aside class="est-telemetry-card" aria-label="Live Estimate Summary">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span style="font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.08em;">LIVE
+                  ESTIMATE</span>
+                <span style="font-size: 11px; color: #CBD5E1;">No Deposit Required</span>
+              </div>
+              <div class="est-row"><span>Categories</span><strong id="sumCats" style="color: #FFFFFF;">1</strong>
+              </div>
+              <div class="est-row"><span>Est. Duration</span><strong id="sumHrs" style="color: #FFFFFF;">~ 1.5
+                  hrs</strong></div>
+              <div class="est-row"><span>Suggested Block</span><strong id="sumBlock" style="color: #FFFFFF;">2-Hour
+                  Punch List</strong></div>
+              <div class="est-row"><span>Trip / Callout Fee</span><strong style="color: #4ADE80;">$0 (Waived)</strong>
+              </div>
+
+              <div id="punchWrap" style="display: none;">
+                <span style="font-size: 11px; font-weight: 700; color: #CBD5E1; display: block; margin-top: 10px;">ADDED
+                  DIRECTORY TASKS:</span>
+                <div class="punch-items-box" id="punchItemsBox"></div>
+              </div>
+
+              <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2);">
+                <span style="font-size: 11.5px; color: #CBD5E1; display: block;">Estimated Total Range</span>
+                <strong id="sumRange" style="font-size: 26px; color: var(--gold); line-height: 1.2;">$115 –
+                  $175</strong>
+                <span style="font-size: 11.5px; color: #CBD5E1; display: block; margin-top: 4px;">Includes standard
+                  anchors, drop cloths &amp; 12-month warranty.</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         SERVICE COVERAGE & FAQ ACCORDION
+         ------------------------------------------------------------- -->
+    <section class="section-pad-tight-top" id="faq">
+      <div class="container faq-grid">
+        <div class="coverage-panel reveal">
+          <div class="hero-eyebrow" style="margin-bottom: 4px;">Metro Dispatch Coverage</div>
+          <h3 style="font-size: 22px; font-weight: 800;">Active Zones · Zero Mileage Fee</h3>
+          <p style="font-size: 13px; color: #CBD5E1; margin-top: 6px;">GPS-dispatched company vans serve residential
+            homes, high-rise condos, and commercial offices Mon – Sat.</p>
+          <div class="area-chips">
+            <span class="area-chip">Highland Park</span>
+            <span class="area-chip">Uptown</span>
+            <span class="area-chip">Oakwood District</span>
+            <span class="area-chip">Lakewood</span>
+            <span class="area-chip">Preston Hollow</span>
+            <span class="area-chip">Bishop Arts</span>
+          </div>
+          <div
+            style="border-top: 1px solid rgba(255,255,255,0.14); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: #E2E8F0;">
+            <div><i class="fas fa-file-contract" style="color: var(--gold); width: 20px;"></i> Same-day HOA &amp; Condo
+              COIs issued</div>
+            <div><i class="fas fa-shield-alt" style="color: var(--gold); width: 20px;"></i> $2,000,000 General Liability
+              Coverage</div>
+            <div><i class="fas fa-credit-card" style="color: var(--gold); width: 20px;"></i> Pay after walkthrough via
+              Card or ACH</div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="eyebrow-navy">Frequently Asked Questions</div>
+          <h2 class="section-h2" style="margin-bottom: 16px;">Clear Answers Upfront.</h2>
+          <div class="faq-list" id="faqList">
+            <div class="faq-item open">
+              <button type="button" class="faq-btn" aria-expanded="true">
+                <span>Do I need to supply faucets, light fixtures, or TV brackets?</span>
+                <i class="fas fa-plus" aria-hidden="true"></i>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p>If you already purchased a fixture, we install it right out of the box. Our vans also stock
+                    universal heavy-duty TV mounts, supply lines, brass valves, dimmers, and masonry/drywall anchors.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span>Are your craftsmen background-checked employees?</span>
+                <i class="fas fa-plus" aria-hidden="true"></i>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p>Yes — 100% of our technicians are full-time, background-checked W-2 employees driving stocked
+                    HANDYMAN™ vans, never random subcontractors.</p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span>How does the 12-Month Workmanship Warranty work?</span>
+                <i class="fas fa-plus" aria-hidden="true"></i>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p>If any mount loosens, a seal leaks, or a repair fails within 12 months of completion, we send a
+                    craftsman back to make it right at zero labor cost.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2321,6 +3648,7 @@
             <li><a href="#services">Electrical &amp; Fixtures</a></li>
             <li><a href="#services">Carpentry &amp; Assembly</a></li>
             <li><a href="#services">Walls &amp; Surfaces</a></li>
+            <li><a href="#rate-directory">Upfront Rate Directory</a></li>
           </ul>
         </div>
 
@@ -2329,8 +3657,9 @@
           <ul class="footer-links">
             <li><a href="#how-it-works">How It Works</a></li>
             <li><a href="#interactive-house">Interactive Home Map</a></li>
-            <li><a href="#before-after">Before &amp; After Slider</a></li>
+            <li><a href="#before-after">Image Proof &amp; Analysis</a></li>
             <li><a href="#reviews">Verified Reviews</a></li>
+            <li><a href="#faq">Coverage &amp; FAQ</a></li>
           </ul>
         </div>
 
@@ -2370,11 +3699,11 @@
       const obs = new IntersectionObserver((entries) => {
         entries.forEach((e, i) => {
           if (e.isIntersecting) {
-            setTimeout(() => e.target.classList.add('visible'), i * 40);
+            setTimeout(() => e.target.classList.add('visible'), i * 35);
             obs.unobserve(e.target);
           }
         });
-      }, { threshold: 0.08 });
+      }, { threshold: 0.06 });
       document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
       /* 2. Sticky Header Scroll State, Progress Bar & Dynamic Anchor Offset */
@@ -2402,7 +3731,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', syncHeaderOffset);
 
-      /* 3. Desktop Services Dropdown */
+      /* 3. Desktop Services Dropdown & Scroll-Spy */
       const dropdown = document.getElementById('servicesDropdown');
       const dropdownBtn = document.getElementById('servicesDropdownBtn');
 
@@ -2428,8 +3757,7 @@
         });
       }
 
-      /* 4. Scroll-Spy Active Link Highlighting */
-      const sections = ['services', 'interactive-house', 'how-it-works', 'before-after', 'reviews']
+      const sections = ['services', 'interactive-house', 'how-it-works', 'before-after', 'reviews', 'faq']
         .map(id => document.getElementById(id))
         .filter(Boolean);
       const spyLinks = document.querySelectorAll('[data-section]');
@@ -2447,7 +3775,7 @@
         sections.forEach(s => spy.observe(s));
       }
 
-      /* 5. Mobile Drawer & Services Accordion */
+      /* 4. Mobile Drawer & Accordion */
       const toggleBtn = document.getElementById('mobileMenuToggle');
       const closeBtn = document.getElementById('mobileDrawerClose');
       const drawer = document.getElementById('mobileDrawer');
@@ -2499,25 +3827,373 @@
       });
 
       window.addEventListener('resize', () => {
-        if (window.innerWidth > 1024 && drawer.classList.contains('open')) {
+        if (window.innerWidth > 1080 && drawer.classList.contains('open')) {
           closeDrawer();
         }
       });
 
-      /* 6. Before / After Slider (Clip-Path Sync) */
+      /* 5. Hero ZIP Dispatch Checker */
+      const heroZipForm = document.getElementById('heroZipForm');
+      const heroZipInput = document.getElementById('heroZipInput');
+      const heroZipStatus = document.getElementById('heroZipStatus');
+      const qZipInput = document.getElementById('qZip');
+
+      if (heroZipForm && heroZipInput && heroZipStatus) {
+        heroZipForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const z = heroZipInput.value.replace(/\D/g, '').slice(0, 5);
+          heroZipInput.value = z;
+          if (z.length !== 5) {
+            heroZipStatus.className = 'hero-zip-status show err';
+            heroZipStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i><span>Please enter a valid 5-digit ZIP code.</span>';
+            return;
+          }
+          if (qZipInput) qZipInput.value = z;
+          heroZipStatus.className = 'hero-zip-status show ok';
+          heroZipStatus.innerHTML = `<i class="fas fa-check-circle"></i><span>Zone ${z} active: 2 vans nearby · Next open slot Tomorrow 8:30 AM ($0 trip fee).</span>`;
+        });
+      }
+
+      /* 6. Interactive Rate Directory & Punch List */
+      const dirTasks = [
+        { id: 'pl1', trade: 'plumbing', label: 'Plumbing', title: 'Kitchen / Bath Faucet Swap', hrs: 1.5, min: 135, max: 185, cat: 'Plumbing Repairs' },
+        { id: 'pl2', trade: 'plumbing', label: 'Plumbing', title: 'Toilet Wax Ring & Fill Valve', hrs: 1.5, min: 130, max: 180, cat: 'Plumbing Repairs' },
+        { id: 'pl3', trade: 'plumbing', label: 'Plumbing', title: 'Garbage Disposal Replacement', hrs: 1.5, min: 140, max: 195, cat: 'Plumbing Repairs' },
+        { id: 'el1', trade: 'electrical', label: 'Electrical', title: 'Ceiling Fan Install & Balance', hrs: 1.5, min: 145, max: 210, cat: 'Lighting & Power' },
+        { id: 'el2', trade: 'electrical', label: 'Electrical', title: 'Smart Dimmer Bank (Up to 3)', hrs: 1.0, min: 110, max: 165, cat: 'Lighting & Power' },
+        { id: 'el3', trade: 'electrical', label: 'Electrical', title: 'Chandelier or GFCI Upgrade', hrs: 1.5, min: 125, max: 185, cat: 'Lighting & Power' },
+        { id: 'cp1', trade: 'carpentry', label: 'Carpentry & TV', title: 'Heavy TV Mount (Drywall/Brick)', hrs: 1.5, min: 135, max: 195, cat: 'TV & Wall Mounts' },
+        { id: 'cp2', trade: 'carpentry', label: 'Carpentry & TV', title: 'Door Trimming & Mortise Latch', hrs: 1.5, min: 120, max: 175, cat: 'Carpentry & Doors' },
+        { id: 'cp3', trade: 'carpentry', label: 'Carpentry & TV', title: 'Wardrobe / Shelving Stud Mount', hrs: 2.0, min: 155, max: 225, cat: 'Carpentry & Doors' },
+        { id: 'sf1', trade: 'surfaces', label: 'Surfaces', title: 'Drywall Hole Patch & Texture', hrs: 1.5, min: 125, max: 185, cat: 'Drywall & Surfaces' },
+        { id: 'sf2', trade: 'surfaces', label: 'Surfaces', title: 'Tub & Shower Silicone Re-Caulk', hrs: 1.5, min: 120, max: 170, cat: 'Drywall & Surfaces' },
+        { id: 'sf3', trade: 'surfaces', label: 'Surfaces', title: 'Gallery Wall & Heavy Mirror', hrs: 1.0, min: 95, max: 145, cat: 'Drywall & Surfaces' }
+      ];
+
+      let punchList = [];
+      let dirTrade = 'all';
+      let dirQuery = '';
+      const dirGrid = document.getElementById('dirGrid');
+      const dirSearch = document.getElementById('dirSearch');
+
+      function renderDirectory() {
+        if (!dirGrid) return;
+        const q = dirQuery.trim().toLowerCase();
+        const list = dirTasks.filter(t => {
+          const mTrade = dirTrade === 'all' || t.trade === dirTrade;
+          const mQ = !q || t.title.toLowerCase().includes(q) || t.label.toLowerCase().includes(q);
+          return mTrade && mQ;
+        });
+
+        dirGrid.innerHTML = list.map(t => {
+          const added = punchList.some(p => p.id === t.id);
+          return `
+            <div class="dir-card">
+              <div>
+                <div class="dir-card-top">
+                  <span class="dir-trade-label">${t.label}</span>
+                  <span class="dir-price-pill">$${t.min}–$${t.max}</span>
+                </div>
+                <strong style="display: block; font-size: 14px; color: var(--navy); margin-top: 4px;">${t.title}</strong>
+              </div>
+              <div class="dir-card-foot">
+                <span><i class="fas fa-clock" style="color: var(--gold-hover);"></i> ~${t.hrs} hrs</span>
+                <button type="button" class="dir-add-btn ${added ? 'added' : ''}" data-id="${t.id}">
+                  ${added ? '✓ Added' : '+ Add Task'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        dirGrid.querySelectorAll('.dir-add-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const task = dirTasks.find(x => x.id === btn.dataset.id);
+            if (!task) return;
+            if (punchList.some(p => p.id === task.id)) {
+              punchList = punchList.filter(p => p.id !== task.id);
+            } else {
+              punchList.push(task);
+            }
+            renderDirectory();
+            updateEstimator();
+          });
+        });
+      }
+
+      document.querySelectorAll('#dirTabs .dir-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#dirTabs .dir-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          dirTrade = tab.dataset.trade;
+          renderDirectory();
+        });
+      });
+
+      if (dirSearch) {
+        dirSearch.addEventListener('input', () => {
+          dirQuery = dirSearch.value;
+          renderDirectory();
+        });
+      }
+
+      /* 7. Seasonal Maintenance Planner */
+      const seasonMap = {
+        spring: [
+          ['Window & Siding Caulk', 'Inspect and re-seal perimeter joints before heavy rain.'],
+          ['Deck Fastener Tightening', 'Replace popped nails with coated screws and swap weathered boards.'],
+          ['Storm Door Closer Tune', 'Adjust hydraulic closers and re-screen patio door panels.'],
+          ['Exhaust Fan Cleaning', 'Clear bath fan housings and verify damper airflow.']
+        ],
+        summer: [
+          ['Ceiling Fan Balancing', 'Eliminate bedroom fan wobble and tighten downrod pins.'],
+          ['Blackout Curtain Mounts', 'Anchor heavy thermal rod brackets into wall studs.'],
+          ['Outdoor GFCI Upgrades', 'Install weather-resistant outlets with in-use covers.'],
+          ['Garage Ceiling Racks', 'Lag-bolt overhead storage racks directly into joists.']
+        ],
+        fall: [
+          ['Door Weatherstripping', 'Seal threshold gaps and garage door bottom sweeps.'],
+          ['Drywall & Trim Touch-Ups', 'Patch scuffs, nail pops & baseboard dings pre-holidays.'],
+          ['Smoke & CO Detectors', 'Swap expired hardwired units and test interconnects.'],
+          ['Under-Sink Leak Check', 'Inspect P-traps and refresh kitchen sink silicone.']
+        ],
+        winter: [
+          ['Sticking Door Planing', 'Trim swollen jamb edges and align mortise latches.'],
+          ['Media Wall & Dimmers', 'Flush-mount living room TVs and install Lutron dimmers.'],
+          ['Closet Rod & Shelving', 'Install double-hang rods and floating closet towers.'],
+          ['1/4-Turn Valve Swap', 'Replace stiff multi-turn shutoffs with brass ball valves.']
+        ]
+      };
+
+      const seasonGrid = document.getElementById('seasonGrid');
+      function renderSeason(k) {
+        if (!seasonGrid || !seasonMap[k]) return;
+        seasonGrid.innerHTML = seasonMap[k].map(x => `
+          <div class="season-pill">
+            <strong style="display: block; font-size: 13px; color: var(--navy); margin-bottom: 3px;"><i class="fas fa-check-circle" style="color: var(--gold-hover); margin-right: 5px;"></i>${x[0]}</strong>
+            <span style="font-size: 12px; color: var(--muted);">${x[1]}</span>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('#seasonTabs .season-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#seasonTabs .season-tab').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          renderSeason(tab.dataset.season);
+        });
+      });
+      renderSeason('spring');
+
+      /* 8. Before / After Slider & Project Switcher */
       const compareBox = document.getElementById('compareBox');
       const compareRange = document.getElementById('compareRange');
+      const compareAfterImg = document.getElementById('compareAfterImg');
+      const compareBeforeImg = document.getElementById('compareBeforeImg');
+      const cmpTitle = document.getElementById('cmpTitle');
+      const cmpDesc = document.getElementById('cmpDesc');
+      const cmpTime = document.getElementById('cmpTime');
+      const cmpCost = document.getElementById('cmpCost');
+
+      const projectProofs = {
+        kitchen: {
+          img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+          title: 'Blueprint Schematic #KP-89 · Highland Park Kitchen',
+          desc: 'Commercial pull-down faucet, 3/4 HP disposal, soft-close hinge calibration & stud-anchored walnut shelf.',
+          time: '4.0 hrs on site',
+          cost: 'Half-Day Pro ($340)'
+        },
+        plumbing: {
+          img: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=80',
+          title: 'Blueprint Schematic #PL-52 · Lakewood Plumbing Restoration',
+          desc: 'Under-sink Schedule-40 P-trap rebuild, 1/4-turn brass valves & master bath reinforced toilet wax ring.',
+          time: '2.0 hrs on site',
+          cost: '2-Hour Punch List ($185)'
+        },
+        electrical: {
+          img: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80',
+          title: 'Blueprint Schematic #EL-34 · Uptown Electrical Upgrade',
+          desc: 'ELV Lutron smart dimmer bank, 52" fan balancing & NEC-tested 20A kitchen GFCI protection.',
+          time: '2.5 hrs on site',
+          cost: '2-Hr + Extension ($245)'
+        },
+        carpentry: {
+          img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80',
+          title: 'Blueprint Schematic #DR-22 · Oakwood Door & Mortise Carpentry',
+          desc: 'Solid-core door planed to 2mm reveal, 3" structural hinge screws & solid brass strike alignment.',
+          time: '2.0 hrs on site',
+          cost: '2-Hour Punch List ($185)'
+        }
+      };
+
       if (compareBox && compareRange) {
         compareRange.addEventListener('input', () => {
           compareBox.style.setProperty('--pos', `${compareRange.value}%`);
         });
       }
 
-      /* 7. Quote Chips & Form Validation */
-      document.querySelectorAll('#catChips .cat-chip').forEach(chip => {
+      document.querySelectorAll('#compareTabs .compare-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#compareTabs .compare-tab').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          const p = projectProofs[tab.dataset.project];
+          if (p) {
+            compareAfterImg.src = p.img;
+            compareBeforeImg.src = p.img;
+            cmpTitle.textContent = p.title;
+            cmpDesc.textContent = p.desc;
+            cmpTime.textContent = p.time;
+            cmpCost.textContent = p.cost;
+            compareRange.value = 50;
+            compareBox.style.setProperty('--pos', '50%');
+          }
+        });
+      });
+
+      /* 9. Review Trade Filter */
+      document.querySelectorAll('#revFilters .rev-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#revFilters .rev-filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.trade;
+          document.querySelectorAll('#reviewsGrid .rev-card').forEach(c => {
+            c.classList.toggle('hidden-card', !(f === 'all' || c.dataset.trade === f));
+          });
+        });
+      });
+
+      /* 10. Real-Time Estimator & Punch List Sync */
+      const chips = document.querySelectorAll('#catChips .cat-chip');
+      const qWindow = document.getElementById('qWindow');
+      const qNotes = document.getElementById('qNotes');
+      const sumCats = document.getElementById('sumCats');
+      const sumHrs = document.getElementById('sumHrs');
+      const sumBlock = document.getElementById('sumBlock');
+      const sumRange = document.getElementById('sumRange');
+      const navPunchCount = document.getElementById('navPunchCount');
+      const punchWrap = document.getElementById('punchWrap');
+      const punchItemsBox = document.getElementById('punchItemsBox');
+
+      function updateEstimator() {
+        const activeChips = [...chips].filter(c => c.classList.contains('selected'));
+        let min = 0;
+        let max = 0;
+        let hrs = 0;
+
+        if (punchList.length > 0) {
+          punchList.forEach(t => {
+            min += t.min;
+            max += t.max;
+            hrs += t.hrs;
+          });
+          const pCats = new Set(punchList.map(t => t.cat));
+          activeChips.forEach(c => {
+            const label = c.querySelector('span')?.textContent.trim();
+            if (!pCats.has(label)) {
+              min += Number(c.dataset.min || 0);
+              max += Number(c.dataset.max || 0);
+              hrs += Number(c.dataset.hrs || 0);
+            }
+          });
+        } else {
+          activeChips.forEach(c => {
+            min += Number(c.dataset.min || 0);
+            max += Number(c.dataset.max || 0);
+            hrs += Number(c.dataset.hrs || 0);
+          });
+        }
+
+        const totalCount = punchList.length + activeChips.length;
+        if (totalCount >= 2) {
+          min = Math.round(min * 0.88);
+          max = Math.round(max * 0.88);
+        }
+        if (qWindow && qWindow.value.includes('Next-Day')) {
+          min += 25;
+          max += 25;
+        }
+
+        if (navPunchCount) navPunchCount.textContent = String(Math.max(activeChips.length, punchList.length));
+
+        if (punchWrap && punchItemsBox) {
+          if (punchList.length > 0) {
+            punchWrap.style.display = 'block';
+            punchItemsBox.innerHTML = punchList.map(t => `
+              <div class="punch-row">
+                <span>${t.title}</span>
+                <button type="button" class="punch-rm" data-rm="${t.id}" aria-label="Remove">✕</button>
+              </div>
+            `).join('');
+            punchItemsBox.querySelectorAll('.punch-rm').forEach(r => {
+              r.addEventListener('click', () => {
+                punchList = punchList.filter(p => p.id !== r.dataset.rm);
+                renderDirectory();
+                updateEstimator();
+              });
+            });
+          } else {
+            punchWrap.style.display = 'none';
+            punchItemsBox.innerHTML = '';
+          }
+        }
+
+        sumCats.textContent = String(activeChips.length);
+        sumHrs.textContent = hrs ? `~ ${hrs.toFixed(1).replace('.0', '')} hrs` : '0 hrs';
+
+        if (!hrs) {
+          sumBlock.textContent = 'Select a category';
+          sumRange.textContent = '$0';
+        } else if (hrs <= 2) {
+          sumBlock.textContent = '2-Hour Punch List ($185)';
+          sumRange.textContent = `$${min} – $${max}`;
+        } else if (hrs <= 4.5) {
+          sumBlock.textContent = 'Half-Day Pro ($340)';
+          sumRange.textContent = `$${min} – $${max}`;
+        } else {
+          sumBlock.textContent = 'Full-Day Master ($640)';
+          sumRange.textContent = `$${min} – $${max}`;
+        }
+      }
+
+      chips.forEach(chip => {
         chip.addEventListener('click', () => {
           const selected = chip.classList.toggle('selected');
           chip.setAttribute('aria-pressed', String(selected));
+          updateEstimator();
+        });
+      });
+
+      if (qWindow) qWindow.addEventListener('change', updateEstimator);
+
+      renderDirectory();
+      updateEstimator();
+
+      document.querySelectorAll('.quick-quote-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.category;
+          chips.forEach(c => {
+            if (c.querySelector('span')?.textContent.trim() === cat) {
+              c.classList.add('selected');
+              c.setAttribute('aria-pressed', 'true');
+            }
+          });
+          updateEstimator();
+          document.getElementById('quote-calculator')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('.select-tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (qNotes) qNotes.value = `Requested block: ${btn.dataset.tier}`;
+          document.getElementById('quote-calculator')?.scrollIntoView({ behavior: 'smooth' });
         });
       });
 
@@ -2526,14 +4202,15 @@
       if (quoteForm && feedback) {
         quoteForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const chosen = [...document.querySelectorAll('#catChips .cat-chip.selected')].map(c => c.textContent.trim());
+          const chosen = [...chips].filter(c => c.classList.contains('selected')).map(c => c.querySelector('span')?.textContent.trim());
           const name = document.getElementById('qName').value.trim();
           const phone = document.getElementById('qPhone').value.trim();
           const zip = document.getElementById('qZip').value.trim();
+          const prop = document.getElementById('qProp').value;
 
-          if (!chosen.length) {
+          if (!chosen.length && !punchList.length) {
             feedback.className = 'quote-feedback error';
-            feedback.textContent = 'Please select at least one repair category above.';
+            feedback.textContent = 'Please select at least one repair category or add a task from the directory.';
             return;
           }
           if (!name || !phone || !zip) {
@@ -2542,53 +4219,84 @@
             return;
           }
 
+          const ticket = `HM-${Math.floor(1000 + Math.random() * 8999)}`;
+          const scope = punchList.length ? punchList.map(t => t.title).join(', ') : chosen.join(', ');
           feedback.className = 'quote-feedback success';
-          feedback.textContent = `✓ Request received for ${name} (${zip}) — ${chosen.join(', ')}. Our dispatcher will reach out to ${phone} within 30 minutes (ID #HM-8842).`;
+          feedback.textContent = `✓ Dispatch Ticket #${ticket} confirmed for ${name} (${zip} · ${prop}). Scope: ${scope} (${sumRange.textContent}) for ${qWindow.value}. Our dispatcher will reach out to ${phone} within 15 minutes.`;
           quoteForm.reset();
         });
       }
+
+      /* 11. FAQ Accordion */
+      document.querySelectorAll('#faqList .faq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
     });
 
-    /* 8. Interactive Diagnostic Map Data */
+    /* 12. Interactive 6-Zone Diagnostic Map Data */
     const zones = {
       living: {
         title: 'Living Room',
         desc: 'Entertainment setups, wall mounting, lighting & structural trims.',
         tasks: [
-          ['Heavy Flat-Screen TV Wall Mounting', '~ 1.5 hrs'],
-          ['Drywall Anchor & Patch Repairs', '~ 1 hr'],
-          ['Ceiling Fan Installation & Balancing', '~ 2 hrs'],
-          ['Curtain Rod & Floating Shelf Mounts', '~ 1 hr']
+          ['Heavy Flat-Screen TV Wall Mounting', '~ 1.5 hrs · $135–$185'],
+          ['Drywall Anchor & Patch Repairs', '~ 1 hr · $120–$175'],
+          ['Ceiling Fan Installation & Balancing', '~ 2 hrs · $145–$210'],
+          ['Curtain Rod & Floating Shelf Mounts', '~ 1 hr · $95–$140']
         ]
       },
       kitchen: {
         title: 'Kitchen',
         desc: 'Faucets, garbage disposals, cabinet hardware & lighting.',
         tasks: [
-          ['Commercial Faucet & Sprayer Swap', '~ 1.5 hrs'],
-          ['Garbage Disposal Replacement', '~ 1.5 hrs'],
-          ['Cabinet Hinge & Drawer Alignment', '~ 1 hr'],
-          ['Under-Cabinet LED Strip Install', '~ 2 hrs']
+          ['Commercial Faucet & Sprayer Swap', '~ 1.5 hrs · $135–$190'],
+          ['Garbage Disposal Replacement', '~ 1.5 hrs · $140–$200'],
+          ['Cabinet Hinge & Drawer Alignment', '~ 1 hr · $95–$145'],
+          ['Under-Cabinet LED Strip Install', '~ 2 hrs · $130–$180']
         ]
       },
       bathroom: {
         title: 'Bathroom',
         desc: 'Toilets, vanities, exhaust fans & waterproof caulking.',
         tasks: [
-          ['Toilet Wax Ring & Valve Repair', '~ 1.5 hrs'],
-          ['Tub & Shower Silicone Re-Caulking', '~ 1.5 hrs'],
-          ['Vanity Faucet & Drain Assembly', '~ 1.5 hrs'],
-          ['Towel Bar & Mirror Anchoring', '~ 1 hr']
+          ['Toilet Wax Ring & Valve Repair', '~ 1.5 hrs · $135–$185'],
+          ['Tub & Shower Silicone Re-Caulking', '~ 1.5 hrs · $125–$175'],
+          ['Vanity Faucet & Drain Assembly', '~ 1.5 hrs · $140–$195'],
+          ['Towel Bar & Mirror Anchoring', '~ 1 hr · $95–$140']
         ]
       },
       bedroom: {
         title: 'Bedroom',
         desc: 'Wardrobes, closet shelving, interior doors & dimmers.',
         tasks: [
-          ['Flat-Pack Wardrobe Assembly', '~ 2.5 hrs'],
-          ['Interior Door Trimming & Latches', '~ 1.5 hrs'],
-          ['Smart Dimmer Switch Upgrade', '~ 1 hr'],
-          ['Custom Closet Shelving Mount', '~ 2 hrs']
+          ['Flat-Pack Wardrobe Assembly', '~ 2.5 hrs · $185–$265'],
+          ['Interior Door Trimming & Latches', '~ 1.5 hrs · $120–$175'],
+          ['Smart Dimmer Switch Upgrade', '~ 1 hr · $110–$155'],
+          ['Custom Closet Shelving Mount', '~ 2 hrs · $165–$230']
+        ]
+      },
+      exterior: {
+        title: 'Exterior & Entry',
+        desc: 'Smart deadbolts, deck boards, thresholds & weather seals.',
+        tasks: [
+          ['Smart Deadbolt & Video Doorbell', '~ 1.5 hrs · $125–$180'],
+          ['Deck Board & Stair Tread Swap', '~ 2 hrs · $175–$250'],
+          ['Door Threshold & Weatherstripping', '~ 1 hr · $105–$150'],
+          ['Motion Floodlight & Caulk Seal', '~ 1.5 hrs · $130–$185']
+        ]
+      },
+      garage: {
+        title: 'Garage & Utility',
+        desc: 'Overhead storage racks, door seals & utility sinks.',
+        tasks: [
+          ['Overhead Ceiling Rack Mounting', '~ 2.5 hrs · $210–$295'],
+          ['Garage Door Bottom Seal & Tune', '~ 1 hr · $105–$150'],
+          ['Heavy Tool Wall & Bike Hooks', '~ 1.5 hrs · $135–$185'],
+          ['Laundry Utility Sink & Shutoffs', '~ 1.5 hrs · $140–$195']
         ]
       }
     };

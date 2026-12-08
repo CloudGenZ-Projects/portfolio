@@ -130,6 +130,18 @@
       }
     }
 
+    @keyframes mapPing {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.75;
+      }
+
+      100% {
+        transform: scale(2.1);
+        opacity: 0;
+      }
+    }
+
     .live-dot {
       width: 8px;
       height: 8px;
@@ -265,12 +277,10 @@
       gap: 16px;
     }
 
-    /* Tablet & Mobile Quick-Jump Rail (Hidden on Desktop >= 1025px) */
     .nav-quick-rail {
       display: none;
     }
 
-    /* Live Scroll Progress Track */
     .nav-progress-track {
       position: absolute;
       left: 26px;
@@ -300,7 +310,6 @@
       letter-spacing: -0.01em;
     }
 
-    /* Tablet Center Live Status Pill */
     .tablet-status-pill {
       display: none;
       align-items: center;
@@ -315,7 +324,6 @@
       white-space: nowrap;
     }
 
-    /* Desktop Menu + Dropdown */
     .desktop-nav {
       display: flex;
       align-items: center;
@@ -327,7 +335,7 @@
     .nav-items {
       display: flex;
       align-items: center;
-      gap: clamp(12px, 1.7vw, 22px);
+      gap: clamp(12px, 1.5vw, 20px);
       list-style: none;
     }
 
@@ -467,7 +475,6 @@
       color: #94A3B8;
     }
 
-    /* Right Nav Action Controls */
     .nav-actions {
       display: flex;
       align-items: center;
@@ -521,7 +528,6 @@
       white-space: nowrap;
     }
 
-    /* Menu Pill Trigger (Tablet & Mobile) */
     .mobile-menu-toggle {
       display: none;
       height: 38px;
@@ -577,8 +583,16 @@
       background: var(--orange);
     }
 
-    /* --- Small Laptop (1025px – 1200px) --- */
-    @media (max-width: 1200px) and (min-width: 1025px) {
+    @media (max-width: 1240px) and (min-width: 1025px) {
+      .nav-top-row {
+        padding: 0 12px 0 18px;
+        gap: 10px;
+      }
+
+      .nav-items {
+        gap: 11px;
+      }
+
       .nav-phone-text {
         display: none;
       }
@@ -588,7 +602,6 @@
       }
     }
 
-    /* --- TABLET VIEW (769px – 1024px): Two-Tier Floating Command Dock --- */
     @media (max-width: 1024px) {
       .desktop-nav {
         display: none;
@@ -663,7 +676,6 @@
       }
     }
 
-    /* --- MOBILE VIEW (<= 768px): Edge-to-Edge Native App Header + Quick Rail --- */
     @media (max-width: 768px) {
       .floating-nav-wrap {
         top: 0;
@@ -691,7 +703,6 @@
 
       .nav-cta-btn {
         display: none;
-        /* Handled by dedicated orange Quote slot in Mobile Bottom App Dock */
       }
 
       .nav-quick-rail {
@@ -734,7 +745,7 @@
       }
     }
 
-    /* --- REDESIGNED COMMAND SHEET (Bottom Sheet on Mobile, Centered Card on Tablet) --- */
+    /* Command Sheet */
     .drawer-overlay {
       position: fixed;
       inset: 0;
@@ -854,7 +865,6 @@
       color: #FED7AA;
     }
 
-    /* 2-Column Visual Section Grid inside Command Sheet */
     .sheet-nav-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -901,7 +911,6 @@
       color: #FFFFFF;
     }
 
-    /* Expandable 8-Trade Accordion inside Sheet */
     .sheet-accordion {
       border-radius: 14px;
       background: var(--charcoal-mid);
@@ -1114,19 +1123,19 @@
 
     .t1 {
       top: 24px;
-      left: -16px;
+      left: 12px;
     }
 
     .t2 {
-      bottom: 28px;
-      right: -14px;
+      bottom: 24px;
+      right: 12px;
       animation-delay: 1.2s;
     }
 
     .rotating-badge {
       position: absolute;
-      top: -18px;
-      right: -14px;
+      top: -14px;
+      right: 12px;
       width: clamp(70px, 10vw, 94px);
       height: clamp(70px, 10vw, 94px);
       border-radius: 50%;
@@ -1161,6 +1170,7 @@
         position: static;
         animation: none;
         text-align: center;
+        white-space: normal;
         border: 1px solid var(--border);
         box-shadow: 0 6px 16px rgba(18, 20, 23, 0.06);
         font-size: 12px;
@@ -1333,7 +1343,6 @@
       line-height: 1.45;
     }
 
-    /* Tablet (2x4 wide photo cards) */
     @media (max-width: 1080px) and (min-width: 601px) {
       .selector-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1344,7 +1353,6 @@
       }
     }
 
-    /* Mobile (Compact Horizontal Media List Cards for Effortless Scanning) */
     @media (max-width: 600px) {
       .selector-grid {
         grid-template-columns: 1fr;
@@ -1363,6 +1371,8 @@
         position: static;
         width: 108px;
         height: 100%;
+        min-height: 112px;
+        align-self: stretch;
         opacity: 0.9;
       }
 
@@ -1394,7 +1404,7 @@
     }
 
     /* -------------------------------------------------------------
-       6. CRAFT STANDARDS PILLARS
+       6. CRAFT STANDARDS PILLARS & WALL ANCHOR LOAD LAB (NEW)
        ------------------------------------------------------------- */
     .pillars-4-grid {
       display: grid;
@@ -1465,8 +1475,127 @@
       }
     }
 
+    /* NEW COMPONENT: Wall-Type Anchor & Hardware Load Lab */
+    .anchor-lab-card {
+      margin-top: clamp(26px, 4vw, 38px);
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: clamp(20px, 3.5vw, 32px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(18px, 3vw, 30px);
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .anchor-lab-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .anchor-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 420px) {
+      .anchor-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .anchor-tab {
+      background: var(--charcoal-mid);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #CBD5E1;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .anchor-tab strong {
+      display: block;
+      font-size: 13.5px;
+      color: #FFFFFF;
+    }
+
+    .anchor-tab span {
+      font-size: 11.5px;
+      color: #94A3B8;
+    }
+
+    .anchor-tab:hover {
+      border-color: var(--orange);
+    }
+
+    .anchor-tab.active {
+      border-color: var(--orange);
+      background: rgba(255, 90, 31, 0.14);
+    }
+
+    .anchor-spec-panel {
+      background: var(--charcoal-mid);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: clamp(16px, 3vw, 24px);
+    }
+
+    .anchor-meter-track {
+      height: 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin: 10px 0 16px;
+    }
+
+    .anchor-meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--blue), var(--orange));
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .anchor-spec-rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .anchor-spec-rows {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .anchor-spec-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .anchor-spec-pill span {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94A3B8;
+    }
+
+    .anchor-spec-pill strong {
+      color: #FFFFFF;
+      font-size: 13px;
+    }
+
     /* -------------------------------------------------------------
-       7. 6-ZONE INTERACTIVE DIAGNOSTIC MAP (SWIPEABLE PILL BAR ON MOBILE)
+       7. 6-ZONE INTERACTIVE DIAGNOSTIC MAP
        ------------------------------------------------------------- */
     .zone-grid {
       display: grid;
@@ -1516,7 +1645,6 @@
       background: rgba(255, 90, 31, 0.08);
     }
 
-    /* Tablet: 3x2 top tab strip */
     @media (max-width: 960px) {
       .zone-grid {
         grid-template-columns: 1fr;
@@ -1527,7 +1655,6 @@
       }
     }
 
-    /* Mobile: Clean 1-row horizontal swipeable zone pill bar */
     @media (max-width: 640px) {
       .zone-buttons-grid {
         display: flex;
@@ -1620,7 +1747,7 @@
     }
 
     /* -------------------------------------------------------------
-       8. TRANSPARENT FLAT-RATE PACKAGES (TABLET FEATURED BANNER + MOBILE PRIORITY ORDER)
+       8. TRANSPARENT FLAT-RATE PACKAGES + BUNDLE SAVINGS COMPARATOR (NEW)
        ------------------------------------------------------------- */
     .pricing-3-grid {
       display: grid;
@@ -1748,6 +1875,116 @@
       margin-right: 6px;
     }
 
+    /* NEW COMPONENT: Multi-Trade Bundle Savings Comparator */
+    .savings-engine-box {
+      margin-top: 26px;
+      background: var(--offwhite);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(18px, 3.5vw, 30px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(18px, 3vw, 28px);
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .savings-engine-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .savings-task-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .savings-task-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .savings-task-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .savings-task-btn.selected {
+      border-color: var(--orange);
+      background: rgba(255, 90, 31, 0.08);
+      color: var(--charcoal);
+    }
+
+    .savings-task-btn .st-price {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .savings-task-btn.selected .st-price {
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    .savings-compare-card {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: clamp(16px, 3vw, 22px);
+    }
+
+    .sav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    .sav-highlight {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 90, 31, 0.15);
+      border: 1px solid rgba(255, 90, 31, 0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 420px) {
+      .sav-highlight {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .sav-highlight .btn-electric {
+        width: 100%;
+      }
+    }
+
     /* -------------------------------------------------------------
        9. COMMERCIAL, AIRBNB & PROPERTY MANAGEMENT BAND
        ------------------------------------------------------------- */
@@ -1829,7 +2066,7 @@
     }
 
     /* -------------------------------------------------------------
-       10. WORKFLOW, BEFORE/AFTER SLIDER & 4 CASE STUDIES
+       10. WORKFLOW, BEFORE/AFTER SLIDER, CASE STUDIES & FIELD CAROUSEL
        ------------------------------------------------------------- */
     .workflow-3-grid {
       display: grid;
@@ -1953,8 +2190,143 @@
       }
     }
 
+    /* NEW COMPONENT: Responsive Field Photo Carousel */
+    .field-carousel-card {
+      margin-top: clamp(28px, 5vw, 42px);
+      background: var(--offwhite);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(16px, 3vw, 28px);
+    }
+
+    .fc-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .fc-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fc-counter {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--charcoal);
+    }
+
+    .fc-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--charcoal);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .fc-arrow:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .fc-viewport {
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--charcoal);
+      touch-action: pan-y;
+    }
+
+    .fc-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .fc-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      position: relative;
+      min-width: 0;
+    }
+
+    .fc-slide img {
+      width: 100%;
+      height: clamp(220px, 46vw, 410px);
+      object-fit: cover;
+    }
+
+    .fc-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(180deg, rgba(18, 20, 23, 0) 0%, rgba(18, 20, 23, 0.9) 48%, rgba(18, 20, 23, 0.98) 100%);
+      color: #FFFFFF;
+      padding: clamp(24px, 4vw, 38px) clamp(14px, 3vw, 24px) clamp(14px, 2.5vw, 20px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .fc-thumbs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .fc-thumbs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 360px) {
+      .fc-thumbs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .fc-thumb {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      padding: 0;
+      cursor: pointer;
+      opacity: 0.6;
+      background: var(--charcoal);
+      transition: var(--transition);
+    }
+
+    .fc-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fc-thumb.active {
+      border-color: var(--orange);
+      opacity: 1;
+    }
+
     /* -------------------------------------------------------------
-       11. SEASONAL MAINTENANCE CHECKLIST (2x2 SEGMENTED TABS ON MOBILE)
+       11. SEASONAL MAINTENANCE CHECKLIST
        ------------------------------------------------------------- */
     .season-tabs {
       display: flex;
@@ -2129,22 +2501,27 @@
     }
 
     /* -------------------------------------------------------------
-       13. SERVICE AREAS MATRIX
+       13. INTERACTIVE METRO DISPATCH MAP & SERVICE AREAS + LIVE SLOTS (NEW)
        ------------------------------------------------------------- */
     .areas-card {
       background: var(--charcoal);
       color: #FFFFFF;
       border-radius: 22px;
-      padding: clamp(20px, 4vw, 40px);
+      padding: clamp(18px, 4vw, 38px);
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
       gap: clamp(20px, 3.5vw, 36px);
       align-items: center;
+      overflow: hidden;
     }
 
-    @media (max-width: 900px) {
+    .areas-card>* {
+      min-width: 0;
+    }
+
+    @media (max-width: 960px) {
       .areas-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -2152,24 +2529,337 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .areas-cta-btn {
+        width: 100%;
+      }
+
+      .area-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+
+      .area-pills::-webkit-scrollbar {
+        display: none;
+      }
+
+      .area-pill {
+        flex-shrink: 0;
+      }
     }
 
     .area-pill {
       background: var(--charcoal-mid);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #E2E8F0;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 99px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .area-pill:hover,
+    .area-pill.active {
+      border-color: var(--orange);
+      background: rgba(255, 90, 31, 0.18);
+      color: #FFFFFF;
     }
 
     .area-pill i {
       color: var(--orange);
-      font-size: 11px;
+      font-size: 10.5px;
+    }
+
+    /* Interactive Dispatch Radar Map */
+    .dispatch-map-shell {
+      background: var(--charcoal-mid);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .map-zip-form {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 480px) {
+      .map-zip-form {
+        flex-direction: column;
+      }
+
+      .map-zip-form .btn-electric {
+        width: 100%;
+      }
+    }
+
+    .map-zip-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(18, 20, 23, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      padding: 9px 14px;
+      color: #FFFFFF;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .map-zip-input:focus {
+      border-color: var(--orange);
+    }
+
+    .dispatch-map-canvas {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 230px;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 90, 31, 0.14) 0%, rgba(59, 130, 246, 0.08) 42%, rgba(18, 20, 23, 0.96) 80%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .map-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+
+    .map-ring-inner {
+      width: 46%;
+      aspect-ratio: 1;
+      border-color: rgba(255, 90, 31, 0.45);
+    }
+
+    .map-ring-outer {
+      width: 82%;
+      aspect-ratio: 1;
+    }
+
+    .map-hq-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      box-shadow: 0 0 22px rgba(255, 90, 31, 0.65);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(18, 20, 23, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      z-index: 3;
+      transition: var(--transition);
+    }
+
+    .map-pin::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22C55E;
+      flex-shrink: 0;
+    }
+
+    .map-pin:hover,
+    .map-pin.active {
+      background: var(--orange);
+      border-color: #FFFFFF;
+      transform: translate(-50%, -50%) scale(1.06);
+      z-index: 5;
+    }
+
+    @media (max-width: 560px) {
+      .dispatch-map-canvas {
+        aspect-ratio: 4 / 3;
+        min-height: 265px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .dispatch-map-canvas {
+        min-height: 255px;
+      }
+
+      .map-pin {
+        font-size: 9px;
+        padding: 3px 7px;
+        gap: 4px;
+      }
+
+      .map-hq-hub {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+      }
+    }
+
+    .map-telemetry-bar {
+      background: rgba(18, 20, 23, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    /* NEW COMPONENT: Live Dispatch Slot Matrix */
+    .slots-box {
+      margin-top: 24px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(18px, 3vw, 28px);
+    }
+
+    .slots-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .slot-day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    @media (max-width: 520px) {
+      .slot-day-tabs {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .slot-day-tab {
+        padding: 8px 6px;
+        text-align: center;
+      }
+    }
+
+    .slot-day-tab {
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--offwhite);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slot-day-tab.active {
+      background: var(--charcoal);
+      border-color: var(--charcoal);
+      color: #FFFFFF;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .slots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .slots-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slot-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: var(--offwhite);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .slot-card:hover:not(:disabled) {
+      border-color: var(--orange);
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .slot-card.selected {
+      border-color: var(--orange);
+      background: rgba(255, 90, 31, 0.08);
+    }
+
+    .slot-card:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .slot-status {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
     /* -------------------------------------------------------------
@@ -2199,7 +2889,6 @@
       }
     }
 
-    /* Mobile: Native Horizontal Snap Carousel */
     @media (max-width: 640px) {
       .reviews-swipe-hint {
         display: block;
@@ -2222,6 +2911,11 @@
       .reviews-3-grid .rev-card {
         flex: 0 0 84%;
         scroll-snap-align: start;
+      }
+
+      .reviews-3-grid .rev-card.reveal {
+        opacity: 1;
+        transform: none;
       }
     }
 
@@ -2573,7 +3267,6 @@
       color: #64748B;
     }
 
-    /* Upgraded 4-Slot Mobile Bottom App Dock (<= 768px) */
     .mobile-app-dock {
       position: fixed;
       bottom: 0;
@@ -2643,7 +3336,6 @@
       box-shadow: 0 6px 18px rgba(255, 90, 31, 0.35);
     }
 
-    /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
 
       *,
@@ -2670,20 +3362,17 @@
        ------------------------------------------------------------- -->
   <div class="floating-nav-wrap" id="floatingNavWrap">
     <nav class="floating-nav" aria-label="Primary Navigation">
-      <!-- Row 1: Core Header -->
       <div class="nav-top-row">
         <a href="#top" class="nav-logo" aria-label="HANDYMAN Home">
           <i class="fas fa-bolt" style="color: var(--orange);" aria-hidden="true"></i>
           <span>HANDYMAN™</span>
         </a>
 
-        <!-- Tablet Live Status Pill -->
         <div class="tablet-status-pill">
           <span class="live-dot" aria-hidden="true"></span>
           <span>Live Dispatch · Same-Week Slots</span>
         </div>
 
-        <!-- Desktop Navigation Links -->
         <div class="desktop-nav">
           <ul class="nav-items">
             <li class="nav-item nav-dropdown" id="servicesDropdown">
@@ -2720,12 +3409,12 @@
             <li class="nav-item"><a href="#pricing" class="nav-link" data-section="pricing">Pricing</a></li>
             <li class="nav-item"><a href="#before-after" class="nav-link" data-section="before-after">Work Proof</a>
             </li>
+            <li class="nav-item"><a href="#areas" class="nav-link" data-section="areas">Dispatch Map</a></li>
             <li class="nav-item"><a href="#reviews" class="nav-link" data-section="reviews">Reviews</a></li>
             <li class="nav-item"><a href="#faq" class="nav-link" data-section="faq">FAQ</a></li>
           </ul>
         </div>
 
-        <!-- Adaptive Right Actions -->
         <div class="nav-actions">
           <a href="tel:8005553499" class="nav-phone-text">
             <i class="fas fa-phone-alt" style="color: var(--orange);" aria-hidden="true"></i>
@@ -2750,7 +3439,6 @@
         </div>
       </div>
 
-      <!-- Row 2 (Tablet & Mobile Only): 1-Tap Scrollable Section Quick-Jump Rail -->
       <div class="nav-quick-rail" aria-label="Quick Section Navigation">
         <a href="#services" class="rail-chip" data-section="services"><i class="fas fa-tools" aria-hidden="true"></i>
           Services</a>
@@ -2762,6 +3450,8 @@
             aria-hidden="true"></i> Commercial</a>
         <a href="#before-after" class="rail-chip" data-section="before-after"><i class="fas fa-columns"
             aria-hidden="true"></i> Proof</a>
+        <a href="#areas" class="rail-chip" data-section="areas"><i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+          Dispatch Map</a>
         <a href="#seasonal" class="rail-chip" data-section="seasonal"><i class="fas fa-calendar-check"
             aria-hidden="true"></i> Seasonal</a>
         <a href="#reviews" class="rail-chip" data-section="reviews"><i class="fas fa-star" aria-hidden="true"></i>
@@ -2770,14 +3460,13 @@
           FAQ</a>
       </div>
 
-      <!-- Live Scroll Progress Track -->
       <div class="nav-progress-track" aria-hidden="true">
         <div class="nav-progress-fill" id="navProgressFill"></div>
       </div>
     </nav>
   </div>
 
-  <!-- Redesigned Command Sheet (Bottom Sheet on Mobile, Centered Card on Tablet) -->
+  <!-- Redesigned Command Sheet -->
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <aside class="command-sheet" id="commandSheet" aria-label="Navigation Menu" aria-hidden="true">
     <div class="sheet-drag-pill" aria-hidden="true"></div>
@@ -2798,14 +3487,13 @@
       <span>Mon–Sat · 7am–7pm</span>
     </div>
 
-    <!-- 2-Column Visual Section Grid -->
     <div class="sheet-nav-grid">
       <a href="#interactive-house" class="sheet-tile sheet-close-trigger" data-section="interactive-house"><i
           class="fas fa-map-marked-alt" aria-hidden="true"></i> What We Fix</a>
       <a href="#pricing" class="sheet-tile sheet-close-trigger" data-section="pricing"><i class="fas fa-tags"
           aria-hidden="true"></i> Flat-Rate Pricing</a>
-      <a href="#commercial" class="sheet-tile sheet-close-trigger" data-section="commercial"><i class="fas fa-building"
-          aria-hidden="true"></i> Commercial</a>
+      <a href="#areas" class="sheet-tile sheet-close-trigger" data-section="areas"><i class="fas fa-map"
+          aria-hidden="true"></i> Live Dispatch Map</a>
       <a href="#before-after" class="sheet-tile sheet-close-trigger" data-section="before-after"><i
           class="fas fa-images" aria-hidden="true"></i> Work Proof</a>
       <a href="#seasonal" class="sheet-tile sheet-close-trigger" data-section="seasonal"><i class="fas fa-calendar-alt"
@@ -2818,7 +3506,6 @@
           aria-hidden="true"></i> Common FAQ</a>
     </div>
 
-    <!-- Expandable 8-Trade Services Grid -->
     <div class="sheet-accordion">
       <button type="button" class="mobile-accordion-trigger" id="mobileServicesBtn" aria-expanded="false"
         aria-controls="mobileServicesPanel">
@@ -3012,7 +3699,7 @@
     </section>
 
     <!-- -------------------------------------------------------------
-         5. CRAFT STANDARDS PILLARS
+         5. CRAFT STANDARDS PILLARS & WALL ANCHOR HARDWARE LAB (NEW)
          ------------------------------------------------------------- -->
     <section class="section-pad section-white" id="standards">
       <div class="container">
@@ -3054,6 +3741,51 @@
               <h3>Live SMS Dispatch ETA</h3>
               <p>Guaranteed 60-minute arrival windows with technician photo, vehicle details, and real-time text alerts.
               </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW COMPONENT: Interactive Wall-Type Anchor & Hardware Load Lab -->
+        <div class="anchor-lab-card reveal" id="anchor-lab">
+          <div>
+            <span class="eyebrow-orange">Hardware Engineering Spec</span>
+            <h3 style="font-size: clamp(20px, 3vw, 28px); font-weight: 800; line-height: 1.15; margin-top: 4px;">Stocked
+              For Every Wall &amp; Surface.</h3>
+            <p style="font-size: 13.5px; color: #94A3B8; margin-top: 8px;">Select your wall surface below to inspect
+              the commercial-grade fasteners, bit tooling, and pull-out load rating stocked on every van.</p>
+
+            <div class="anchor-tabs" id="anchorTabs" role="tablist" aria-label="Wall surface types">
+              <button type="button" class="anchor-tab active" role="tab" aria-selected="true"
+                data-surface="drywall"><strong>Hollow Drywall</strong><span>1/2" &amp; 5/8" Sheetrock</span></button>
+              <button type="button" class="anchor-tab" role="tab" aria-selected="false"
+                data-surface="studs"><strong>Wood
+                  / Metal Studs</strong><span>16" &amp; 24" Framing</span></button>
+              <button type="button" class="anchor-tab" role="tab" aria-selected="false"
+                data-surface="masonry"><strong>Brick &amp; Concrete</strong><span>Fireplace &amp; Block</span></button>
+              <button type="button" class="anchor-tab" role="tab" aria-selected="false"
+                data-surface="tile"><strong>Porcelain &amp; Stone</strong><span>Bathrooms &amp; Kitchens</span></button>
+            </div>
+          </div>
+
+          <div class="anchor-spec-panel" aria-live="polite">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 10px;">
+              <strong id="ancTitle" style="font-size: 16px;">Toggler SnapToggle® Heavy Hollow Wall</strong>
+              <span id="ancLoad" style="font-size: 13px; font-weight: 800; color: var(--orange);">Max 265 lbs /
+                bolt</span>
+            </div>
+            <div class="anchor-meter-track">
+              <div class="anchor-meter-fill" id="ancMeter" style="width: 58%;"></div>
+            </div>
+            <div class="anchor-spec-rows">
+              <div class="anchor-spec-pill"><span>Fastener Stocked</span><strong id="ancFastener">1/4"-20 Zinc-Plated
+                  Toggle</strong></div>
+              <div class="anchor-spec-pill"><span>Tooling &amp; Safety</span><strong id="ancTool">Laser Level + HEPA
+                  Shroud</strong></div>
+              <div class="anchor-spec-pill"><span>Ideal Applications</span><strong id="ancUse">Mirrors, Shelves, Grab
+                  Bars</strong></div>
+              <div class="anchor-spec-pill"><span>Van Hardware Fee</span><strong id="ancCost" style="color: #4ADE80;">$0
+                  (Included)</strong></div>
             </div>
           </div>
         </div>
@@ -3119,7 +3851,7 @@
     </section>
 
     <!-- -------------------------------------------------------------
-         7. TRANSPARENT FLAT-RATE PACKAGES
+         7. TRANSPARENT FLAT-RATE PACKAGES + BUNDLE SAVINGS ENGINE (NEW)
          ------------------------------------------------------------- -->
     <section class="section-pad section-white" id="pricing">
       <div class="container">
@@ -3195,6 +3927,58 @@
           <span><i class="fas fa-check-circle" aria-hidden="true"></i> Written Approval Before Work Starts</span>
           <span><i class="fas fa-check-circle" aria-hidden="true"></i> Pay Only After Final Walk-Through</span>
         </div>
+
+        <!-- NEW COMPONENT: Multi-Trade Bundle Savings Comparator -->
+        <div class="savings-engine-box reveal" id="savings-engine">
+          <div>
+            <span class="eyebrow-blue">Multi-Trade ROI Calculator</span>
+            <h3 style="font-size: clamp(18px, 2.5vw, 23px); font-weight: 800; margin-top: 3px;">Compare Separate Trades
+              vs. Single-Visit Bundle</h3>
+            <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">Toggle the items on your to-do list to
+              see how much callout-fee overhead you eliminate.</p>
+
+            <div class="savings-task-grid" id="savingsTasks">
+              <button type="button" class="savings-task-btn selected" data-solo="185" data-hrs="1.0"
+                aria-pressed="true"><span>Faucet &amp; Valve Swap</span><span class="st-price">Solo $185</span></button>
+              <button type="button" class="savings-task-btn selected" data-solo="195" data-hrs="1.25"
+                aria-pressed="true"><span>75" TV Wall Mount</span><span class="st-price">Solo $195</span></button>
+              <button type="button" class="savings-task-btn selected" data-solo="210" data-hrs="1.0"
+                aria-pressed="true"><span>Ceiling Fan Install</span><span class="st-price">Solo $210</span></button>
+              <button type="button" class="savings-task-btn" data-solo="165" data-hrs="1.0"
+                aria-pressed="false"><span>Drywall Hole Patch</span><span class="st-price">Solo $165</span></button>
+              <button type="button" class="savings-task-btn" data-solo="155" data-hrs="0.75"
+                aria-pressed="false"><span>Smart Deadbolt Swap</span><span class="st-price">Solo $155</span></button>
+              <button type="button" class="savings-task-btn" data-solo="145" data-hrs="0.75"
+                aria-pressed="false"><span>Door Trim &amp; Latch</span><span class="st-price">Solo $145</span></button>
+            </div>
+          </div>
+
+          <div class="savings-compare-card" aria-live="polite">
+            <div
+              style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--orange); margin-bottom: 6px;">
+              COST COMPARISON</div>
+            <div class="sav-row">
+              <span>Separate Contractors (<span id="savCount">3</span> visits)</span>
+              <strong id="savSoloTotal" style="text-decoration: line-through; color: #94A3B8;">$590</strong>
+            </div>
+            <div class="sav-row">
+              <span>HANDYMAN™ Recommended Block</span>
+              <strong id="savBundlePkg" style="color: #FFFFFF;">Half-Day ($289)</strong>
+            </div>
+            <div class="sav-row">
+              <span>Estimated On-Site Duration</span>
+              <strong id="savHours" style="color: #FFFFFF;">~ 3.3 hrs (1 visit)</strong>
+            </div>
+            <div class="sav-highlight">
+              <div>
+                <span style="font-size: 11px; color: #FED7AA; display: block;">Estimated Net Savings</span>
+                <strong id="savNet" style="font-size: 22px; color: #FFFFFF;">Save $301 (51%)</strong>
+              </div>
+              <a href="#quote-calculator" class="btn-electric" style="padding: 9px 15px; font-size: 12px;"
+                id="savApplyBtn">Lock Bundle</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -3244,7 +4028,7 @@
     </section>
 
     <!-- -------------------------------------------------------------
-         9. WORKFLOW, BEFORE / AFTER & 4 BLUEPRINT CASE STUDIES
+         9. WORKFLOW, BEFORE / AFTER, 4 CASE STUDIES & FIELD CAROUSEL (NEW)
          ------------------------------------------------------------- -->
     <section class="section-pad section-white" id="how-it-works">
       <div class="container">
@@ -3354,6 +4138,142 @@
               <div class="rev-meta"><strong style="font-size: 12.5px;">Brookhaven</strong><span class="rev-job-pill">3.5
                   Hours · Half-Day</span></div>
             </article>
+          </div>
+
+          <!-- NEW COMPONENT: Image-Based Field Proof Carousel -->
+          <div class="field-carousel-card reveal" id="fieldCarousel" aria-roledescription="carousel"
+            aria-label="Completed Field Photo Gallery">
+            <div class="fc-head">
+              <div>
+                <span class="eyebrow-orange">Field Photo Carousel</span>
+                <h4 style="font-size: clamp(18px, 2.5vw, 22px); font-weight: 800; margin-top: 2px;">Inspect Completed
+                  Field Installations</h4>
+              </div>
+              <div class="fc-controls">
+                <span class="fc-counter" id="fcCounter" aria-live="polite">1 / 6</span>
+                <button type="button" class="fc-arrow" id="fcPrev" aria-label="Previous slide"><i
+                    class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="fc-arrow" id="fcNext" aria-label="Next slide"><i
+                    class="fas fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+
+            <div class="fc-viewport" id="fcViewport" tabindex="0">
+              <div class="fc-track" id="fcTrack">
+                <div class="fc-slide">
+                  <img
+                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80"
+                    alt="Kitchen walnut shelving and commercial faucet" loading="lazy">
+                  <div class="fc-overlay">
+                    <div>
+                      <span class="eyebrow-orange" style="margin-bottom: 2px;">01 · Kitchen &amp; Walnut Trim</span>
+                      <h5 style="font-size: clamp(15px, 2.2vw, 20px);">Pull-Down Faucet &amp; Stud-Anchored Shelves</h5>
+                      <p style="font-size: 12.5px; color: #CBD5E1;">Highland Park · Zero-leak pressure check &amp; 6
+                        hinge alignments</p>
+                    </div>
+                    <span class="rev-job-pill" style="background: rgba(255,255,255,0.14); color: #FFFFFF;">4.0 hrs ·
+                      Half-Day</span>
+                  </div>
+                </div>
+                <div class="fc-slide">
+                  <img
+                    src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=80"
+                    alt="Plumbing shutoff valve and P-trap rebuild" loading="lazy">
+                  <div class="fc-overlay">
+                    <div>
+                      <span class="eyebrow-orange" style="margin-bottom: 2px;">02 · Minor Plumbing</span>
+                      <h5 style="font-size: clamp(15px, 2.2vw, 20px);">1/4-Turn Brass Valves &amp; P-Trap Restoration
+                      </h5>
+                      <p style="font-size: 12.5px; color: #CBD5E1;">Brookhaven · Braided steel supply lines &amp; 65 PSI
+                        hold</p>
+                    </div>
+                    <span class="rev-job-pill" style="background: rgba(255,255,255,0.14); color: #FFFFFF;">1.5 hrs ·
+                      Quick Fix</span>
+                  </div>
+                </div>
+                <div class="fc-slide">
+                  <img
+                    src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80"
+                    alt="Electrical dimmer switch and ceiling fan install" loading="lazy">
+                  <div class="fc-overlay">
+                    <div>
+                      <span class="eyebrow-orange" style="margin-bottom: 2px;">03 · Electrical &amp; Fixtures</span>
+                      <h5 style="font-size: clamp(15px, 2.2vw, 20px);">Lutron Smart Dimmer Bank &amp; GFCI Upgrade</h5>
+                      <p style="font-size: 12.5px; color: #CBD5E1;">Midtown Arts · Flicker-free LED dimming &amp; 20A
+                        wet-zone protection</p>
+                    </div>
+                    <span class="rev-job-pill" style="background: rgba(255,255,255,0.14); color: #FFFFFF;">2.0 hrs ·
+                      Half-Day</span>
+                  </div>
+                </div>
+                <div class="fc-slide">
+                  <img
+                    src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80"
+                    alt="Door planing and mortise latch carpentry" loading="lazy">
+                  <div class="fc-overlay">
+                    <div>
+                      <span class="eyebrow-orange" style="margin-bottom: 2px;">04 · Finish Carpentry</span>
+                      <h5 style="font-size: clamp(15px, 2.2vw, 20px);">Solid-Core Door Planing &amp; Strike Alignment
+                      </h5>
+                      <p style="font-size: 12.5px; color: #CBD5E1;">Oakwood District · 2mm reveal tolerance &amp; 3"
+                        structural hinge screws</p>
+                    </div>
+                    <span class="rev-job-pill" style="background: rgba(255,255,255,0.14); color: #FFFFFF;">2.0 hrs ·
+                      Quick Fix</span>
+                  </div>
+                </div>
+                <div class="fc-slide">
+                  <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1200&q=80"
+                    alt="Dustless drywall patching and priming" loading="lazy">
+                  <div class="fc-overlay">
+                    <div>
+                      <span class="eyebrow-orange" style="margin-bottom: 2px;">05 · Walls &amp; Surfaces</span>
+                      <h5 style="font-size: clamp(15px, 2.2vw, 20px);">HEPA Dustless Drywall Patch &amp; Texture Blend
+                      </h5>
+                      <p style="font-size: 12.5px; color: #CBD5E1;">Westside Heights · Wood backing, mesh tape, hot mud
+                        &amp; primer</p>
+                    </div>
+                    <span class="rev-job-pill" style="background: rgba(255,255,255,0.14); color: #FFFFFF;">2.5 hrs ·
+                      Half-Day</span>
+                  </div>
+                </div>
+                <div class="fc-slide">
+                  <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1200&q=80"
+                    alt="Smart lock and security camera installation" loading="lazy">
+                  <div class="fc-overlay">
+                    <div>
+                      <span class="eyebrow-orange" style="margin-bottom: 2px;">06 · Smart Home &amp; Entry</span>
+                      <h5 style="font-size: clamp(15px, 2.2vw, 20px);">Keyless Smart Deadbolt &amp; Floodlight Cam</h5>
+                      <p style="font-size: 12.5px; color: #CBD5E1;">Maplewood Estates · App pairing, transformer check
+                        &amp; weather seal</p>
+                    </div>
+                    <span class="rev-job-pill" style="background: rgba(255,255,255,0.14); color: #FFFFFF;">1.5 hrs ·
+                      Quick Fix</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-thumbs" id="fcThumbs" aria-label="Select gallery slide">
+              <button type="button" class="fc-thumb active" data-slide="0" aria-label="Slide 1"><img
+                  src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=360&q=75"
+                  alt="" loading="lazy"></button>
+              <button type="button" class="fc-thumb" data-slide="1" aria-label="Slide 2"><img
+                  src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=360&q=75"
+                  alt="" loading="lazy"></button>
+              <button type="button" class="fc-thumb" data-slide="2" aria-label="Slide 3"><img
+                  src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=360&q=75"
+                  alt="" loading="lazy"></button>
+              <button type="button" class="fc-thumb" data-slide="3" aria-label="Slide 4"><img
+                  src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=360&q=75"
+                  alt="" loading="lazy"></button>
+              <button type="button" class="fc-thumb" data-slide="4" aria-label="Slide 5"><img
+                  src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=360&q=75" alt=""
+                  loading="lazy"></button>
+              <button type="button" class="fc-thumb" data-slide="5" aria-label="Slide 6"><img
+                  src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=360&q=75" alt=""
+                  loading="lazy"></button>
+            </div>
           </div>
         </div>
       </div>
@@ -3483,37 +4403,100 @@
     </section>
 
     <!-- -------------------------------------------------------------
-         12. METRO SERVICE AREAS MATRIX
+         12. INTERACTIVE METRO DISPATCH MAP + SERVICE AREAS + LIVE SLOTS (NEW)
          ------------------------------------------------------------- -->
     <section class="section-pad" id="areas">
       <div class="container">
         <div class="areas-card reveal">
           <div>
-            <span class="eyebrow-orange">Dispatch Coverage</span>
+            <span class="eyebrow-orange">Interactive Dispatch Coverage Map</span>
             <h2 class="section-h2" style="color: #FFFFFF;">Serving Your Neighborhood Daily.</h2>
-            <p style="color: #94A3B8; font-size: 14px; margin: 10px 0 20px;">GPS-routed service vans cover the entire
-              metro region and suburbs within a 25-mile radius with zero mileage surcharges.</p>
-            <a href="#quote-calculator" class="btn-electric">Check Your ZIP Code <i class="fas fa-arrow-right"
-                aria-hidden="true"></i></a>
+            <p style="color: #94A3B8; font-size: 14px; margin: 10px 0 14px;">Tap any neighborhood pin on the dispatch
+              radar or enter your 5-digit ZIP code to inspect live van ETA and zero-mileage coverage across our 25-mile
+              radius.</p>
+            <a href="#quote-calculator" class="btn-electric areas-cta-btn">Check Your ZIP Code <i
+                class="fas fa-arrow-right" aria-hidden="true"></i></a>
+
+            <div class="area-pills" id="areaPills">
+              <button type="button" class="area-pill active" data-zone="highland"><i class="fas fa-map-marker-alt"
+                  aria-hidden="true"></i> Highland Park</button>
+              <button type="button" class="area-pill" data-zone="oakwood"><i class="fas fa-map-marker-alt"
+                  aria-hidden="true"></i> Oakwood District</button>
+              <button type="button" class="area-pill" data-zone="westside"><i class="fas fa-map-marker-alt"
+                  aria-hidden="true"></i> Westside Heights</button>
+              <button type="button" class="area-pill" data-zone="brookhaven"><i class="fas fa-map-marker-alt"
+                  aria-hidden="true"></i> Brookhaven</button>
+              <button type="button" class="area-pill" data-zone="maplewood"><i class="fas fa-map-marker-alt"
+                  aria-hidden="true"></i> Maplewood Estates</button>
+              <button type="button" class="area-pill" data-zone="midtown"><i class="fas fa-map-marker-alt"
+                  aria-hidden="true"></i> Midtown Arts</button>
+              <button type="button" class="area-pill" data-zone="cedar"><i class="fas fa-map-marker-alt"
+                  aria-hidden="true"></i> Cedar Creek</button>
+              <button type="button" class="area-pill" data-zone="harborview"><i class="fas fa-map-marker-alt"
+                  aria-hidden="true"></i> Harborview</button>
+              <span class="area-pill" style="cursor: default;"><i class="fas fa-plus" aria-hidden="true"></i> 22 More
+                Suburbs</span>
+            </div>
           </div>
-          <div class="area-pills">
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Highland Park</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Oakwood District</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Westside Heights</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Brookhaven</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Maplewood Estates</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Midtown Arts</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Riverfront North</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Cedar Creek</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Silverlake Hills</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Sunnyside Village</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Harborview</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Eastgate Commons</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Parkview Terrace</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Brentwood</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Lakeside</span>
-            <span class="area-pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> + 14 Suburbs</span>
+
+          <!-- Interactive Metro Dispatch Radar Map -->
+          <div class="dispatch-map-shell">
+            <form class="map-zip-form" id="mapZipForm" novalidate>
+              <input type="text" id="mapZipInput" class="map-zip-input"
+                placeholder="Enter 5-digit ZIP (e.g. 90210 or 75205)" inputmode="numeric" maxlength="5"
+                aria-label="Enter ZIP code for live dispatch check">
+              <button type="submit" class="btn-electric" style="padding: 9px 18px;">Locate Van</button>
+            </form>
+
+            <div class="dispatch-map-canvas" role="region" aria-label="Interactive Metro Dispatch Map">
+              <div class="map-ring map-ring-outer"></div>
+              <div class="map-ring map-ring-inner"></div>
+              <div class="map-hq-hub" title="Central Dispatch Hub"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+
+              <button type="button" class="map-pin active" style="top: 32%; left: 36%;" data-zone="highland">Highland
+                Park</button>
+              <button type="button" class="map-pin" style="top: 64%; left: 28%;" data-zone="oakwood">Oakwood</button>
+              <button type="button" class="map-pin" style="top: 26%; left: 71%;" data-zone="westside">Westside</button>
+              <button type="button" class="map-pin" style="top: 68%; left: 72%;"
+                data-zone="brookhaven">Brookhaven</button>
+              <button type="button" class="map-pin" style="top: 47%; left: 79%;" data-zone="midtown">Midtown</button>
+              <button type="button" class="map-pin" style="top: 15%; left: 50%;"
+                data-zone="maplewood">Maplewood</button>
+              <button type="button" class="map-pin" style="top: 84%; left: 50%;" data-zone="cedar">Cedar Creek</button>
+              <button type="button" class="map-pin" style="top: 47%; left: 21%;"
+                data-zone="harborview">Harborview</button>
+            </div>
+
+            <div class="map-telemetry-bar" id="mapTelemetryBar" aria-live="polite">
+              <div>
+                <strong id="mapZoneTitle" style="color: #FFFFFF;">Highland Park (Core Zone)</strong>
+                <span id="mapZoneInfo" style="display: block; font-size: 11.5px; color: #94A3B8;">Van #04 (Daniel C.) ·
+                  14 min away · $0 Trip Fee</span>
+              </div>
+              <span id="mapZoneEta"
+                style="background: rgba(34, 197, 94, 0.16); color: #4ADE80; padding: 4px 10px; border-radius: 99px; font-weight: 800; font-size: 11.5px;">Next
+                Slot: Tomorrow 8AM</span>
+            </div>
           </div>
+        </div>
+
+        <!-- NEW COMPONENT: Live Dispatch Appointment Slot Matrix -->
+        <div class="slots-box reveal" id="live-slots">
+          <div class="slots-header">
+            <div>
+              <span class="eyebrow-blue" style="margin-bottom: 2px;">Real-Time Calendar</span>
+              <h3 style="font-size: clamp(18px, 2.5vw, 22px); font-weight: 800;">Pick An Open Arrival Window</h3>
+            </div>
+            <div class="slot-day-tabs" id="slotDayTabs" role="tablist" aria-label="Select dispatch day">
+              <button type="button" class="slot-day-tab active" role="tab" aria-selected="true"
+                data-day="tomorrow">Tomorrow</button>
+              <button type="button" class="slot-day-tab" role="tab" aria-selected="false"
+                data-day="friday">Friday</button>
+              <button type="button" class="slot-day-tab" role="tab" aria-selected="false"
+                data-day="saturday">Saturday</button>
+            </div>
+          </div>
+          <div class="slots-grid" id="slotsGrid"></div>
         </div>
       </div>
     </section>
@@ -3883,9 +4866,9 @@
           <ul class="footer-col-list">
             <li><a href="#interactive-house">Room Diagnostic Map</a></li>
             <li><a href="#pricing">Flat-Rate Packages</a></li>
+            <li><a href="#areas">Interactive Dispatch Map</a></li>
             <li><a href="#commercial">Commercial &amp; Rentals</a></li>
             <li><a href="#seasonal">Seasonal Checklists</a></li>
-            <li><a href="#faq">Common Questions</a></li>
           </ul>
         </div>
 
@@ -3913,9 +4896,9 @@
       <i class="fas fa-tools" aria-hidden="true"></i>
       <span>Services</span>
     </a>
-    <a href="#pricing" class="dock-item" data-section="pricing">
-      <i class="fas fa-tags" aria-hidden="true"></i>
-      <span>Pricing</span>
+    <a href="#areas" class="dock-item" data-section="areas">
+      <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+      <span>Map</span>
     </a>
     <a href="tel:8005553499" class="dock-item">
       <i class="fas fa-phone-alt" aria-hidden="true"></i>
@@ -3955,6 +4938,9 @@
       syncOffset();
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', syncOffset);
+      if ('ResizeObserver' in window && navWrap) {
+        new ResizeObserver(syncOffset).observe(navWrap);
+      }
 
       /* 2. Desktop Services Dropdown */
       const dropdown = document.getElementById('servicesDropdown');
@@ -3980,8 +4966,8 @@
         });
       }
 
-      /* 3. Scroll-Spy Syncing Desktop Links, Tablet/Mobile Quick Rail, Sheet & Bottom Dock */
-      const trackedIds = ['services', 'interactive-house', 'pricing', 'commercial', 'before-after', 'seasonal', 'team', 'reviews', 'faq'];
+      /* 3. Scroll-Spy Syncing */
+      const trackedIds = ['services', 'interactive-house', 'pricing', 'commercial', 'before-after', 'seasonal', 'team', 'areas', 'reviews', 'faq'];
       const sectionEls = trackedIds.map(id => document.getElementById(id)).filter(Boolean);
       const spyLinks = document.querySelectorAll('[data-section]');
       const quickRail = document.querySelector('.nav-quick-rail');
@@ -3994,7 +4980,6 @@
               spyLinks.forEach(l => l.classList.toggle('active', l.getAttribute('data-section') === id));
               if (dropdownBtn) dropdownBtn.classList.toggle('active', id === 'services');
 
-              /* Auto-scroll active chip into view inside horizontal quick rail */
               if (quickRail) {
                 const activeChip = quickRail.querySelector(`.rail-chip[data-section="${id}"]`);
                 if (activeChip) {
@@ -4007,7 +4992,7 @@
         sectionEls.forEach(s => spy.observe(s));
       }
 
-      /* 4. Redesigned Command Sheet & Services Accordion */
+      /* 4. Command Sheet & Services Accordion */
       const toggleBtn = document.getElementById('mobileMenuToggle');
       const closeBtn = document.getElementById('sheetCloseBtn');
       const sheet = document.getElementById('commandSheet');
@@ -4105,7 +5090,7 @@
       }, { threshold: 0.35 });
       document.querySelectorAll('.stat-num[data-target]').forEach(el => statObs.observe(el));
 
-      /* 8. Before / After Slider (Clip-Path) */
+      /* 8. Before / After Slider */
       const baBox = document.getElementById('baSliderBox');
       const baRange = document.getElementById('baRange');
       if (baBox && baRange) {
@@ -4114,7 +5099,246 @@
         });
       }
 
-      /* 9. Wizard Option Chips */
+      /* 9. NEW: Wall Anchor & Hardware Load Lab */
+      const anchorSpecs = {
+        drywall: {
+          title: 'Toggler SnapToggle® Heavy Hollow Wall',
+          load: 'Max 265 lbs / bolt',
+          pct: 58,
+          fastener: '1/4"-20 Zinc-Plated Toggle',
+          tool: 'Laser Level + HEPA Shroud',
+          use: 'Mirrors, Shelves, Grab Bars',
+          cost: '$0 (Included)'
+        },
+        studs: {
+          title: 'GRK Structural Lag Screws Into Framing',
+          load: 'Max 400+ lbs / lag',
+          pct: 82,
+          fastener: '5/16" × 3.5" RSS Structural Lag',
+          tool: 'Bosch Stud Finder + Impact',
+          use: '85" TVs, Ceiling Racks, Cabinets',
+          cost: '$0 (Included)'
+        },
+        masonry: {
+          title: 'Tapcon® & Sleeve Anchors in Brick / Concrete',
+          load: 'Max 500+ lbs / anchor',
+          pct: 96,
+          fastener: '3/8" Blue Tapcon + Sleeve Shield',
+          tool: 'SDS-Plus Rotary Hammer + HEPA',
+          use: 'Fireplace TVs, Patio Lights, Safes',
+          cost: '$0 (Included)'
+        },
+        tile: {
+          title: 'Diamond-Core Zero-Crack Porcelain Mount',
+          load: 'Max 240 lbs / anchor',
+          pct: 54,
+          fastener: 'Stainless Steel Toggle + Silicone',
+          tool: 'Water-Cooled Diamond Core Bit',
+          use: 'Shower Grab Bars, Towel Warmers',
+          cost: '$0 (Included)'
+        }
+      };
+
+      document.querySelectorAll('#anchorTabs .anchor-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#anchorTabs .anchor-tab').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          const s = anchorSpecs[tab.dataset.surface];
+          if (!s) return;
+          document.getElementById('ancTitle').textContent = s.title;
+          document.getElementById('ancLoad').textContent = s.load;
+          document.getElementById('ancMeter').style.width = `${s.pct}%`;
+          document.getElementById('ancFastener').textContent = s.fastener;
+          document.getElementById('ancTool').textContent = s.tool;
+          document.getElementById('ancUse').textContent = s.use;
+          document.getElementById('ancCost').textContent = s.cost;
+        });
+      });
+
+      /* 10. NEW: Multi-Trade Bundle Savings Comparator */
+      const savBtns = document.querySelectorAll('#savingsTasks .savings-task-btn');
+      function updateSavings() {
+        const picked = [...savBtns].filter(b => b.classList.contains('selected'));
+        const soloSum = picked.reduce((acc, b) => acc + Number(b.dataset.solo || 0), 0);
+        const hrsSum = picked.reduce((acc, b) => acc + Number(b.dataset.hrs || 0), 0);
+        let bundleCost = 0;
+        let bundleLabel = 'Select items';
+        if (picked.length > 0) {
+          if (hrsSum <= 1.5) { bundleCost = 129; bundleLabel = 'Quick Fix ($129)'; }
+          else if (hrsSum <= 4.25) { bundleCost = 289; bundleLabel = 'Half-Day ($289)'; }
+          else { bundleCost = 529; bundleLabel = 'Full-Day ($529)'; }
+        }
+        const diff = Math.max(0, soloSum - bundleCost);
+        const pct = soloSum > 0 ? Math.round((diff / soloSum) * 100) : 0;
+
+        document.getElementById('savCount').textContent = String(picked.length);
+        document.getElementById('savSoloTotal').textContent = `$${soloSum}`;
+        document.getElementById('savBundlePkg').textContent = bundleLabel;
+        document.getElementById('savHours').textContent = picked.length ? `~ ${hrsSum.toFixed(1)} hrs (1 visit)` : '0 hrs';
+        document.getElementById('savNet').textContent = picked.length ? `Save $${diff} (${pct}%)` : '$0';
+        const applyBtn = document.getElementById('savApplyBtn');
+        if (applyBtn) {
+          applyBtn.dataset.pkg = hrsSum <= 1.5 ? 'Quick Fix Visit ($129)' : hrsSum <= 4.25 ? 'Half-Day Craftsman ($289)' : 'Full-Day Home Refresh ($529)';
+        }
+      }
+      savBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sel = btn.classList.toggle('selected');
+          btn.setAttribute('aria-pressed', String(sel));
+          updateSavings();
+        });
+      });
+      const savApplyBtn = document.getElementById('savApplyBtn');
+      if (savApplyBtn) {
+        savApplyBtn.addEventListener('click', () => {
+          if (savApplyBtn.dataset.pkg) selectPkg(savApplyBtn.dataset.pkg);
+        });
+      }
+      updateSavings();
+
+      /* 11. NEW: Field Photo Carousel */
+      const fc = document.getElementById('fieldCarousel');
+      const fcTrack = document.getElementById('fcTrack');
+      const fcViewport = document.getElementById('fcViewport');
+      const fcCounter = document.getElementById('fcCounter');
+      const fcThumbs = document.querySelectorAll('#fcThumbs .fc-thumb');
+      if (fc && fcTrack && fcThumbs.length) {
+        let fcIdx = 0;
+        const total = fcThumbs.length;
+        function setSlide(i) {
+          fcIdx = (i + total) % total;
+          fcTrack.style.transform = `translate3d(-${fcIdx * 100}%, 0, 0)`;
+          if (fcCounter) fcCounter.textContent = `${fcIdx + 1} / ${total}`;
+          fcThumbs.forEach((t, k) => t.classList.toggle('active', k === fcIdx));
+        }
+        document.getElementById('fcPrev')?.addEventListener('click', () => setSlide(fcIdx - 1));
+        document.getElementById('fcNext')?.addEventListener('click', () => setSlide(fcIdx + 1));
+        fcThumbs.forEach(t => t.addEventListener('click', () => setSlide(Number(t.dataset.slide || 0))));
+        if (fcViewport) {
+          fcViewport.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') setSlide(fcIdx - 1);
+            if (e.key === 'ArrowRight') setSlide(fcIdx + 1);
+          });
+          let sx = 0;
+          fcViewport.addEventListener('touchstart', (e) => { sx = e.changedTouches[0].screenX; }, { passive: true });
+          fcViewport.addEventListener('touchend', (e) => {
+            const dx = sx - e.changedTouches[0].screenX;
+            if (Math.abs(dx) > 40) setSlide(dx > 0 ? fcIdx + 1 : fcIdx - 1);
+          }, { passive: true });
+        }
+      }
+
+      /* 12. NEW: Interactive Metro Dispatch Map + ZIP Lookup */
+      const zoneMapData = {
+        highland: { title: 'Highland Park (Core Zone)', info: 'Van #04 (Daniel C.) · 14 min away · $0 Trip Fee', eta: 'Next Slot: Tomorrow 8AM' },
+        oakwood: { title: 'Oakwood District (Core Zone)', info: 'Van #02 (Andre O.) · 18 min away · $0 Trip Fee', eta: 'Next Slot: Tomorrow 11AM' },
+        westside: { title: 'Westside Heights (Core Zone)', info: 'Van #07 (Rachel T.) · 12 min away · $0 Trip Fee', eta: 'Next Slot: Tomorrow 8AM' },
+        brookhaven: { title: 'Brookhaven (Core Zone)', info: 'Van #05 (Daniel C.) · 21 min away · $0 Trip Fee', eta: 'Next Slot: Friday 8AM' },
+        midtown: { title: 'Midtown Arts (Core Zone)', info: 'Van #01 (Andre O.) · 9 min away · $0 Trip Fee', eta: 'Next Slot: Tomorrow 2PM' },
+        maplewood: { title: 'Maplewood Estates (Metro Ring)', info: 'Van #06 (Rachel T.) · 24 min away · $0 Trip Fee', eta: 'Next Slot: Friday 11AM' },
+        cedar: { title: 'Cedar Creek (Metro Ring)', info: 'Van #03 (Andre O.) · 26 min away · $0 Trip Fee', eta: 'Next Slot: Saturday 8AM' },
+        harborview: { title: 'Harborview (Metro Ring)', info: 'Van #08 (Daniel C.) · 22 min away · $0 Trip Fee', eta: 'Next Slot: Tomorrow 2PM' }
+      };
+
+      function selectMapZone(key) {
+        const d = zoneMapData[key];
+        if (!d) return;
+        document.querySelectorAll('.map-pin').forEach(p => p.classList.toggle('active', p.dataset.zone === key));
+        document.querySelectorAll('#areaPills .area-pill[data-zone]').forEach(p => p.classList.toggle('active', p.dataset.zone === key));
+        document.getElementById('mapZoneTitle').textContent = d.title;
+        document.getElementById('mapZoneInfo').textContent = d.info;
+        document.getElementById('mapZoneEta').textContent = d.eta;
+      }
+
+      document.querySelectorAll('.map-pin, #areaPills .area-pill[data-zone]').forEach(el => {
+        el.addEventListener('click', () => selectMapZone(el.dataset.zone));
+      });
+
+      const mapZipForm = document.getElementById('mapZipForm');
+      const mapZipInput = document.getElementById('mapZipInput');
+      if (mapZipForm && mapZipInput) {
+        mapZipForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const z = mapZipInput.value.replace(/\D/g, '').slice(0, 5);
+          mapZipInput.value = z;
+          if (z.length !== 5) {
+            document.getElementById('mapZoneTitle').textContent = 'Invalid ZIP Code';
+            document.getElementById('mapZoneInfo').textContent = 'Please enter a 5-digit ZIP code to locate nearby vans.';
+            document.getElementById('mapZoneEta').textContent = 'Retry';
+            return;
+          }
+          const wizZip = document.getElementById('wizZip');
+          if (wizZip) wizZip.value = z;
+          document.getElementById('mapZoneTitle').textContent = `ZIP ${z} — Verified Metro Coverage`;
+          document.getElementById('mapZoneInfo').textContent = '2 stocked HANDYMAN™ vans within 19 mins · $0 Trip Fee';
+          document.getElementById('mapZoneEta').textContent = 'Tomorrow 8:00 AM Open';
+        });
+      }
+
+      /* 13. NEW: Live Dispatch Slot Matrix */
+      const slotSchedule = {
+        tomorrow: [
+          { time: '8:00 AM – 10:00 AM', win: 'Morning (8:00 AM – 10:00 AM)', date: '2026-12-09', status: '1 Slot Left', open: true, tech: 'Daniel C.' },
+          { time: '11:00 AM – 1:00 PM', win: 'Midday (11:00 AM – 1:00 PM)', date: '2026-12-09', status: 'Open', open: true, tech: 'Rachel T.' },
+          { time: '2:00 PM – 4:00 PM', win: 'Afternoon (2:00 PM – 4:00 PM)', date: '2026-12-09', status: 'Booked', open: false, tech: 'Andre O.' },
+          { time: '4:30 PM – 6:30 PM', win: 'Afternoon (2:00 PM – 4:00 PM)', date: '2026-12-09', status: 'Open', open: true, tech: 'Andre O.' }
+        ],
+        friday: [
+          { time: '8:00 AM – 10:00 AM', win: 'Morning (8:00 AM – 10:00 AM)', date: '2026-12-11', status: 'Open', open: true, tech: 'Daniel C.' },
+          { time: '11:00 AM – 1:00 PM', win: 'Midday (11:00 AM – 1:00 PM)', date: '2026-12-11', status: '1 Slot Left', open: true, tech: 'Rachel T.' },
+          { time: '2:00 PM – 4:00 PM', win: 'Afternoon (2:00 PM – 4:00 PM)', date: '2026-12-11', status: 'Open', open: true, tech: 'Andre O.' },
+          { time: '4:30 PM – 6:30 PM', win: 'Afternoon (2:00 PM – 4:00 PM)', date: '2026-12-11', status: 'Open', open: true, tech: 'Daniel C.' }
+        ],
+        saturday: [
+          { time: '8:00 AM – 10:00 AM', win: 'Morning (8:00 AM – 10:00 AM)', date: '2026-12-12', status: '1 Slot Left', open: true, tech: 'Andre O.' },
+          { time: '11:00 AM – 1:00 PM', win: 'Midday (11:00 AM – 1:00 PM)', date: '2026-12-12', status: 'Booked', open: false, tech: 'Rachel T.' },
+          { time: '2:00 PM – 4:00 PM', win: 'Afternoon (2:00 PM – 4:00 PM)', date: '2026-12-12', status: 'Open', open: true, tech: 'Daniel C.' },
+          { time: '4:30 PM – 6:30 PM', win: 'Afternoon (2:00 PM – 4:00 PM)', date: '2026-12-12', status: 'Booked', open: false, tech: 'Andre O.' }
+        ]
+      };
+
+      const slotsGrid = document.getElementById('slotsGrid');
+      function renderSlots(day) {
+        if (!slotsGrid || !slotSchedule[day]) return;
+        slotsGrid.innerHTML = slotSchedule[day].map((s, idx) => `
+          <button type="button" class="slot-card" ${s.open ? '' : 'disabled'} data-date="${s.date}" data-win="${s.win}">
+            <span class="slot-status" style="color: ${s.open ? 'var(--orange)' : 'var(--muted)'};">${s.status}</span>
+            <strong style="font-size: 14px; color: var(--ink);">${s.time}</strong>
+            <span style="font-size: 11.5px; color: var(--muted);">Lead Pro: ${s.tech}</span>
+          </button>
+        `).join('');
+
+        slotsGrid.querySelectorAll('.slot-card:not(:disabled)').forEach(card => {
+          card.addEventListener('click', () => {
+            slotsGrid.querySelectorAll('.slot-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            const dEl = document.getElementById('wizDate');
+            const wEl = document.getElementById('wizWindow');
+            if (dEl) dEl.value = card.dataset.date;
+            if (wEl) wEl.value = card.dataset.win;
+            document.getElementById('quote-calculator')?.scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      document.querySelectorAll('#slotDayTabs .slot-day-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#slotDayTabs .slot-day-tab').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          renderSlots(tab.dataset.day);
+        });
+      });
+      renderSlots('tomorrow');
+
+      /* 14. Wizard Option Chips */
       document.querySelectorAll('#wizOpts .wiz-opt').forEach(opt => {
         opt.addEventListener('click', () => {
           const sel = opt.classList.toggle('selected');
@@ -4123,7 +5347,7 @@
         });
       });
 
-      /* 10. FAQ Accordion */
+      /* 15. FAQ Accordion */
       document.querySelectorAll('.faq-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = btn.closest('.faq-item');
