@@ -236,23 +236,67 @@
       justify-content: center;
     }
 
+    /* Slide-in Hamburger Drawer */
+    .mobile-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 9, 3, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s var(--ease), visibility 0.3s;
+    }
+
+    .mobile-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
     .mobile-drawer {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
+      position: fixed;
+      top: 0;
       right: 0;
-      max-height: calc(100vh - 74px);
+      bottom: 0;
+      width: min(360px, 88vw);
       overflow-y: auto;
       background: var(--brown-deep);
-      padding: 14px 20px 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
-      z-index: 899;
+      padding: max(18px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) 20px;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.32);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.32s var(--ease), visibility 0.32s;
     }
 
     .mobile-drawer.open {
-      display: block;
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .mobile-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mobile-drawer-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
     }
 
     .mobile-drawer a {
@@ -2096,16 +2140,28 @@
       </button>
     </div>
 
-    <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#home" class="active">Home</a>
-      <a href="#treatments">Dental Care</a>
-      <a href="#technology">Products &amp; Tech</a>
-      <a href="#stories">Blog &amp; Stories</a>
-      <a href="#locator">Our Clinics</a>
-      <a href="#about">Careers &amp; About Us</a>
-      <a href="#faq">FAQ</a>
-    </div>
   </header>
+
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <div class="brand-text" style="color:var(--white);">
+        <span class="brand-name">veda</span>
+        <span class="brand-sub">DENTAL</span>
+      </div>
+      <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <a href="#home" class="active">Home</a>
+    <a href="#treatments">Dental Care</a>
+    <a href="#locator">Our Clinics</a>
+    <a href="#book-form">Book Consultation</a>
+    <a href="#technology">Products &amp; Tech</a>
+    <a href="#stories">Blog &amp; Stories</a>
+    <a href="#about">Careers &amp; About Us</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://wa.me/919429422020" target="_blank" rel="noopener">WhatsApp Care</a>
+    <a href="tel:+918019550000">Call 801 955 0000</a>
+  </div>
 
   <main id="main-content">
 
@@ -2830,24 +2886,30 @@
   </div>
 
   <script>
-    // Mobile Menu Toggle
+    // Mobile Menu Toggle (Slide-in Drawer)
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileBackdrop = document.getElementById('mobileBackdrop');
+    const mobileDrawerClose = document.getElementById('mobileDrawerClose');
     const setMobileDrawer = (open) => {
       mobileDrawer.classList.toggle('open', open);
+      mobileDrawer.setAttribute('aria-hidden', String(!open));
+      mobileBackdrop.classList.toggle('open', open);
       mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open && mobileDrawerClose) mobileDrawerClose.focus();
+      else if (!open) mobileMenuBtn.focus();
     };
     mobileMenuBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       setMobileDrawer(!mobileDrawer.classList.contains('open'));
     });
+    if (mobileDrawerClose) {
+      mobileDrawerClose.addEventListener('click', () => setMobileDrawer(false));
+    }
+    mobileBackdrop.addEventListener('click', () => setMobileDrawer(false));
     mobileDrawer.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => setMobileDrawer(false));
-    });
-    document.addEventListener('click', (e) => {
-      if (mobileDrawer.classList.contains('open') && !e.target.closest('.main-header')) {
-        setMobileDrawer(false);
-      }
     });
 
     // Clinic Directory Data

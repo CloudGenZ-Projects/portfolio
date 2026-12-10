@@ -158,19 +158,38 @@
     }
     .mob-toggle:hover { border-color: var(--orange); color: var(--orange); }
 
-    /* Mobile Drawer */
-    .mob-drawer {
+    /* Slide-in Hamburger Drawer */
+    .mob-backdrop {
       position: fixed;
       inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(3px);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s var(--ease), visibility 0.3s;
+    }
+    .mob-backdrop.open { opacity: 1; visibility: visible; }
+
+    .mob-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(360px, 88vw);
       background: var(--white);
       z-index: 1000;
-      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
-      display: none;
+      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) 20px;
+      display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
       overflow-y: auto;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.18);
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.32s var(--ease), visibility 0.32s;
     }
-    .mob-drawer.open { display: flex; }
+    .mob-drawer.open { transform: translateX(0); visibility: visible; }
     .mob-drawer a, .mob-drawer button.mob-nav-btn {
       text-align: left;
       font-size: 1.08rem;
@@ -928,15 +947,18 @@
     </div>
   </header>
 
-  <div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+  <div class="mob-backdrop" id="mobBackdrop" onclick="closeMob()"></div>
+  <div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
       <span class="brand-box"><span class="b-main">dentora<span>:)</span></span><span class="b-sub">DENTAL</span></span>
       <button type="button" onclick="closeMob()" aria-label="Close menu" style="width:44px; height:44px; font-size:1.6rem; display:grid; place-items:center; border:1px solid var(--border); border-radius:6px;">&times;</button>
     </div>
     <a href="#treatments" onclick="closeMob()">Treatments</a>
+    <a href="#triageGrid" onclick="closeMob()">How Can We Help</a>
     <a href="#plans" onclick="closeMob()">Membership Plans</a>
     <a href="#why-trust" onclick="closeMob()">Patient Safety</a>
     <a href="#doctors" onclick="closeMob()">Our Doctors</a>
+    <a href="#patient-speaks" onclick="closeMob()">Patient Stories</a>
     <a href="#clinic-finder" onclick="closeMob()">Find a Clinic</a>
     <button type="button" class="mob-nav-btn" onclick="closeMob(); openSearchModal()">Search Treatments</button>
     <button type="button" class="mob-nav-btn" onclick="closeMob(); openCallbackModal()">Instant Callback</button>
@@ -1545,6 +1567,8 @@
       lastFocused = document.activeElement;
       const drawer = document.getElementById('mobDrawer');
       drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.getElementById('mobBackdrop').classList.add('open');
       document.getElementById('mobToggle').setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
       const closeBtn = drawer.querySelector('button');
@@ -1554,6 +1578,8 @@
       const drawer = document.getElementById('mobDrawer');
       if (!drawer.classList.contains('open')) return;
       drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.getElementById('mobBackdrop').classList.remove('open');
       document.getElementById('mobToggle').setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
       if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
