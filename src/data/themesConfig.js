@@ -20,12 +20,12 @@ export const THEMES_CONFIG = [
   {
     id: 2,
     slug: 'theme-2',
-    name: 'Theme 2: High-Tech Modern',
-    shortName: 'High-Tech Modern',
-    badge: 'Futuristic & Kinetic',
-    description: 'Dark glassmorphism, dynamic glowing micro-borders, live metric counters, and sleek tech accents.',
-    styleArchetype: 'hightech',
-    accentTag: 'Next-Gen Interface',
+    name: 'Theme 2: Modern Clinical',
+    shortName: 'Modern Clinical',
+    badge: 'Clinical & Trusted',
+    description: 'Clean clinical hierarchy, high-trust clinic finder, transparent membership plans, and fast appointment booking.',
+    styleArchetype: 'clinical',
+    accentTag: 'Patient Favorite',
   },
   {
     id: 3,

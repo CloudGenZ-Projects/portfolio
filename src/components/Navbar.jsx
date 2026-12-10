@@ -129,13 +129,13 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#DFE5EC] border-b border-[#CBD5E1] px-4 sm:px-8 py-2.5 transition-colors">
-      <div className="max-w-[1700px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="max-w-[1700px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-2.5 lg:gap-3">
         
         {/* Brand & Home Link */}
-        <div className="flex items-center gap-3.5 w-full sm:w-auto justify-between sm:justify-start">
+        <div className="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
           <div 
             onClick={() => navigate('/')} 
-            className="flex items-center gap-2.5 cursor-pointer select-none group"
+            className="flex items-center gap-2.5 cursor-pointer select-none group shrink-0 min-h-[44px] sm:min-h-0"
             title="Return to Home"
           >
             <img 
@@ -143,7 +143,7 @@ export default function Navbar() {
               alt="CloudGenZ Logo" 
               className="w-8 h-8 rounded-full object-contain shadow-xs group-hover:scale-105 transition-transform" 
             />
-            <div className="font-bold text-base text-slate-800 tracking-tight flex items-center gap-2">
+            <div className="font-bold text-base text-slate-800 tracking-tight flex items-center gap-2 whitespace-nowrap">
               <span>CloudGenZ Portfolio</span>
             </div>
           </div>
@@ -152,7 +152,7 @@ export default function Navbar() {
           {currentIndustry && (
             <button
               onClick={() => navigate('/')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-[#CBD5E1] text-xs font-medium text-slate-700 hover:text-slate-900 transition-all shadow-2xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] sm:min-h-0 rounded-xl bg-white hover:bg-slate-50 border border-[#CBD5E1] text-xs font-medium text-slate-700 hover:text-slate-900 transition-all shadow-2xs shrink-0 whitespace-nowrap"
             >
               <Grid className="w-3.5 h-3.5 text-blue-600" />
               <span>All Industries</span>
@@ -161,16 +161,16 @@ export default function Navbar() {
         </div>
 
         {/* The Two Core Dropdowns (Industry & Theme) */}
-        <div className="flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-end">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3 w-full lg:w-auto justify-center lg:justify-end">
           
           {/* 1. Searchable Industry Dropdown */}
-          <div className="relative flex-1 sm:flex-initial" ref={dropdownRef}>
+          <div className="relative w-full sm:flex-initial" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setIsIndustryOpen((prev) => !prev)}
               aria-haspopup="listbox"
               aria-expanded={isIndustryOpen}
-              className="w-full sm:w-auto pl-8.5 pr-8 py-2 bg-white hover:bg-slate-50/90 border border-[#CBD5E1] hover:border-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-500/20 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 outline-none cursor-pointer transition-all flex items-center justify-between sm:min-w-[240px] shadow-2xs text-left"
+              className="w-full lg:w-auto pl-8.5 pr-8 py-2 min-h-[44px] sm:min-h-[38px] bg-white hover:bg-slate-50/90 border border-[#CBD5E1] hover:border-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-500/20 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 outline-none cursor-pointer transition-all flex items-center justify-between lg:min-w-[240px] shadow-2xs text-left"
             >
               <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500">
                 <Layers className="w-3.5 h-3.5" />
@@ -185,7 +185,7 @@ export default function Navbar() {
 
             {/* Floating Dropdown Menu with Integrated Search Bar */}
             {isIndustryOpen && (
-              <div className="absolute left-0 sm:right-0 sm:left-auto top-full mt-1.5 w-full sm:w-[320px] bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden flex flex-col">
+              <div className="absolute left-0 sm:right-0 sm:left-auto top-full mt-1.5 w-[min(320px,calc(100vw-2rem))] bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden flex flex-col">
                 
                 {/* Search Input Header */}
                 <div className="p-2.5 border-b border-slate-100 bg-slate-50/80 sticky top-0 z-10">
@@ -271,7 +271,7 @@ export default function Navbar() {
           </div>
 
           {/* 2. Theme Dropdown (Disabled until an industry is selected) */}
-          <div className="relative flex-1 sm:flex-initial">
+          <div className="relative w-full sm:flex-initial">
             <div className={`absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors ${
               currentIndustry ? 'text-blue-600' : 'text-slate-400'
             }`}>
@@ -282,7 +282,7 @@ export default function Navbar() {
               value={currentIndustry ? currentThemeId : ''}
               onChange={(e) => handleThemeChange(e.target.value)}
               title={!currentIndustry ? 'Please select an industry first' : 'Select Theme'}
-              className={`w-full sm:w-auto pl-8.5 pr-8 py-2 border rounded-xl text-xs sm:text-sm font-semibold outline-none transition-all appearance-none sm:min-w-[210px] shadow-2xs ${
+              className={`w-full lg:w-auto pl-8.5 pr-8 py-2 min-h-[44px] sm:min-h-[38px] border rounded-xl text-xs sm:text-sm font-semibold outline-none transition-all appearance-none lg:min-w-[210px] shadow-2xs ${
                 !currentIndustry
                   ? 'bg-slate-100/90 border-slate-200 text-slate-400 cursor-not-allowed opacity-70'
                   : 'bg-white hover:bg-slate-50/80 border-[#CBD5E1] hover:border-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-500/20 text-slate-800 cursor-pointer'

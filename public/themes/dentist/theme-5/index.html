@@ -1,171 +1,1921 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>THE DENTAL STUDIO | Editorial Luxury Dental Care</title>
-  <meta name="description" content="Boutique dental studio offering personalized cosmetic, restorative, and preventive dental care.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Dental Zone | Precision Crafted Esthetics</title>
+  <meta name="description" content="Aurelia Dental Zone — Luxury Digital Dentistry for Precision Smile Design, Advanced Implant Care, and Timeless Oral Wellness in Bengaluru." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ivory: #F8F5EF;
-      --sand: #E8E0D3;
-      --charcoal: #22221F;
-      --bronze: #8A7555;
-      --champagne: #C9B99B;
+      --gold: #9A731E;
+      --gold-dark: #7E5C12;
+      --gold-light: #C5A467;
+      --gold-border: #CBB07A;
+      --cream: #FDF9F3;
+      --cream-soft: #FAF4EA;
+      --black: #000000;
+      --obsidian: #0B0B0B;
       --white: #FFFFFF;
+      --ink: #171717;
+      --muted: #525252;
+      --muted-light: #A3A3A3;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.14);
+      --container: 1240px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--ivory); color: var(--charcoal); line-height: 1.7; overflow-x: hidden; }
-    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
-    .container { max-width: 1220px; margin: 0 auto; padding: 0 28px; }
-    .section { padding: 84px 0; border-bottom: 1px solid var(--champagne); }
-    .eyebrow { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bronze); margin-bottom: 10px; }
-    .h2 { font-size: clamp(2.1rem, 3.6vw, 3.2rem); line-height: 1.08; margin-bottom: 14px; }
-    .btn-blk { display: inline-flex; align-items: center; gap: 8px; background: var(--charcoal); color: #fff; padding: 14px 28px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; transition: 0.25s; }
-    .btn-blk:hover { background: var(--bronze); }
 
-    .nav { position: sticky; top: 0; z-index: 1000; background: rgba(248,245,239,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--champagne); padding: 18px 0; }
-    .nav-in { display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; letter-spacing: 0.14em; color: var(--charcoal); text-decoration: none; }
-    .nav-links { display: flex; gap: 24px; list-style: none; }
-    .nav-links button { background: none; border: none; font-family: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--charcoal); cursor: pointer; }
-    .nav-links button:hover, .nav-links button.active { color: var(--bronze); }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
 
-    .view { display: none; animation: fadeIn 0.35s ease; }
+    /* ================= PRELOADER ================= */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #936A13;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .preloader-arc {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: rgba(255, 255, 255, 0.85);
+      border-bottom-color: rgba(255, 255, 255, 0.85);
+      animation: spin 1.2s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ================= LAYOUT HELPERS ================= */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section { padding: 80px 0; }
+    .section-cream { background: var(--cream); }
+    .section-white { background: var(--white); }
+    .section-black { background: var(--black); color: var(--white); }
+    .section-gold { background: #936A13; color: var(--white); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+    .section-black .eyebrow { color: var(--gold-light); }
+
+    .heading-xl {
+      font-size: clamp(2rem, 4.4vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .heading-lg {
+      font-size: clamp(1.65rem, 3.1vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+    .heading-md {
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--white);
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s var(--ease), transform 0.2s var(--ease);
+    }
+    .btn-gold:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--gold);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1.5px solid var(--gold-light);
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--white); border-color: var(--gold); }
+
+    /* ================= HEADER & NAV ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(253, 249, 243, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(197, 164, 103, 0.25);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      margin-top: 4px;
+      padding-top: 3px;
+      border-top: 1px solid rgba(154, 115, 30, 0.35);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+    .nav-item { position: relative; }
+    .nav-btn {
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 8px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover, .nav-btn.active { color: var(--gold); }
+    .nav-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 230px;
+      background: var(--white);
+      border: 1px solid rgba(197, 164, 103, 0.35);
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+      padding: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.2s var(--ease);
+      z-index: 1200;
+    }
+    .nav-item:hover .dropdown-menu,
+    .nav-item:focus-within .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .dropdown-link:hover {
+      background: var(--cream);
+      color: var(--gold);
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: 1px solid rgba(154, 115, 30, 0.35);
+      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--cream);
+      z-index: 990;
+      overflow-y: auto;
+      padding: 20px 24px 40px;
+      border-top: 1px solid rgba(197, 164, 103, 0.25);
+    }
+    .mobile-drawer.open { display: block; }
+    .mob-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 0;
+      border: none;
+      border-bottom: 1px solid rgba(197, 164, 103, 0.22);
+      background: none;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+    .mob-sub {
+      padding: 6px 0 12px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1px solid rgba(197, 164, 103, 0.22);
+    }
+    .mob-sub.open { display: flex; }
+    .mob-sub button {
+      background: none;
+      border: none;
+      text-align: left;
+      font-size: 14.5px;
+      color: var(--muted);
+      padding: 6px 0;
+      cursor: pointer;
+    }
+    .mob-sub button:hover { color: var(--gold); }
+
+    /* ================= VIEWS ================= */
+    .view { display: none; animation: fadeIn 0.3s ease; }
     .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; padding: 64px 0 80px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 24px; }
-    .card { background: var(--white); border: 1px solid var(--champagne); padding: 26px; }
-    .spec-row { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--champagne); font-size: 20px; font-family: 'Cormorant Garamond', serif; font-weight: 700; cursor: pointer; }
-    .spec-row:hover { color: var(--bronze); }
-    .in-lux { width: 100%; padding: 12px 14px; border: 1px solid var(--champagne); background: var(--white); font-family: inherit; font-size: 14px; margin-bottom: 12px; }
-    .faq-item { border-bottom: 1px solid var(--champagne); padding: 16px 0; cursor: pointer; }
-    .faq-ans { display: none; margin-top: 8px; font-size: 14px; color: var(--bronze); }
-    .faq-item.open .faq-ans { display: block; }
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      padding: 96px 24px;
+      background:
+        linear-gradient(180deg, rgba(12, 10, 6, 0.72) 0%, rgba(12, 10, 6, 0.62) 50%, rgba(12, 10, 6, 0.82) 100%),
+        url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+    }
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+    .hero p {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 580px;
+      margin: 18px auto 30px;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
-    @media (max-width: 960px) { .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; } .nav-links { display: none; } }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+    /* ================= STATS STRIP ================= */
+    .stats-strip {
+      background: var(--cream);
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(197, 164, 103, 0.2);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .stat-lbl { font-size: 13.5px; color: var(--muted); }
+
+    /* ================= ABOUT SPLIT ================= */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 52px;
+      align-items: center;
+    }
+    .clinic-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4 / 3;
+      background: #1a1610;
+    }
+    .clinic-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .clinic-badge-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.1) 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      color: var(--white);
+    }
+    .about-copy p {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin-top: 16px;
+      line-height: 1.75;
+    }
+
+    /* ================= CLINICAL EXCELLENCE 4-CARD ================= */
+    .section-head-center {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 48px;
+    }
+    .section-head-center p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 14px;
+    }
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+    .gold-card {
+      background: var(--white);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .gold-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+    .gold-card-icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 18px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gold-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .gold-card p {
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .learn-more-btn {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .learn-more-btn:hover { gap: 10px; }
+
+    /* ================= BUILDING TRUST 1-2-3-4 (LAXMI INSPIRED) ================= */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 64px;
+    }
+    .pillar-card {
+      position: relative;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: var(--radius-md);
+      padding: 58px 22px 28px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    }
+    .pillar-num {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--gold);
+      font-size: 30px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      border: 3px solid var(--cream);
+    }
+    .pillar-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .pillar-card p {
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ================= WHY CHOOSE US (BLACK SECTION) ================= */
+    .check-list {
+      list-style: none;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-light);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+
+    /* ================= DENTAL PROCESS TIMELINE ================= */
+    .process-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .process-sticky {
+      position: sticky;
+      top: 108px;
+    }
+    .process-sticky p {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 16px 0 26px;
+    }
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 42px;
+      top: 32px;
+      bottom: 32px;
+      width: 1px;
+      background: var(--gold-border);
+    }
+    .step-row {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .step-icon-box {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      background: var(--white);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 1;
+      color: var(--ink);
+    }
+    .step-num-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-content h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .step-content p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ================= TESTIMONIALS ================= */
+    .google-rating-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .stars { color: #F5B301; letter-spacing: 2px; font-size: 16px; }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .quote-mark {
+      font-size: 46px;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-family: Georgia, serif;
+    }
+    .testimonial-text {
+      font-size: 14.2px;
+      color: var(--ink);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .testimonial-author {
+      padding-top: 14px;
+      border-top: 1px solid rgba(197, 164, 103, 0.25);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .testimonial-meta {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ================= CONTACT CARDS & MAP ================= */
+    .contact-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: center;
+      margin: 36px 0;
+    }
+    .contact-pill-card {
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow-card);
+    }
+    .contact-sq-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-pill-card h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
+    .contact-pill-card p, .contact-pill-card a { font-size: 13.5px; color: var(--muted); word-break: break-word; }
+
+    .map-box {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      height: 360px;
+      background: #E5E7EB;
+    }
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(15%) contrast(1.02);
+    }
+    .map-overlay-card {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      max-width: 280px;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+      z-index: 2;
+    }
+    .map-overlay-card h5 { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; }
+    .map-overlay-card p { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 64px 0 32px;
+    }
+    .footer-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      flex-wrap: wrap;
+    }
+    .footer-cta-row h2 {
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      max-width: 680px;
+      line-height: 1.35;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 36px;
+      padding: 46px 0 36px;
+    }
+    .footer-desc {
+      font-size: 13.5px;
+      color: #D4D4D4;
+      line-height: 1.7;
+      margin-top: 16px;
+    }
+    .footer-col h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: #D4D4D4;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.2s;
+    }
+    .footer-links button:hover { color: var(--gold-light); }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted-light);
+    }
+
+    /* ================= SUB-PAGE BANNER & TABS ================= */
+    .page-banner {
+      background: var(--cream);
+      padding: 56px 0;
+      border-bottom: 1px solid rgba(197, 164, 103, 0.25);
+    }
+    .page-banner-ghost {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: rgba(154, 115, 30, 0.22);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .tab-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .tab-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-pill.active, .tab-pill:hover {
+      background: var(--gold);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+
+    .division-block {
+      border-left: 3px solid var(--gold);
+      padding-left: 22px;
+      margin-bottom: 36px;
+    }
+    .subsidiary-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .subsidiary-item {
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--cream);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .subsidiary-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ================= FORMS & FAQ ================= */
+    .form-card {
+      background: var(--cream);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 32px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(197, 164, 103, 0.5);
+      background: var(--white);
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .input-field:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(154, 115, 30, 0.14); }
+    .faq-item {
+      border-bottom: 1px solid rgba(197, 164, 103, 0.35);
+      padding: 18px 0;
+      cursor: pointer;
+    }
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15.5px;
+      gap: 12px;
+    }
+    .faq-a {
+      display: none;
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ================= FLOATING ACTION BUTTONS ================= */
+    .floating-actions {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+      transition: transform 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .fab:hover { transform: scale(1.07); }
+    .fab-wa { background: #25D366; }
+    .fab-call { background: #F59E0B; }
+
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--white);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      padding: 30px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(197, 164, 103, 0.4);
+      background: var(--cream);
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (max-width: 1100px) {
+      .nav-menu { display: none; }
+      .hamburger { display: inline-flex; }
+      .cards-4, .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillars-grid { row-gap: 56px; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .split-2, .process-grid, .cards-3, .contact-cards-3, .subsidiary-row {
+        grid-template-columns: 1fr;
+      }
+      .process-sticky { position: static; }
+    }
+    @media (max-width: 560px) {
+      .section { padding: 56px 0; }
+      .hero { min-height: 460px; padding: 68px 18px; }
+      .stats-grid, .cards-4, .pillars-grid, .footer-grid { grid-template-columns: 1fr; }
+      .timeline::before { left: 32px; }
+      .step-icon-box { width: 64px; height: 64px; }
+      .map-overlay-card { position: static; max-width: 100%; margin: 12px; }
+      .map-box { height: auto; min-height: 320px; display: flex; flex-direction: column-reverse; }
+      .map-box iframe { height: 220px; }
+      .floating-actions { right: 14px; bottom: 14px; }
+      .fab { width: 44px; height: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
 
-  <header class="nav">
-    <div class="container nav-in">
-      <a href="#" class="brand" onclick="go('home')">THE DENTAL STUDIO</a>
-      <ul class="nav-links">
-        <li><button class="active" data-v="home" onclick="go('home')">Home</button></li>
-        <li><button data-v="about" onclick="go('about')">About</button></li>
-        <li><button data-v="treatments" onclick="go('treatments')">Treatments</button></li>
-        <li><button data-v="doctors" onclick="go('doctors')">Doctors</button></li>
-        <li><button data-v="contact" onclick="go('contact')">Contact</button></li>
+  <!-- GOLD PRELOADER -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-ring">
+      <div class="preloader-arc"></div>
+      <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+        <path d="M16 10C11.5 10 8 14 8 19.5C8 24 10.5 27.5 11.5 32.5C12.3 36.5 14 39 16.5 39C18.8 39 20 34.5 22 30.5C23 28.5 25 28.5 26 30.5C28 34.5 29.2 39 31.5 39C34 39 35.7 36.5 36.5 32.5C37.5 27.5 40 24 40 19.5C40 14 36.5 10 32 10C28.5 10 26.5 12 24 12C21.5 12 19.5 10 16 10Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+        <text x="24" y="25" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">AD</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand" onclick="navigate('home')" role="button" tabindex="0" aria-label="Aurelia Dental Zone Home">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M16 10C11.5 10 8 14 8 19.5C8 24 10.5 27.5 11.5 32.5C12.3 36.5 14 39 16.5 39C18.8 39 20 34.5 22 30.5C23 28.5 25 28.5 26 30.5C28 34.5 29.2 39 31.5 39C34 39 35.7 36.5 36.5 32.5C37.5 27.5 40 24 40 19.5C40 14 36.5 10 32 10C28.5 10 26.5 12 24 12C21.5 12 19.5 10 16 10Z" stroke="#9A731E" stroke-width="2.2" stroke-linejoin="round"/>
+          <text x="24" y="25" text-anchor="middle" fill="#9A731E" font-size="11" font-weight="800">AD</text>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">DENTAL ZONE</span>
+          <span class="brand-sub">PRECISION CRAFTED ESTHETICS</span>
+        </div>
+      </div>
+
+      <ul class="nav-menu" id="desktopNav">
+        <li class="nav-item"><button class="nav-btn active" data-view="home" onclick="navigate('home')">Home</button></li>
+        <li class="nav-item">
+          <button class="nav-btn" data-view="about" onclick="navigate('about', 'story')">About &#9662;</button>
+          <div class="dropdown-menu">
+            <button class="dropdown-link" onclick="navigate('about', 'story')">About Us</button>
+            <button class="dropdown-link" onclick="navigate('about', 'mission')">Our Mission &amp; Vision</button>
+            <button class="dropdown-link" onclick="navigate('about', 'csr')">CSR &amp; Community</button>
+          </div>
+        </li>
+        <li class="nav-item"><button class="nav-btn" data-view="excellence" onclick="navigate('excellence')">Clinical Excellence</button></li>
+        <li class="nav-item"><button class="nav-btn" data-view="journal" onclick="navigate('journal')">AD Journal</button></li>
+        <li class="nav-item">
+          <button class="nav-btn" data-view="recovery" onclick="navigate('recovery')">Recovery Protocols &#9662;</button>
+          <div class="dropdown-menu">
+            <button class="dropdown-link" onclick="navigate('recovery', 'implant')">Implant Recovery</button>
+            <button class="dropdown-link" onclick="navigate('recovery', 'fullmouth')">Full Mouth Implant Recovery</button>
+            <button class="dropdown-link" onclick="navigate('recovery', 'ortho')">Orthodontic Maintenance</button>
+            <button class="dropdown-link" onclick="navigate('recovery', 'endo')">Endodontic Recovery</button>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-view="care" onclick="navigate('care')">Continuing Care &#9662;</button>
+          <div class="dropdown-menu">
+            <button class="dropdown-link" onclick="navigate('care', 'implant-care')">Implant Maintenance Care</button>
+            <button class="dropdown-link" onclick="navigate('care', 'restorative')">Restorative Care</button>
+            <button class="dropdown-link" onclick="navigate('care', 'smile')">Smile Preservation Care</button>
+            <button class="dropdown-link" onclick="navigate('care', 'warranty')">Warranty &amp; Assurance</button>
+          </div>
+        </li>
+        <li class="nav-item"><button class="nav-btn" data-view="contact" onclick="navigate('contact')">Contact</button></li>
       </ul>
-      <button class="btn-blk" style="padding:11px 20px;" onclick="go('book')">Book a Visit &#8599;</button>
+
+      <button class="hamburger" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false" onclick="toggleMobileMenu()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
     </div>
   </header>
 
+  <!-- MOBILE DRAWER -->
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <button class="mob-link" onclick="navigate('home')">Home</button>
+    <button class="mob-link" onclick="toggleMobSub('sub-about')">About <span>&#9662;</span></button>
+    <div class="mob-sub" id="sub-about">
+      <button onclick="navigate('about', 'story')">About Us</button>
+      <button onclick="navigate('about', 'mission')">Our Mission &amp; Vision</button>
+      <button onclick="navigate('about', 'csr')">CSR &amp; Community</button>
+    </div>
+    <button class="mob-link" onclick="navigate('excellence')">Clinical Excellence</button>
+    <button class="mob-link" onclick="navigate('journal')">AD Journal</button>
+    <button class="mob-link" onclick="toggleMobSub('sub-recovery')">Recovery Protocols <span>&#9662;</span></button>
+    <div class="mob-sub" id="sub-recovery">
+      <button onclick="navigate('recovery', 'implant')">Implant Recovery</button>
+      <button onclick="navigate('recovery', 'fullmouth')">Full Mouth Implant Recovery</button>
+      <button onclick="navigate('recovery', 'ortho')">Orthodontic Maintenance</button>
+      <button onclick="navigate('recovery', 'endo')">Endodontic Recovery</button>
+    </div>
+    <button class="mob-link" onclick="toggleMobSub('sub-care')">Continuing Care <span>&#9662;</span></button>
+    <div class="mob-sub" id="sub-care">
+      <button onclick="navigate('care', 'implant-care')">Implant Maintenance Care</button>
+      <button onclick="navigate('care', 'restorative')">Restorative Care</button>
+      <button onclick="navigate('care', 'smile')">Smile Preservation Care</button>
+      <button onclick="navigate('care', 'warranty')">Warranty &amp; Assurance</button>
+    </div>
+    <button class="mob-link" onclick="navigate('contact')">Contact</button>
+    <div style="margin-top:24px;">
+      <button class="btn-gold" style="width:100%;" onclick="openBookingModal()">Book Consultation</button>
+    </div>
+  </nav>
+
+  <!-- ==================== VIEW: HOME ==================== -->
   <main id="v-home" class="view active">
-    <section class="section" style="padding:0;">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">A New Standard of Dental Care</span>
-          <h1 style="font-size:clamp(2.6rem,4.6vw,4.1rem);line-height:1.05;margin-bottom:18px;">Your Smile Deserves Expert Care.</h1>
-          <p style="font-size:16px;color:#55534D;margin-bottom:26px;">Experience advanced, comfortable and personalized dental care in an environment designed around your wellbeing.</p>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;">
-            <button class="btn-blk" onclick="go('book')">Request an Appointment &#8599;</button>
-            <button class="btn-blk" style="background:transparent;color:var(--charcoal);border:1px solid var(--charcoal);" onclick="go('treatments')">Discover Our Care</button>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <h1 class="heading-xl">Precision Dentistry.<br/>Designed For Confidence.</h1>
+        <p>Luxury Digital Dentistry for Precision Smile Design, Advanced Implant Care, and Timeless Oral Wellness.</p>
+        <div class="hero-actions">
+          <button class="btn-gold" onclick="openBookingModal()">Book Consultation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Column Trust Stats -->
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div>
+            <div class="stat-val">24+</div>
+            <div class="stat-lbl">Years Of Experience</div>
           </div>
         </div>
-        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=85" alt="Luxury dental studio" style="width:100%;height:460px;object-fit:cover;border:1px solid var(--champagne);">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="stat-val">15000+</div>
+            <div class="stat-lbl">Happy Patients</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </div>
+          <div>
+            <div class="stat-val">Advanced</div>
+            <div class="stat-lbl">Digital Dentistry</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="stat-val">International</div>
+            <div class="stat-lbl">Sterilization Protocols</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" style="background:var(--white);">
-      <div class="container">
-        <span class="eyebrow">01 — The Philosophy</span>
-        <h2 class="h2">Dedicated to Healthy Smiles and Better Experiences.</h2>
-        <p style="max-width:700px;color:#55534D;">We combine professional expertise, modern equipment and a patient-first approach for preventive, restorative, and aesthetic dentistry.</p>
+    <!-- About Section -->
+    <section class="section section-white">
+      <div class="container split-2">
+        <div class="clinic-frame">
+          <img src="https://images.unsplash.com/photo-1629909615182-c8f73521cf92?auto=format&fit=crop&w=1000&q=85" alt="Aurelia Dental Zone Reception" />
+          <div class="clinic-badge-overlay">
+            <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#C5A467;font-weight:700;">Indiranagar · Bengaluru</span>
+            <strong style="font-size:22px;letter-spacing:0.12em;margin-top:4px;">AURELIA DENTAL ZONE</strong>
+          </div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M16 10C11.5 10 8 14 8 19.5C8 24 10.5 27.5 11.5 32.5C12.3 36.5 14 39 16.5 39C18.8 39 20 34.5 22 30.5C23 28.5 25 28.5 26 30.5C28 34.5 29.2 39 31.5 39C34 39 35.7 36.5 36.5 32.5C37.5 27.5 40 24 40 19.5C40 14 36.5 10 32 10C28.5 10 26.5 12 24 12C21.5 12 19.5 10 16 10Z" stroke="currentColor" stroke-width="3"/></svg>
+            About Aurelia Dental Zone
+          </span>
+          <h2 class="heading-lg">Where Experience Meets Precision</h2>
+          <p>Founded in 2011, Aurelia Dental Zone is a multidisciplinary dental practice built around thoughtful diagnosis, clinical expertise and precision-led care.</p>
+          <p>Our approach brings together experienced specialists, advanced digital technology and carefully considered treatment planning to deliver dentistry that endures.</p>
+          <div style="margin-top:24px;">
+            <button class="btn-outline-gold" onclick="navigate('about', 'story')">Explore Our Legacy &rarr;</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- Clinical Excellence -->
+    <section class="section section-cream">
       <div class="container">
-        <span class="eyebrow">02 — Our Specialties</span>
-        <h2 class="h2">Complete Dental Care</h2>
-        <div id="luxList"></div>
+        <div class="section-head-center">
+          <span class="eyebrow">Clinical Excellence</span>
+          <h2 class="heading-lg">Precision-Led Dental Excellence, Crafted Around Your Smile.</h2>
+          <p>At Aurelia Dental Zone, we are equipped with state-of-the-art dental technology to provide precise, efficient, and comfortable treatments. Our clinic is fully digitalized and operates under advanced electronic surveillance, ensuring a safe and seamless experience for our patients.</p>
+        </div>
+
+        <div class="cards-4">
+          <article class="gold-card">
+            <div class="gold-card-icon">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4m-4 2h8l-1 6H9L8 8zm2 6v6l2 2 2-2v-6"/></svg>
+            </div>
+            <h3>Digital Implant Excellence</h3>
+            <p>Permanent, natural-looking teeth with advanced implant solutions.</p>
+            <button class="learn-more-btn" onclick="openServiceModal('Digital Implant Excellence')">Learn More &rarr;</button>
+          </article>
+
+          <article class="gold-card">
+            <div class="gold-card-icon">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12c2-4 5-5 8-3 3-2 6-1 8 3-2 4-5 6-8 6s-6-2-8-6z"/><path d="M12 5v2m6-1-1 2"/></svg>
+            </div>
+            <h3>Smile Architecture</h3>
+            <p>Custom smile makeovers designed for aesthetics and confidence.</p>
+            <button class="learn-more-btn" onclick="openServiceModal('Smile Architecture')">Learn More &rarr;</button>
+          </article>
+
+          <article class="gold-card">
+            <div class="gold-card-icon">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3h6v4l3 4v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7l3-4V3z"/><path d="M12 11v6"/></svg>
+            </div>
+            <h3>Microscopic Endodontics</h3>
+            <p>Painless root canal treatment with modern techniques to save the tooth.</p>
+            <button class="learn-more-btn" onclick="openServiceModal('Microscopic Endodontics')">Learn More &rarr;</button>
+          </article>
+
+          <article class="gold-card">
+            <div class="gold-card-icon">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="6" width="16" height="5" rx="2"/><rect x="4" y="13" width="16" height="5" rx="2"/><path d="M8 6v5m4-5v5m4-5v5M8 13v5m4-5v5m4-5v5"/></svg>
+            </div>
+            <h3>Digital Orthodontics</h3>
+            <p>Clear aligners designed to straighten teeth comfortably and discreetly.</p>
+            <button class="learn-more-btn" onclick="openServiceModal('Digital Orthodontics')">Learn More &rarr;</button>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section" style="background:var(--sand);text-align:center;">
+    <!-- Building Trust, Delivering Results (1-2-3-4 Pillars from Laxmi Dental) -->
+    <section class="section section-gold">
       <div class="container">
-        <span class="eyebrow">Your Next Chapter Begins Here</span>
-        <h2 class="h2">Ready to Take Care of Your Smile?</h2>
-        <button class="btn-blk" style="margin-top:14px;" onclick="go('book')">Book Your Visit &#8599;</button>
+        <div class="section-head-center" style="margin-bottom:24px;">
+          <h2 class="heading-lg" style="color:#FFFFFF;">BUILDING TRUST, DELIVERING RESULTS</h2>
+          <p style="color:rgba(255,255,255,0.92);">At Aurelia Dental Zone, we understand the importance of providing every patient with the highest quality clinical care, precision lab restorations, and transparent communication.</p>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-num">1</div>
+            <h3>In-House Digital Lab</h3>
+            <p>Precision CAD/CAM zirconia crowns, veneers, and 3D surgical guides crafted with micron-level accuracy.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">2</div>
+            <h3>Multidisciplinary Specialists</h3>
+            <p>Implantologists, prosthodontists, orthodontists, and endodontists collaborating seamlessly under one roof.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">3</div>
+            <h3>Global Sterilization</h3>
+            <p>7-step Class-B autoclave sterilization and international infection-control protocols for complete peace of mind.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">4</div>
+            <h3>Long-Term Assurance</h3>
+            <p>Clear digital treatment plans, upfront estimates, and documented warranty &amp; continuing care programs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us (Obsidian Black) -->
+    <section class="section section-black">
+      <div class="container split-2">
+        <div>
+          <span class="eyebrow">Why Choose Us</span>
+          <h2 class="heading-lg" style="color:#FFFFFF;">Technology. Precision. Trust.</h2>
+          <p style="color:#D4D4D4;font-size:15px;margin-top:16px;line-height:1.75;">
+            Advanced digital technology supports greater precision across diagnosis, treatment planning and clinical execution. From 3D imaging and intraoral scanning to guided implant surgery and CAD/CAM restorations, each technology is used where it adds meaningful clinical value.
+          </p>
+          <ul class="check-list">
+            <li><span class="check-circle">&#10003;</span> Fully Digital Clinical Workflow</li>
+            <li><span class="check-circle">&#10003;</span> 3D Guided Implant Surgery</li>
+            <li><span class="check-circle">&#10003;</span> Advanced CAD/CAM Restorations</li>
+            <li><span class="check-circle">&#10003;</span> Precision Digital Implant Planning</li>
+            <li><span class="check-circle">&#10003;</span> High-Resolution Intraoral Scanning</li>
+          </ul>
+        </div>
+        <div class="clinic-frame" style="border:1px solid rgba(197,164,103,0.3);">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1100&q=85" alt="Digital Dental Operatory" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Dental Process -->
+    <section class="section section-white">
+      <div class="container process-grid">
+        <div class="process-sticky">
+          <span class="eyebrow">Our Dental Process</span>
+          <h2 class="heading-lg">We Deliver Exceptional Care And Lasting Smiles.</h2>
+          <p>From your first consultation to your final results, we combine advanced technology with expert care. Ensuring comfort, precision, and complete patient satisfaction at every step.</p>
+          <button class="btn-gold" onclick="openBookingModal()">Book Consultation</button>
+        </div>
+
+        <div class="timeline">
+          <div class="step-row">
+            <div class="step-icon-box">
+              <span class="step-num-badge">1</span>
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+            </div>
+            <div class="step-content">
+              <h3>Book Your Consultation</h3>
+              <p>Begin your journey with a seamless appointment experience. Our team ensures a warm welcome and smooth onboarding.</p>
+            </div>
+          </div>
+
+          <div class="step-row">
+            <div class="step-icon-box">
+              <span class="step-num-badge">2</span>
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="step-content">
+              <h3>Expert Diagnosis &amp; Guidance</h3>
+              <p>Comprehensive evaluation by experienced dental specialists. Clear insights and honest advice tailored to your needs.</p>
+            </div>
+          </div>
+
+          <div class="step-row">
+            <div class="step-icon-box">
+              <span class="step-num-badge">3</span>
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8m-4-4h8"/></svg>
+            </div>
+            <div class="step-content">
+              <h3>Personalized Treatment Plan</h3>
+              <p>A carefully crafted plan designed for your smile goals. Combining advanced technology with precision-driven execution.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-cream">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="eyebrow">Testimonials</span>
+          <h2 class="heading-lg">What Our Patients Say</h2>
+          <p>Hear from those who have experienced our care and expertise firsthand. Creating healthy, confident smiles with trust and satisfaction.</p>
+          <div class="google-rating-line">
+            <span>Google Rating 4.7</span>
+            <span class="stars" aria-label="4.7 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>Based On 490+ Google Reviews</span>
+          </div>
+        </div>
+
+        <div class="cards-3">
+          <article class="testimonial-card">
+            <div>
+              <div class="quote-mark">&rdquo;</div>
+              <p class="testimonial-text">I recently visited Aurelia Dental Zone for a root canal treatment with unbearable pain, and I had a truly great experience. Dr. Vikram Rao and Dr. Ananya Nair were extremely professional, patient, and reassuring throughout the procedure. They explained everything clearly and made me feel completely comfortable.</p>
+            </div>
+            <div class="testimonial-author">
+              Karthik Menon
+              <div class="testimonial-meta">Microscopic Endodontics</div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="quote-mark">&rdquo;</div>
+              <p class="testimonial-text">I highly recommend Dr. Vikram. It is very rare to find a specialist who bridges both Orthodontics and Prosthodontics seamlessly. My case was complicated, involving both cross-bite correction and implants. He didn't just treat me; he essentially designed my entire smile with precision.</p>
+            </div>
+            <div class="testimonial-author">
+              Meera Deshmukh
+              <div class="testimonial-meta">Implant &amp; Smile Design</div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="quote-mark">&rdquo;</div>
+              <p class="testimonial-text">I received a dental implant here and couldn't be more satisfied! The entire treatment process was very transparent from the beginning — every step was clearly explained, which made me feel well-informed and confident throughout. I was especially impressed by the modern equipment and hygiene.</p>
+            </div>
+            <div class="testimonial-author">
+              Rohan Kulkarni
+              <div class="testimonial-meta">Digital Implant Care</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Cards & Map -->
+    <section class="section section-white">
+      <div class="container">
+        <p style="text-align:center;color:var(--muted);max-width:860px;margin:0 auto;font-size:15px;">
+          Experience advanced multispecialty dental care in the heart of Indiranagar, Bengaluru offering full array of Dental Services with expert care you can trust!
+        </p>
+
+        <div class="contact-cards-3">
+          <div class="contact-pill-card">
+            <div class="contact-sq-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>Contact Details</h4>
+              <p>+91 80412 09876 / +91 98450 26104</p>
+            </div>
+          </div>
+
+          <div class="contact-pill-card">
+            <div class="contact-sq-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Address</h4>
+              <p>No. 42, 2nd Floor, 100 Feet Road, Opposite Horizon Tech Plaza, Indiranagar, Bengaluru - 560 038.</p>
+            </div>
+          </div>
+
+          <div class="contact-pill-card">
+            <div class="contact-sq-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div>
+              <h4>Email Us</h4>
+              <a href="mailto:contact@aureliadentalzone.com">contact@aureliadentalzone.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <div class="map-overlay-card">
+            <h5>Aurelia Dental Zone</h5>
+            <p>2nd floor, 42, 100 Feet Road, opposite Horizon Tech Plaza, Indiranagar, Bengaluru, Karnataka 560038</p>
+            <div style="font-size:12px;font-weight:700;margin-bottom:10px;">4.7 <span class="stars" style="font-size:12px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span style="color:#1A73E8;">(495)</span></div>
+            <button class="btn-gold" style="padding:7px 14px;font-size:12px;" onclick="openBookingModal()">Get Directions / Book</button>
+          </div>
+          <iframe
+            title="Aurelia Dental Zone Location Map"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=77.6300%2C12.9680%2C77.6500%2C12.9820&layer=mapnik"
+          ></iframe>
+        </div>
       </div>
     </section>
   </main>
 
-  <section id="v-about" class="view"><div class="section"><div class="container"><span class="eyebrow">Our Story</span><h1 class="h2">Dedicated to Healthy Smiles.</h1><p style="max-width:700px;">Mission: Deliver accessible, ethical, quality dental care prioritizing patient comfort, safety and long-term oral health.</p></div></div></section>
-  <section id="v-treatments" class="view"><div class="section"><div class="container"><span class="eyebrow">Directory</span><h1 class="h2">Ten Dental Specialties</h1><div id="luxTx"></div></div></div></section>
-  <section id="v-doctors" class="view"><div class="section"><div class="container"><span class="eyebrow">03 — Your Dental Expert</span><h1 class="h2">Meet Dr. Rahul Sharma</h1><p>BDS, MDS — Orthodontics · Focusing on orthodontic care, teeth alignment, and bite-related concerns.</p></div></div></section>
-
-  <section id="v-book" class="view">
-    <div class="section">
-      <div class="container" style="max-width:640px;">
-        <span class="eyebrow">Reservation</span>
-        <h1 class="h2">Request an Appointment</h1>
-        <form onsubmit="subL(event)">
-          <input id="lN" class="in-lux" placeholder="Full Name *">
-          <input id="lP" type="tel" class="in-lux" placeholder="Mobile Number *">
-          <input type="date" class="in-lux">
-          <select class="in-lux"><option>Cosmetic Consultation</option><option>Veneers &amp; Smile Makeover</option><option>Dental Implants</option><option>General Checkup</option></select>
-          <div id="lErr" style="color:#991B1B;font-size:13px;margin-bottom:8px;display:none;"></div>
-          <div id="lOk" style="color:var(--bronze);font-weight:700;font-size:13.5px;margin-bottom:8px;display:none;"></div>
-          <button type="submit" class="btn-blk" style="width:100%;justify-content:center;">Request Appointment</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <section id="v-contact" class="view">
-    <div class="section">
+  <!-- ==================== VIEW: ABOUT / OVERVIEW ==================== -->
+  <section id="v-about" class="view">
+    <div class="page-banner">
       <div class="container">
-        <span class="eyebrow">Questions &amp; Location</span>
-        <h1 class="h2">Frequently Asked Questions</h1>
-        <div class="faq-item open" onclick="this.classList.toggle('open')"><strong>How often should I visit a dentist?</strong><div class="faq-ans">Many people benefit from a dental checkup every six months, or as recommended by your dentist.</div></div>
-        <div class="faq-item" onclick="this.classList.toggle('open')"><strong>Can missing teeth be replaced?</strong><div class="faq-ans">Yes — options may include dental implants, bridges or dentures depending on evaluation.</div></div>
+        <div class="page-banner-ghost">OVERVIEW</div>
+        <h1 class="heading-lg">About Aurelia Dental Zone</h1>
+        <p style="color:var(--muted);max-width:700px;margin-top:10px;">Over two decades of clinical leadership, digital lab integration, and patient-first ethics.</p>
+      </div>
+    </div>
+    <div class="section section-white">
+      <div class="container">
+        <div class="tab-pills">
+          <button class="tab-pill active" id="tab-story" onclick="switchAboutTab('story')">About Us</button>
+          <button class="tab-pill" id="tab-mission" onclick="switchAboutTab('mission')">Our Mission &amp; Vision</button>
+          <button class="tab-pill" id="tab-csr" onclick="switchAboutTab('csr')">CSR &amp; Community</button>
+        </div>
+
+        <div id="about-panel-story" class="split-2">
+          <div>
+            <span class="eyebrow">Our Legacy</span>
+            <h2 class="heading-md">Where Experience Meets Precision</h2>
+            <p style="color:var(--muted);margin-top:14px;">Founded in 2011 by Dr. Vikram Rao (MDS, Prosthodontics &amp; Implantology) and Dr. Ananya Nair (MDS, Endodontics), Aurelia Dental Zone has grown into a premier multispecialty center serving over 15,000 patients.</p>
+            <p style="color:var(--muted);margin-top:12px;">Our integrated digital workflow eliminates guesswork, pairing 3D CBCT diagnostics with in-house CAD/CAM milling so restorations fit with micron-level accuracy.</p>
+          </div>
+          <div class="clinic-frame">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=85" alt="Dental Specialists Team" />
+          </div>
+        </div>
+
+        <div id="about-panel-mission" style="display:none;" class="cards-3">
+          <div class="gold-card">
+            <h3>Our Mission</h3>
+            <p>To deliver ethical, minimally invasive, and technologically advanced dentistry that preserves natural tooth structure and restores lasting confidence.</p>
+          </div>
+          <div class="gold-card">
+            <h3>Our Vision</h3>
+            <p>To set the benchmark for integrated digital dentistry and bespoke smile architecture across India through continuous clinical innovation.</p>
+          </div>
+          <div class="gold-card">
+            <h3>Core Values</h3>
+            <p>Diagnostic honesty, uncompromised Class-B sterilization, transparent treatment planning, and empathetic patient care.</p>
+          </div>
+        </div>
+
+        <div id="about-panel-csr" style="display:none;" class="gold-card" style="text-align:left;align-items:flex-start;">
+          <h3>Community Oral Health &amp; School Outreach</h3>
+          <p style="margin-top:10px;">Every quarter, Aurelia Dental Zone conducts free preventive dental screening camps across government schools and senior citizen homes in Bengaluru, providing fluoride varnish, oral hygiene kits, and subsidized restorative care.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer style="padding:36px 0;text-align:center;font-size:12.5px;color:#6E6B63;">
-    <div class="container">THE DENTAL STUDIO · &copy; 2026 All Rights Reserved · Privacy · Terms · Medical Disclaimer</div>
+  <!-- ==================== VIEW: CLINICAL EXCELLENCE & DIVISIONS ==================== -->
+  <section id="v-excellence" class="view">
+    <div class="page-banner">
+      <div class="container">
+        <div class="page-banner-ghost">CLINICAL EXCELLENCE</div>
+        <h1 class="heading-lg">Clinical Specialties &amp; Digital Divisions</h1>
+        <p style="color:var(--muted);max-width:740px;margin-top:10px;">With fast-paced dental technology, we combine chairside clinical mastery with our in-house digital laboratory and aligner solutions.</p>
+      </div>
+    </div>
+    <div class="section section-white">
+      <div class="container">
+        <div class="division-block">
+          <span class="eyebrow">01 · Clinical &amp; Laboratory Division</span>
+          <h2 class="heading-md">Aurelia Digital Dental Lab</h2>
+          <p style="color:var(--muted);max-width:760px;margin:10px 0 18px;">Our in-house CAD/CAM dental laboratory fabricates monolithic zirconia crowns, E-max porcelain veneers, and custom titanium implant abutments with rapid turnaround and unmatched esthetics.</p>
+          <button class="btn-gold" onclick="openBookingModal('Digital Lab Consultation')">Book Lab-Guided Consultation</button>
+        </div>
+
+        <div class="division-block">
+          <span class="eyebrow">02 · Aligner &amp; Global Standards</span>
+          <h2 class="heading-md">Aurelia Clear Aligners &amp; Implant Center</h2>
+          <p style="color:var(--muted);max-width:760px;margin:10px 0 18px;">3D intraoral scanning paired with FDA-cleared biocompatible thermoforming sheets and guided implant protocols for predictable, comfortable smile transformations.</p>
+          <div class="subsidiary-row">
+            <div class="subsidiary-item"><span class="subsidiary-badge">I</span> Aurelia CAD/CAM Studio</div>
+            <div class="subsidiary-item"><span class="subsidiary-badge">II</span> 3D Guided Implant Unit</div>
+            <div class="subsidiary-item"><span class="subsidiary-badge">III</span> Pediatric &amp; Preventive Wing</div>
+          </div>
+        </div>
+
+        <div class="cards-4" style="margin-top:44px;">
+          <div class="gold-card"><h3>Periodontal Esthetics</h3><p>Laser gum sculpting, root coverage &amp; pocket therapy.</p><button class="learn-more-btn" onclick="openServiceModal('Periodontal Esthetics')">Know More &rarr;</button></div>
+          <div class="gold-card"><h3>Precision Prosthodontics</h3><p>Full-mouth rehabilitation, bridges &amp; biomimetic crowns.</p><button class="learn-more-btn" onclick="openServiceModal('Precision Prosthodontics')">Know More &rarr;</button></div>
+          <div class="gold-card"><h3>Pediatric Dental Care</h3><p>Gentle cavity prevention &amp; habit counseling for children.</p><button class="learn-more-btn" onclick="openServiceModal('Pediatric Dental Care')">Know More &rarr;</button></div>
+          <div class="gold-card"><h3>Dental Wellness</h3><p>Comprehensive oral cancer screening &amp; ultrasonic scaling.</p><button class="learn-more-btn" onclick="openServiceModal('Comprehensive Dental Wellness')">Know More &rarr;</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: AD JOURNAL ==================== -->
+  <section id="v-journal" class="view">
+    <div class="page-banner">
+      <div class="container">
+        <div class="page-banner-ghost">AD JOURNAL</div>
+        <h1 class="heading-lg">Clinical Insights &amp; Patient Guides</h1>
+      </div>
+    </div>
+    <div class="section section-white">
+      <div class="container cards-3">
+        <article class="gold-card" style="text-align:left;align-items:flex-start;">
+          <span class="eyebrow">Implants · 5 min read</span>
+          <h3>Why 3D Guided Implant Surgery Reduces Recovery Time</h3>
+          <p>How CBCT bone mapping and digital surgical stents allow flapless, minimally invasive implant placement.</p>
+          <button class="learn-more-btn" onclick="openBookingModal('Implant Consultation')">Consult a Specialist &rarr;</button>
+        </article>
+        <article class="gold-card" style="text-align:left;align-items:flex-start;">
+          <span class="eyebrow">Esthetics · 4 min read</span>
+          <h3>Porcelain Veneers vs. Composite Bonding: Choosing Right</h3>
+          <p>Understanding enamel preservation, stain resistance, and facial harmony in modern smile architecture.</p>
+          <button class="learn-more-btn" onclick="openBookingModal('Smile Design')">Consult a Specialist &rarr;</button>
+        </article>
+        <article class="gold-card" style="text-align:left;align-items:flex-start;">
+          <span class="eyebrow">Endodontics · 4 min read</span>
+          <h3>Saving Natural Teeth Under 20x Dental Magnification</h3>
+          <p>Why microscopic illumination detects hidden canals and prevents repeat root canal infections.</p>
+          <button class="learn-more-btn" onclick="openBookingModal('Root Canal Evaluation')">Consult a Specialist &rarr;</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: RECOVERY PROTOCOLS ==================== -->
+  <section id="v-recovery" class="view">
+    <div class="page-banner">
+      <div class="container">
+        <div class="page-banner-ghost">RECOVERY PROTOCOLS</div>
+        <h1 class="heading-lg">Post-Treatment Recovery Protocols</h1>
+      </div>
+    </div>
+    <div class="section section-white">
+      <div class="container cards-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;">
+        <div class="gold-card" style="text-align:left;align-items:flex-start;"><h3>Implant Recovery</h3><p>First 48 hours cold compress, soft lukewarm diet, prescribed antiseptic rinse, and 7-day suture check.</p></div>
+        <div class="gold-card" style="text-align:left;align-items:flex-start;"><h3>Full Mouth Implant Recovery</h3><p>Staged osseointegration monitoring, occlusal bite calibration, and prosthetic hygiene training.</p></div>
+        <div class="gold-card" style="text-align:left;align-items:flex-start;"><h3>Orthodontic Maintenance</h3><p>22-hour daily aligner wear, Vivera retainer protocol, and 6-month digital scan reviews.</p></div>
+        <div class="gold-card" style="text-align:left;align-items:flex-start;"><h3>Endodontic Recovery</h3><p>Avoid chewing hard foods until final crown placement; mild sensitivity resolves within 72 hours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: CONTINUING CARE ==================== -->
+  <section id="v-care" class="view">
+    <div class="page-banner">
+      <div class="container">
+        <div class="page-banner-ghost">CONTINUING CARE</div>
+        <h1 class="heading-lg">Continuing Care &amp; Warranty Assurance</h1>
+      </div>
+    </div>
+    <div class="section section-white">
+      <div class="container cards-4">
+        <div class="gold-card"><h3>Implant Maintenance Care</h3><p>Annual titanium-safe ultrasonic debridement &amp; peri-implant radiographic checks.</p></div>
+        <div class="gold-card"><h3>Restorative Care</h3><p>Margin integrity checks and occlusal polish for crowns, inlays &amp; bridges.</p></div>
+        <div class="gold-card"><h3>Smile Preservation Care</h3><p>Bi-annual air-flow stain removal and sensitivity protection for veneers.</p></div>
+        <div class="gold-card"><h3>Warranty &amp; Assurance</h3><p>Up to 10-year documented restoration warranty with regular 6-month recall visits.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: CONTACT ==================== -->
+  <section id="v-contact" class="view">
+    <div class="page-banner">
+      <div class="container">
+        <div class="page-banner-ghost">CONTACT US</div>
+        <h1 class="heading-lg">Book Your Clinical Consultation</h1>
+      </div>
+    </div>
+    <div class="section section-white">
+      <div class="container split-2" style="align-items:start;">
+        <div class="form-card">
+          <h2 class="heading-md" style="margin-bottom:18px;">Request an Appointment</h2>
+          <form onsubmit="handleInlineBooking(event)">
+            <input id="cName" class="input-field" type="text" placeholder="Full Name *" required />
+            <input id="cPhone" class="input-field" type="tel" placeholder="Mobile Number *" required />
+            <input id="cDate" class="input-field" type="date" />
+            <select id="cService" class="input-field">
+              <option>Digital Implant Consultation</option>
+              <option>Smile Architecture &amp; Veneers</option>
+              <option>Microscopic Root Canal</option>
+              <option>Clear Aligners / Orthodontics</option>
+              <option>Comprehensive Checkup</option>
+            </select>
+            <textarea id="cNotes" class="input-field" rows="3" placeholder="Tell us about your dental goals..."></textarea>
+            <div id="cFeedback" style="display:none;font-size:13.5px;font-weight:600;margin-bottom:12px;"></div>
+            <button type="submit" class="btn-gold" style="width:100%;">Confirm Consultation Request</button>
+          </form>
+        </div>
+
+        <div>
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2 class="heading-md" style="margin-bottom:14px;">Patient Clarity</h2>
+          <div class="faq-item open" onclick="this.classList.toggle('open')">
+            <div class="faq-q"><span>What are your clinic hours?</span><span>+</span></div>
+            <div class="faq-a">We are open Monday to Saturday from 9:30 AM to 8:00 PM, and Sundays by prior appointment.</div>
+          </div>
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q"><span>Do you offer 3D digital scans before implants?</span><span>+</span></div>
+            <div class="faq-a">Yes, every implant case includes low-dose 3D CBCT imaging and intraoral digital scanning for guided accuracy.</div>
+          </div>
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q"><span>Are EMI or phased payment plans available?</span><span>+</span></div>
+            <div class="faq-a">Yes, we provide transparent itemized estimates and zero-cost phased payment options for major restorative care.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta-row">
+        <h2>Need Clarity About A Dental Decision? Some Treatment Decisions Are Straightforward. Others Deserve A Closer Clinical Evaluation.</h2>
+        <button class="btn-gold" onclick="openBookingModal()">Book Consultation</button>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <div class="brand" onclick="navigate('home')">
+            <svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M16 10C11.5 10 8 14 8 19.5C8 24 10.5 27.5 11.5 32.5C12.3 36.5 14 39 16.5 39C18.8 39 20 34.5 22 30.5C23 28.5 25 28.5 26 30.5C28 34.5 29.2 39 31.5 39C34 39 35.7 36.5 36.5 32.5C37.5 27.5 40 24 40 19.5C40 14 36.5 10 32 10C28.5 10 26.5 12 24 12C21.5 12 19.5 10 16 10Z" stroke="#C5A467" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="24" y="25" text-anchor="middle" fill="#C5A467" font-size="11" font-weight="800">AD</text>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-title" style="color:#FFFFFF;">DENTAL ZONE</span>
+              <span class="brand-sub" style="color:#A3A3A3;">PRECISION CRAFTED ESTHETICS</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Aurelia Dental Zone is an established multispecialty dental practice in Indiranagar, Bengaluru, combining clinical expertise, advanced technology and personalised care for patients across Indiranagar, Koramangala and surrounding communities.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clinical Excellence</h4>
+          <ul class="footer-links">
+            <li><button onclick="navigate('excellence')">Periodontal Esthetics</button></li>
+            <li><button onclick="navigate('excellence')">Digital Orthodontics</button></li>
+            <li><button onclick="navigate('excellence')">Precision Prosthodontics</button></li>
+            <li><button onclick="navigate('excellence')">Digital Implant Excellence</button></li>
+            <li><button onclick="navigate('excellence')">Pediatric Dental Care</button></li>
+            <li><button onclick="navigate('excellence')">Comprehensive Dental Wellness</button></li>
+            <li><button onclick="navigate('excellence')">Advanced Microscopic Endodontics</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Recovery Protocols</h4>
+          <ul class="footer-links">
+            <li><button onclick="navigate('recovery')">Implant Recovery</button></li>
+            <li><button onclick="navigate('recovery')">Full Mouth Implant Recovery</button></li>
+            <li><button onclick="navigate('recovery')">Orthodontic Maintenance</button></li>
+            <li><button onclick="navigate('recovery')">Endodontic Recovery</button></li>
+            <li><button onclick="navigate('recovery')">Periodontal Recovery</button></li>
+            <li><button onclick="navigate('recovery')">Preventive Hygiene Care</button></li>
+            <li><button onclick="navigate('recovery')">Prosthetic Care</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Continuing Care</h4>
+          <ul class="footer-links">
+            <li><button onclick="navigate('care')">Implant Maintenance Care</button></li>
+            <li><button onclick="navigate('care')">Restorative Care</button></li>
+            <li><button onclick="navigate('care')">Smile Preservation Care</button></li>
+            <li><button onclick="navigate('care')">Warranty &amp; Assurance</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aurelia Dental Zone. All Rights Reserved.</span>
+        <span>Mon to Sat: 9:30 a.m. – 8:00 p.m. · +91 80412 09876</span>
+      </div>
+    </div>
   </footer>
 
+  <!-- FLOATING WHATSAPP & CALL -->
+  <div class="floating-actions">
+    <a class="fab fab-wa" href="https://wa.me/918041209876" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+    </a>
+    <a class="fab fab-call" href="tel:+918041209876" aria-label="Call Clinic">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+  </div>
+
+  <!-- BOOKING / DETAIL MODAL -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+      <span class="eyebrow">Aurelia Dental Zone</span>
+      <h3 class="heading-md" id="modalTitle" style="margin-bottom:8px;">Book Your Consultation</h3>
+      <p id="modalDesc" style="font-size:13.5px;color:var(--muted);margin-bottom:18px;">Schedule a clinical evaluation with our specialists in Indiranagar, Bengaluru.</p>
+      <form onsubmit="handleModalSubmit(event)">
+        <input id="mName" class="input-field" type="text" placeholder="Full Name *" required />
+        <input id="mPhone" class="input-field" type="tel" placeholder="Phone Number *" required />
+        <input id="mDate" class="input-field" type="date" />
+        <select id="mService" class="input-field">
+          <option>Digital Implant Excellence</option>
+          <option>Smile Architecture</option>
+          <option>Microscopic Endodontics</option>
+          <option>Digital Orthodontics</option>
+          <option>Comprehensive Dental Checkup</option>
+        </select>
+        <div id="mSuccess" style="display:none;padding:12px;border-radius:10px;background:#ECFDF5;color:#065F46;font-size:13.5px;font-weight:600;margin-bottom:12px;"></div>
+        <button type="submit" class="btn-gold" style="width:100%;">Confirm Appointment</button>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const lSpecs = ['01 — General Dentistry','02 — Cosmetic Dentistry','03 — Orthodontics','04 — Dental Implants','05 — Root Canal Treatment','06 — Pediatric Dentistry','07 — Teeth Whitening','08 — Veneers & Smile Makeover','09 — Tooth Extraction','10 — Crowns & Bridges'];
-    document.getElementById('luxList').innerHTML = lSpecs.slice(0,8).map(s => `<div class="spec-row" onclick="go('book')"><span>${s}</span><span>&#8599;</span></div>`).join('');
-    document.getElementById('luxTx').innerHTML = lSpecs.map(s => `<div class="spec-row" onclick="go('book')"><span>${s}</span><span>Request Consultation &#8599;</span></div>`).join('');
-    function go(v) {
-      document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
-      document.getElementById('v-' + v).classList.add('active');
-      document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+    // Preloader dismissal
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader')?.classList.add('hidden');
+      }, 450);
+    });
+    setTimeout(() => {
+      document.getElementById('preloader')?.classList.add('hidden');
+    }, 1800);
+
+    // View Navigation
+    function navigate(viewId, subTab) {
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      const target = document.getElementById('v-' + viewId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('#desktopNav .nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+
+      if (viewId === 'about' && subTab) {
+        switchAboutTab(subTab);
+      }
+
+      // Close mobile drawer if open
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer.classList.contains('open')) {
+        drawer.classList.remove('open');
+        document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function subL(e) {
+
+    function switchAboutTab(tab) {
+      ['story', 'mission', 'csr'].forEach((k) => {
+        const p = document.getElementById('about-panel-' + k);
+        const b = document.getElementById('tab-' + k);
+        if (p) p.style.display = k === tab ? (k === 'story' ? 'grid' : k === 'mission' ? 'grid' : 'block') : 'none';
+        if (b) b.classList.toggle('active', k === tab);
+      });
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      const btn = document.getElementById('menuToggle');
+      const isOpen = drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function toggleMobSub(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    // Modals
+    function openBookingModal(serviceName) {
+      const modal = document.getElementById('bookingModal');
+      document.getElementById('modalTitle').textContent = 'Book Your Consultation';
+      document.getElementById('modalDesc').textContent = 'Schedule a clinical evaluation with our specialists in Indiranagar, Bengaluru.';
+      if (serviceName) {
+        const sel = document.getElementById('mService');
+        for (let i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].text.toLowerCase().includes(serviceName.toLowerCase().split(' ')[0])) {
+            sel.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      document.getElementById('mSuccess').style.display = 'none';
+      modal.classList.add('open');
+    }
+
+    function openServiceModal(title) {
+      const modal = document.getElementById('bookingModal');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = 'Request a personalized evaluation for ' + title + ' with our specialist team.';
+      document.getElementById('mSuccess').style.display = 'none';
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('bookingModal').classList.remove('open');
+    }
+
+    document.getElementById('bookingModal').addEventListener('click', (e) => {
+      if (e.target.id === 'bookingModal') closeModal();
+    });
+
+    function handleModalSubmit(e) {
       e.preventDefault();
-      const err = document.getElementById('lErr'), ok = document.getElementById('lOk');
-      err.style.display = 'none'; ok.style.display = 'none';
-      const n = document.getElementById('lN').value.trim(), p = document.getElementById('lP').value.trim();
-      if (!n || p.length < 7) { err.textContent = 'Please enter your name and valid mobile number.'; err.style.display = 'block'; return; }
-      ok.textContent = `Thank you, ${n}. Your appointment request has been received. Note: An appointment request is not confirmed until our studio confirms the date and time.`;
-      ok.style.display = 'block';
+      const name = document.getElementById('mName').value.trim();
+      const phone = document.getElementById('mPhone').value.trim();
+      const box = document.getElementById('mSuccess');
+      if (!name || phone.length < 7) {
+        box.style.display = 'block';
+        box.style.background = '#FEF2F2';
+        box.style.color = '#991B1B';
+        box.textContent = 'Please enter a valid name and phone number.';
+        return;
+      }
+      box.style.display = 'block';
+      box.style.background = '#ECFDF5';
+      box.style.color = '#065F46';
+      box.textContent = 'Thank you, ' + name + '! Our care coordinator will call you shortly to confirm your slot.';
+      e.target.reset();
+    }
+
+    function handleInlineBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const fb = document.getElementById('cFeedback');
+      fb.style.display = 'block';
+      fb.style.color = '#065F46';
+      fb.textContent = 'Thank you, ' + name + '! Your consultation request has been received.';
+      e.target.reset();
     }
   </script>
 </body>

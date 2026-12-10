@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>everwell. Dental Studio | Modern, Cosmetic & Gentle Care</title>
     <meta name="description"
         content="Thoughtful dental care, modern treatments, and a team that puts your comfort first. Explore cosmetic dentistry, clear aligners, teeth whitening, restorative and routine care at everwell. Dental Studio.">
@@ -74,6 +74,7 @@
             color: var(--ink);
             line-height: 1.6;
             overflow-x: clip;
+            overflow-wrap: anywhere;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -101,6 +102,11 @@
             max-width: 100%;
             display: block;
             object-fit: cover;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
         }
 
         :focus-visible {
@@ -294,9 +300,12 @@
             position: sticky;
             top: 0;
             z-index: 120;
+            background-color: rgba(250, 249, 246, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             padding: 1.1rem clamp(1.25rem, 5vw, 4rem);
             transition: background-color 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
-            border-bottom: 1px solid transparent;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .site-header.scrolled {
@@ -339,7 +348,7 @@
 
         .logo span {
             font-family: var(--font-sans);
-            font-size: 0.58rem;
+            font-size: 0.72rem;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             margin-top: 4px;
@@ -374,7 +383,8 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 8px 2px;
+            padding: 10px 4px;
+            min-height: 44px;
             opacity: 0.82;
             transition: opacity 0.2s ease, color 0.2s ease;
             position: relative;
@@ -550,8 +560,8 @@
             position: fixed;
             inset: 0;
             background: var(--porcelain);
-            z-index: 130;
-            padding: 5.5rem 1.5rem 2.5rem;
+            z-index: 150;
+            padding: max(1.25rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(2.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -559,6 +569,30 @@
             transform: translateX(100%);
             transition: transform 0.35s var(--ease-out);
             visibility: hidden;
+        }
+
+        .mobile-drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .mobile-drawer-close {
+            background: var(--white);
+            border: 1px solid var(--border-subtle);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--ink);
+            flex-shrink: 0;
         }
 
         .mobile-drawer.open {
@@ -600,7 +634,10 @@
         .mobile-sublinks a {
             font-size: 0.95rem;
             color: var(--ink-soft);
-            padding: 0.3rem 0;
+            padding: 0.55rem 0;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
         }
 
         /* ==========================================================================
@@ -762,7 +799,7 @@
         }
 
         .bento-full {
-            grid-column: span 3;
+            grid-column: span 2;
             background-color: var(--sand);
             display: flex;
             flex-direction: row;
@@ -1469,6 +1506,11 @@
             font-weight: 500;
         }
 
+        .radio-grid input:focus-visible+.radio-label {
+            outline: 2px solid var(--sage);
+            outline-offset: 3px;
+        }
+
         .radio-grid input {
             position: absolute;
             opacity: 0;
@@ -1497,6 +1539,12 @@
             outline: none;
             border-color: var(--sage);
             background: rgba(255, 255, 255, 0.1);
+        }
+
+        .dark-input:focus-visible,
+        .dark-textarea:focus-visible {
+            outline: 2px solid var(--sage);
+            outline-offset: 2px;
         }
 
         .form-footer {
@@ -1651,7 +1699,7 @@
             border-radius: var(--radius-lg);
             max-width: 680px;
             width: 100%;
-            max-height: 85vh;
+            max-height: 90dvh;
             overflow-y: auto;
             padding: clamp(1.5rem, 3vw, 2.5rem);
             box-shadow: var(--shadow-elevated);
@@ -1662,8 +1710,8 @@
             position: absolute;
             top: 1.1rem;
             right: 1.1rem;
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             border: 1px solid var(--border-subtle);
             background: var(--white);
@@ -1711,6 +1759,15 @@
             .hero-floating-card {
                 left: 1rem;
                 bottom: 1rem;
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .bento-large,
+            .bento-full {
+                grid-column: span 2;
             }
 
             .bento-full {
@@ -1789,6 +1846,21 @@
             .hero-actions .btn-primary,
             .hero-actions .btn-secondary {
                 width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .booking-wrapper {
+                padding: 2rem 0.75rem;
+            }
+
+            .form-section {
+                padding: 1.5rem 1.1rem;
+                border-radius: var(--radius-lg);
+            }
+
+            .booking-summary-box {
+                padding: 1.25rem;
             }
         }
 
@@ -1965,11 +2037,18 @@
     </header>
 
     <!-- Mobile Navigation Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
         <div>
+            <div class="mobile-drawer-head">
+                <a href="#top" class="logo" aria-label="everwell Dental Studio Home">
+                    everwell.
+                    <span>Dental Studio</span>
+                </a>
+                <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">✕</button>
+            </div>
             <div class="mobile-nav-group">
-                <button type="button" class="mobile-nav-link" data-mobile-accordion="mob-treatments">
-                    Treatments <span>+</span>
+                <button type="button" class="mobile-nav-link" data-mobile-accordion="mob-treatments" aria-expanded="false" aria-controls="mob-treatments">
+                    Treatments <span aria-hidden="true">+</span>
                 </button>
                 <div class="mobile-sublinks" id="mob-treatments">
                     <a href="#treatments">Overview</a>
@@ -1981,8 +2060,8 @@
                 </div>
             </div>
             <div class="mobile-nav-group">
-                <button type="button" class="mobile-nav-link" data-mobile-accordion="mob-approach">
-                    Our approach <span>+</span>
+                <button type="button" class="mobile-nav-link" data-mobile-accordion="mob-approach" aria-expanded="false" aria-controls="mob-approach">
+                    Our approach <span aria-hidden="true">+</span>
                 </button>
                 <div class="mobile-sublinks" id="mob-approach">
                     <a href="#approach">Our philosophy</a>
@@ -2000,7 +2079,7 @@
         <div style="display: grid; gap: 0.9rem; padding-top: 1.5rem;">
             <a href="#book" class="btn-primary">Book a consultation ↗</a>
             <p style="font-size: 0.88rem; color: var(--ink-soft); text-align: center;">123 Studio Way, Design District ·
-                +44 (0) 20 7946 0958</p>
+                <a href="tel:+442079460958" style="text-decoration: underline;">+44 (0) 20 7946 0958</a></p>
         </div>
     </div>
 
@@ -2113,27 +2192,27 @@
                 <div class="explorer-shell animate-on-scroll">
                     <div class="explorer-tabs" role="tablist" aria-label="Treatment Categories">
                         <button type="button" class="explorer-tab active" role="tab" aria-selected="true"
-                            data-service-tab="cosmetic">
+                            aria-controls="explorer-panel" data-service-tab="cosmetic">
                             <small>01 / Aesthetics</small>
                             <strong>Cosmetic dentistry</strong>
                         </button>
                         <button type="button" class="explorer-tab" role="tab" aria-selected="false"
-                            data-service-tab="aligners">
+                            aria-controls="explorer-panel" data-service-tab="aligners">
                             <small>02 / Orthodontics</small>
                             <strong>Clear aligners</strong>
                         </button>
                         <button type="button" class="explorer-tab" role="tab" aria-selected="false"
-                            data-service-tab="whitening">
+                            aria-controls="explorer-panel" data-service-tab="whitening">
                             <small>03 / Brightening</small>
                             <strong>Teeth whitening</strong>
                         </button>
                         <button type="button" class="explorer-tab" role="tab" aria-selected="false"
-                            data-service-tab="general">
+                            aria-controls="explorer-panel" data-service-tab="general">
                             <small>04 / Prevention</small>
                             <strong>Routine dental care</strong>
                         </button>
                         <button type="button" class="explorer-tab" role="tab" aria-selected="false"
-                            data-service-tab="restorative">
+                            aria-controls="explorer-panel" data-service-tab="restorative">
                             <small>05 / Function</small>
                             <strong>Restorative dentistry</strong>
                         </button>
@@ -2300,19 +2379,19 @@
                 </div>
 
                 <div class="comfort-pills animate-on-scroll delay-1" id="comfort-pills">
-                    <button type="button" class="comfort-item" data-comfort="Unhurried pacing &amp; break signal">
+                    <button type="button" class="comfort-item" aria-pressed="false" data-comfort="Unhurried pacing &amp; break signal">
                         <strong>Hand-raise pause signal</strong>
                         <span>Pause at any moment during assessment or treatment—no explanation needed.</span>
                     </button>
-                    <button type="button" class="comfort-item" data-comfort="Noise-cancelling headphones">
+                    <button type="button" class="comfort-item" aria-pressed="false" data-comfort="Noise-cancelling headphones">
                         <strong>Noise-cancelling audio</strong>
                         <span>Listen to calming playlists or your own audio throughout your visit.</span>
                     </button>
-                    <button type="button" class="comfort-item" data-comfort="Step-by-step narration">
+                    <button type="button" class="comfort-item" aria-pressed="false" data-comfort="Step-by-step narration">
                         <strong>Gentle narration</strong>
                         <span>Tell us if you prefer every step explained beforehand, or minimal chatter.</span>
                     </button>
-                    <button type="button" class="comfort-item" data-comfort="Warm blanket &amp; neck support">
+                    <button type="button" class="comfort-item" aria-pressed="false" data-comfort="Warm blanket &amp; neck support">
                         <strong>Warmth &amp; ergonomic support</strong>
                         <span>Soft blanket and cushioned support so you can settle in comfortably.</span>
                     </button>
@@ -2654,7 +2733,7 @@
                                     </div>
                                 </div>
 
-                                <p class="form-error" id="step-3-error">Please enter your full name and a valid email
+                                <p class="form-error" id="step-3-error" role="alert">Please enter your full name and a valid email
                                     address.</p>
 
                                 <div class="form-footer">
@@ -2826,6 +2905,7 @@
             // Mobile Drawer
             const mobileToggle = document.getElementById('mobile-toggle');
             const mobileDrawer = document.getElementById('mobile-drawer');
+            const mobileDrawerClose = document.getElementById('mobile-drawer-close');
 
             const setDrawerOpen = (open) => {
                 mobileDrawer.classList.toggle('open', open);
@@ -2833,16 +2913,25 @@
                 mobileToggle.setAttribute('aria-expanded', String(open));
                 mobileToggle.textContent = open ? '✕' : '☰';
                 document.body.style.overflow = open ? 'hidden' : '';
+                if (open && mobileDrawerClose) {
+                    mobileDrawerClose.focus();
+                } else if (!open) {
+                    mobileToggle.focus();
+                }
             };
 
             mobileToggle.addEventListener('click', () => {
                 setDrawerOpen(!mobileDrawer.classList.contains('open'));
             });
+            if (mobileDrawerClose) {
+                mobileDrawerClose.addEventListener('click', () => setDrawerOpen(false));
+            }
 
             document.querySelectorAll('[data-mobile-accordion]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const target = document.getElementById(btn.dataset.mobileAccordion);
                     const open = target.classList.toggle('open');
+                    btn.setAttribute('aria-expanded', String(open));
                     btn.querySelector('span').textContent = open ? '−' : '+';
                 });
             });
@@ -2985,8 +3074,17 @@
                 }
             };
 
-            serviceTabs.forEach(tab => {
+            serviceTabs.forEach((tab, idx) => {
                 tab.addEventListener('click', () => renderService(tab.dataset.serviceTab));
+                tab.addEventListener('keydown', (e) => {
+                    if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) {
+                        e.preventDefault();
+                        const dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+                        const next = serviceTabs[(idx + dir + serviceTabs.length) % serviceTabs.length];
+                        next.focus();
+                        renderService(next.dataset.serviceTab);
+                    }
+                });
             });
 
             document.querySelectorAll('[data-select-service]').forEach(link => {
@@ -3002,11 +3100,16 @@
                4. SLIDER CONTROLS
                ===================================================================== */
             const slider = document.getElementById('treatment-slider');
+            const getSliderStep = () => {
+                const firstCard = slider.querySelector('.slider-card');
+                return firstCard ? firstCard.getBoundingClientRect().width + 20 : 340;
+            };
+            const sliderBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
             document.getElementById('slider-prev').addEventListener('click', () => {
-                slider.scrollBy({ left: -370, behavior: 'smooth' });
+                slider.scrollBy({ left: -getSliderStep(), behavior: sliderBehavior() });
             });
             document.getElementById('slider-next').addEventListener('click', () => {
-                slider.scrollBy({ left: 370, behavior: 'smooth' });
+                slider.scrollBy({ left: getSliderStep(), behavior: sliderBehavior() });
             });
 
             /* =====================================================================
@@ -3033,9 +3136,11 @@
                     if (selectedComfort.has(val)) {
                         selectedComfort.delete(val);
                         btn.classList.remove('selected');
+                        btn.setAttribute('aria-pressed', 'false');
                     } else {
                         selectedComfort.add(val);
                         btn.classList.add('selected');
+                        btn.setAttribute('aria-pressed', 'true');
                     }
                     syncComfortText();
                 });
@@ -3151,6 +3256,12 @@
 
             document.getElementById('reset-booking-btn').addEventListener('click', () => {
                 form.reset();
+                selectedComfort.clear();
+                document.querySelectorAll('.comfort-item').forEach(btn => {
+                    btn.classList.remove('selected');
+                    btn.setAttribute('aria-pressed', 'false');
+                });
+                syncComfortText();
                 goToStep(1);
             });
 
@@ -3215,27 +3326,37 @@
             const modalBody = document.getElementById('modal-body');
             const modalClose = document.getElementById('modal-close');
 
-            const openModal = (key) => {
+            let lastModalTrigger = null;
+
+            const openModal = (key, triggerEl = null) => {
                 const content = MODAL_CONTENT[key];
                 if (!content) return;
+                lastModalTrigger = triggerEl || document.activeElement;
                 modalLabel.textContent = content.label;
                 modalTitle.textContent = content.title;
                 modalBody.innerHTML = content.paragraphs.map(p => `<p>${p}</p>`).join('');
                 modalBackdrop.classList.add('open');
                 modalBackdrop.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
                 modalClose.focus();
             };
 
             const closeModal = () => {
+                if (!modalBackdrop.classList.contains('open')) return;
                 modalBackdrop.classList.remove('open');
                 modalBackdrop.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+                    lastModalTrigger.focus();
+                    lastModalTrigger = null;
+                }
             };
 
             document.querySelectorAll('[data-modal-trigger]').forEach(el => {
                 el.addEventListener('click', (e) => {
                     e.preventDefault();
                     closeAllMegaMenus();
-                    openModal(el.dataset.modalTrigger);
+                    openModal(el.dataset.modalTrigger, el);
                 });
             });
 

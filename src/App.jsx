@@ -16,7 +16,7 @@ function AppContent() {
 
   return (
     <div className={`flex flex-col font-sans bg-[#EDF2F7] text-slate-900 ${
-      isPreviewMode ? 'h-screen overflow-hidden' : 'min-h-screen'
+      isPreviewMode ? 'h-dvh overflow-hidden' : 'min-h-screen'
     }`}>
       {/* Header - hidden only when allowMore=false */}
       {showHeader && <Navbar />}

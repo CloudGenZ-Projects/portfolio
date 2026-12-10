@@ -39,9 +39,9 @@ export const THEME_PALETTES = {
     borderStrong: '#1A1918',
     fontDisplay: 'font-editorial',
   },
-  // Theme 2: High-Tech Modern (Engineering telemetry)
+  // Theme 2: Modern Clinical
   2: {
-    name: 'High-Tech Modern',
+    name: 'Modern Clinical',
     canvas: '#0B0F17',
     surface: '#111723',
     surfaceSubtle: '#182030',
