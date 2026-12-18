@@ -37,17 +37,19 @@
     /* ==================== DISCLAIMER MODAL ==================== */
     .disclaimer-overlay {
       position: fixed; inset: 0; background: rgba(30, 8, 12, 0.72); z-index: 200;
-      display: flex; align-items: center; justify-content: center; padding: 20px;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .disclaimer-overlay.is-hidden { display: none; }
     .disclaimer-box {
-      background: var(--white); max-width: 620px; width: 100%; padding: 34px 36px; border-radius: 12px;
+      background: var(--white); max-width: 620px; width: 100%; padding: 32px 34px; border-radius: 12px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      max-height: 90dvh; overflow-y: auto;
     }
-    .disclaimer-box h2 { font-family: var(--font-serif); font-size: 1.75rem; color: var(--maroon); margin-bottom: 14px; }
+    .disclaimer-box h2 { font-family: var(--font-serif); font-size: clamp(1.35rem, 3vw, 1.75rem); color: var(--maroon); margin-bottom: 14px; }
     .disclaimer-box p, .disclaimer-box li { font-size: 0.9rem; color: #334155; line-height: 1.6; }
     .disclaimer-box ul { margin: 14px 0 22px 20px; }
     .disclaimer-box li { margin-bottom: 6px; }
+    .disclaimer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
     .btn-maroon {
       background: var(--maroon); color: var(--white); padding: 12px 24px; border-radius: 8px;
       font-weight: 600; font-size: 0.86rem; display: inline-flex; align-items: center; gap: 8px;
@@ -287,10 +289,15 @@
 
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 190;
-      display: none; align-items: center; justify-content: center; padding: 20px;
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-overlay.is-open { display: flex; }
-    .modal-card { background: var(--white); max-width: 560px; width: 100%; padding: 28px; border-radius: 12px; position: relative; }
+    .modal-card {
+      background: var(--white); max-width: 560px; width: 100%; padding: 28px; border-radius: 12px;
+      position: relative; max-height: 90dvh; overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+    .modal-card h2 { padding-right: 30px; font-size: clamp(1.25rem, 3vw, 1.5rem); }
 
     /* ==================== TABLET (<= 1024px) ==================== */
     @media (max-width: 1024px) {
@@ -309,6 +316,9 @@
       .stat-cell { border-right: none; border-bottom: 1px solid #EFEAE4; }
       .hero-photo-frame { height: 290px; }
       .jv-title { font-size: 1rem; }
+      .disclaimer-box, .modal-card { padding: 22px 18px; border-radius: 10px; }
+      .disclaimer-actions .btn-maroon, .modal-card .btn-maroon { width: 100%; justify-content: center; }
+      .chat-float { right: 14px; bottom: 14px; padding: 9px 14px; font-size: 0.8rem; }
     }
   </style>
 </head>
@@ -325,7 +335,13 @@
         <li>contacting the firm does not create a lawyer–client relationship until an engagement letter is signed;</li>
         <li>you will not send confidential information until the firm has completed conflict and KYC checks.</li>
       </ul>
-      <button class="btn-maroon" onclick="document.getElementById('jvDisclaimer').classList.add('is-hidden')">I understand, continue</button>
+      <div class="disclaimer-actions">
+        <button class="btn-maroon" onclick="document.getElementById('jvDisclaimer').classList.add('is-hidden')">I understand, continue</button>
+        <button style="font-size:0.86rem; color:var(--text-muted); text-decoration:underline;" onclick="document.getElementById('fullDiscNote').style.display = document.getElementById('fullDiscNote').style.display === 'block' ? 'none' : 'block'">Read the full disclaimer</button>
+      </div>
+      <p id="fullDiscNote" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--text-muted);">
+        Jhoson Vanis &amp; Associates operates under the regulatory standards of the Law Society of Ontario and Canadian provincial bars. All materials are provided solely for informational purposes.
+      </p>
     </div>
   </div>
 
