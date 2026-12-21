@@ -1,0 +1,4436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlphaCar Insurance Brokers | Personal, Motor, Commercial &amp; Reinsurance</title>
+  <meta name="description" content="AlphaCar Insurance Brokers Ltd. — Quick 3-step dealer-issued vehicle insurance renewal, Life & Health plans, Commercial Lines, and Reinsurance solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       ALPHACAR INSURANCE BROKERS — THEME 2: MODERN CLINICAL + EXACT ASSIGNED UI
+       Pure HTML + CSS + Vanilla JS (Self-Contained Single File)
+       ========================================================================== */
+    :root {
+      --crimson: #d91e36;
+      --crimson-deep: #c8102e;
+      --crimson-hover: #b9152b;
+      --crimson-soft: #fef2f3;
+      --orange-dot: #f97316;
+      --amber: #fbbf24;
+      --surface-white: #ffffff;
+      --surface-gray: #f2f2f2;
+      --surface-subtle: #f8fafc;
+      --charcoal: #2d3136;
+      --text-body: #555b62;
+      --text-muted: #6b7280;
+      --border-light: #e5e7eb;
+      --footer-top: #55565a;
+      --footer-bottom: #3e3f43;
+      --container-max: 1240px;
+      --nav-max: 1380px;
+      --shadow-card: 0 14px 40px rgba(0, 0, 0, 0.09);
+      --shadow-logo: 0 6px 20px rgba(0, 0, 0, 0.06);
+      --transition: 0.22s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--charcoal);
+      background-color: var(--surface-white);
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+      line-height: 1.5;
+      background: var(--surface-white);
+    }
+
+    main, section, header, footer {
+      max-width: 100%;
+    }
+
+    .about-grid > *,
+    .personal-grid > *,
+    .reinsurance-grid > *,
+    .commercial-cards-grid > *,
+    .partner-grid > *,
+    .stats-grid > *,
+    .logos-grid > *,
+    .hero-content-wrap > *,
+    .hero-alt-grid > *,
+    .footer-links-wrap > * {
+      min-width: 0;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       HEADER & MEGA-MENU (Screenshots 2 & 3)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: #ffffff;
+      box-shadow: 0 1px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .header-inner {
+      max-width: var(--nav-max);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo .brand-top {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--crimson);
+      letter-spacing: -0.02em;
+      text-transform: lowercase;
+      line-height: 0.95;
+    }
+
+    .brand-logo .brand-bottom {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #3f434a;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 11px;
+      background: transparent;
+      border: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--charcoal);
+      cursor: pointer;
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-trigger:hover,
+    .nav-item.open .nav-trigger {
+      color: var(--crimson);
+    }
+
+    .nav-trigger svg {
+      width: 14px;
+      height: 14px;
+      color: var(--crimson);
+      transition: transform var(--transition);
+    }
+
+    .nav-item.open .nav-trigger svg.chev {
+      transform: rotate(180deg);
+    }
+
+    /* Knowledge Centre Pill Button (Screenshots 2 & 3) */
+    .kc-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 17px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--crimson);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(217, 30, 54, 0.25);
+      transition: background var(--transition);
+      white-space: nowrap;
+    }
+
+    .kc-pill-btn:hover {
+      background: var(--crimson-hover);
+    }
+
+    .kc-pill-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Dropdown Panels */
+    .dropdown-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      padding-top: 10px;
+      display: none;
+      z-index: 950;
+    }
+
+    .nav-item:hover .dropdown-panel,
+    .nav-item.open .dropdown-panel {
+      display: block;
+    }
+
+    .dropdown-card {
+      width: 320px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #f1f5f9;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      padding: 10px;
+    }
+
+    .dropdown-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .dropdown-link:hover {
+      background: var(--crimson-soft);
+    }
+
+    .dropdown-link strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .dropdown-link:hover strong {
+      color: var(--crimson);
+    }
+
+    .dropdown-link span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Knowledge Centre 2-Column Mega-Menu (Screenshot 3) */
+    .kc-mega-card {
+      width: 500px;
+      max-width: calc(100vw - 32px);
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #f1f5f9;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.14);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 10px;
+    }
+
+    .kc-left-tabs {
+      border-right: 1px solid #f1f5f9;
+      padding-right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kc-tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--charcoal);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .kc-tab-btn.active,
+    .kc-tab-btn:hover {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .kc-right-pane {
+      padding: 4px 10px;
+    }
+
+    .kc-pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .kc-pane-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .kc-view-all {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--crimson);
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .kc-view-all:hover {
+      text-decoration: underline;
+    }
+
+    .kc-article-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .kc-article-btn {
+      text-align: left;
+      padding: 6px 4px;
+      border: 0;
+      background: transparent;
+      font-size: 13.5px;
+      color: #3f434a;
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+
+    .kc-article-btn:hover {
+      color: var(--crimson);
+    }
+
+    /* Right Utility Links + Pill Search */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .util-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--charcoal);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .util-link:hover {
+      color: var(--crimson);
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f6f7f8;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 6px 14px;
+      width: 165px;
+      transition: all var(--transition);
+    }
+
+    .search-pill:focus-within {
+      background: #ffffff;
+      border-color: var(--crimson);
+      width: 210px;
+    }
+
+    .search-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .search-pill input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      color: var(--charcoal);
+      outline: none;
+    }
+
+    .search-results {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 300px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+      padding: 8px;
+      display: none;
+      z-index: 960;
+    }
+
+    .search-results.visible {
+      display: block;
+    }
+
+    .search-result-item {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .search-result-item:hover {
+      background: var(--crimson-soft);
+    }
+
+    .search-result-item strong {
+      font-size: 13px;
+      color: var(--charcoal);
+    }
+
+    .search-result-item span {
+      font-size: 11px;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    /* Bottom Crimson-to-Gold Hairline under Header */
+    .header-accent-line {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #d91e36 0%, #d91e36 78%, #f59e0b 92%, #eab308 100%);
+    }
+
+    /* Mobile Controls */
+    .mobile-controls {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-flash-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #ffffff;
+      border: 0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--charcoal);
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: #ffffff;
+      border-top: 1px solid #f1f5f9;
+      padding: 16px 20px 22px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-acc-group {
+      border-bottom: 1px solid #f1f5f9;
+      padding: 8px 0;
+    }
+
+    .mobile-acc-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--charcoal);
+      cursor: pointer;
+    }
+
+    .mobile-acc-body {
+      display: none;
+      padding: 4px 0 8px 12px;
+    }
+
+    .mobile-acc-group.open .mobile-acc-body {
+      display: block;
+    }
+
+    .mobile-acc-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 7px 0;
+      border: 0;
+      background: transparent;
+      font-size: 13.5px;
+      color: var(--text-body);
+      cursor: pointer;
+    }
+
+    .mobile-drawer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* ==========================================================================
+       HERO SECTION — DIAGONAL SPLIT CAROUSEL (Screenshot 2)
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 525px;
+      background: #e9eaec;
+      overflow: hidden;
+    }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .hero-arrow:hover {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero-arrow.prev { left: 10px; }
+    .hero-arrow.next { right: 10px; }
+
+    .hero-slide {
+      display: none;
+      min-height: 525px;
+      position: relative;
+    }
+
+    .hero-slide.active {
+      display: block;
+    }
+
+    /* Diagonal crimson split panel */
+    .hero-crimson-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--crimson-deep);
+      clip-path: polygon(0 0, 65% 0, 44% 100%, 0 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-line-1 {
+      position: absolute;
+      top: 138px;
+      left: 28%;
+      width: 110px;
+      height: 2.5px;
+      background: rgba(255, 255, 255, 0.88);
+      transform: rotate(-24deg);
+    }
+
+    .hero-line-2 {
+      position: absolute;
+      top: 252px;
+      left: -18px;
+      width: 185px;
+      height: 2.5px;
+      background: rgba(255, 255, 255, 0.88);
+      transform: rotate(-24deg);
+    }
+
+    .hero-right-visual {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 56%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 0;
+    }
+
+    .hero-content-wrap {
+      position: relative;
+      z-index: 10;
+      max-width: var(--nav-max);
+      margin: 0 auto;
+      padding: 40px 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      align-items: center;
+      gap: 28px;
+      min-height: 525px;
+    }
+
+    .hero-form-box {
+      max-width: 465px;
+      width: 100%;
+      color: #ffffff;
+    }
+
+    .hero-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero-form-box h1 {
+      font-size: clamp(22px, 2.5vw, 33px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-sub {
+      margin-top: 10px;
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .renewal-form {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .hero-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 4px;
+      border: 0;
+      background: #ffffff;
+      color: var(--charcoal);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .hero-input:focus {
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+    }
+
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding-top: 2px;
+    }
+
+    .radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .radio-opt input {
+      accent-color: #ffffff;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .consent-copy {
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .consent-copy button {
+      background: transparent;
+      border: 0;
+      color: #ffffff;
+      text-decoration: underline;
+      font-weight: 700;
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+
+    .hero-submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .btn-white-crimson {
+      padding: 10px 30px;
+      border-radius: 4px;
+      border: 0;
+      background: #ffffff;
+      color: var(--crimson-deep);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      transition: background var(--transition);
+    }
+
+    .btn-white-crimson:hover {
+      background: #fff1f2;
+    }
+
+    .btn-link-light {
+      background: transparent;
+      border: 0;
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: underline;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .form-error {
+      background: rgba(0, 0, 0, 0.25);
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    /* Step 2 & 3 Quotes Card inside Hero */
+    .quote-results-card {
+      margin-top: 18px;
+      background: #ffffff;
+      color: var(--charcoal);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .quote-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .addon-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .addon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .quote-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quote-row {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quote-row:hover {
+      border-color: var(--crimson);
+    }
+
+    .btn-crimson-sm {
+      padding: 7px 13px;
+      border-radius: 4px;
+      border: 0;
+      background: var(--crimson);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Ensure Badge */
+    .ensure-seal {
+      position: absolute;
+      top: 26px;
+      right: 36px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 2px dashed rgba(75, 85, 99, 0.55);
+      background: rgba(255, 255, 255, 0.86);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 5;
+    }
+
+    .ensure-seal strong {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--charcoal);
+    }
+
+    .ensure-seal span {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .ensure-seal small {
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .hero-mobile-visual {
+      display: none;
+    }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      gap: 8px;
+    }
+
+    .hero-dot {
+      height: 8px;
+      width: 8px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(107, 114, 128, 0.45);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .hero-dot.active {
+      width: 24px;
+      background: var(--crimson);
+    }
+
+    /* Slides 2 & 3 */
+    .hero-slide.hero-alt-slide {
+      min-height: 525px;
+    }
+
+    .hero-slide.active.hero-alt-slide {
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-clinical-slide {
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 55%, #fff1f2 100%);
+    }
+
+    .hero-corp-slide {
+      background: #23272d;
+      color: #ffffff;
+    }
+
+    .hero-alt-grid {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 52px 64px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .stat-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-mini-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-mini-card strong {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--crimson);
+      display: block;
+    }
+
+    .stat-mini-card span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SHARED BUTTONS, HEADINGS & L-BRACKET IMAGE FRAMES
+       ========================================================================== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: var(--crimson);
+      color: #ffffff;
+      border: 0;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(217, 30, 54, 0.22);
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-hover);
+      transform: translateY(-1px);
+    }
+
+    .section-heading-center {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-heading-center h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--crimson);
+      letter-spacing: -0.01em;
+    }
+
+    .underline-bar-center {
+      width: 210px;
+      height: 3px;
+      background: #e5e7eb;
+      margin: 12px auto 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .underline-bar-center span {
+      width: 76px;
+      height: 3px;
+      background: var(--crimson);
+      display: block;
+    }
+
+    .l-frame-wrap {
+      position: relative;
+      padding: 14px;
+      max-width: 540px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .l-bracket-tr {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 82px;
+      height: 82px;
+      border-top: 14px solid var(--crimson);
+      border-right: 14px solid var(--crimson);
+      pointer-events: none;
+    }
+
+    .l-bracket-bl {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 90px;
+      height: 90px;
+      border-bottom: 14px solid var(--crimson);
+      border-left: 14px solid var(--crimson);
+      pointer-events: none;
+    }
+
+    .framed-media {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      background: #eaecef;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ==========================================================================
+       SECTION 2: ABOUT / WHO WE ARE (Screenshot 3 background)
+       ========================================================================== */
+    .about-section {
+      padding: 68px 0;
+      background: #ffffff;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-copy h2 {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--charcoal);
+      margin-bottom: 14px;
+    }
+
+    .about-copy p {
+      font-size: 16px;
+      color: var(--text-body);
+      line-height: 1.72;
+      margin-bottom: 24px;
+    }
+
+    /* ==========================================================================
+       SECTION 3: STATS STRIP (Screenshot 4)
+       ========================================================================== */
+    .stats-section {
+      background: var(--surface-gray);
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 44px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-col {
+      padding: 4px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .stat-col + .stat-col {
+      border-left: 1px solid #d4d6d9;
+    }
+
+    .stat-value {
+      margin-top: 12px;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--charcoal);
+    }
+
+    .stat-label {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      max-width: 225px;
+    }
+
+    /* ==========================================================================
+       SECTION 4: WHAT WE DO — PERSONAL INSURANCE (Screenshots 4 & 5)
+       ========================================================================== */
+    .personal-section {
+      padding: 72px 0;
+      background: #ffffff;
+    }
+
+    .personal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .personal-left h3 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--charcoal);
+    }
+
+    .personal-sub {
+      margin-top: 6px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .personal-tabs-track {
+      position: relative;
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      align-items: end;
+    }
+
+    .personal-tabs-track::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 7px;
+      height: 1px;
+      background: #e5e7eb;
+      z-index: 0;
+    }
+
+    .personal-tab-btn {
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .personal-tab-btn .tab-title {
+      margin-top: 8px;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: #4b5563;
+      transition: color var(--transition);
+    }
+
+    .personal-tab-btn.active .tab-title,
+    .personal-tab-btn:hover .tab-title {
+      color: var(--charcoal);
+      font-weight: 700;
+    }
+
+    .tab-dot-wrap {
+      margin-top: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    .tab-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange-dot);
+      transition: all var(--transition);
+    }
+
+    .personal-tab-btn.active .tab-dot {
+      width: 16px;
+      height: 16px;
+      background: #ffffff;
+      border: 3px solid var(--orange-dot);
+    }
+
+    .personal-tab-desc {
+      margin-top: 22px;
+      font-size: 16px;
+      color: var(--text-body);
+      line-height: 1.65;
+      min-height: 58px;
+      max-width: 480px;
+    }
+
+    .personal-cta-wrap {
+      margin-top: 22px;
+    }
+
+    /* ==========================================================================
+       SECTION 5: COMMERCIAL LINES INSURANCE (Screenshot 10)
+       ========================================================================== */
+    .commercial-section {
+      background: #ffffff;
+      padding-bottom: 48px;
+    }
+
+    .commercial-crimson-band {
+      background: #d51933;
+      color: #ffffff;
+      padding: 56px 0 165px;
+    }
+
+    .commercial-crimson-band h2 {
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .commercial-crimson-band p {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 1040px;
+    }
+
+    .commercial-cards-wrap {
+      margin-top: -125px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .commercial-cards-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .white-l-bracket {
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      width: 78px;
+      height: 78px;
+      border-top: 14px solid #ffffff;
+      border-left: 14px solid #ffffff;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .commercial-card {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      min-height: 230px;
+      overflow: hidden;
+      background: #1e293b;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+    }
+
+    .commercial-card svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .commercial-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.12) 55%, transparent 100%);
+    }
+
+    .commercial-card-footer {
+      position: absolute;
+      bottom: 20px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #ffffff;
+    }
+
+    .commercial-card-footer h3 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .circle-arrow-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition);
+    }
+
+    .commercial-card:hover .circle-arrow-btn {
+      transform: translateX(4px);
+    }
+
+    .circle-arrow-outline {
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .circle-arrow-crimson {
+      background: var(--crimson);
+    }
+
+    /* ==========================================================================
+       SECTION 6: REINSURANCE (Screenshot 6)
+       ========================================================================== */
+    .reinsurance-section {
+      background: var(--surface-gray);
+      padding: 68px 0;
+    }
+
+    .reinsurance-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .reinsurance-copy h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+    }
+
+    .reinsurance-copy p {
+      font-size: 16px;
+      color: var(--text-body);
+      line-height: 1.72;
+      margin-bottom: 24px;
+    }
+
+    .reinsurance-frame {
+      position: relative;
+      padding: 24px 24px 24px 0;
+      max-width: 570px;
+      margin-left: auto;
+      width: 100%;
+    }
+
+    .reinsurance-red-block {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 62%;
+      background: var(--crimson);
+      z-index: 0;
+    }
+
+    .reinsurance-img-box {
+      position: relative;
+      z-index: 2;
+      border: 2px solid var(--crimson);
+      background: #ffffff;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       SECTION 7: PARTNER WITH US + CUSTOMER SPEAK (Screenshot 7)
+       ========================================================================== */
+    .partner-section {
+      padding: 72px 0 56px;
+      background: #ffffff;
+    }
+
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .partner-card {
+      background: #ffffff;
+      padding: 32px 28px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .partner-card.active,
+    .partner-card:hover {
+      border-color: #f1f5f9;
+      box-shadow: var(--shadow-card);
+      transform: translateY(-4px);
+    }
+
+    .partner-card h3 {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--charcoal);
+      line-height: 1.3;
+    }
+
+    .partner-card p {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .partner-explore {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    /* Customer Speak (peeking portrait at bottom of Screenshot 7) */
+    .testimonial-section {
+      background: #fafafa;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 44px 0;
+    }
+
+    .testimonial-card {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .testimonial-avatar {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #f3f4f6;
+      flex-shrink: 0;
+    }
+
+    .testimonial-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      gap: 12px;
+    }
+
+    .round-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--charcoal);
+      transition: all var(--transition);
+    }
+
+    .round-nav-btn:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    /* ==========================================================================
+       SECTION 8: OUR PARTNERS & AFFINITY PARTNERS GRIDS (Screenshot 8)
+       ========================================================================== */
+    .logos-section {
+      padding: 58px 0 72px;
+      background: #ffffff;
+    }
+
+    .logos-block + .logos-block {
+      margin-top: 56px;
+    }
+
+    .logos-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .logos-header h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--crimson);
+    }
+
+    .underline-bar-left {
+      width: 205px;
+      max-width: 100%;
+      height: 3px;
+      background: #e5e7eb;
+      margin-top: 10px;
+    }
+
+    .underline-bar-left span {
+      width: 84px;
+      height: 3px;
+      background: var(--crimson);
+      display: block;
+    }
+
+    .logos-arrows {
+      display: flex;
+      gap: 8px;
+    }
+
+    .logos-arrow-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: var(--charcoal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .logos-arrow-btn:hover {
+      background: #f3f4f6;
+    }
+
+    .logos-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+    }
+
+    .logo-tile {
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
+      border-radius: 10px;
+      box-shadow: var(--shadow-logo);
+      height: 76px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .logo-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(217, 30, 54, 0.1);
+    }
+
+    .logo-tile-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-tile-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .logo-tile small {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       SECTION 9: FOOTER (Screenshot 9)
+       ========================================================================== */
+    .site-footer {
+      position: relative;
+      background: var(--footer-top);
+      color: #e5e7eb;
+      margin-top: 28px;
+    }
+
+    .footer-toggle-circle {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #4a4b4f;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: background var(--transition);
+    }
+
+    .footer-toggle-circle:hover {
+      background: var(--crimson);
+    }
+
+    .footer-toggle-circle.collapsed svg {
+      transform: rotate(180deg);
+    }
+
+    .footer-links-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 48px 24px 40px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 28px;
+    }
+
+    .footer-links-wrap.hidden {
+      display: none;
+    }
+
+    .footer-col h4 {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col button,
+    .footer-col a {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-size: 13px;
+      color: #d1d5db;
+      cursor: pointer;
+      text-align: left;
+      transition: color var(--transition);
+    }
+
+    .footer-col button:hover,
+    .footer-col a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom-bar {
+      background: var(--footer-bottom);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-bottom-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-legal-copy {
+      font-size: 11.5px;
+      color: #d1d5db;
+      line-height: 1.6;
+      max-width: 820px;
+    }
+
+    .footer-legal-copy p + p {
+      margin-top: 10px;
+    }
+
+    .social-circles {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .social-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(209, 213, 219, 0.7);
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .social-circle:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    /* Floating Back-to-Top Button (Screenshots 4-9 bottom right) */
+    .scroll-top-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 850;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--crimson);
+      border: 1px solid #f1f5f9;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .scroll-top-fab.visible {
+      display: flex;
+    }
+
+    .scroll-top-fab:hover {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       MODALS: FLASH RENEWAL POPUP (Screenshot 1) + END-TO-END DRAWER MODALS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .flash-modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      background: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      padding: 26px 30px 22px;
+      margin: auto;
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: #6b7280;
+      font-size: 24px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-close-x:hover {
+      background: #f3f4f6;
+      color: var(--crimson);
+    }
+
+    .flash-lightning {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 76px;
+      pointer-events: none;
+    }
+
+    .flash-header {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      padding: 0 36px;
+    }
+
+    .flash-header h2 {
+      font-size: 29px;
+      font-weight: 800;
+      color: #e11d48;
+      line-height: 1.18;
+    }
+
+    .flash-header .flash-word {
+      font-style: italic;
+      font-weight: 900;
+      color: #111827;
+      letter-spacing: 0.04em;
+    }
+
+    .flash-sub {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .green-shield-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #10b981;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .flash-middle-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .flash-steps {
+      padding-left: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .flash-steps-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .flash-step-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .flash-step-btn:hover {
+      color: var(--crimson);
+    }
+
+    .flash-step-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e11d48;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    .flash-brands-box {
+      margin-top: 20px;
+      position: relative;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 18px 14px 12px;
+      background: #ffffff;
+    }
+
+    .flash-brands-label {
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      background: #ffffff;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .flash-brands-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 7px;
+    }
+
+    .flash-brand-pill {
+      border: 1px solid #f1f5f9;
+      background: #ffffff;
+      border-radius: 5px;
+      padding: 6px 3px;
+      min-height: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .flash-brand-pill:hover {
+      border-color: rgba(217, 30, 54, 0.45);
+      background: var(--crimson-soft);
+    }
+
+    .flash-brand-pill strong {
+      font-size: 8.5px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .flash-brand-pill span {
+      font-size: 6.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Interactive Detail Modal (Sub-views for Contact, Careers, Commercial, Estimator, Knowledge, Legal) */
+    .detail-modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      padding: 28px 30px;
+      margin: auto;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+    }
+
+    .detail-modal-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .detail-modal-box h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+    }
+
+    .detail-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .detail-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      color: var(--charcoal);
+    }
+
+    .detail-input:focus {
+      outline: none;
+      border-color: var(--crimson);
+    }
+
+    .info-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .info-card-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .info-card-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .info-card-item p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .success-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (1280px Laptop, 1024px Tablet, 768px, 600px, 420px)
+       ========================================================================== */
+    @media (max-width: 1280px) {
+      .header-left {
+        gap: 16px;
+      }
+
+      .nav-trigger {
+        padding: 8px 8px;
+        font-size: 13.5px;
+      }
+
+      .kc-pill-btn {
+        padding: 8px 13px;
+        font-size: 13px;
+      }
+
+      .header-right {
+        gap: 12px;
+      }
+
+      .search-pill {
+        width: 140px;
+      }
+
+      .hero-crimson-bg {
+        clip-path: polygon(0 0, 66% 0, 49% 100%, 0 100%);
+      }
+
+      .hero-content-wrap {
+        padding: 36px 52px;
+      }
+
+      .hero-form-box {
+        max-width: 430px;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .desktop-nav,
+      .header-right {
+        display: none;
+      }
+
+      .mobile-controls {
+        display: flex;
+      }
+
+      .hero-section,
+      .hero-slide,
+      .hero-slide.hero-alt-slide {
+        min-height: auto;
+      }
+
+      .hero-crimson-bg,
+      .hero-right-visual {
+        display: none;
+      }
+
+      .hero-content-wrap {
+        grid-template-columns: 1fr;
+        padding: 24px 20px 44px;
+        min-height: auto;
+        gap: 24px;
+      }
+
+      .hero-form-box {
+        max-width: 100%;
+        background: var(--crimson-deep);
+        border-radius: 16px;
+        padding: 26px 24px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+      }
+
+      .hero-mobile-visual {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        min-height: 250px;
+        padding: 8px 0 12px;
+      }
+
+      .hero-alt-grid {
+        grid-template-columns: 1fr;
+        padding: 40px 44px 52px;
+        gap: 26px;
+      }
+
+      .logos-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .footer-links-wrap {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .about-grid,
+      .personal-grid,
+      .reinsurance-grid,
+      .commercial-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .partner-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 16px;
+      }
+
+      .stat-col {
+        padding: 8px 14px;
+      }
+
+      .stat-col + .stat-col {
+        border-left: 0;
+      }
+
+      .reinsurance-frame {
+        margin: 0 auto;
+      }
+
+      .testimonial-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+        gap: 20px;
+      }
+
+      .testimonial-meta {
+        flex-direction: column;
+      }
+
+      .flash-brands-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .flash-middle-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flash-steps {
+        padding-left: 0;
+      }
+
+      .footer-bottom-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero-arrow {
+        display: none;
+      }
+
+      .hero-alt-grid {
+        padding: 32px 20px 48px;
+      }
+
+      .hero-alt-grid h2 {
+        font-size: 25px !important;
+      }
+
+      .logos-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        padding: 0 14px;
+        height: 64px;
+      }
+
+      .brand-logo .brand-top {
+        font-size: 18px;
+      }
+
+      .brand-logo .brand-bottom {
+        font-size: 9.5px;
+      }
+
+      .mobile-flash-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+
+      .hero-content-wrap {
+        padding: 18px 14px 40px;
+      }
+
+      .hero-form-box {
+        padding: 20px 16px;
+        border-radius: 14px;
+      }
+
+      .hero-form-box h1 {
+        font-size: 22px;
+      }
+
+      .hero-sub {
+        font-size: 13.5px;
+      }
+
+      .radio-row {
+        gap: 10px 14px;
+      }
+
+      .about-section,
+      .personal-section,
+      .reinsurance-section,
+      .partner-section,
+      .logos-section {
+        padding: 46px 0;
+      }
+
+      .section-heading-center {
+        margin-bottom: 30px;
+      }
+
+      .section-heading-center h2,
+      .about-copy h2,
+      .personal-left h3,
+      .reinsurance-copy h2,
+      .logos-header h2 {
+        font-size: 23px;
+      }
+
+      .personal-tabs-track {
+        gap: 8px;
+      }
+
+      .personal-tab-btn svg {
+        width: 42px;
+        height: 42px;
+      }
+
+      .personal-tab-btn .tab-title {
+        font-size: 13px;
+      }
+
+      .stats-grid,
+      .info-card-grid,
+      .stat-mini-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 10px;
+      }
+
+      .stat-col {
+        padding: 6px 6px;
+      }
+
+      .stat-value {
+        font-size: 21px;
+      }
+
+      .stat-label {
+        font-size: 12.5px;
+      }
+
+      .logos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .logo-tile {
+        height: 66px;
+        padding: 8px;
+      }
+
+      .l-frame-wrap {
+        padding: 8px;
+      }
+
+      .l-bracket-tr,
+      .l-bracket-bl {
+        width: 48px;
+        height: 48px;
+        border-width: 9px;
+      }
+
+      .white-l-bracket {
+        width: 46px;
+        height: 46px;
+        border-width: 9px;
+        top: -8px;
+        left: -8px;
+      }
+
+      .reinsurance-frame {
+        padding: 14px 14px 14px 0;
+      }
+
+      .commercial-crimson-band {
+        padding: 38px 0 130px;
+      }
+
+      .commercial-crimson-band h2 {
+        font-size: 24px;
+      }
+
+      .commercial-crimson-band p {
+        font-size: 14.5px;
+      }
+
+      .commercial-card {
+        min-height: 195px;
+      }
+
+      .commercial-card-footer h3 {
+        font-size: 18px;
+      }
+
+      .partner-card {
+        padding: 22px 18px;
+      }
+
+      .testimonial-avatar {
+        width: 96px;
+        height: 96px;
+      }
+
+      .flash-modal-box,
+      .detail-modal-box {
+        padding: 20px 15px 18px;
+      }
+
+      .flash-lightning {
+        display: none;
+      }
+
+      .flash-header {
+        padding: 0 22px;
+      }
+
+      .flash-header h2 {
+        font-size: 20px;
+      }
+
+      .flash-brands-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .footer-links-wrap {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 16px;
+        padding: 40px 16px 32px;
+      }
+
+      .scroll-top-fab {
+        bottom: 14px;
+        right: 14px;
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .stats-grid,
+      .info-card-grid,
+      .stat-mini-grid,
+      .mobile-drawer-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .flash-brands-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER / STICKY NAVIGATION BAR (Screenshots 2 & 3)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#hero-renewal" class="brand-logo" aria-label="AlphaCar Insurance Brokers Home">
+          <span class="brand-top">alphacar</span>
+          <span class="brand-bottom">INSURANCE BROKERS</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <!-- Who we are -->
+          <div class="nav-item" data-menu="who">
+            <button type="button" class="nav-trigger">
+              <span>Who we are</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-panel">
+              <div class="dropdown-card">
+                <button type="button" class="dropdown-link" data-modal="about">
+                  <strong>About AlphaCar Insurance</strong>
+                  <span>Trusted broking expertise beyond selling policies.</span>
+                </button>
+                <button type="button" class="dropdown-link" data-modal="about-quality">
+                  <strong>Quality Policy &amp; Code of Conduct</strong>
+                  <span>ISO-grade clinical advisory &amp; governance.</span>
+                </button>
+                <button type="button" class="dropdown-link" data-scroll="testimonials">
+                  <strong>Customer Speak</strong>
+                  <span>Real client &amp; fleet partner testimonials.</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- What we do -->
+          <div class="nav-item" data-menu="what">
+            <button type="button" class="nav-trigger">
+              <span>What we do</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-panel">
+              <div class="dropdown-card">
+                <button type="button" class="dropdown-link" data-scroll="personal-insurance">
+                  <strong>Personal Insurance</strong>
+                  <span>Life, Health &amp; Motor protection tailored to you.</span>
+                </button>
+                <button type="button" class="dropdown-link" data-scroll="commercial-lines">
+                  <strong>Commercial Lines Insurance</strong>
+                  <span>Enterprise risk across Sectors &amp; Products.</span>
+                </button>
+                <button type="button" class="dropdown-link" data-scroll="reinsurance">
+                  <strong>Reinsurance</strong>
+                  <span>Global treaty &amp; facultative placements.</span>
+                </button>
+                <button type="button" class="dropdown-link" id="navOpenFlashBtn">
+                  <strong style="color: var(--crimson);">Flash Vehicle Renewal &rarr;</strong>
+                  <span>3-step instant dealer-issued renewal.</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Knowledge Centre Crimson Pill + 2-Column Mega-Menu (Screenshot 3) -->
+          <div class="nav-item" data-menu="knowledge">
+            <button type="button" class="kc-pill-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              <span>Knowledge Centre</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color:white;width:14px;height:14px;"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-panel">
+              <div class="kc-mega-card">
+                <div class="kc-left-tabs">
+                  <button type="button" class="kc-tab-btn active" data-kc="Explore">
+                    <span>Explore</span>
+                    <span>&rsaquo;</span>
+                  </button>
+                  <button type="button" class="kc-tab-btn" data-kc="Guides">
+                    <span>Guides</span>
+                    <span>&rsaquo;</span>
+                  </button>
+                  <button type="button" class="kc-tab-btn" data-kc="Topics">
+                    <span>Topics</span>
+                    <span>&rsaquo;</span>
+                  </button>
+                </div>
+                <div class="kc-right-pane">
+                  <div class="kc-pane-head">
+                    <span class="kc-pane-title" id="kcPaneHeading">EXPLORE</span>
+                    <button type="button" class="kc-view-all" data-modal="knowledge-all">View all &rarr;</button>
+                  </div>
+                  <div class="kc-article-list" id="kcArticleList"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Partner with us -->
+          <div class="nav-item" data-menu="partner">
+            <button type="button" class="nav-trigger">
+              <span>Partner with us</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-panel">
+              <div class="dropdown-card">
+                <button type="button" class="dropdown-link" data-partner="affinity">
+                  <strong>Affinity Partnership</strong>
+                  <span>Custom insurance programs for your business model.</span>
+                </button>
+                <button type="button" class="dropdown-link" data-partner="posp">
+                  <strong>Point of Sale Person (PoSP)</strong>
+                  <span>Join SAJHEDAARI and grow your advisory business.</span>
+                </button>
+                <button type="button" class="dropdown-link" data-partner="misp">
+                  <strong>Auto Affinity Partner (MISP)</strong>
+                  <span>End-to-end motor solutions for auto dealerships.</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Right Utility Links & Search Pill -->
+      <div class="header-right">
+        <button type="button" class="util-link" data-modal="contact">Contact Us</button>
+        <button type="button" class="util-link" data-modal="careers">Careers</button>
+
+        <div class="search-wrap">
+          <div class="search-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="text" id="desktopSearchInput" placeholder="Search" aria-label="Search AlphaCar Insurance" />
+          </div>
+          <div class="search-results" id="desktopSearchResults"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Buttons -->
+      <div class="mobile-controls">
+        <button type="button" class="mobile-flash-btn" id="mobileFlashBtn">Flash Renew</button>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-accent-line"></div>
+
+    <!-- Mobile Expandable Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="search-pill" style="width: 100%; margin-bottom: 10px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="mobileSearchInput" placeholder="Search motor, health, commercial..." />
+      </div>
+      <div id="mobileSearchResults" style="margin-bottom: 8px;"></div>
+
+      <div class="mobile-acc-group">
+        <button type="button" class="mobile-acc-trigger"><span>Who we are</span><span>&#9662;</span></button>
+        <div class="mobile-acc-body">
+          <button type="button" class="mobile-acc-link" data-modal="about">About AlphaCar Insurance</button>
+          <button type="button" class="mobile-acc-link" data-modal="about-quality">Quality Policy &amp; Code of Conduct</button>
+        </div>
+      </div>
+      <div class="mobile-acc-group">
+        <button type="button" class="mobile-acc-trigger"><span>What we do</span><span>&#9662;</span></button>
+        <div class="mobile-acc-body">
+          <button type="button" class="mobile-acc-link" data-scroll="personal-insurance">Personal Insurance (Life, Health, Motor)</button>
+          <button type="button" class="mobile-acc-link" data-scroll="commercial-lines">Commercial Lines Insurance</button>
+          <button type="button" class="mobile-acc-link" data-scroll="reinsurance">Reinsurance</button>
+        </div>
+      </div>
+      <div class="mobile-acc-group">
+        <button type="button" class="mobile-acc-trigger"><span>Knowledge Centre</span><span>&#9662;</span></button>
+        <div class="mobile-acc-body">
+          <button type="button" class="mobile-acc-link" data-modal="knowledge-all">Explore, Guides &amp; Topics</button>
+          <button type="button" class="mobile-acc-link" data-article="insure-pulse">Insure Pulse</button>
+          <button type="button" class="mobile-acc-link" data-article="vishwas-case-study">Vishwas Case Study</button>
+        </div>
+      </div>
+      <div class="mobile-acc-group">
+        <button type="button" class="mobile-acc-trigger"><span>Partner with us</span><span>&#9662;</span></button>
+        <div class="mobile-acc-body">
+          <button type="button" class="mobile-acc-link" data-partner="affinity">Affinity Partnership</button>
+          <button type="button" class="mobile-acc-link" data-partner="posp">Point of Sale Person (PoSP)</button>
+          <button type="button" class="mobile-acc-link" data-partner="misp">Auto Affinity Partner (MISP)</button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn-primary" style="background:#f3f4f6;color:#2d3136;box-shadow:none;" data-modal="contact">Contact Us</button>
+        <button type="button" class="btn-primary" data-modal="careers">Careers</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       SECTION 1: HERO DIAGONAL SPLIT CAROUSEL (Screenshot 2)
+       ====================================================================== -->
+  <section class="hero-section" id="hero-renewal">
+    <button type="button" class="hero-arrow prev" id="heroPrevBtn" aria-label="Previous slide">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button type="button" class="hero-arrow next" id="heroNextBtn" aria-label="Next slide">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+    <!-- Slide 0: Exact Dealer-Issued Vehicle Insurance Diagonal Hero -->
+    <div class="hero-slide active" data-slide="0">
+      <div class="hero-crimson-bg">
+        <div class="hero-line-1"></div>
+        <div class="hero-line-2"></div>
+      </div>
+
+      <div class="hero-right-visual">
+        <div class="ensure-seal">
+          <strong>ENSURE</strong>
+          <span>by AlphaCar</span>
+          <small>3-Step Shield</small>
+        </div>
+        <!-- Rotating Arrows Shield + Open Hand Holding Red SUV -->
+        <div style="position:relative;width:440px;max-width:92%;display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 420 420" style="width:100%;height:auto;" fill="none">
+            <path d="M210 34l128 46v118c0 92-54 162-128 190C136 360 82 290 82 198V80l128-46z" fill="#DDE2E6" fill-opacity="0.45"/>
+            <path d="M196 42L88 86v104c0 68 32 126 84 162" stroke="#95A0A9" stroke-width="22" stroke-linecap="round"/>
+            <polygon points="184,18 228,42 184,66" fill="#95A0A9"/>
+            <path d="M224 378c62-34 108-98 108-188V86l-96-38" stroke="#95A0A9" stroke-width="22" stroke-linecap="round"/>
+            <polygon points="236,356 196,386 242,402" fill="#95A0A9"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translate(10px,28px);">
+            <svg viewBox="0 0 560 270" style="width:94%;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,0.28));margin-bottom:-24px;position:relative;z-index:2;" fill="none">
+              <defs>
+                <linearGradient id="heroCarRed" x1="60" y1="70" x2="490" y2="210" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF334B"/><stop offset="45%" stop-color="#D9142B"/><stop offset="100%" stop-color="#700513"/>
+                </linearGradient>
+                <linearGradient id="heroGlass" x1="160" y1="68" x2="360" y2="122" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3B424D"/><stop offset="100%" stop-color="#101318"/>
+                </linearGradient>
+              </defs>
+              <path d="M72 195h416l-14 22H86l-14-22z" fill="#181A1E"/>
+              <path d="M58 184c0-18 5-36 16-48l22-14 78-54c12-8 28-12 46-12h158c24 0 46 6 66 20l44 36c14 10 24 25 26 44l4 28c1 9-5 17-15 19l-24 4H74c-11 0-16-8-16-23z" fill="url(#heroCarRed)"/>
+              <path d="M192 55h172c10 0 18 3 22 7H178c4-4 8-7 14-7z" fill="#CBD5E1"/>
+              <path d="M168 118l48-43c7-5 16-8 27-8h134c18 0 34 6 48 18l18 16c4 4 2 10-4 11l-122 10-149-4z" fill="url(#heroGlass)"/>
+              <path d="M276 67l-8 55h11l9-55h-12zM358 67l8 48h10l-7-48h-11z" fill="#181B20"/>
+              <path d="M98 119l70-48c7-4 14-5 24-4l-32 49-62 3z" fill="#272C35"/>
+              <path d="M64 147c0-7 6-13 14-14l46-3c7 0 12 6 11 14l-3 24c-1 6-6 10-13 10H75c-7 0-11-5-11-12v-19z" fill="#141619" stroke="#CBD5E1" stroke-width="2"/>
+              <path d="M126 134l44-8c5-1 9 3 7 8l-6 11c-2 4-6 6-11 6h-33l-1-17z" fill="#0F172A"/>
+              <path d="M130 137l38-7-4 6-33 5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="178" cy="202" r="34" fill="#17191D"/><circle cx="178" cy="202" r="20" fill="#CBD5E1"/><circle cx="178" cy="202" r="14" fill="#1E293B"/><circle cx="178" cy="202" r="5" fill="#D91E36"/>
+              <circle cx="402" cy="199" r="32" fill="#17191D"/><circle cx="402" cy="199" r="19" fill="#CBD5E1"/><circle cx="402" cy="199" r="13" fill="#1E293B"/><circle cx="402" cy="199" r="4.5" fill="#D91E36"/>
+            </svg>
+            <svg viewBox="0 0 480 120" style="width:98%;height:auto;position:relative;z-index:3;" fill="none">
+              <defs>
+                <linearGradient id="handSkin" x1="40" y1="20" x2="320" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F2C29B"/><stop offset="60%" stop-color="#E1A87E"/><stop offset="100%" stop-color="#C98A5F"/>
+                </linearGradient>
+                <linearGradient id="cuffBlue" x1="330" y1="20" x2="480" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#93B4E2"/><stop offset="100%" stop-color="#6084B8"/>
+                </linearGradient>
+              </defs>
+              <path d="M36 42c-10 0-16 8-6 14l48 22c34 15 74 22 128 20l130-6V40l-124 8c-44 3-86 0-128-6H36z" fill="url(#handSkin)"/>
+              <path d="M324 32l156-16v104H336c-14 0-22-14-20-34l8-54z" fill="url(#cuffBlue)"/>
+              <path d="M326 32v88" stroke="#DCE7F7" stroke-width="6"/>
+              <circle cx="344" cy="92" r="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-content-wrap">
+        <div class="hero-form-box">
+          <div class="hero-brand-pill" id="selectedBrandPill" style="display:none;"></div>
+          <h1>Renew your AlphaCar<br/>dealer-issued vehicle insurance</h1>
+          <p class="hero-sub">Enjoy our quick 3-step renewal process</p>
+
+          <!-- Step 1 Form -->
+          <form class="renewal-form" id="heroRenewalForm">
+            <div>
+              <label for="heroPolicyNo" class="field-label">Policy No. <span style="color:#fecdd3;">*</span></label>
+              <input type="text" id="heroPolicyNo" class="hero-input" placeholder="e.g. AC-2026-884920" />
+            </div>
+
+            <div class="radio-row">
+              <label class="radio-opt">
+                <input type="radio" name="idType" value="chassis" checked />
+                <span>Chassis No.</span>
+              </label>
+              <label class="radio-opt">
+                <input type="radio" name="idType" value="registration" />
+                <span>Registration No.</span>
+              </label>
+              <label class="radio-opt">
+                <input type="radio" name="idType" value="engine" />
+                <span>Engine No.</span>
+              </label>
+            </div>
+
+            <div>
+              <input type="text" id="heroIdValue" class="hero-input" placeholder="Enter Last 5 digit of Chassis Number" aria-label="Vehicle identifier" />
+            </div>
+
+            <div class="form-error" id="heroFormError" style="display:none;"></div>
+
+            <p class="consent-copy">
+              By clicking the button, I authorize AlphaCar Insurance Brokers Ltd. to contact me via SMS, RCS, Email, Phone, WhatsApp or any other modes overriding my 'DND'.
+              <button type="button" data-modal="tnc">T&amp;C</button> Apply.
+            </p>
+
+            <div class="hero-submit-row">
+              <button type="submit" class="btn-white-crimson">Submit</button>
+              <button type="button" class="btn-link-light" id="heroOpenModalLink">View 20+ Trusted Brands</button>
+            </div>
+          </form>
+
+          <!-- Step 2 & 3 Dynamic Container -->
+          <div id="heroQuoteStep" style="display:none;"></div>
+        </div>
+
+        <!-- Mobile & Tablet Hand + Rotating Shield + SUV + Ensure Seal -->
+        <div class="hero-mobile-visual">
+          <div style="position:relative;width:320px;max-width:94%;display:flex;align-items:center;justify-content:center;">
+            <div class="ensure-seal" style="top:-6px;right:-6px;width:82px;height:82px;">
+              <strong style="font-size:11.5px;">ENSURE</strong>
+              <span style="font-size:8.5px;">by AlphaCar</span>
+              <small style="font-size:6.5px;">3-Step Shield</small>
+            </div>
+            <svg viewBox="0 0 420 420" style="width:88%;height:auto;" fill="none">
+              <path d="M210 34l128 46v118c0 92-54 162-128 190C136 360 82 290 82 198V80l128-46z" fill="#DDE2E6" fill-opacity="0.5"/>
+              <path d="M196 42L88 86v104c0 68 32 126 84 162" stroke="#95A0A9" stroke-width="22" stroke-linecap="round"/>
+              <polygon points="184,18 228,42 184,66" fill="#95A0A9"/>
+              <path d="M224 378c62-34 108-98 108-188V86l-96-38" stroke="#95A0A9" stroke-width="22" stroke-linecap="round"/>
+              <polygon points="236,356 196,386 242,402" fill="#95A0A9"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translate(4px,18px);">
+              <svg viewBox="0 0 560 270" style="width:94%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,0.25));margin-bottom:-18px;position:relative;z-index:2;" fill="none">
+                <path d="M72 195h416l-14 22H86l-14-22z" fill="#181A1E"/>
+                <path d="M58 184c0-18 5-36 16-48l22-14 78-54c12-8 28-12 46-12h158c24 0 46 6 66 20l44 36c14 10 24 25 26 44l4 28c1 9-5 17-15 19l-24 4H74c-11 0-16-8-16-23z" fill="#D9142B"/>
+                <path d="M168 118l48-43c7-5 16-8 27-8h134c18 0 34 6 48 18l18 16c4 4 2 10-4 11l-122 10-149-4z" fill="#1D2229"/>
+                <circle cx="178" cy="202" r="34" fill="#17191D"/><circle cx="178" cy="202" r="18" fill="#CBD5E1"/><circle cx="178" cy="202" r="6" fill="#D91E36"/>
+                <circle cx="402" cy="199" r="32" fill="#17191D"/><circle cx="402" cy="199" r="17" fill="#CBD5E1"/><circle cx="402" cy="199" r="6" fill="#D91E36"/>
+              </svg>
+              <svg viewBox="0 0 480 120" style="width:96%;height:auto;position:relative;z-index:3;" fill="none">
+                <path d="M36 42c-10 0-16 8-6 14l48 22c34 15 74 22 128 20l130-6V40l-124 8c-44 3-86 0-128-6H36z" fill="#E1A87E"/>
+                <path d="M324 32l156-16v104H336c-14 0-22-14-20-34l8-54z" fill="#6F94C9"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 1: Modern Clinical Health Shield -->
+    <div class="hero-slide hero-alt-slide hero-clinical-slide" data-slide="1">
+      <div class="hero-alt-grid">
+        <div>
+          <span class="detail-modal-tag">Modern Clinical Health Protection</span>
+          <h2 style="font-size:34px;font-weight:800;color:var(--charcoal);line-height:1.18;">
+            Cashless Healthcare Access Across 14,000+ Clinical Hospitals
+          </h2>
+          <p style="margin-top:12px;font-size:15.5px;color:var(--text-body);line-height:1.7;">
+            Structured family floater and critical care policies with zero room-rent capping, preventive annual diagnostics, and dedicated clinical claim coordination.
+          </p>
+          <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn-primary" data-personal-modal="health">Calculate Health Plan &rarr;</button>
+            <button type="button" class="btn-primary" style="background:#ffffff;color:var(--charcoal);border:1px solid #d1d5db;box-shadow:none;" onclick="goToHeroSlide(0)">Back to Motor Renewal</button>
+          </div>
+        </div>
+        <div class="stat-mini-grid">
+          <div class="stat-mini-card"><strong>14,000+</strong><span>Cashless Network Hospitals</span></div>
+          <div class="stat-mini-card"><strong>98.4%</strong><span>Claim Settlement Ratio</span></div>
+          <div class="stat-mini-card"><strong>30 Min</strong><span>Pre-Auth Clinical Desk</span></div>
+          <div class="stat-mini-card"><strong>24&times;7</strong><span>Advisor Claim Support</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Commercial & Corporate Protection -->
+    <div class="hero-slide hero-alt-slide hero-corp-slide" data-slide="2">
+      <div class="hero-alt-grid">
+        <div>
+          <span class="detail-modal-tag" style="background:var(--crimson);color:#ffffff;">Enterprise Risk Advisory</span>
+          <h2 style="font-size:34px;font-weight:800;line-height:1.18;">
+            1,470+ Corporates Covered With Structured Protection
+          </h2>
+          <p style="margin-top:12px;font-size:15.5px;color:#d1d5db;line-height:1.7;">
+            Property, marine cargo, cyber liability, employee clinical benefits, and global reinsurance capacity built for industrial resilience.
+          </p>
+          <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn-primary" data-commercial-modal="sectors">Explore Commercial Lines &rarr;</button>
+            <button type="button" class="btn-primary" style="background:transparent;border:1px solid rgba(255,255,255,0.35);box-shadow:none;" onclick="goToHeroSlide(0)">Renew Vehicle Policy</button>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:24px;">
+          <h3 style="font-size:16px;margin-bottom:14px;">Core Corporate Coverage</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:#e5e7eb;">
+            <li>&#10003; Industrial All-Risk &amp; Fire Protection</li>
+            <li>&#10003; Marine Transit &amp; Port Warehousing</li>
+            <li>&#10003; Cyber Extortion &amp; D&amp;O Liability</li>
+            <li>&#10003; Group Mediclaim &amp; Workmen Cover</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-dots" id="heroDots">
+      <button type="button" class="hero-dot active" onclick="goToHeroSlide(0)" aria-label="Slide 1"></button>
+      <button type="button" class="hero-dot" onclick="goToHeroSlide(1)" aria-label="Slide 2"></button>
+      <button type="button" class="hero-dot" onclick="goToHeroSlide(2)" aria-label="Slide 3"></button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 2: ABOUT / WHO WE ARE (Screenshot 3 background)
+       ====================================================================== -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="l-frame-wrap">
+          <div class="l-bracket-tr"></div>
+          <div class="l-bracket-bl"></div>
+          <div class="framed-media">
+            <!-- 5 Diverse Professionals Holding Colorful Speech Bubbles -->
+            <svg viewBox="0 0 470 300" style="width:100%;height:auto;display:block;" fill="none">
+              <rect width="470" height="300" fill="#EAECEF"/>
+              <rect y="235" width="470" height="65" fill="#DFDFE3"/>
+              <!-- 5 Seated Figures -->
+              <g><path d="M40 210v72M72 210v72" stroke="#A1A1AA" stroke-width="3.5"/><rect x="36" y="204" width="40" height="8" rx="3" fill="#D4D4D8"/><rect x="42" y="204" width="12" height="62" fill="#27292E"/><rect x="58" y="204" width="12" height="62" fill="#27292E"/><rect x="34" y="138" width="44" height="68" rx="12" fill="#7E6A91"/><circle cx="56" cy="116" r="16" fill="#D49A74"/><path d="M40 116c0-11 7-18 16-18s16 7 16 18c-4-6-10-8-16-8s-12 2-16 8z" fill="#1A1C20"/></g>
+              <g><path d="M120 210v72M152 210v72" stroke="#A1A1AA" stroke-width="3.5"/><rect x="116" y="204" width="40" height="8" rx="3" fill="#D4D4D8"/><rect x="122" y="204" width="12" height="62" fill="#1F2937"/><rect x="138" y="204" width="12" height="62" fill="#1F2937"/><rect x="114" y="138" width="44" height="68" rx="12" fill="#9B1328"/><circle cx="136" cy="116" r="16" fill="#DC9F77"/><path d="M120 116c0-11 7-18 16-18s16 7 16 18c-4-6-10-8-16-8s-12 2-16 8z" fill="#201815"/></g>
+              <g><path d="M206 210v72M238 210v72" stroke="#A1A1AA" stroke-width="3.5"/><rect x="202" y="204" width="40" height="8" rx="3" fill="#D4D4D8"/><rect x="208" y="204" width="12" height="62" fill="#2C3E50"/><rect x="224" y="204" width="12" height="62" fill="#2C3E50"/><rect x="200" y="138" width="44" height="68" rx="12" fill="#5E683B"/><circle cx="222" cy="116" r="16" fill="#CE916B"/><path d="M206 116c0-11 7-18 16-18s16 7 16 18c-4-6-10-8-16-8s-12 2-16 8z" fill="#1C1D21"/></g>
+              <g><path d="M290 210v72M322 210v72" stroke="#A1A1AA" stroke-width="3.5"/><rect x="286" y="204" width="40" height="8" rx="3" fill="#D4D4D8"/><rect x="292" y="204" width="12" height="62" fill="#1E3A8A"/><rect x="308" y="204" width="12" height="62" fill="#1E3A8A"/><rect x="284" y="138" width="44" height="68" rx="12" fill="#F8B9A6"/><circle cx="306" cy="116" r="16" fill="#E2AC88"/><path d="M290 116c0-11 7-18 16-18s16 7 16 18c-4-6-10-8-16-8s-12 2-16 8z" fill="#221C18"/></g>
+              <g><path d="M374 210v72M406 210v72" stroke="#A1A1AA" stroke-width="3.5"/><rect x="370" y="204" width="40" height="8" rx="3" fill="#D4D4D8"/><rect x="376" y="204" width="12" height="62" fill="#9C7B56"/><rect x="392" y="204" width="12" height="62" fill="#9C7B56"/><rect x="368" y="138" width="44" height="68" rx="12" fill="#586A80"/><circle cx="390" cy="116" r="16" fill="#CC8E68"/><path d="M374 116c0-11 7-18 16-18s16 7 16 18c-4-6-10-8-16-8s-12 2-16 8z" fill="#191B1F"/></g>
+              <!-- Colorful Speech Bubbles -->
+              <ellipse cx="44" cy="144" rx="34" ry="26" fill="#B91C32"/><polygon points="62,164 74,174 68,154" fill="#B91C32"/>
+              <ellipse cx="142" cy="54" rx="36" ry="24" fill="#524470"/><polygon points="136,74 146,88 152,72" fill="#524470"/>
+              <rect x="194" y="136" width="56" height="44" rx="6" fill="#E11D38"/><polygon points="218,180 226,192 232,180" fill="#E11D38"/>
+              <ellipse cx="322" cy="64" rx="44" ry="28" fill="#FEF08A"/><polygon points="300,88 292,102 314,88" fill="#FEF08A"/>
+              <rect x="386" y="114" width="66" height="58" rx="10" fill="#96C98C"/><polygon points="416,172 412,186 428,172" fill="#96C98C"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <h2>Trusted Advisory Beyond Selling Policies</h2>
+          <p>
+            With decades of specialized broking expertise in protecting aspirations, businesses, and families, AlphaCar Insurance Brokers goes beyond giving you a policy—we engineer the right insurance protection backed by clinical precision and transparent claims advocacy.
+          </p>
+          <button type="button" class="btn-primary" data-modal="about">Know More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 3: KEY METRICS STRIP (Screenshot 4)
+       ====================================================================== -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-col">
+          <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+            <path d="M24 14l4 5 4-6 4 6 4-5v7H24v-7z" stroke="#2D3136" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="32" cy="11" r="1.5" fill="#F59E0B"/>
+            <circle cx="32" cy="29" r="5" stroke="#2D3136" stroke-width="1.8"/>
+            <path d="M23 47c0-5 4-9 9-9s9 4 9 9v3H23v-3z" fill="#FBBF24" stroke="#2D3136" stroke-width="1.8"/>
+            <circle cx="17" cy="34" r="4" stroke="#2D3136" stroke-width="1.8"/>
+            <path d="M10 49c0-4 3-7 7-7 2 0 3.7.7 5 1.9" stroke="#2D3136" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="47" cy="34" r="4" stroke="#2D3136" stroke-width="1.8"/>
+            <path d="M54 49c0-4-3-7-7-7-2 0-3.7.7-5 1.9" stroke="#2D3136" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <div class="stat-value">21 Million+</div>
+          <p class="stat-label">Number of Policies Sold</p>
+        </div>
+
+        <div class="stat-col">
+          <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+            <path d="M18 14l2 2 4-4M30 12l2 2 4-4M42 14l2 2 4-4" stroke="#2D3136" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="19" cy="24" r="4" stroke="#2D3136" stroke-width="1.8"/>
+            <path d="M13 33c0-2.5 2.5-4.5 6-4.5s6 2 6 4.5v16h-12V33z" stroke="#2D3136" stroke-width="1.8" fill="#FFFFFF"/>
+            <circle cx="45" cy="24" r="4" stroke="#2D3136" stroke-width="1.8"/>
+            <path d="M39 33c0-2.5 2.5-4.5 6-4.5s6 2 6 4.5v16H39V33z" stroke="#2D3136" stroke-width="1.8" fill="#FFFFFF"/>
+            <circle cx="32" cy="22" r="4.5" stroke="#2D3136" stroke-width="1.8" fill="#FFFFFF"/>
+            <path d="M25.5 32c0-2.8 2.8-5 6.5-5s6.5 2.2 6.5 5v19h-13V32z" fill="#FBBF24" stroke="#2D3136" stroke-width="1.8"/>
+          </svg>
+          <div class="stat-value">600 +</div>
+          <p class="stat-label">Dedicated Team Members</p>
+        </div>
+
+        <div class="stat-col">
+          <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+            <rect x="24" y="12" width="26" height="40" rx="1.5" stroke="#2D3136" stroke-width="1.8" fill="#FFFFFF"/>
+            <rect x="29" y="17" width="6" height="6" fill="#FBBF24" stroke="#2D3136" stroke-width="1.5"/>
+            <rect x="39" y="17" width="6" height="6" fill="#FBBF24" stroke="#2D3136" stroke-width="1.5"/>
+            <path d="M29 29h4M37 29h4M29 35h4M37 35h4M29 41h4M37 41h4" stroke="#2D3136" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="33" y="45" width="8" height="7" stroke="#2D3136" stroke-width="1.6"/>
+            <path d="M17 50c0 0-7-7.5-7-12.5a7 7 0 1114 0C24 42.5 17 50 17 50z" fill="#FFFFFF" stroke="#2D3136" stroke-width="1.8"/>
+            <circle cx="17" cy="37.5" r="2.5" fill="#FBBF24" stroke="#2D3136" stroke-width="1.5"/>
+          </svg>
+          <div class="stat-value">170 +</div>
+          <p class="stat-label">Our Presence</p>
+        </div>
+
+        <div class="stat-col">
+          <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+            <circle cx="29" cy="18" r="5" stroke="#2D3136" stroke-width="1.8"/>
+            <path d="M20 31c0-4 4-7 9-7s9 3 9 7v21H20V31z" stroke="#2D3136" stroke-width="1.8" fill="#FFFFFF"/>
+            <path d="M35 30l8-3.5 8 3.5v8.5c0 6-3.5 10.5-8 12.5-4.5-2-8-6.5-8-12.5V30z" fill="#FBBF24" stroke="#2D3136" stroke-width="1.8"/>
+            <path d="M39.5 38l2.5 2.5 4.5-5" stroke="#2D3136" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <div class="stat-value">1470 +</div>
+          <p class="stat-label">Corporates covered with structured insurance protection</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 4: WHAT WE DO — PERSONAL INSURANCE (Screenshots 4 & 5)
+       ====================================================================== -->
+  <section class="personal-section" id="personal-insurance">
+    <div class="container">
+      <div class="section-heading-center">
+        <h2>What We Do</h2>
+        <div class="underline-bar-center"><span></span></div>
+      </div>
+
+      <div class="personal-grid">
+        <div class="personal-left">
+          <h3>Personal Insurance</h3>
+          <p class="personal-sub">Find the right insurance as per your needs.</p>
+
+          <div class="personal-tabs-track">
+            <!-- Life Insurance -->
+            <button type="button" class="personal-tab-btn" data-ptab="life">
+              <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                <circle cx="22" cy="18" r="4.5" stroke="#2D3136" stroke-width="1.8"/>
+                <path d="M14 32c0-4 3.5-7 8-7s8 3 8 7v17H14V32z" fill="#FBBF24" stroke="#2D3136" stroke-width="1.8"/>
+                <circle cx="37" cy="20" r="4" stroke="#2D3136" stroke-width="1.8"/>
+                <path d="M30 33c0-3.5 3-6.5 7-6.5s7 3 7 6.5v16H30V33z" fill="#E5E7EB" stroke="#2D3136" stroke-width="1.8"/>
+                <circle cx="29" cy="34" r="3.2" fill="#FFFFFF" stroke="#2D3136" stroke-width="1.6"/>
+                <path d="M23.5 43c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5v7h-11v-7z" fill="#FFFFFF" stroke="#2D3136" stroke-width="1.6"/>
+                <path d="M40 36l6.5-2.5 6.5 2.5v6.5c0 4.8-2.8 8.3-6.5 10-3.7-1.7-6.5-5.2-6.5-10V36z" fill="#D91E36" stroke="#2D3136" stroke-width="1.6"/>
+                <path d="M43.5 42.5l2 2 4-4" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span class="tab-title">Life<br/>Insurance</span>
+              <div class="tab-dot-wrap"><span class="tab-dot"></span></div>
+            </button>
+
+            <!-- Health Insurance -->
+            <button type="button" class="personal-tab-btn" data-ptab="health">
+              <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                <path d="M32 34s-12-7.5-12-16a7 7 0 0112-4.8A7 7 0 0144 18c0 8.5-12 16-12 16z" fill="#D91E36" stroke="#2D3136" stroke-width="1.6"/>
+                <path d="M32 16v7M28.5 19.5h7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="19" cy="40" r="3" stroke="#2D3136" stroke-width="1.6"/>
+                <path d="M14 52c0-3 2.2-5 5-5s5 2 5 5" stroke="#2D3136" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="32" cy="39" r="3.4" stroke="#2D3136" stroke-width="1.6"/>
+                <path d="M26 52c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" fill="#FBBF24" stroke="#2D3136" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="45" cy="40" r="3" stroke="#2D3136" stroke-width="1.6"/>
+                <path d="M40 52c0-3 2.2-5 5-5s5 2 5 5" stroke="#2D3136" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="tab-title">Health<br/>Insurance</span>
+              <div class="tab-dot-wrap"><span class="tab-dot"></span></div>
+            </button>
+
+            <!-- Motor Insurance (Default Active matching Screenshot 5) -->
+            <button type="button" class="personal-tab-btn active" data-ptab="motor">
+              <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                <path d="M14 26c0-7.5 6.5-13.5 14.5-13.5S43 18.5 43 26H14z" fill="#D91E36" stroke="#2D3136" stroke-width="1.6"/>
+                <path d="M28.5 12.5v-2.5M28.5 26v10" stroke="#2D3136" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M21 26c2-5 4.5-9.5 7.5-13.5M36 26c-2-5-4.5-9.5-7.5-13.5" stroke="#FFFFFF" stroke-width="1.4"/>
+                <path d="M18 42l3.5-7.5h18L44 42h4c1.5 0 2.5 1.2 2.5 2.7V49h-33v-4.3c0-1.5 1-2.7 2.5-2.7z" fill="#FBBF24" stroke="#2D3136" stroke-width="1.7"/>
+                <circle cx="24" cy="49" r="3.5" fill="#FFFFFF" stroke="#2D3136" stroke-width="1.8"/>
+                <circle cx="42" cy="49" r="3.5" fill="#FFFFFF" stroke="#2D3136" stroke-width="1.8"/>
+              </svg>
+              <span class="tab-title">Motor<br/>Insurance</span>
+              <div class="tab-dot-wrap"><span class="tab-dot"></span></div>
+            </button>
+          </div>
+
+          <p class="personal-tab-desc" id="personalTabDesc">
+            Insure your vehicle by choosing the right motor insurance and secure peace of mind while driving.
+          </p>
+
+          <div class="personal-cta-wrap">
+            <button type="button" class="btn-primary" id="personalKnowMoreBtn">Know More</button>
+          </div>
+        </div>
+
+        <!-- Right Dynamic Scene Framed with Crimson L-Brackets -->
+        <div class="l-frame-wrap">
+          <div class="l-bracket-tr"></div>
+          <div class="l-bracket-bl"></div>
+          <div class="framed-media" id="personalSceneHost"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 5: COMMERCIAL LINES INSURANCE (Screenshot 10)
+       ====================================================================== -->
+  <section class="commercial-section" id="commercial-lines">
+    <div class="commercial-crimson-band">
+      <div class="container">
+        <h2>Commercial Lines Insurance</h2>
+        <p>
+          Commercial Lines Insurance protects your business or organization from any monetary harm that can result from mishaps, property harm, mistakes, labourers' remuneration claims and other different circumstances. Having accurate coverage is critical in minimizing the negative impact of these type of claims against your business.
+        </p>
+      </div>
+    </div>
+
+    <div class="container commercial-cards-wrap">
+      <div class="commercial-cards-grid">
+        <div class="white-l-bracket"></div>
+
+        <!-- Card 1: Sectors -->
+        <div class="commercial-card" data-commercial-modal="sectors" role="button" tabindex="0">
+          <svg viewBox="0 0 600 320" fill="none">
+            <defs>
+              <linearGradient id="secBg" x1="0" y1="0" x2="600" y2="320" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#1E293B"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="320" fill="url(#secBg)"/>
+            <path d="M180 320l30-185c8-30 42-48 90-48s82 18 90 48l30 185H180z" fill="#334155"/>
+            <polygon points="274,92 300,192 326,92" fill="#CBD5E1" opacity="0.55"/>
+            <g transform="translate(112,92)"><polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#1E293B" fill-opacity="0.6" stroke="#E2E8F0" stroke-width="2"/><path d="M-12 8h24M-8 8V-8l8-5 8 5V8" stroke="#F8FAFC" stroke-width="1.8"/></g>
+            <g transform="translate(76,154)"><polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#1E293B" fill-opacity="0.6" stroke="#E2E8F0" stroke-width="2"/><path d="M-12 8h24M-8 8V-8l8-5 8 5V8" stroke="#F8FAFC" stroke-width="1.8"/></g>
+            <g transform="translate(152,154)"><polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#1E293B" fill-opacity="0.6" stroke="#E2E8F0" stroke-width="2"/><path d="M-10 10L0-14l10 14M-6 2h12" stroke="#F8FAFC" stroke-width="1.8"/></g>
+            <g transform="translate(112,216)"><polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#1E293B" fill-opacity="0.6" stroke="#E2E8F0" stroke-width="2"/><path d="M-12 8h24M-8 8V-8l8-5 8 5V8" stroke="#F8FAFC" stroke-width="1.8"/></g>
+            <g transform="translate(222,154)"><polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#1E293B" fill-opacity="0.6" stroke="#E2E8F0" stroke-width="2"/><path d="M-10 8V-8h20V8" stroke="#F8FAFC" stroke-width="1.8"/></g>
+            <g transform="translate(258,92)"><polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#1E293B" fill-opacity="0.6" stroke="#E2E8F0" stroke-width="2"/><path d="M-8 8l8-20 8 20" stroke="#F8FAFC" stroke-width="1.8"/></g>
+            <g transform="translate(258,216)"><polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#1E293B" fill-opacity="0.6" stroke="#E2E8F0" stroke-width="2"/><path d="M-12 8h24M-6 8V-6h12V8" stroke="#F8FAFC" stroke-width="1.8"/></g>
+            <g transform="translate(368,154)"><polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#1E293B" fill-opacity="0.6" stroke="#E2E8F0" stroke-width="2"/><circle cx="0" cy="-4" r="8" stroke="#F8FAFC" stroke-width="1.8"/></g>
+            <g transform="translate(406,92)"><polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#1E293B" fill-opacity="0.6" stroke="#E2E8F0" stroke-width="2"/><rect x="-10" y="-8" width="20" height="14" stroke="#F8FAFC" stroke-width="1.8"/></g>
+            <g transform="translate(406,216)"><polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#1E293B" fill-opacity="0.6" stroke="#E2E8F0" stroke-width="2"/><path d="M-8 10V-8h12v18" stroke="#F8FAFC" stroke-width="1.8"/></g>
+            <g transform="translate(478,154)"><polygon points="0,-34 30,-17 30,17 0,34 -30,17 -30,-17" fill="#1E293B" fill-opacity="0.6" stroke="#E2E8F0" stroke-width="2"/><path d="M-10 10L0-14l10 14" stroke="#F8FAFC" stroke-width="1.8"/></g>
+          </svg>
+          <div class="commercial-card-overlay"></div>
+          <div class="commercial-card-footer">
+            <h3>Sectors</h3>
+            <span class="circle-arrow-btn circle-arrow-outline">&rsaquo;</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Product & Services -->
+        <div class="commercial-card" data-commercial-modal="products" role="button" tabindex="0">
+          <svg viewBox="0 0 600 320" fill="none">
+            <defs>
+              <radialGradient id="prodWheel" cx="35%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/><stop offset="55%" stop-color="#1E40AF" stop-opacity="0.85"/><stop offset="100%" stop-color="#091529"/>
+              </radialGradient>
+            </defs>
+            <rect width="600" height="320" fill="url(#prodWheel)"/>
+            <circle cx="215" cy="160" r="118" stroke="#7DD3FC" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+            <circle cx="215" cy="160" r="68" fill="#0C4A6E" fill-opacity="0.65" stroke="#BAE6FD" stroke-width="4"/>
+            <text x="215" y="166" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700" letter-spacing="1">INSURANCE</text>
+            <circle cx="235" cy="46" r="28" fill="#1E3A8A" fill-opacity="0.8" stroke="#BAE6FD" stroke-width="2"/>
+            <path d="M225 54v-8m10 8v-11m10 11v-8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="332" cy="116" r="28" fill="#1E3A8A" fill-opacity="0.8" stroke="#BAE6FD" stroke-width="2"/>
+            <path d="M320 118l12-10 12 10v11h-24v-11z" fill="#FFFFFF"/>
+            <circle cx="322" cy="240" r="28" fill="#1E3A8A" fill-opacity="0.8" stroke="#BAE6FD" stroke-width="2"/>
+            <path d="M308 244l4-9h20l4 9v6h-28v-6z" fill="#FFFFFF"/>
+            <circle cx="136" cy="252" r="28" fill="#1E3A8A" fill-opacity="0.8" stroke="#BAE6FD" stroke-width="2"/>
+            <path d="M124 252l24-8-10 10 4 8-8-6-10-4z" fill="#FFFFFF"/>
+            <circle cx="106" cy="118" r="30" fill="#1E3A8A" fill-opacity="0.8" stroke="#BAE6FD" stroke-width="2"/>
+            <text x="106" y="129" text-anchor="middle" fill="#FFFFFF" font-size="30" font-weight="700">$</text>
+            <path d="M600 184l-115-24-38-22c-8-4-15 4-8 11l36 28c-6 14 2 28 20 34l105 32V184z" fill="#E3B394"/>
+          </svg>
+          <div class="commercial-card-overlay"></div>
+          <div class="commercial-card-footer">
+            <h3>Product &amp; Services</h3>
+            <span class="circle-arrow-btn circle-arrow-crimson">&rsaquo;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 6: REINSURANCE (Screenshot 6)
+       ====================================================================== -->
+  <section class="reinsurance-section" id="reinsurance">
+    <div class="container">
+      <div class="reinsurance-grid">
+        <div class="reinsurance-copy">
+          <h2>Reinsurance</h2>
+          <p>
+            AlphaCar Insurance facilitates reinsurance with ably rated &amp; financially sound reinsurers. Our Reinsurance team comprises of professionals with a combined global experience of over five decades in the business.
+          </p>
+          <button type="button" class="btn-primary" data-modal="reinsurance">Know More</button>
+        </div>
+
+        <div class="reinsurance-frame">
+          <div class="reinsurance-red-block"></div>
+          <div class="reinsurance-img-box">
+            <svg viewBox="0 0 560 380" style="width:100%;height:auto;display:block;" fill="none">
+              <rect width="560" height="380" fill="#EAE6DF"/>
+              <g stroke="#D6D1C7" stroke-width="4">
+                <line x1="160" y1="24" x2="540" y2="24"/><line x1="160" y1="48" x2="540" y2="48"/>
+                <line x1="160" y1="72" x2="540" y2="72"/><line x1="160" y1="96" x2="540" y2="96"/>
+                <line x1="160" y1="120" x2="540" y2="120"/><line x1="160" y1="144" x2="540" y2="144"/>
+              </g>
+              <path d="M40 0h190l25 180-110 30L20 140 40 0z" fill="#181C24"/>
+              <polygon points="122,0 142,84 166,0" fill="#F8FAFC"/>
+              <path d="M560 80l-90 70 25 85 65-20V80z" fill="#2563EB"/>
+              <path d="M490 30c25 0 46 18 52 44l-42 36-30-60 20-20z" fill="#F59E0B"/>
+              <ellipse cx="280" cy="340" rx="260" ry="95" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+              <g transform="rotate(-6 260 280)">
+                <rect x="110" y="226" width="290" height="82" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+                <line x1="140" y1="246" x2="365" y2="246" stroke="#CBD5E1" stroke-width="4"/>
+                <line x1="140" y1="262" x2="340" y2="262" stroke="#CBD5E1" stroke-width="4"/>
+                <line x1="140" y1="278" x2="290" y2="278" stroke="#CBD5E1" stroke-width="4"/>
+              </g>
+              <path d="M350 264l96-54 32 42-88 46-40-34z" fill="#DCA27D"/>
+              <line x1="336" y1="278" x2="394" y2="204" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+              <path d="M98 186l96 76-18 16-102-52 24-40z" fill="#E3AD8B"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 7: PARTNER WITH US + TESTIMONIALS (Screenshot 7)
+       ====================================================================== -->
+  <section class="partner-section" id="partner-with-us">
+    <div class="container">
+      <div class="section-heading-center">
+        <h2>Partner with Us</h2>
+        <div class="underline-bar-center"><span></span></div>
+      </div>
+
+      <div class="partner-grid">
+        <!-- Card 1: Affinity Partnership -->
+        <div class="partner-card" data-partner="affinity" role="button" tabindex="0">
+          <div>
+            <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+              <circle cx="23" cy="23" r="9" fill="#D91E36" stroke="#2D3136" stroke-width="1.8"/>
+              <circle cx="23" cy="23" r="3.5" fill="#FFFFFF" stroke="#2D3136" stroke-width="1.6"/>
+              <path d="M34 18h10M35 23h11M34 28h10" stroke="#2D3136" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="46" cy="18" r="2.8" fill="#FBBF24" stroke="#2D3136" stroke-width="1.5"/>
+              <circle cx="48" cy="23" r="2.8" fill="#FBBF24" stroke="#2D3136" stroke-width="1.5"/>
+              <circle cx="46" cy="28" r="2.8" fill="#FBBF24" stroke="#2D3136" stroke-width="1.5"/>
+              <path d="M10 43h14c2 0 4 1.5 6 1.5h15c1.5 0 2.5 1 2.5 2.2S46 49 44 49H29l-7 3H10V43z" fill="#FFFFFF" stroke="#2D3136" stroke-width="1.8"/>
+            </svg>
+            <h3>Affinity Partnership</h3>
+            <p>
+              Let's connect to get a better understanding of your business model and pain points, so we can suggest customised insurance offerings that will help you mitigate risks.
+            </p>
+          </div>
+          <span class="partner-explore">Explore Program &rarr;</span>
+        </div>
+
+        <!-- Card 2: Point of Sale Person (PoSP) — Default Elevated Card -->
+        <div class="partner-card active" data-partner="posp" role="button" tabindex="0">
+          <div>
+            <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+              <rect x="14" y="10" width="24" height="40" rx="2.5" fill="#FFFFFF" stroke="#2D3136" stroke-width="1.8"/>
+              <rect x="18" y="15" width="16" height="10" rx="1" fill="#F9FAFB" stroke="#2D3136" stroke-width="1.5"/>
+              <text x="20" y="22" font-size="7" font-weight="700" fill="#D91E36">i ...</text>
+              <rect x="18" y="29" width="4" height="3.5" fill="#D91E36"/>
+              <rect x="24" y="29" width="4" height="3.5" fill="#2D3136"/>
+              <rect x="30" y="29" width="4" height="3.5" fill="#2D3136"/>
+              <rect x="18" y="35" width="4" height="3.5" fill="#2D3136"/>
+              <rect x="24" y="35" width="4" height="3.5" fill="#D91E36"/>
+              <rect x="30" y="35" width="4" height="3.5" fill="#2D3136"/>
+              <rect x="18" y="41" width="16" height="4" fill="#D91E36"/>
+              <rect x="38" y="25" width="14" height="19" rx="1.5" fill="#FFFFFF" stroke="#2D3136" stroke-width="1.8"/>
+              <rect x="41" y="29" width="4" height="5" fill="#FBBF24" stroke="#2D3136" stroke-width="1.2"/>
+            </svg>
+            <h3>Point of Sale Person (PoSP)</h3>
+            <p>
+              Join us as a PoSP and get the SAJHEDAARI advantage. 'SAJHEDAARI' is a partnership program initiated by AlphaCar Insurance Brokers Ltd.
+            </p>
+          </div>
+          <span class="partner-explore">Explore Program &rarr;</span>
+        </div>
+
+        <!-- Card 3: Auto Affinity Partner (MISP) -->
+        <div class="partner-card" data-partner="misp" role="button" tabindex="0">
+          <div>
+            <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+              <path d="M12 31l3.5-9h17l3.5 9" stroke="#2D3136" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="10" y="31" width="28" height="11" rx="3" fill="#FFFFFF" stroke="#2D3136" stroke-width="1.8"/>
+              <circle cx="16" cy="36.5" r="2" fill="#2D3136"/>
+              <rect x="13" y="42" width="4" height="4" rx="1" fill="#2D3136"/>
+              <path d="M32 23l10-4 10 4v10c0 7.5-4.3 13.5-10 16-5.7-2.5-10-8.5-10-16V23z" fill="#D91E36" stroke="#2D3136" stroke-width="1.8"/>
+              <path d="M37 33l3.5 3.5 7-7" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <h3>Auto Affinity partner (MISP)</h3>
+            <p>
+              Auto dealers can partner with us to get solutions and support for all their motor insurance needs.
+            </p>
+          </div>
+          <span class="partner-explore">Explore Program &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Speak Spotlight (Circular Grayscale Portrait matching bottom of Screenshot 7) -->
+  <section class="testimonial-section" id="testimonials">
+    <div class="container">
+      <div class="testimonial-card">
+        <div class="testimonial-avatar">
+          <svg viewBox="0 0 160 160" style="width:100%;height:100%;display:block;" fill="none">
+            <rect width="160" height="160" fill="#E5E7EB"/>
+            <path d="M26 160c6-34 26-50 54-50s48 16 54 50H26z" fill="#374151"/>
+            <circle cx="80" cy="68" r="30" fill="#9CA3AF"/>
+            <path d="M50 68c0-20 13-34 30-34s30 14 30 34c-8-10-18-14-30-14s-22 4-30 14z" fill="#1F2937"/>
+            <path d="M70 78c6 5 14 5 20 0" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--crimson);margin-bottom:6px;">
+            &ldquo; Customer Speak
+          </div>
+          <p id="testimonialQuote" style="font-size:15.5px;color:#3f434a;line-height:1.65;font-style:italic;">
+            &ldquo;AlphaCar Insurance Brokers transformed our dealership renewal workflow. Our customers compare 15+ trusted insurers and complete motor renewals in under two minutes with zero paperwork friction.&rdquo;
+          </p>
+          <div class="testimonial-meta">
+            <div>
+              <strong id="testimonialName" style="display:block;font-size:14.5px;color:var(--charcoal);">Rajeshwari Deshmukh</strong>
+              <span id="testimonialRole" style="font-size:12.5px;color:var(--text-muted);">VP Operations, Horizon Auto Mobility</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="round-nav-btn" id="testPrevBtn" aria-label="Previous testimonial">&lsaquo;</button>
+              <button type="button" class="round-nav-btn" id="testNextBtn" aria-label="Next testimonial">&rsaquo;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 8: OUR PARTNERS & AFFINITY PARTNERS GRIDS (Screenshot 8)
+       ====================================================================== -->
+  <section class="logos-section" id="our-partners">
+    <div class="container">
+      <!-- Our Partners -->
+      <div class="logos-block">
+        <div class="logos-header">
+          <div>
+            <h2>Our Partners</h2>
+            <div class="underline-bar-left"><span></span></div>
+          </div>
+          <div class="logos-arrows">
+            <button type="button" class="logos-arrow-btn" id="ourPartnersPrev" aria-label="Previous insurers">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="logos-arrow-btn" id="ourPartnersNext" aria-label="Next insurers">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="logos-grid" id="ourPartnersGrid"></div>
+      </div>
+
+      <!-- Affinity Partners -->
+      <div class="logos-block">
+        <div class="logos-header">
+          <div>
+            <h2>Affinity Partners</h2>
+            <div class="underline-bar-left"><span></span></div>
+          </div>
+          <div class="logos-arrows">
+            <button type="button" class="logos-arrow-btn" id="affinityPrev" aria-label="Previous affinity partners">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="logos-arrow-btn" id="affinityNext" aria-label="Next affinity partners">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="logos-grid" id="affinityGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 9: FOOTER (Screenshot 9)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <button type="button" class="footer-toggle-circle" id="footerToggleBtn" aria-label="Toggle footer links">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+
+    <div class="footer-links-wrap" id="footerLinksWrap">
+      <div class="footer-col">
+        <h4>AlphaCar Insurance Brokers</h4>
+        <ul>
+          <li><button type="button" data-modal="about-quality">Code of Conduct</button></li>
+          <li><button type="button" data-modal="about-quality">Quality Policy</button></li>
+          <li><button type="button" data-scroll="testimonials">Customer Speak</button></li>
+          <li><button type="button" data-modal="legal">Manage Cookie Consent</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>AlphaCar Group</h4>
+        <ul>
+          <li><button type="button" data-modal="about">AlphaCar Mobility</button></li>
+          <li><button type="button" data-partner="affinity">AlphaCar Finance</button></li>
+          <li><button type="button" data-partner="misp">Dealer Network</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><button type="button" data-modal="legal">IRDAI India</button></li>
+          <li><button type="button" data-scroll="personal-insurance">Personal Insurance</button></li>
+          <li><button type="button" data-scroll="commercial-lines">Commercial Lines</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <ul>
+          <li><button type="button" data-modal="contact">Sitemap</button></li>
+          <li><button type="button" data-modal="careers">Careers</button></li>
+          <li><button type="button" data-modal="contact">Customer Feedback</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><button type="button" data-modal="legal">Disclaimer</button></li>
+          <li><button type="button" data-modal="legal">Privacy Policy</button></li>
+          <li><button type="button" data-modal="legal">Cookie Policy</button></li>
+          <li><button type="button" data-modal="legal">Terms of Use</button></li>
+          <li><button type="button" data-modal="legal">Copyright</button></li>
+          <li><button type="button" data-modal="legal">Customer Consent</button></li>
+          <li><button type="button" data-modal="legal">GSTIN</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="footer-bottom-inner">
+        <div class="footer-legal-copy">
+          <p>
+            Insurance products benefits and exclusion are underwritten by insurance companies duly licensed by the IRDA. For more details on the risk factors, term and conditions please read the sales brochure carefully before concluding the sale. | CIN U65990MH2018PLC042609 | License Code No:261 Validity 17-05-2028 Category : Composite Broker | IBAI Membership No:143
+          </p>
+          <p>
+            Insurance is the subject matter of the solicitation<br/>
+            &copy; 2026 alphacarinsurance.com. All Rights Reserved.
+          </p>
+        </div>
+        <div class="social-circles">
+          <a href="#facebook" onclick="event.preventDefault()" class="social-circle" aria-label="Facebook">f</a>
+          <a href="#x" onclick="event.preventDefault()" class="social-circle" aria-label="X">&#120143;</a>
+          <a href="#linkedin" onclick="event.preventDefault()" class="social-circle" aria-label="LinkedIn">in</a>
+          <a href="#youtube" onclick="event.preventDefault()" class="social-circle" aria-label="YouTube">&#9654;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll to Top Button -->
+  <button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <!-- ======================================================================
+       POPUP 1: FLASH VEHICLE RENEWAL MODAL (Screenshot 1)
+       ====================================================================== -->
+  <div class="modal-backdrop open" id="flashModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="flashModalTitle">
+    <div class="flash-modal-box">
+      <button type="button" class="modal-close-x" id="flashCloseBtn" aria-label="Close popup">&times;</button>
+
+      <!-- Top-left Geometric Red Lightning -->
+      <svg class="flash-lightning" viewBox="0 0 110 210" fill="none">
+        <polygon points="0,0 78,0 44,74 78,74 0,205 0,0" fill="#F43F5E"/>
+        <polygon points="0,0 48,0 26,56 54,56 0,152 0,0" fill="#E11D48"/>
+      </svg>
+
+      <div class="flash-header">
+        <h2 id="flashModalTitle">
+          Renew your vehicle<br/>insurance in a <span class="flash-word">FLASH</span>
+        </h2>
+        <div class="flash-sub">
+          <span>Bought via our authorized dealer?</span>
+          <span class="green-shield-badge">&#10003;</span>
+        </div>
+      </div>
+
+      <div class="flash-middle-grid">
+        <div class="flash-steps">
+          <div class="flash-steps-title">Your 3-step renewal awaits</div>
+          <button type="button" class="flash-step-btn" onclick="selectFlashStep('')">
+            <span class="flash-step-icon">&#10003;</span>
+            <span>Verify Details</span>
+          </button>
+          <button type="button" class="flash-step-btn" onclick="selectFlashStep('')">
+            <span class="flash-step-icon">&#8646;</span>
+            <span>Compare Quotes</span>
+          </button>
+          <button type="button" class="flash-step-btn" onclick="selectFlashStep('')">
+            <span class="flash-step-icon">&#128737;</span>
+            <span>Confirm Buy</span>
+          </button>
+        </div>
+
+        <div style="text-align:center;">
+          <div onclick="selectFlashStep('')" style="cursor:pointer;max-width:340px;margin:0 auto;">
+            <svg viewBox="0 0 560 270" style="width:100%;height:auto;" fill="none">
+              <defs>
+                <linearGradient id="modalCarRed" x1="60" y1="70" x2="490" y2="210" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF334B"/><stop offset="45%" stop-color="#D9142B"/><stop offset="100%" stop-color="#700513"/>
+                </linearGradient>
+                <radialGradient id="modalShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#000000" stop-opacity="0.32"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="282" cy="232" rx="225" ry="20" fill="url(#modalShadow)"/>
+              <path d="M72 195h416l-14 22H86l-14-22z" fill="#181A1E"/>
+              <path d="M58 184c0-18 5-36 16-48l22-14 78-54c12-8 28-12 46-12h158c24 0 46 6 66 20l44 36c14 10 24 25 26 44l4 28c1 9-5 17-15 19l-24 4H74c-11 0-16-8-16-23z" fill="url(#modalCarRed)"/>
+              <path d="M192 55h172c10 0 18 3 22 7H178c4-4 8-7 14-7z" fill="#CBD5E1"/>
+              <path d="M168 118l48-43c7-5 16-8 27-8h134c18 0 34 6 48 18l18 16c4 4 2 10-4 11l-122 10-149-4z" fill="#1D2229"/>
+              <path d="M276 67l-8 55h11l9-55h-12zM358 67l8 48h10l-7-48h-11z" fill="#181B20"/>
+              <path d="M98 119l70-48c7-4 14-5 24-4l-32 49-62 3z" fill="#272C35"/>
+              <path d="M64 147c0-7 6-13 14-14l46-3c7 0 12 6 11 14l-3 24c-1 6-6 10-13 10H75c-7 0-11-5-11-12v-19z" fill="#141619" stroke="#CBD5E1" stroke-width="2"/>
+              <path d="M126 134l44-8c5-1 9 3 7 8l-6 11c-2 4-6 6-11 6h-33l-1-17z" fill="#0F172A"/>
+              <path d="M130 137l38-7-4 6-33 5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="178" cy="202" r="34" fill="#17191D"/><circle cx="178" cy="202" r="20" fill="#CBD5E1"/><circle cx="178" cy="202" r="14" fill="#1E293B"/><circle cx="178" cy="202" r="5" fill="#D91E36"/>
+              <circle cx="402" cy="199" r="32" fill="#17191D"/><circle cx="402" cy="199" r="19" fill="#CBD5E1"/><circle cx="402" cy="199" r="13" fill="#1E293B"/><circle cx="402" cy="199" r="4.5" fill="#D91E36"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="flash-brands-box">
+        <span class="flash-brands-label">Select from trusted brand</span>
+        <div class="flash-brands-grid" id="flashBrandsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       POPUP 2: INTERACTIVE END-TO-END DETAIL MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="detailModalBackdrop" role="dialog" aria-modal="true">
+    <div class="detail-modal-box">
+      <button type="button" class="modal-close-x" id="detailCloseBtn" aria-label="Close modal">&times;</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       VANILLA JAVASCRIPT — END-TO-END INTERACTIVITY
+       ====================================================================== -->
+  <script>
+    (function () {
+      /* ------------------------------------------------------------------
+         DATA CATALOG
+         ------------------------------------------------------------------ */
+      const TRUSTED_BRANDS = [
+        { name: 'TATA AIG', color: '#0055A5', sub: 'INSURANCE' },
+        { name: 'BAJAJ Allianz', color: '#0066B3', sub: '' },
+        { name: 'Oriental Insurance', color: '#1D4ED8', sub: '' },
+        { name: 'Chola MS', color: '#7C2D12', sub: 'GENERAL' },
+        { name: 'RELIANCE GENERAL', color: '#0284C7', sub: 'Live Smart' },
+        { name: 'digit', color: '#111827', sub: 'GENERAL' },
+        { name: 'MAGMA', color: '#B91C1C', sub: 'HDI' },
+        { name: 'Liberty', color: '#1E3A8A', sub: 'General' },
+        { name: 'ZURICH kotak', color: '#0369A1', sub: 'General' },
+        { name: 'SHRIRAM', color: '#B45309', sub: 'General' },
+        { name: 'ICICI Lombard', color: '#C2410C', sub: 'Nibhaye Vaade' },
+        { name: 'United India', color: '#1E40AF', sub: 'INSURANCE' },
+        { name: 'SBI general', color: '#1D4ED8', sub: 'SURAKSHA' },
+        { name: 'IFFCO-TOKIO', color: '#15803D', sub: 'Muskurate' },
+        { name: 'Royal Sundaram', color: '#0369A1', sub: 'General' },
+        { name: 'zuno', color: '#0891B2', sub: 'general' },
+        { name: 'FUTURE GENERALI', color: '#B91C1C', sub: 'TOTAL' },
+        { name: 'RAHEJA QBE', color: '#374151', sub: 'GENERAL' },
+        { name: 'Universal Sompo', color: '#991B1B', sub: 'General' },
+        { name: 'HDFC ERGO', color: '#DC2626', sub: 'Take it easy' }
+      ];
+
+      const KNOWLEDGE_MENU = {
+        Explore: {
+          heading: 'EXPLORE',
+          items: [
+            { slug: 'insure-pulse', label: 'Insure Pulse', tag: 'Monthly Brief', summary: 'Data-driven insights on motor, EV, and clinical health insurance trends across India.' },
+            { slug: 'insure-digest', label: 'Insure Digest', tag: 'Editorial', summary: 'Curated policy updates, IRDAI circulars, and claim settlement best practices.' },
+            { slug: 'insure-podcast', label: 'Insure Podcast', tag: 'Audio Series', summary: 'Conversations with underwriters, dealer principals, and clinical risk leaders.' },
+            { slug: 'insurance-outlook', label: 'Insurance Outlook', tag: 'Annual Report', summary: '2026 forecast on commercial property, cyber risk, and motor protection.' },
+            { slug: 'insure-tales', label: 'Insure Tales', tag: 'Customer Stories', summary: 'Real claim settlement journeys showing protection when it mattered most.' },
+            { slug: 'vishwas-case-study', label: 'Vishwas Case Study', tag: 'Case Study', summary: 'How structured dealer and rural insurance programs protected 1.2M+ families.' }
+          ]
+        },
+        Guides: {
+          heading: 'GUIDES',
+          items: [
+            { slug: 'motor-checklist', label: 'Motor Renewal Checklist', tag: 'Guide', summary: 'Understand IDV, No Claim Bonus (NCB), and Zero Depreciation add-ons.' },
+            { slug: 'cashless-health', label: 'Cashless Health Guide', tag: 'Guide', summary: 'Hospitalization pre-authorization across 14,000+ clinical network hospitals.' },
+            { slug: 'term-calculator', label: 'Term Life Coverage Guide', tag: 'Guide', summary: 'Evaluate human life value, critical illness riders, and nominee protection.' },
+            { slug: 'marine-fire', label: 'Commercial Fire & Marine FAQ', tag: 'Guide', summary: 'Protecting warehouses, transit cargo, and plant machinery against loss.' }
+          ]
+        },
+        Topics: {
+          heading: 'TOPICS',
+          items: [
+            { slug: 'ev-cover', label: 'EV & Hybrid Vehicle Cover', tag: 'Topic', summary: 'Battery pack, charger, and thermal protection for modern electric vehicles.' },
+            { slug: 'cyber-risk', label: 'Cyber & Data Liability', tag: 'Topic', summary: 'Enterprise coverage for ransomware, business interruption, and privacy claims.' },
+            { slug: 'group-benefits', label: 'Employee Group Benefits', tag: 'Topic', summary: 'Clinical group mediclaim and term protection for high-growth teams.' },
+            { slug: 'claims-desk', label: 'Claims Mediation Desk', tag: 'Topic', summary: 'Dedicated advocate support from First Notice of Loss to final settlement.' }
+          ]
+        }
+      };
+
+      const PERSONAL_DATA = {
+        life: {
+          title: 'Life Insurance',
+          desc: 'Protect your family’s long-term financial aspirations with structured term plans, guaranteed income solutions, and comprehensive wealth protection.',
+          rate: 490,
+          bullets: ['Pure Term Protection up to Age 85', 'Critical Illness & Accidental Riders', 'Tax Benefits u/s 80C & 10(10D)', 'Dedicated Nominee Claim Desk'],
+          sceneSvg: `<svg viewBox="0 0 560 360" style="width:100%;height:auto;display:block;" fill="none"><rect width="560" height="360" fill="#FFF7ED"/><rect x="40" y="34" width="210" height="190" rx="6" fill="#FEFCE8" stroke="#E5E7EB" stroke-width="3"/><rect x="360" y="48" width="130" height="90" rx="6" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><path d="M425 70l22 18v24h-44V88l22-18z" fill="#D91E36" fill-opacity="0.18" stroke="#D91E36" stroke-width="2.5"/><rect x="70" y="236" width="420" height="110" rx="22" fill="#E2E8F0"/><rect x="140" y="156" width="84" height="145" rx="18" fill="#334155"/><circle cx="182" cy="122" r="23" fill="#D69972"/><rect x="320" y="164" width="80" height="137" rx="18" fill="#D91E36"/><circle cx="360" cy="130" r="22" fill="#E2AC88"/><rect x="228" y="198" width="54" height="104" rx="14" fill="#F59E0B"/><circle cx="255" cy="176" r="17" fill="#DFA883"/><rect x="278" y="212" width="50" height="90" rx="14" fill="#0EA5E9"/><circle cx="303" cy="190" r="16" fill="#D69972"/></svg>`
+        },
+        health: {
+          title: 'Health Insurance',
+          desc: 'Access cashless clinical care across 14,000+ network hospitals with zero room-rent caps, preventive annual checkups, and family floater plans.',
+          rate: 680,
+          bullets: ['100% Cashless Hospitalization Network', 'Day-1 Coverage for Modern Clinical Care', 'Unlimited Sum Insured Restoration', 'Annual Preventive Diagnostics Included'],
+          sceneSvg: `<svg viewBox="0 0 560 360" style="width:100%;height:auto;display:block;" fill="none"><rect width="560" height="360" fill="#E6F4F8"/><rect x="30" y="28" width="220" height="170" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="468" cy="78" r="36" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/><path d="M468 62v32M452 78h32" stroke="#D91E36" stroke-width="8" stroke-linecap="round"/><rect x="108" y="168" width="88" height="175" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="152" cy="134" r="24" fill="#DFA883"/><path d="M134 176c0 24 36 24 36 0" stroke="#334155" stroke-width="4" stroke-linecap="round"/><circle cx="152" cy="205" r="7" fill="#D91E36"/><rect x="275" y="176" width="76" height="167" rx="16" fill="#1E3A8A"/><circle cx="313" cy="144" r="21" fill="#D4956E"/><rect x="372" y="186" width="74" height="157" rx="16" fill="#E11D48"/><circle cx="409" cy="154" r="20" fill="#E4B18D"/><rect x="330" y="232" width="54" height="111" rx="14" fill="#F59E0B"/><circle cx="357" cy="208" r="16" fill="#DFA883"/><rect x="20" y="316" width="520" height="44" fill="#E2E8F0"/></svg>`
+        },
+        motor: {
+          title: 'Motor Insurance',
+          desc: 'Insure your vehicle by choosing the right motor insurance and secure peace of mind while driving.',
+          rate: 1150,
+          bullets: ['Instant 3-Step Dealer Policy Renewal', 'Zero Depreciation & Engine Protect', 'Cashless Repairs at 6,500+ Garages', '24×7 Roadside Assistance & Towing'],
+          sceneSvg: `<svg viewBox="0 0 560 360" style="width:100%;height:auto;display:block;" fill="none"><rect width="560" height="360" fill="#CBD0D8"/><rect width="560" height="110" fill="#B6BCC6"/><ellipse cx="140" cy="95" rx="95" ry="26" fill="#E5E7EB"/><ellipse cx="340" cy="92" rx="110" ry="28" fill="#F1F5F9"/><circle cx="290" cy="70" r="12" fill="#D69A73"/><rect x="272" y="84" width="36" height="44" rx="8" fill="#FFFFFF"/><path d="M110 175c60-28 175-38 285-28l48 36v135H95V200l15-25z" fill="#94A3B8"/><path d="M235 186l125-12v138l-125 6V186z" fill="#64748B" stroke="#E2E8F0" stroke-width="3"/><path d="M40 288h92v72H40v-72z" fill="#1F242B"/><path d="M32 162c8-18 28-26 52-24 24 2 44 20 50 48l12 104H26l6-128z" fill="#CBDDF2"/><circle cx="88" cy="112" r="24" fill="#D4956E"/><path d="M64 114c0-18 11-28 24-28 14 0 23 9 23 23-6-6-16-8-26-5-9 3-15 6-21 10z" fill="#18191C"/><path d="M388 214c12-16 32-20 46-4l16 146h-76l14-142z" fill="#FACC15"/><circle cx="422" cy="176" r="19" fill="#D69972"/><path d="M454 196c14-14 42-12 58 8l14 152h-76l4-160z" fill="#F8FAFC"/><circle cx="476" cy="160" r="20" fill="#CE8E67"/></svg>`
+        }
+      };
+
+      const OUR_PARTNERS_PAGES = [
+        [
+          { name: 'AVIVA', color: '#004FB6', accent: '#FFD900', tag: '' },
+          { name: 'ICICI PRUDENTIAL', color: '#B02A30', accent: '#F58220', tag: 'LIFE INSURANCE' },
+          { name: 'SBI Life', color: '#2E1A47', accent: '#00A9E0', tag: 'Apne liye. Apno ke liye.' },
+          { name: 'Bajaj Allianz', color: '#005BAC', accent: '#005BAC', tag: 'Caringly yours' },
+          { name: 'GENERALI Central', color: '#C5281C', accent: '#C5281C', tag: 'INSURANCE' },
+          { name: 'HDFC ERGO', color: '#E31837', accent: '#E31837', tag: 'GENERAL INSURANCE' },
+          { name: 'HDFC Life', color: '#004C8F', accent: '#ED1C24', tag: 'Sar utha ke jiyo!' },
+          { name: 'AXIS MAX', color: '#97144D', accent: '#003874', tag: 'LIFE INSURANCE' },
+          { name: 'TATA AIA', color: '#0055A5', accent: '#E11D48', tag: 'LIFE INSURANCE' },
+          { name: 'Chola MS', color: '#1E293B', accent: '#E11D48', tag: 'GENERAL INSURANCE' },
+          { name: 'digit', color: '#111827', accent: '#F59E0B', tag: 'GENERAL INSURANCE' },
+          { name: 'ICICI Lombard', color: '#C2410C', accent: '#EA580C', tag: 'Nibhaye Vaade' }
+        ],
+        [
+          { name: 'TATA AIG', color: '#0055A5', accent: '#0284C7', tag: 'WITH YOU ALWAYS' },
+          { name: 'ZURICH kotak', color: '#0369A1', accent: '#DC2626', tag: 'General Insurance' },
+          { name: 'SBI general', color: '#1D4ED8', accent: '#0EA5E9', tag: 'Suraksha Aur Bharosa' },
+          { name: 'IFFCO-TOKIO', color: '#15803D', accent: '#16A34A', tag: 'Muskurate Raho' },
+          { name: 'Royal Sundaram', color: '#0C4A6E', accent: '#0284C7', tag: 'General Insurance' },
+          { name: 'Liberty', color: '#1E3A8A', accent: '#F59E0B', tag: 'General Insurance' },
+          { name: 'RELIANCE', color: '#0369A1', accent: '#10B981', tag: 'General Insurance' },
+          { name: 'zuno', color: '#0891B2', accent: '#06B6D4', tag: 'General Insurance' },
+          { name: 'FUTURE GENERALI', color: '#B91C1C', accent: '#DC2626', tag: 'Total Insurance' },
+          { name: 'MAGMA HDI', color: '#991B1B', accent: '#EF4444', tag: 'General Insurance' },
+          { name: 'SHRIRAM', color: '#B45309', accent: '#F59E0B', tag: 'General Insurance' },
+          { name: 'Universal Sompo', color: '#7F1D1D', accent: '#DC2626', tag: 'General Insurance' }
+        ]
+      ];
+
+      const AFFINITY_PAGES = [
+        [
+          { name: 'AlphaCar Mobility', color: '#D91E36', accent: '#2D3136', tag: 'DEALER NETWORK' },
+          { name: 'PrimeDrive FinServe', color: '#1E3A8A', accent: '#3B82F6', tag: 'AUTO LENDING' },
+          { name: 'MedCore Clinics', color: '#0F766E', accent: '#14B8A6', tag: 'HEALTH NETWORK' },
+          { name: 'VeloFleet Logistics', color: '#334155', accent: '#E11D48', tag: 'COMMERCIAL FLEET' },
+          { name: 'CredAxis Bank', color: '#7C2D12', accent: '#EA580C', tag: 'BANCASSURANCE' },
+          { name: 'VoltEV Motors', color: '#047857', accent: '#10B981', tag: 'EV ECOSYSTEM' }
+        ],
+        [
+          { name: 'NovaCare Hospitals', color: '#0369A1', accent: '#0EA5E9', tag: 'CLINICAL ALLIANCE' },
+          { name: 'Apex Tractors & Agri', color: '#B91C1C', accent: '#F59E0B', tag: 'RURAL MOBILITY' },
+          { name: 'SwiftPort Cargo', color: '#1E293B', accent: '#38BDF8', tag: 'MARINE & TRANSIT' },
+          { name: 'UrbanLease Auto', color: '#4338CA', accent: '#6366F1', tag: 'SUBSCRIPTION FLEET' },
+          { name: 'ShieldTech SaaS', color: '#0F172A', accent: '#D91E36', tag: 'CYBER PARTNER' },
+          { name: 'FinBridge NBFC', color: '#065F46', accent: '#34D399', tag: 'MICRO-INSURANCE' }
+        ]
+      ];
+
+      const TESTIMONIALS = [
+        {
+          name: 'Rajeshwari Deshmukh',
+          role: 'VP Operations, Horizon Auto Mobility',
+          quote: '“AlphaCar Insurance Brokers transformed our dealership renewal workflow. Our customers compare 15+ trusted insurers and complete motor renewals in under two minutes with zero paperwork friction.”'
+        },
+        {
+          name: 'Dr. Arvind Narayanan',
+          role: 'Director, MedAxis Clinical Diagnostics',
+          quote: '“From professional indemnity to group health insurance for our 420 clinical staff, AlphaCar’s structured risk audit reduced our premium leakage by 18% while expanding cashless coverage.”'
+        },
+        {
+          name: 'Siddharth Kulkarni',
+          role: 'Fleet Head, TransGrid Logistics',
+          quote: '“During a major highway cargo claim, AlphaCar’s claims advocacy team stepped in from day one and secured full settlement in 11 working days. Truly dependable partners.”'
+        }
+      ];
+
+      const SEARCH_INDEX = [
+        { title: 'Motor Insurance Renewal', cat: 'Personal Insurance', action: () => scrollToSection('hero-renewal') },
+        { title: 'Health Insurance Clinical Plans', cat: 'Personal Insurance', action: () => openPersonalModal('health') },
+        { title: 'Life Insurance Coverage', cat: 'Personal Insurance', action: () => openPersonalModal('life') },
+        { title: 'Commercial Lines & Sectors', cat: 'Commercial', action: () => openCommercialModal('sectors') },
+        { title: 'Reinsurance Solutions', cat: 'Reinsurance', action: () => openDetailModal('reinsurance') },
+        { title: 'Point of Sale Person (PoSP) — Sajhedaari', cat: 'Partner With Us', action: () => openPartnerModal('posp') },
+        { title: 'Auto Affinity Partner (MISP)', cat: 'Partner With Us', action: () => openPartnerModal('misp') },
+        { title: 'Knowledge Centre & Insure Pulse', cat: 'Knowledge Centre', action: () => openDetailModal('knowledge-all') },
+        { title: 'Contact Us & 170+ Branches', cat: 'Support', action: () => openDetailModal('contact') },
+        { title: 'Careers at AlphaCar', cat: 'Careers', action: () => openDetailModal('careers') }
+      ];
+
+      /* ------------------------------------------------------------------
+         1. FLASH POPUP MODAL & BRANDS GRID
+         ------------------------------------------------------------------ */
+      const flashBackdrop = document.getElementById('flashModalBackdrop');
+      const flashBrandsGrid = document.getElementById('flashBrandsGrid');
+
+      TRUSTED_BRANDS.forEach((b) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'flash-brand-pill';
+        btn.innerHTML = `<strong style="color:${b.color}">${b.name}</strong>${b.sub ? `<span>${b.sub}</span>` : ''}`;
+        btn.addEventListener('click', () => window.selectFlashStep(b.name));
+        flashBrandsGrid.appendChild(btn);
+      });
+
+      window.openFlashModal = function () {
+        flashBackdrop.classList.add('open');
+      };
+
+      window.closeFlashModal = function () {
+        flashBackdrop.classList.remove('open');
+      };
+
+      window.selectFlashStep = function (brandName) {
+        window.closeFlashModal();
+        const pill = document.getElementById('selectedBrandPill');
+        if (brandName) {
+          pill.textContent = 'Selected Insurer: ' + brandName;
+          pill.style.display = 'inline-flex';
+        }
+        window.goToHeroSlide(0);
+        scrollToSection('hero-renewal');
+        setTimeout(() => {
+          const input = document.getElementById('heroPolicyNo');
+          if (input) input.focus();
+        }, 250);
+      };
+
+      document.getElementById('flashCloseBtn').addEventListener('click', window.closeFlashModal);
+      document.getElementById('navOpenFlashBtn').addEventListener('click', window.openFlashModal);
+      document.getElementById('mobileFlashBtn').addEventListener('click', () => {
+        document.getElementById('mobileDrawer').classList.remove('open');
+        window.openFlashModal();
+      });
+      document.getElementById('heroOpenModalLink').addEventListener('click', window.openFlashModal);
+      flashBackdrop.addEventListener('click', (e) => {
+        if (e.target === flashBackdrop) window.closeFlashModal();
+      });
+
+      /* ------------------------------------------------------------------
+         2. KNOWLEDGE CENTRE MEGA-MENU
+         ------------------------------------------------------------------ */
+      function renderKcTab(tabName) {
+        const data = KNOWLEDGE_MENU[tabName] || KNOWLEDGE_MENU.Explore;
+        document.getElementById('kcPaneHeading').textContent = data.heading;
+        const listEl = document.getElementById('kcArticleList');
+        listEl.innerHTML = '';
+        data.items.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'kc-article-btn';
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => openArticleModal(item));
+          listEl.appendChild(btn);
+        });
+      }
+
+      document.querySelectorAll('.kc-tab-btn').forEach((btn) => {
+        btn.addEventListener('mouseenter', () => {
+          document.querySelectorAll('.kc-tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderKcTab(btn.dataset.kc);
+        });
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.kc-tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderKcTab(btn.dataset.kc);
+        });
+      });
+      renderKcTab('Explore');
+
+      /* ------------------------------------------------------------------
+         3. SEARCH BAR (DESKTOP + MOBILE)
+         ------------------------------------------------------------------ */
+      function bindSearch(inputEl, resultsEl) {
+        inputEl.addEventListener('input', () => {
+          const q = inputEl.value.trim().toLowerCase();
+          if (!q) {
+            resultsEl.innerHTML = '';
+            resultsEl.classList.remove('visible');
+            return;
+          }
+          const matches = SEARCH_INDEX.filter(
+            (i) => i.title.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q)
+          );
+          resultsEl.innerHTML = '';
+          if (matches.length === 0) {
+            resultsEl.innerHTML = '<div style="padding:8px 10px;font-size:12.5px;color:#6b7280;">No matching results found.</div>';
+          } else {
+            matches.forEach((m) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'search-result-item';
+              b.innerHTML = `<strong>${m.title}</strong><span>${m.cat}</span>`;
+              b.addEventListener('click', () => {
+                inputEl.value = '';
+                resultsEl.classList.remove('visible');
+                document.getElementById('mobileDrawer').classList.remove('open');
+                m.action();
+              });
+              resultsEl.appendChild(b);
+            });
+          }
+          resultsEl.classList.add('visible');
+        });
+      }
+
+      bindSearch(document.getElementById('desktopSearchInput'), document.getElementById('desktopSearchResults'));
+      bindSearch(document.getElementById('mobileSearchInput'), document.getElementById('mobileSearchResults'));
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-wrap')) {
+          document.getElementById('desktopSearchResults').classList.remove('visible');
+        }
+      });
+
+      /* Mobile Hamburger & Accordions */
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      document.getElementById('hamburgerBtn').addEventListener('click', () => {
+        mobileDrawer.classList.toggle('open');
+      });
+      document.querySelectorAll('.mobile-acc-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.parentElement.classList.toggle('open');
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         4. HERO CAROUSEL & 3-STEP VEHICLE RENEWAL FLOW
+         ------------------------------------------------------------------ */
+      let heroSlide = 0;
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+
+      window.goToHeroSlide = function (idx) {
+        heroSlide = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === heroSlide));
+        dots.forEach((d, i) => d.classList.toggle('active', i === heroSlide));
+      };
+
+      document.getElementById('heroPrevBtn').addEventListener('click', () => window.goToHeroSlide(heroSlide - 1));
+      document.getElementById('heroNextBtn').addEventListener('click', () => window.goToHeroSlide(heroSlide + 1));
+
+      const idPlaceholders = {
+        chassis: 'Enter Last 5 digit of Chassis Number',
+        registration: 'Enter Registration Number (e.g. MH12AB1234)',
+        engine: 'Enter Last 5 digit of Engine Number'
+      };
+
+      document.querySelectorAll('input[name="idType"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          document.getElementById('heroIdValue').placeholder = idPlaceholders[radio.value];
+        });
+      });
+
+      const renewalForm = document.getElementById('heroRenewalForm');
+      const quoteStepBox = document.getElementById('heroQuoteStep');
+      const heroFormError = document.getElementById('heroFormError');
+
+      renewalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const policyNo = document.getElementById('heroPolicyNo').value.trim();
+        const idVal = document.getElementById('heroIdValue').value.trim();
+        if (!policyNo || !idVal) {
+          heroFormError.textContent = 'Please enter both Policy No. and your selected vehicle identifier.';
+          heroFormError.style.display = 'block';
+          return;
+        }
+        heroFormError.style.display = 'none';
+        renderQuoteStep2(policyNo, idVal);
+      });
+
+      function renderQuoteStep2(policyNo, idVal) {
+        renewalForm.style.display = 'none';
+        quoteStepBox.style.display = 'block';
+
+        const quotes = [
+          { insurer: 'HDFC ERGO General Insurance', plan: 'Comprehensive Motor Shield', idv: '₹11,45,000', base: 14820 },
+          { insurer: 'ICICI Lombard General Insurance', plan: 'Complete Protect Motor Plan', idv: '₹11,20,000', base: 15290 },
+          { insurer: 'Bajaj Allianz General Insurance', plan: 'DriveSmart Comprehensive', idv: '₹11,10,000', base: 13950 }
+        ];
+
+        let zeroDep = true;
+        let rsa = false;
+
+        function paintQuotes() {
+          const addonCost = (zeroDep ? 1450 : 0) + (rsa ? 399 : 0);
+          quoteStepBox.innerHTML = `
+            <div class="quote-results-card">
+              <div class="quote-top-bar">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--crimson);text-transform:uppercase;">Step 2 of 3 • Compare Quotes</div>
+                  <div style="font-size:12px;color:#4b5563;">Policy: <strong>${policyNo}</strong> (${idVal})</div>
+                </div>
+                <button type="button" id="editRenewalBtn" style="border:0;background:transparent;font-size:12px;color:var(--crimson);font-weight:600;cursor:pointer;">Edit</button>
+              </div>
+              <div class="addon-pills">
+                <label class="addon-pill"><input type="checkbox" id="chkZeroDep" ${zeroDep ? 'checked' : ''}/> Zero Dep (+₹1,450)</label>
+                <label class="addon-pill"><input type="checkbox" id="chkRsa" ${rsa ? 'checked' : ''}/> Roadside Assist (+₹399)</label>
+              </div>
+              <div class="quote-list">
+                ${quotes.map((q, idx) => `
+                  <div class="quote-row">
+                    <div>
+                      <strong style="font-size:13px;display:block;">${q.insurer}</strong>
+                      <span style="font-size:11px;color:#6b7280;">IDV: ${q.idv} • NCB: 35%</span>
+                    </div>
+                    <button type="button" class="btn-crimson-sm select-quote-btn" data-idx="${idx}">₹${(q.base + addonCost).toLocaleString('en-IN')}</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+
+          document.getElementById('editRenewalBtn').addEventListener('click', () => {
+            quoteStepBox.style.display = 'none';
+            renewalForm.style.display = 'flex';
+          });
+          document.getElementById('chkZeroDep').addEventListener('change', (ev) => {
+            zeroDep = ev.target.checked;
+            paintQuotes();
+          });
+          document.getElementById('chkRsa').addEventListener('change', (ev) => {
+            rsa = ev.target.checked;
+            paintQuotes();
+          });
+          document.querySelectorAll('.select-quote-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const chosen = quotes[Number(btn.dataset.idx)];
+              const finalAmt = chosen.base + addonCost;
+              renderQuoteStep3(policyNo, idVal, chosen, finalAmt);
+            });
+          });
+        }
+        paintQuotes();
+      }
+
+      function renderQuoteStep3(policyNo, idVal, chosen, finalAmt) {
+        const refId = 'AC-FLASH-' + Math.floor(100000 + Math.random() * 899999);
+        quoteStepBox.innerHTML = `
+          <div class="quote-results-card">
+            <div style="display:flex;align-items:center;gap:10px;color:#059669;margin-bottom:10px;">
+              <span style="width:26px;height:26px;border-radius:50%;background:#10b981;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">&#10003;</span>
+              <div>
+                <strong style="font-size:15px;display:block;color:var(--charcoal);">Renewal Request Confirmed!</strong>
+                <span style="font-size:12px;color:#6b7280;">Reference #${refId}</span>
+              </div>
+            </div>
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;font-size:12.5px;display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;justify-content:space-between;"><span style="color:#6b7280;">Insurer</span><strong>${chosen.insurer}</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:#6b7280;">Policy / Vehicle</span><strong>${policyNo} / ${idVal}</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:#6b7280;">Total Premium</span><strong style="color:var(--crimson);">₹${finalAmt.toLocaleString('en-IN')}</strong></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+              <button type="button" id="resetRenewalBtn" style="border:0;background:transparent;color:var(--crimson);font-size:12.5px;font-weight:700;cursor:pointer;">Renew Another Vehicle</button>
+              <button type="button" class="btn-crimson-sm" style="background:var(--charcoal);" data-modal="contact">Advisor Help</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('resetRenewalBtn').addEventListener('click', () => {
+          quoteStepBox.style.display = 'none';
+          renewalForm.reset();
+          renewalForm.style.display = 'flex';
+        });
+        quoteStepBox.querySelector('[data-modal="contact"]').addEventListener('click', () => openDetailModal('contact'));
+      }
+
+      /* ------------------------------------------------------------------
+         5. WHAT WE DO — PERSONAL INSURANCE TABS
+         ------------------------------------------------------------------ */
+      let activePersonalTab = 'motor';
+      const personalDescEl = document.getElementById('personalTabDesc');
+      const personalSceneHost = document.getElementById('personalSceneHost');
+
+      function setPersonalTab(id) {
+        activePersonalTab = id;
+        const info = PERSONAL_DATA[id] || PERSONAL_DATA.motor;
+        document.querySelectorAll('.personal-tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.ptab === id);
+        });
+        personalDescEl.textContent = info.desc;
+        personalSceneHost.innerHTML = info.sceneSvg;
+      }
+
+      document.querySelectorAll('.personal-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setPersonalTab(btn.dataset.ptab));
+      });
+      setPersonalTab('motor');
+
+      document.getElementById('personalKnowMoreBtn').addEventListener('click', () => {
+        openPersonalModal(activePersonalTab);
+      });
+
+      /* ------------------------------------------------------------------
+         6. PARTNER CARDS + TESTIMONIALS + LOGOS CAROUSELS
+         ------------------------------------------------------------------ */
+      document.querySelectorAll('.partner-card').forEach((card) => {
+        card.addEventListener('mouseenter', () => {
+          document.querySelectorAll('.partner-card').forEach((c) => c.classList.remove('active'));
+          card.classList.add('active');
+        });
+        card.addEventListener('click', () => openPartnerModal(card.dataset.partner));
+      });
+
+      let testIdx = 0;
+      function paintTestimonial() {
+        const t = TESTIMONIALS[testIdx];
+        document.getElementById('testimonialQuote').textContent = t.quote;
+        document.getElementById('testimonialName').textContent = t.name;
+        document.getElementById('testimonialRole').textContent = t.role;
+      }
+      document.getElementById('testPrevBtn').addEventListener('click', () => {
+        testIdx = (testIdx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length;
+        paintTestimonial();
+      });
+      document.getElementById('testNextBtn').addEventListener('click', () => {
+        testIdx = (testIdx + 1) % TESTIMONIALS.length;
+        paintTestimonial();
+      });
+
+      function renderLogoGrid(containerId, items) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = items.map((item) => `
+          <div class="logo-tile">
+            <div class="logo-tile-name" style="color:${item.color}">
+              <span class="logo-tile-dot" style="background:${item.accent}"></span>
+              <span>${item.name}</span>
+            </div>
+            ${item.tag ? `<small>${item.tag}</small>` : ''}
+          </div>
+        `).join('');
+      }
+
+      let ourPartnersPage = 0;
+      let affinityPage = 0;
+      renderLogoGrid('ourPartnersGrid', OUR_PARTNERS_PAGES[0]);
+      renderLogoGrid('affinityGrid', AFFINITY_PAGES[0]);
+
+      document.getElementById('ourPartnersPrev').addEventListener('click', () => {
+        ourPartnersPage = (ourPartnersPage + 1) % OUR_PARTNERS_PAGES.length;
+        renderLogoGrid('ourPartnersGrid', OUR_PARTNERS_PAGES[ourPartnersPage]);
+      });
+      document.getElementById('ourPartnersNext').addEventListener('click', () => {
+        ourPartnersPage = (ourPartnersPage + 1) % OUR_PARTNERS_PAGES.length;
+        renderLogoGrid('ourPartnersGrid', OUR_PARTNERS_PAGES[ourPartnersPage]);
+      });
+      document.getElementById('affinityPrev').addEventListener('click', () => {
+        affinityPage = (affinityPage + 1) % AFFINITY_PAGES.length;
+        renderLogoGrid('affinityGrid', AFFINITY_PAGES[affinityPage]);
+      });
+      document.getElementById('affinityNext').addEventListener('click', () => {
+        affinityPage = (affinityPage + 1) % AFFINITY_PAGES.length;
+        renderLogoGrid('affinityGrid', AFFINITY_PAGES[affinityPage]);
+      });
+
+      /* ------------------------------------------------------------------
+         7. FOOTER TOGGLE & SCROLL-TO-TOP FAB
+         ------------------------------------------------------------------ */
+      const footerToggleBtn = document.getElementById('footerToggleBtn');
+      const footerLinksWrap = document.getElementById('footerLinksWrap');
+      footerToggleBtn.addEventListener('click', () => {
+        footerLinksWrap.classList.toggle('hidden');
+        footerToggleBtn.classList.toggle('collapsed');
+      });
+
+      const scrollFab = document.getElementById('scrollTopFab');
+      window.addEventListener('scroll', () => {
+        scrollFab.classList.toggle('visible', window.scrollY > 360);
+      }, { passive: true });
+      scrollFab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      /* ------------------------------------------------------------------
+         8. END-TO-END INTERACTIVE MODALS FOR ALL ROUTES & CTAs
+         ------------------------------------------------------------------ */
+      const detailBackdrop = document.getElementById('detailModalBackdrop');
+      const detailBody = document.getElementById('detailModalBody');
+
+      function closeDetailModal() {
+        detailBackdrop.classList.remove('open');
+      }
+      document.getElementById('detailCloseBtn').addEventListener('click', closeDetailModal);
+      detailBackdrop.addEventListener('click', (e) => {
+        if (e.target === detailBackdrop) closeDetailModal();
+      });
+
+      function openPersonalModal(type) {
+        const info = PERSONAL_DATA[type] || PERSONAL_DATA.motor;
+        detailBody.innerHTML = `
+          <span class="detail-modal-tag">What We Do • Personal Insurance</span>
+          <h3>${info.title}</h3>
+          <p style="font-size:14.5px;color:#555b62;line-height:1.6;">${info.desc}</p>
+          <div class="info-card-grid">
+            ${info.bullets.map((b) => `<div class="info-card-item"><strong>&#10003; ${b}</strong></div>`).join('')}
+          </div>
+          <div style="margin-top:18px;padding:16px;border-radius:10px;background:#f2f2f2;">
+            <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:8px;">
+              <span>Select Sum Insured / IDV</span>
+              <span id="estCoverVal" style="color:var(--crimson);">₹10 Lakhs</span>
+            </div>
+            <input type="range" id="estRange" min="5" max="50" step="5" value="10" style="width:100%;accent-color:var(--crimson);" />
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:#6b7280;">Indicative Starting Plan</span>
+              <strong id="estPremiumVal" style="font-size:22px;color:var(--charcoal);">₹${info.rate.toLocaleString('en-IN')}/mo</strong>
+            </div>
+          </div>
+          <form class="detail-form" id="personalQuoteForm">
+            <input type="tel" required class="detail-input" placeholder="Enter 10-digit Mobile Number for Instant Quotes" />
+            <button type="submit" class="btn-primary">Get Customized ${info.title} Quotes</button>
+          </form>
+          <div id="personalFormSuccess"></div>
+        `;
+        detailBackdrop.classList.add('open');
+
+        const range = document.getElementById('estRange');
+        range.addEventListener('input', () => {
+          const val = Number(range.value);
+          document.getElementById('estCoverVal').textContent = '₹' + val + ' Lakhs';
+          document.getElementById('estPremiumVal').textContent = '₹' + Math.round(info.rate * (val / 10)).toLocaleString('en-IN') + '/mo';
+        });
+        document.getElementById('personalQuoteForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          document.getElementById('personalFormSuccess').innerHTML =
+            '<div class="success-banner">&#10003; Quote pack dispatched! An AlphaCar licensed advisor will contact you shortly.</div>';
+        });
+      }
+
+      function openCommercialModal(tab) {
+        const isSectors = tab === 'sectors';
+        const items = isSectors
+          ? [
+              { title: 'Automotive & Mobility', desc: 'OEM plants, dealer stock, EV battery assembly, and fleet transit cover.' },
+              { title: 'Healthcare & Life Sciences', desc: 'Clinical trials liability, hospital indemnity, and cold-chain pharma transit.' },
+              { title: 'Energy & Renewables', desc: 'Solar parks, wind turbines, oil & gas, and power transmission infrastructure.' },
+              { title: 'Manufacturing & Engineering', desc: 'Industrial all-risk, machinery breakdown, and business interruption.' }
+            ]
+          : [
+              { title: 'Property & Industrial All Risk', desc: 'Fire, natural catastrophe, burglary, and loss of profit coverage.' },
+              { title: 'Marine Cargo & Hull', desc: 'Import/export shipments, inland transit, and port terminal warehousing.' },
+              { title: 'Liability & Cyber Risk', desc: 'Commercial general liability, D&O, and cyber incident response.' },
+              { title: 'Employee Group Benefits', desc: 'Group Mediclaim (GMC), Group Term Life (GTL), and Workmen Compensation.' }
+            ];
+
+        detailBody.innerHTML = `
+          <span class="detail-modal-tag">Commercial Lines Insurance</span>
+          <h3>${isSectors ? 'Industry Sectors We Protect' : 'Corporate Products & Services'}</h3>
+          <div class="info-card-grid">
+            ${items.map((i) => `<div class="info-card-item"><strong>${i.title}</strong><p>${i.desc}</p></div>`).join('')}
+          </div>
+          <form class="detail-form" id="commercialForm">
+            <input type="text" required class="detail-input" placeholder="Company Name" />
+            <input type="email" required class="detail-input" placeholder="Corporate Email" />
+            <button type="submit" class="btn-primary">Request Corporate Risk Audit</button>
+          </form>
+          <div id="commercialSuccess"></div>
+        `;
+        detailBackdrop.classList.add('open');
+        document.getElementById('commercialForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          document.getElementById('commercialSuccess').innerHTML =
+            '<div class="success-banner">&#10003; Proposal request received! Our Commercial Underwriting Desk will connect within 4 business hours.</div>';
+        });
+      }
+
+      function openPartnerModal(type) {
+        const map = {
+          affinity: { title: 'Affinity Partnership', desc: 'Custom embedded insurance journeys for banks, NBFCs, healthcare networks, and digital ecosystems.' },
+          posp: { title: 'Point of Sale Person (PoSP) — SAJHEDAARI', desc: 'Join the SAJHEDAARI program by AlphaCar Insurance Brokers Ltd. with 48-hour paperless onboarding and instant quote comparison.' },
+          misp: { title: 'Auto Affinity Partner (MISP)', desc: 'End-to-end motor policy issuance, DMS integration, and cashless claims desk for authorized automotive dealerships.' }
+        };
+        const p = map[type] || map.posp;
+        detailBody.innerHTML = `
+          <span class="detail-modal-tag">Partner With Us</span>
+          <h3>${p.title}</h3>
+          <p style="font-size:14.5px;color:#555b62;line-height:1.6;">${p.desc}</p>
+          <form class="detail-form" id="partnerApplyForm">
+            <input type="text" required class="detail-input" placeholder="Full Name / Dealership Name" />
+            <input type="tel" required class="detail-input" placeholder="Mobile Number" />
+            <input type="text" required class="detail-input" placeholder="City / State" />
+            <button type="submit" class="btn-primary">Apply for ${p.title}</button>
+          </form>
+          <div id="partnerSuccess"></div>
+        `;
+        detailBackdrop.classList.add('open');
+        document.getElementById('partnerApplyForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          document.getElementById('partnerSuccess').innerHTML =
+            '<div class="success-banner">&#10003; Partner onboarding application submitted! Our channel team will reach out with your onboarding kit.</div>';
+        });
+      }
+
+      function openArticleModal(item) {
+        detailBody.innerHTML = `
+          <span class="detail-modal-tag">Knowledge Centre • ${item.tag}</span>
+          <h3>${item.label}</h3>
+          <p style="font-size:15px;color:#3f434a;line-height:1.68;margin-bottom:14px;">${item.summary}</p>
+          <p style="font-size:14px;color:#6b7280;line-height:1.7;">
+            AlphaCar Insurance Brokers continuously tracks claim settlement turnaround benchmarks, IRDAI policy wording updates, and dealer service SLAs so individuals and enterprises make confident coverage decisions.
+          </p>
+        `;
+        detailBackdrop.classList.add('open');
+      }
+
+      function openDetailModal(key) {
+        if (key === 'about' || key === 'about-quality') {
+          detailBody.innerHTML = `
+            <span class="detail-modal-tag">Who We Are</span>
+            <h3>${key === 'about-quality' ? 'Quality Policy & Code of Conduct' : 'AlphaCar Insurance Brokers Ltd.'}</h3>
+            <p style="font-size:14.5px;color:#555b62;line-height:1.7;">
+              Licensed Composite Insurance Broker operating across 170+ locations with 600+ dedicated specialists, 21 Million+ policies issued, and 1,470+ corporates protected.
+            </p>
+            <div class="info-card-grid">
+              <div class="info-card-item"><strong>Unbiased Advisory</strong><p>Transparent multi-insurer comparisons tailored to real risk exposure.</p></div>
+              <div class="info-card-item"><strong>Dedicated Claims Advocacy</strong><p>End-to-end mediation from claim intimation to settlement.</p></div>
+            </div>
+          `;
+        } else if (key === 'reinsurance') {
+          detailBody.innerHTML = `
+            <span class="detail-modal-tag">Global Risk Placement</span>
+            <h3>Reinsurance Treaty &amp; Facultative Solutions</h3>
+            <p style="font-size:14.5px;color:#555b62;line-height:1.7;">
+              AlphaCar Insurance facilitates treaty and facultative placements with ably rated &amp; financially sound global reinsurers backed by over five decades of combined international leadership experience.
+            </p>
+            <div class="info-card-grid">
+              <div class="info-card-item"><strong>Treaty Reinsurance</strong><p>Proportional quota-share, surplus treaties, and catastrophe excess-of-loss structuring.</p></div>
+              <div class="info-card-item"><strong>Facultative Capacity</strong><p>Bespoke placements for mega-infrastructure, power plants, aviation, and marine hulls.</p></div>
+            </div>
+          `;
+        } else if (key === 'knowledge-all') {
+          const allCards = [...KNOWLEDGE_MENU.Explore.items, ...KNOWLEDGE_MENU.Guides.items, ...KNOWLEDGE_MENU.Topics.items];
+          detailBody.innerHTML = `
+            <span class="detail-modal-tag">Knowledge Centre</span>
+            <h3>Explore, Guides &amp; Topics</h3>
+            <div class="info-card-grid">
+              ${allCards.map((c) => `<div class="info-card-item"><strong>${c.label}</strong><p>${c.summary}</p></div>`).join('')}
+            </div>
+          `;
+        } else if (key === 'contact') {
+          detailBody.innerHTML = `
+            <span class="detail-modal-tag">Contact Us</span>
+            <h3>Reach AlphaCar Support &amp; Claims Desk</h3>
+            <p style="font-size:14px;color:#555b62;">Toll-Free: <strong>1800-266-4200</strong> | Email: <strong>care@alphacarinsurance.com</strong></p>
+            <form class="detail-form" id="contactUsForm">
+              <input type="text" required class="detail-input" placeholder="Your Full Name" />
+              <input type="email" required class="detail-input" placeholder="Email Address" />
+              <textarea rows="3" required class="detail-input" placeholder="How can we assist with your policy or claim?"></textarea>
+              <button type="submit" class="btn-primary">Submit Inquiry</button>
+            </form>
+            <div id="contactSuccess"></div>
+          `;
+          detailBackdrop.classList.add('open');
+          document.getElementById('contactUsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('contactSuccess').innerHTML =
+              '<div class="success-banner">&#10003; Inquiry logged! Our advisor team will respond within 2 hours.</div>';
+          });
+          return;
+        } else if (key === 'careers') {
+          detailBody.innerHTML = `
+            <span class="detail-modal-tag">Careers at AlphaCar</span>
+            <h3>Join Our 600+ Team Members</h3>
+            <div class="info-card-grid">
+              <div class="info-card-item"><strong>Motor Underwriting &amp; MISP Lead</strong><p>Mumbai / Hybrid • 4–7 Years Exp</p></div>
+              <div class="info-card-item"><strong>Clinical Health Claims Specialist</strong><p>Pune / Delhi NCR • 2–5 Years Exp</p></div>
+              <div class="info-card-item"><strong>Reinsurance Treaty Analyst</strong><p>Bengaluru • 3–5 Years Exp</p></div>
+              <div class="info-card-item"><strong>Insurance Tech Platform Engineer</strong><p>Remote / Mumbai • 3–6 Years Exp</p></div>
+            </div>
+            <form class="detail-form" id="careerForm">
+              <input type="email" required class="detail-input" placeholder="Enter your email to receive the quick-apply link" />
+              <button type="submit" class="btn-primary">Request Application Link</button>
+            </form>
+            <div id="careerSuccess"></div>
+          `;
+          detailBackdrop.classList.add('open');
+          document.getElementById('careerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('careerSuccess').innerHTML =
+              '<div class="success-banner">&#10003; Application link sent to your email!</div>';
+          });
+          return;
+        } else if (key === 'tnc' || key === 'legal') {
+          detailBody.innerHTML = `
+            <span class="detail-modal-tag">Regulatory &amp; Legal</span>
+            <h3>Compliance, Privacy &amp; Terms</h3>
+            <p style="font-size:13.5px;color:#555b62;line-height:1.7;">
+              <strong>AlphaCar Insurance Brokers Ltd.</strong> | CIN: U65990MH2018PLC042609 | Composite Broker License No: 261 (Valid 17-05-2028) | IBAI Membership No: 143.<br/><br/>
+              Customer policy, chassis, registration, and health underwriting information is encrypted and used strictly for generating authorized insurer quotes, policy renewals, and claim settlement assistance.
+            </p>
+          `;
+        }
+        detailBackdrop.classList.add('open');
+      }
+
+      /* Global Delegation for data-modal, data-scroll, data-partner, data-commercial-modal, data-personal-modal, data-article */
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      document.addEventListener('click', (e) => {
+        const modalTrigger = e.target.closest('[data-modal]');
+        if (modalTrigger) {
+          mobileDrawer.classList.remove('open');
+          openDetailModal(modalTrigger.dataset.modal);
+          return;
+        }
+        const scrollTrigger = e.target.closest('[data-scroll]');
+        if (scrollTrigger) {
+          mobileDrawer.classList.remove('open');
+          scrollToSection(scrollTrigger.dataset.scroll);
+          return;
+        }
+        const partnerTrigger = e.target.closest('[data-partner]');
+        if (partnerTrigger && !partnerTrigger.classList.contains('partner-card')) {
+          mobileDrawer.classList.remove('open');
+          openPartnerModal(partnerTrigger.dataset.partner);
+          return;
+        }
+        const commercialTrigger = e.target.closest('[data-commercial-modal]');
+        if (commercialTrigger) {
+          openCommercialModal(commercialTrigger.dataset.commercialModal);
+          return;
+        }
+        const personalTrigger = e.target.closest('[data-personal-modal]');
+        if (personalTrigger) {
+          openPersonalModal(personalTrigger.dataset.personalModal);
+          return;
+        }
+        const articleTrigger = e.target.closest('[data-article]');
+        if (articleTrigger) {
+          mobileDrawer.classList.remove('open');
+          const slug = articleTrigger.dataset.article;
+          const all = [...KNOWLEDGE_MENU.Explore.items, ...KNOWLEDGE_MENU.Guides.items, ...KNOWLEDGE_MENU.Topics.items];
+          const found = all.find((x) => x.slug === slug);
+          if (found) openArticleModal(found);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          window.closeFlashModal();
+          closeDetailModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

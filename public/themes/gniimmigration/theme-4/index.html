@@ -56,14 +56,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px 20px;
       flex-wrap: wrap;
     }
-    .arch-strip-actions { display: flex; gap: 20px; align-items: center; }
+    .arch-strip-note { line-height: 1.4; }
+    .arch-strip-actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
     .arch-strip-actions button {
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--ink);
+      white-space: nowrap;
       border-bottom: 1px solid transparent;
       transition: border-color 0.25s, color 0.25s;
     }
@@ -74,8 +76,9 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 246, 0.92);
+      background: rgba(250, 249, 246, 0.94);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--hairline);
     }
     .nav-bar {
@@ -83,17 +86,20 @@
       align-items: center;
       justify-content: space-between;
       height: 76px;
-      gap: 24px;
+      gap: clamp(14px, 2vw, 28px);
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       text-align: left;
+      flex-shrink: 0;
+      min-width: 0;
     }
     .brand-monogram {
       width: 38px;
       height: 38px;
+      flex-shrink: 0;
       border: 1px solid var(--ink);
       display: grid;
       place-items: center;
@@ -103,23 +109,26 @@
       background: var(--peach-soft);
       color: var(--ink);
     }
-    .brand-title { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; display: block; line-height: 1.1; }
-    .brand-sub { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.18em; color: var(--ink-muted); text-transform: uppercase; }
+    .brand-title { font-family: var(--font-serif); font-size: clamp(1.08rem, 1.5vw, 1.3rem); font-weight: 600; display: block; line-height: 1.1; white-space: nowrap; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.16em; color: var(--ink-muted); text-transform: uppercase; display: block; white-space: nowrap; }
 
     .nav-links {
       display: flex;
       list-style: none;
-      gap: 28px;
+      gap: clamp(14px, 1.75vw, 28px);
       align-items: center;
+      flex-wrap: nowrap;
     }
     .nav-links button {
-      font-size: 0.84rem;
+      font-size: clamp(0.78rem, 0.85vw, 0.85rem);
       font-weight: 500;
       color: var(--ink-soft);
       padding: 6px 0;
       position: relative;
+      white-space: nowrap;
       transition: color 0.25s;
     }
+    .nav-cta-desk { flex-shrink: 0; white-space: nowrap; padding: 11px 22px; }
     .nav-links button::after {
       content: '';
       position: absolute;
@@ -178,25 +187,79 @@
       color: var(--alabaster);
     }
 
-    .mob-toggle { display: none; padding: 6px; }
+    .mob-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 42px;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--white);
+      color: var(--ink);
+      flex-shrink: 0;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .mob-toggle:hover { background: var(--peach-soft); border-color: var(--ink); }
+    .mob-toggle-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
     .mob-drawer {
       position: fixed;
       inset: 0;
       background: var(--alabaster);
       z-index: 100;
-      padding: 32px;
+      padding: 24px 28px 36px;
       display: none;
       flex-direction: column;
-      gap: 18px;
+      justify-content: space-between;
+      gap: 24px;
       overflow-y: auto;
     }
-    .mob-drawer.open { display: flex; }
-    .mob-drawer button {
+    .mob-drawer.open { display: flex; animation: luxeFade 0.25s var(--ease); }
+    .mob-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .mob-close {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--hairline-strong);
+      background: var(--white);
+      font-size: 1.45rem;
+      line-height: 1;
+    }
+    .mob-close:hover { background: var(--ink); color: var(--alabaster); }
+    .mob-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mob-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       text-align: left;
       font-family: var(--font-serif);
-      font-size: 1.8rem;
-      padding: 8px 0;
+      font-size: clamp(1.35rem, 3.6vw, 1.75rem);
+      padding: 11px 0;
       border-bottom: 1px solid var(--hairline);
+      color: var(--ink);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+    .mob-link:hover, .mob-link.active { color: var(--peach-deep); padding-left: 6px; }
+    .mob-link .mob-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-muted); letter-spacing: 0.14em; }
+    .mob-drawer-foot {
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      display: grid;
+      gap: 14px;
     }
 
     /* Views */
@@ -645,8 +708,16 @@
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
+    @media (max-width: 1080px) {
+      .container { padding: 0 24px; }
+      .nav-bar { height: 68px; gap: 16px; }
+      .nav-links, .nav-cta-desk { display: none; }
+      .mob-toggle { display: inline-flex; }
+      .arch-strip-inner { justify-content: center; text-align: center; gap: 6px 16px; }
+    }
+
     @media (max-width: 1024px) {
-      .hero-grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; min-height: auto; }
       .hero-left { padding: 52px 0; border-right: none; border-bottom: 1px solid var(--hairline); }
       .hero-right { padding: 36px 0 48px; }
       .geo-grid-3, .process-grid { grid-template-columns: 1fr 1fr; }
@@ -656,13 +727,29 @@
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 768px) {
-      .container { padding: 0 20px; }
-      .nav-links, .nav-cta-desk { display: none; }
-      .mob-toggle { display: block; }
+      .container { padding: 0 18px; }
+      .arch-strip { padding: 8px 0; font-size: 0.72rem; }
+      .arch-strip-actions { display: none; }
+      .nav-bar { height: 64px; gap: 12px; }
+      .brand { gap: 10px; }
+      .brand-monogram { width: 34px; height: 34px; font-size: 1rem; }
+      .brand-title { font-size: 1.05rem; }
+      .brand-sub { font-size: 0.54rem; letter-spacing: 0.12em; }
+      .mob-toggle { height: 38px; min-width: 38px; padding: 0 10px; }
+      .section { padding: 60px 0; }
+      .hero-left { padding: 36px 0; gap: 26px; }
       .hero-metrics { grid-template-columns: 1fr 1fr; }
       .geo-grid-3, .process-grid, .matrix-detail, .form-grid { grid-template-columns: 1fr; }
       .luxe-wizard { padding: 28px 20px; }
       .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .mob-toggle-label { display: none; }
+      .mob-toggle { padding: 0; width: 38px; }
+      .brand-sub { display: none; }
+      .mob-drawer { padding: 18px 18px 28px; }
+      .hero-caption { left: 12px; right: 12px; bottom: 12px; padding: 12px 14px; flex-direction: column; align-items: flex-start; }
+      .modal-card { padding: 26px 18px; }
     }
   </style>
 </head>
@@ -671,7 +758,7 @@
   <!-- Top Architectural Strip -->
   <div class="arch-strip">
     <div class="container arch-strip-inner">
-      <span><span class="mono" style="color:var(--peach-deep);">GNI ADVISORY //</span> Structured Guidance for Global Mobility &amp; Canadian Immigration.</span>
+      <span class="arch-strip-note"><span class="mono" style="color:var(--peach-deep);">GNI ADVISORY //</span> Structured Guidance for Global Mobility &amp; Canadian Immigration.</span>
       <div class="arch-strip-actions">
         <button onclick="goView('assessment')">Eligibility Check</button>
         <button onclick="goView('services')">Explore Programs</button>
@@ -682,7 +769,7 @@
 
   <!-- Header -->
   <header>
-    <div class="container nav-bar">
+    <nav class="container nav-bar" aria-label="Main navigation">
       <button class="brand" onclick="goView('home')">
         <div class="brand-monogram">G</div>
         <div>
@@ -702,26 +789,42 @@
       </ul>
 
       <button class="btn btn-dark nav-cta-desk" onclick="goView('assessment')">Free Assessment</button>
-      <button class="mob-toggle" onclick="document.getElementById('mobDrawer').classList.add('open')" aria-label="Open menu">
-        <svg width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.8"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      <button class="mob-toggle" id="mobToggleBtn" onclick="openMob()" aria-label="Open menu" aria-expanded="false" aria-controls="mobDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span class="mob-toggle-label">Menu</span>
       </button>
-    </div>
+    </nav>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div class="mob-drawer" id="mobDrawer">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <span class="mono" style="color:var(--peach-deep);">GNI NAVIGATION</span>
-      <button onclick="document.getElementById('mobDrawer').classList.remove('open')" style="font-size:1.8rem; border:none;">&times;</button>
+  <!-- Mobile / Tablet Drawer -->
+  <div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div>
+      <div class="mob-drawer-head">
+        <div>
+          <span class="mono" style="color:var(--peach-deep); display:block;">GNI NAVIGATION</span>
+          <span style="font-size:0.78rem; color:var(--ink-muted);">Minimal Luxe · Global Advisory</span>
+        </div>
+        <button class="mob-close" onclick="closeMob()" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="mob-nav-list">
+        <button class="mob-link active" data-v="home" onclick="goView('home'); closeMob()"><span>Home</span><span class="mob-num">01</span></button>
+        <button class="mob-link" data-v="about" onclick="goView('about'); closeMob()"><span>About GNI</span><span class="mob-num">02</span></button>
+        <button class="mob-link" data-v="services" onclick="goView('services'); closeMob()"><span>Immigration Services</span><span class="mob-num">03</span></button>
+        <button class="mob-link" data-v="destinations" onclick="goView('destinations'); closeMob()"><span>Global Destinations</span><span class="mob-num">04</span></button>
+        <button class="mob-link" data-v="solutions" onclick="goView('solutions'); closeMob()"><span>Visa Solutions &amp; Checklists</span><span class="mob-num">05</span></button>
+        <button class="mob-link" data-v="assessment" onclick="goView('assessment'); closeMob()"><span>Eligibility Assessment</span><span class="mob-num">06</span></button>
+        <button class="mob-link" data-v="resources" onclick="goView('resources'); closeMob()"><span>Knowledge Center</span><span class="mob-num">07</span></button>
+        <button class="mob-link" data-v="contact" onclick="goView('contact'); closeMob()"><span>Contact &amp; Consultation</span><span class="mob-num">08</span></button>
+      </div>
     </div>
-    <button onclick="goView('home'); closeMob()">Home</button>
-    <button onclick="goView('about'); closeMob()">About GNI</button>
-    <button onclick="goView('services'); closeMob()">Immigration Services</button>
-    <button onclick="goView('destinations'); closeMob()">Global Destinations</button>
-    <button onclick="goView('solutions'); closeMob()">Visa Solutions &amp; Checklists</button>
-    <button onclick="goView('assessment'); closeMob()">Eligibility Assessment</button>
-    <button onclick="goView('resources'); closeMob()">Knowledge Center</button>
-    <button onclick="goView('contact'); closeMob()">Contact &amp; Consultation</button>
+
+    <div class="mob-drawer-foot">
+      <button class="btn btn-dark" style="width:100%;" onclick="goView('assessment'); closeMob()">Start Free Eligibility Assessment &rarr;</button>
+      <div style="font-size:0.8rem; color:var(--ink-soft); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+        <span>+1 (289) 244-5659</span>
+        <span>Info@gniimmigration.com</span>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== HOME ==================== -->
@@ -1124,14 +1227,33 @@
       ]
     };
 
-    function closeMob() {
-      document.getElementById('mobDrawer').classList.remove('open');
+    function openMob() {
+      const drawer = document.getElementById('mobDrawer');
+      const btn = document.getElementById('mobToggleBtn');
+      drawer.classList.add('open');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
     }
+
+    function closeMob() {
+      const drawer = document.getElementById('mobDrawer');
+      const btn = document.getElementById('mobToggleBtn');
+      drawer.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMob();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1080) closeMob();
+    });
 
     function goView(id) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('v-' + id).classList.add('active');
-      document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.v === id));
+      document.querySelectorAll('.nav-links button, .mob-link').forEach(b => b.classList.toggle('active', b.dataset.v === id));
       window.scrollTo({ top: 0, behavior: 'smooth' });
       observe();
     }
