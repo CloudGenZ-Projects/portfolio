@@ -759,22 +759,38 @@
       grid-template-columns: minmax(0, 1.32fr) minmax(290px, 410px);
       gap: clamp(28px, 4.5vw, 64px);
       align-items: center;
-      padding-top: clamp(28px, 3.8vw, 44px);
-      padding-bottom: clamp(24px, 3.2vw, 34px);
+      padding-top: clamp(24px, 3vw, 40px);
+      padding-bottom: clamp(20px, 2.6vw, 30px);
+    }
+
+    .hero-grid > *,
+    .hero-advisory-grid > *,
+    .hero-finder > * {
+      min-width: 0;
+      max-width: 100%;
     }
 
     .hero-copy {
-      padding-top: clamp(10px, 2vw, 22px);
-      padding-bottom: clamp(10px, 2vw, 22px);
+      padding-top: clamp(8px, 1.8vw, 18px);
+      padding-bottom: clamp(8px, 1.8vw, 18px);
       align-self: center;
+      min-width: 0;
+    }
+
+    .hero-copy--compact {
+      padding-bottom: clamp(12px, 2vw, 20px);
     }
 
     .hero-copy--solo {
       position: relative;
       z-index: 2;
       max-width: 780px;
-      padding-top: clamp(40px, 5.5vw, 62px);
-      padding-bottom: clamp(56px, 7vw, 84px);
+      padding-top: clamp(28px, 4.8vw, 58px);
+      padding-bottom: clamp(36px, 6vw, 76px);
+    }
+
+    .hero-process-wrap {
+      padding-bottom: clamp(36px, 5.5vw, 64px);
     }
 
     .hero-advisory-grid {
@@ -782,10 +798,10 @@
       z-index: 2;
       display: grid;
       grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.85fr);
-      gap: clamp(28px, 4.5vw, 56px);
+      gap: clamp(24px, 4.5vw, 56px);
       align-items: center;
-      padding-top: clamp(40px, 5.5vw, 62px);
-      padding-bottom: clamp(48px, 6.5vw, 76px);
+      padding-top: clamp(30px, 4.8vw, 58px);
+      padding-bottom: clamp(38px, 5.8vw, 72px);
     }
 
     .hero-focus-panel {
@@ -848,11 +864,11 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
+      gap: 6px 10px;
+      font-size: clamp(0.72rem, 1.4vw, 0.78rem);
       font-weight: 600;
       color: rgba(255, 255, 255, 0.92);
-      margin-bottom: clamp(18px, 2.5vw, 26px);
+      margin-bottom: clamp(14px, 2.2vw, 24px);
     }
 
     .breadcrumb button {
@@ -906,22 +922,24 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.35rem, 4.9vw, 3.85rem);
+      font-size: clamp(1.95rem, 4.6vw, 3.75rem);
       font-weight: 700;
-      line-height: 1.05;
+      line-height: 1.06;
       letter-spacing: -0.01em;
       color: var(--white);
-      margin-bottom: 16px;
+      margin-bottom: clamp(12px, 1.8vw, 16px);
+      overflow-wrap: break-word;
       transition: opacity 0.24s ease, transform 0.24s var(--ease);
     }
 
     .hero-subtitle {
-      font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+      font-size: clamp(0.92rem, 1.25vw, 1.05rem);
       line-height: 1.56;
       color: rgba(255, 255, 255, 0.92);
       max-width: 620px;
-      margin-bottom: 24px;
+      margin-bottom: clamp(18px, 2.4vw, 24px);
       font-weight: 400;
+      overflow-wrap: break-word;
       transition: opacity 0.24s ease, transform 0.24s var(--ease);
     }
 
@@ -1061,13 +1079,14 @@
 
     .hero-visual-stack {
       position: relative;
-      padding-bottom: 18px;
+      padding-bottom: 14px;
+      min-width: 0;
     }
 
     .hero-media-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 3 / 3.2;
+      aspect-ratio: 4 / 3.85;
       overflow: hidden;
       background: #0d3a8a;
       box-shadow: 0 22px 54px rgba(0, 15, 52, 0.36);
@@ -1088,7 +1107,7 @@
 
     .hero-snapshot-card {
       position: relative;
-      margin: -68px 18px 0 -28px;
+      margin: -56px 16px 0 -22px;
       background: rgba(255, 255, 255, 0.97);
       color: var(--ink);
       padding: 16px 18px;
@@ -1101,7 +1120,7 @@
     .hero-snapshot-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       margin-bottom: 8px;
     }
@@ -1121,6 +1140,8 @@
       font-size: 0.72rem;
       font-weight: 600;
       color: #047857;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .hero-snapshot-dot::before {
@@ -2401,6 +2422,19 @@
     }
 
     /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (max-width: 1180px) {
+      .hero-grid {
+        gap: 32px;
+      }
+      .hero-snapshot-card {
+        margin: -48px 14px 0 12px;
+      }
+      .hero-finder {
+        gap: 12px;
+        padding: 12px 14px;
+      }
+    }
+
     @media (max-width: 1100px) {
       .mega-body {
         grid-template-columns: minmax(0, 1fr) 260px;
@@ -2436,11 +2470,18 @@
         display: none !important;
       }
       .hero-grid {
-        grid-template-columns: minmax(0, 1.12fr) minmax(260px, 340px);
+        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 340px);
         gap: 28px;
+        align-items: center;
+      }
+      .hero-snapshot-card {
+        margin: -42px 12px 0 12px;
       }
       .hero-advisory-grid {
         grid-template-columns: 1fr;
+        padding-top: 32px;
+        padding-bottom: 40px;
+        gap: 24px;
       }
       .hero-finder {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2465,20 +2506,32 @@
         grid-template-columns: 1fr;
         min-height: auto;
         align-items: start;
+        gap: 24px;
       }
       .hero-copy {
-        padding-bottom: 8px;
+        padding-bottom: 4px;
       }
       .hero-visual-stack {
-        padding-bottom: 6px;
-        max-width: 480px;
+        padding-bottom: 0;
+        max-width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: stretch;
+        box-shadow: 0 20px 44px rgba(0, 15, 52, 0.3);
       }
       .hero-media-frame {
-        margin-top: 6px;
-        aspect-ratio: 4 / 3.1;
+        margin-top: 0;
+        aspect-ratio: 4 / 3;
+        height: 100%;
+        box-shadow: none;
       }
       .hero-snapshot-card {
-        margin: -34px 12px 0 12px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-shadow: none;
+        padding: 20px 22px;
       }
       .offerings-row {
         grid-template-columns: 1fr;
@@ -2532,27 +2585,51 @@
         margin: 14px 0 0 0;
         padding: 26px 22px;
       }
+      .hero-grid {
+        padding-top: 20px;
+        padding-bottom: 18px;
+        gap: 20px;
+      }
       .hero-visual-stack {
+        display: block;
         max-width: 100%;
+        box-shadow: none;
       }
       .hero-media-frame {
         max-width: 100%;
-        aspect-ratio: 4 / 2.85;
+        aspect-ratio: 16 / 10;
+        max-height: 270px;
+        height: auto;
+        box-shadow: 0 16px 36px rgba(0, 15, 52, 0.3);
       }
       .hero-snapshot-card {
-        margin: 12px 0 0 0;
+        display: block;
+        margin: -24px 12px 0 12px;
+        padding: 14px 16px;
+        box-shadow: 0 14px 30px rgba(0, 18, 64, 0.24);
       }
       .hero-track-tabs {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 4px;
-        scrollbar-width: none;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 16px;
       }
-      .hero-track-tabs::-webkit-scrollbar {
-        display: none;
+      .hero-track-pill {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+      }
+      .hero-bottom-meta {
+        gap: 12px 16px;
+      }
+      .hero-focus-panel {
+        padding: 20px 18px;
       }
       .hero-finder {
         grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 14px;
+      }
+      .finder-field select {
+        min-height: 42px;
       }
       .modal-dialog {
         max-height: 94vh;
@@ -2566,6 +2643,49 @@
         bottom: 14px;
         width: 42px;
         height: 42px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-cta-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .hero-cta-row .btn-white-pill,
+      .hero-cta-row .btn-ghost-white,
+      .hero-focus-panel .btn-white-pill {
+        width: 100%;
+        padding: 12px 20px;
+      }
+      .hero-bottom-meta {
+        justify-content: space-between;
+      }
+      .share-circle,
+      .hero-nav-btn {
+        width: 36px;
+        height: 36px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .main-nav-bar {
+        gap: 10px;
+      }
+      .brand-logo-svg {
+        height: 26px;
+      }
+      .search-trigger,
+      .mobile-menu-btn {
+        width: 38px;
+        height: 38px;
+      }
+      .hero-snapshot-card {
+        margin: 10px 0 0 0;
+      }
+      .hero-snapshot-meta {
+        gap: 8px 12px;
       }
     }
   </style>
@@ -3381,8 +3501,8 @@
     ========================================================== -->
     <section id="view-how-we-work" class="view-panel">
       <div class="hero-navy">
-        <div class="container" style="padding-bottom:64px;">
-          <div class="hero-copy" style="padding-bottom:20px;">
+        <div class="container hero-process-wrap">
+          <div class="hero-copy hero-copy--compact">
             <nav class="breadcrumb" aria-label="Breadcrumb">
               <button type="button" onclick="navigate('immigration')">Robini GNI Services</button>
               <span class="breadcrumb-sep">›</span>
@@ -4188,6 +4308,23 @@
         heroEl.addEventListener('mouseleave', () => { heroPaused = false; heroEl.classList.remove('is-paused'); });
         heroEl.addEventListener('focusin', () => { heroPaused = true; heroEl.classList.add('is-paused'); });
         heroEl.addEventListener('focusout', () => { heroPaused = false; heroEl.classList.remove('is-paused'); });
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        heroEl.addEventListener('touchstart', (e) => {
+          if (!e.touches || !e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        heroEl.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          if (e.target && e.target.closest('select, input, button')) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            stepHeroSlide(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
       }
 
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

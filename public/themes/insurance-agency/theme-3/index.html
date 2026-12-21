@@ -765,6 +765,11 @@
       padding: clamp(54px, 7vw, 88px) 0;
     }
 
+    section[id],
+    footer[id] {
+      scroll-margin-top: 84px;
+    }
+
     .section-header {
       text-align: center;
       max-width: 780px;
@@ -843,9 +848,17 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: clamp(28px, 4vw, 56px);
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(24px, 4vw, 56px);
       align-items: center;
+    }
+
+    .hero-grid > *,
+    .calc-grid > *,
+    .assistance-grid > *,
+    .footer-cols > * {
+      min-width: 0;
+      max-width: 100%;
     }
 
     .hero-badge-row {
@@ -871,12 +884,13 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.1rem, 4.4vw, 3.65rem);
+      font-size: clamp(1.95rem, 4.4vw, 3.65rem);
       font-weight: 900;
       line-height: 1.06;
       letter-spacing: -0.03em;
       color: var(--ink);
       margin-bottom: 10px;
+      overflow-wrap: break-word;
     }
 
     .hero-title .accent-blue {
@@ -2395,6 +2409,51 @@
     /* ==========================================================================
        17. END-TO-END RESPONSIVE MEDIA QUERIES
        ========================================================================== */
+    @media (max-width: 1380px) {
+      .quick-dock {
+        top: auto;
+        bottom: 82px;
+        right: 84px;
+        transform: none;
+        flex-direction: row;
+        border-radius: 14px;
+      }
+
+      body.no-promo-pad .quick-dock {
+        bottom: 16px;
+      }
+
+      .dock-item {
+        width: auto;
+        padding: 8px 12px;
+        border-bottom: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .dock-item:last-child {
+        border-right: none;
+      }
+
+      .chat-launcher {
+        bottom: 78px;
+        right: 14px;
+        width: 58px;
+        height: 58px;
+      }
+
+      body.no-promo-pad .chat-launcher {
+        bottom: 14px;
+      }
+    }
+
+    @media (max-width: 1220px) {
+      .nav-trigger,
+      .nav-direct-link {
+        padding: 8px 9px;
+        font-size: 13.5px;
+      }
+    }
+
     @media (max-width: 1140px) {
       .desktop-nav {
         display: none;
@@ -2429,44 +2488,13 @@
         grid-template-columns: 1fr;
       }
 
+      .hero-slide {
+        padding: 28px 0 36px;
+      }
+
       .trust-grid {
         grid-template-columns: 1fr;
         gap: 18px;
-      }
-
-      .quick-dock {
-        top: auto;
-        bottom: 84px;
-        right: 14px;
-        transform: none;
-        flex-direction: row;
-        border-radius: 14px;
-      }
-
-      body.no-promo-pad .quick-dock {
-        bottom: 16px;
-      }
-
-      .dock-item {
-        width: auto;
-        padding: 9px 11px;
-        border-bottom: none;
-        border-right: 1px solid rgba(255, 255, 255, 0.16);
-      }
-
-      .dock-item:last-child {
-        border-right: none;
-      }
-
-      .chat-launcher {
-        bottom: 146px;
-        right: 14px;
-        width: 56px;
-        height: 56px;
-      }
-
-      body.no-promo-pad .chat-launcher {
-        bottom: 78px;
       }
 
       .promo-perks {
@@ -2480,8 +2508,8 @@
       }
 
       .nav-bar {
-        height: 66px;
-        gap: 10px;
+        height: 64px;
+        gap: 8px;
       }
 
       .brand-icon {
@@ -2493,10 +2521,30 @@
         display: none;
       }
 
+      .quick-dock {
+        display: none;
+      }
+
+      .chat-launcher {
+        bottom: 74px;
+        right: 12px;
+        width: 48px;
+        height: 48px;
+      }
+
+      .chat-launcher span {
+        display: none;
+      }
+
+      body.no-promo-pad .chat-launcher {
+        bottom: 16px;
+      }
+
       .product-card,
       .article-card,
       .fraud-card {
-        flex: 0 0 100%;
+        flex: 0 0 88%;
+        scroll-snap-align: start;
       }
 
       .carousel-side-btn {
@@ -2513,21 +2561,56 @@
         display: none;
       }
 
-      .product-card,
-      .article-card,
-      .fraud-card {
-        scroll-snap-align: start;
+      .carousel-track {
+        gap: 14px;
       }
 
-      .callback-form-grid,
-      .calc-tabs,
-      .calc-breakdown {
+      .callback-form-grid {
         grid-template-columns: 1fr;
       }
 
+      .calc-tab {
+        padding: 9px 6px;
+        font-size: 12px;
+      }
+
+      .calc-breakdown {
+        gap: 8px;
+      }
+
+      .calc-stat-num {
+        font-size: 0.94rem;
+      }
+
       .hero-kpi-strip {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         width: 100%;
+        padding: 13px 16px;
+        gap: 10px 18px;
+      }
+
+      .hero-visual-card {
+        aspect-ratio: auto;
+        border-radius: 20px;
+      }
+
+      .hero-visual-card img {
+        aspect-ratio: 16 / 10;
+        height: auto;
+      }
+
+      .hero-floating-tag {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        margin: 12px;
+        flex-wrap: wrap;
+      }
+
+      .assistance-visual svg {
+        max-width: 180px;
+        height: auto;
       }
 
       .footer-cols {
@@ -2545,18 +2628,77 @@
       .promo-boxes {
         display: none;
       }
+    }
 
-      .quick-dock {
+    @media (max-width: 540px) {
+      .utility-bar {
         display: none;
+      }
+
+      .hero-badge-row {
+        font-size: 10.5px;
+        padding: 5px 11px;
+        max-width: 100%;
+      }
+
+      .hero-cta-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .hero-cta-row .btn {
+        width: 100%;
+      }
+
+      .faq-tabs {
+        gap: 6px 16px;
+      }
+
+      .faq-tab-btn {
+        font-size: 13.5px;
       }
     }
 
     @media (max-width: 440px) {
-      .utility-hotline span {
+      .nav-actions {
+        gap: 6px;
+      }
+
+      .icon-circle-btn--wa {
         display: none;
       }
 
+      .icon-circle-btn,
+      .hamburger-btn {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-sub {
+        font-size: 8.5px;
+        letter-spacing: 0.1em;
+      }
+
       .hero-kpi-strip {
+        padding: 12px 14px;
+        gap: 8px 12px;
+      }
+
+      .hero-kpi-val {
+        font-size: 1.2rem;
+      }
+
+      .hero-floating-tag .btn {
+        width: 100%;
+      }
+
+      .calc-tabs,
+      .calc-breakdown {
         grid-template-columns: 1fr;
       }
 
@@ -2576,6 +2718,24 @@
       .bottom-promo .btn-gold {
         padding: 9px 12px;
         font-size: 12px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .brand-sub {
+        display: none;
+      }
+
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track,
+      .no-spam-pill {
+        animation: none !important;
       }
     }
   </style>
@@ -2771,12 +2931,12 @@
       <div class="drawer-utility-box">
         <div class="drawer-utility-title">Quick Access &amp; Disclosures</div>
         <div class="drawer-utility-links">
+          <a href="https://wa.me/18005557070" target="_blank" rel="noopener noreferrer" style="color:#0B7A4B;font-weight:700;">WhatsApp Support</a>
+          <a href="tel:18005557070">Call 1800 555 7070</a>
           <a href="#assistance" data-drawer-close>Become An Advisor</a>
           <a href="#footer-legal" data-drawer-close>Public Disclosure</a>
           <a href="#calculator" data-drawer-close>Fund Management</a>
-          <a href="#faq" data-drawer-close>Unclaimed Amount</a>
           <button type="button" style="text-align:left;color:var(--royal);font-weight:700;" data-open-modal="callbackModal" data-plan="Log Complaint">Log Complaint</button>
-          <a href="tel:18005557070">Call 1800 555 7070</a>
         </div>
       </div>
     </div>
@@ -3857,6 +4017,12 @@
         drawerBackdrop.setAttribute('aria-hidden', String(!open));
       }
 
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1140 && mobileDrawer.classList.contains('open')) {
+          setDrawer(false);
+        }
+      });
+
       hamburgerBtn.addEventListener('click', () => setDrawer(true));
       drawerCloseBtn.addEventListener('click', () => setDrawer(false));
       drawerBackdrop.addEventListener('click', () => setDrawer(false));
@@ -3914,6 +4080,26 @@
           startHeroAuto();
         });
       });
+
+      const heroViewport = document.querySelector('.hero-viewport');
+      if (heroViewport) {
+        let touchX = 0;
+        let touchY = 0;
+        heroViewport.addEventListener('touchstart', (e) => {
+          if (!e.touches || !e.touches.length) return;
+          touchX = e.touches[0].clientX;
+          touchY = e.touches[0].clientY;
+        }, { passive: true });
+        heroViewport.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchX;
+          const dy = e.changedTouches[0].clientY - touchY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            goHero(heroIndex + (dx < 0 ? 1 : -1));
+            startHeroAuto();
+          }
+        }, { passive: true });
+      }
 
       startHeroAuto();
 

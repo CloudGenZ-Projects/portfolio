@@ -177,7 +177,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: clamp(8px, 1.4vw, 18px);
     }
 
     /* Brand Lockup matching reference screenshot */
@@ -186,7 +186,8 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      flex-shrink: 0;
+      flex-shrink: 1;
+      min-width: 0;
       padding: 4px 0;
       transition: opacity 0.25s;
     }
@@ -194,7 +195,7 @@
 
     .brand-wordmark {
       font-family: var(--font-serif);
-      font-size: clamp(1.12rem, 1.5vw, 1.38rem);
+      font-size: clamp(1.02rem, 1.45vw, 1.38rem);
       font-weight: 600;
       letter-spacing: 0.08em;
       line-height: 1;
@@ -329,7 +330,15 @@
       border: 1px solid currentColor;
       align-items: center;
       justify-content: center;
-      opacity: 0.88;
+      flex-shrink: 0;
+      opacity: 0.92;
+      transition: background 0.2s, color 0.2s;
+    }
+    .mobile-menu-btn:hover {
+      background: rgba(13, 35, 64, 0.08);
+    }
+    .site-header.over-hero .mobile-menu-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
     }
 
     /* ==================== MEGA-DROPDOWN PANELS (Screenshots 9 & 11) ==================== */
@@ -620,6 +629,7 @@
       transform: translateX(100%);
       transition: transform 0.35s var(--ease);
       overflow-y: auto;
+      overscroll-behavior: contain;
     }
     .mobile-drawer.open {
       transform: translateX(0);
@@ -673,7 +683,8 @@
       position: sticky;
       top: 0;
       height: 100vh;
-      min-height: 620px;
+      height: 100svh;
+      min-height: min(560px, 100vh);
       width: 100%;
       overflow: hidden;
       background: var(--white);
@@ -838,11 +849,12 @@
 
     .hero-headline {
       color: var(--white);
-      font-size: clamp(2.4rem, 5.4vw, 4.65rem);
+      font-size: clamp(2.25rem, 5.2vw, 4.65rem);
       font-weight: 700;
       line-height: 1.04;
       letter-spacing: -0.025em;
       max-width: 660px;
+      min-width: 0;
       text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
       animation: heroTextIn 0.9s var(--ease) both;
     }
@@ -865,6 +877,7 @@
       align-items: flex-end;
       gap: 24px;
       max-width: 440px;
+      min-width: 0;
       margin-left: auto;
       animation: heroTextIn 0.95s var(--ease) 0.16s both;
     }
@@ -1673,8 +1686,9 @@
     }
     .detail-breadcrumb {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px 8px;
       font-size: 0.78rem;
       color: rgba(255, 255, 255, 0.72);
       margin-bottom: 18px;
@@ -2220,13 +2234,38 @@
     }
 
     /* ==================== RESPONSIVE BREAKPOINTS (All Devices) ==================== */
-    @media (max-width: 1120px) {
-      .desktop-nav,
+    @media (max-width: 1260px) {
+      .desktop-nav {
+        gap: 4px;
+      }
+      .nav-btn {
+        padding: 7px 8px;
+        font-size: 0.81rem;
+      }
       .header-actions {
+        gap: 8px;
+      }
+      .pill-outline {
+        padding: 8px 13px;
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .desktop-nav {
         display: none;
+      }
+      .header-actions .header-learning-btn {
+        display: none;
+      }
+      .header-actions {
+        margin-left: auto;
       }
       .mobile-menu-btn {
         display: inline-flex;
+      }
+      .mega-panel {
+        display: none !important;
       }
       .mega-about-grid {
         grid-template-columns: 1fr 1fr;
@@ -2237,6 +2276,20 @@
     }
 
     @media (max-width: 960px) {
+      .hero-bottom-grid {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .hero-right-col {
+        align-items: flex-start;
+        margin-left: 0;
+        max-width: 580px;
+        gap: 18px;
+      }
+      .hero-subcopy {
+        text-align: left;
+      }
       .services-split-grid {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -2290,14 +2343,27 @@
         position: relative;
         height: auto;
         min-height: 0;
+        display: flex;
+        flex-direction: column;
       }
       .hero-curtain {
+        order: -1;
         position: relative;
-        min-height: 86vh;
+        min-height: clamp(500px, 84svh, 680px);
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
         opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      .hero-content {
+        height: auto;
+        flex: 1;
+        padding-top: calc(var(--header-h) + 28px);
+        padding-bottom: clamp(28px, 5vh, 44px);
+      }
+      .hero-headline {
+        font-size: clamp(2rem, 8.2vw, 3.2rem);
       }
       .wipe-panel-left,
       .wipe-panel-bottom,
@@ -2305,22 +2371,17 @@
         display: none;
       }
       .alliance-underlay {
+        order: 2;
         position: relative;
-        padding: 56px 20px 28px;
-      }
-      .hero-bottom-grid {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .hero-right-col {
-        align-items: flex-start;
-        margin-left: 0;
-      }
-      .hero-subcopy {
-        text-align: left;
+        padding: clamp(44px, 7vw, 68px) clamp(16px, 4vw, 28px) clamp(24px, 4vw, 40px);
       }
       .hero-scroll-trigger {
-        display: none;
+        flex-direction: row;
+        gap: 10px;
+      }
+      .hero-scroll-circle {
+        width: 36px;
+        height: 36px;
       }
       .about-editorial-grid {
         grid-template-columns: 1fr;
@@ -2340,7 +2401,18 @@
       }
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 640px) {
+      :root { --header-h: 62px; }
+      .detail-hero-chart {
+        width: 100%;
+        opacity: 0.28;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-actions {
+        display: none;
+      }
       .footer-top-grid {
         grid-template-columns: 1fr;
       }
@@ -2360,6 +2432,23 @@
       .detail-hero-btns button {
         width: 100%;
         justify-content: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-wordmark {
+        font-size: 0.96rem;
+        letter-spacing: 0.06em;
+      }
+      .brand-alliance {
+        font-size: 0.46rem;
+      }
+      .mobile-menu-btn {
+        width: 38px;
+        height: 38px;
+      }
+      .hero-curtain {
+        min-height: clamp(460px, 82svh, 580px);
       }
     }
   </style>
@@ -2401,11 +2490,11 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="pill-outline" onclick="openLearningLibrary()">Learning Corner</button>
+        <button type="button" class="pill-outline header-learning-btn" onclick="openLearningLibrary()">Learning Corner</button>
         <button type="button" class="pill-outline" onclick="openContactModal()">Contact us</button>
       </div>
 
-      <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer(true)" aria-label="Open navigation menu">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileDrawer(true)" aria-label="Open navigation menu" aria-expanded="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
         </svg>
@@ -2568,7 +2657,7 @@
   </div>
 
   <!-- ==================== MOBILE NAVIGATION DRAWER ==================== -->
-  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
     <div class="mobile-drawer-top">
       <div style="text-align:left;">
         <span class="brand-wordmark" style="font-size:1.15rem;">BORSIS <span class="brand-amp">&amp;</span> SIGH</span>
@@ -2600,6 +2689,19 @@
         <button type="button" class="mob-sublink" onclick="toggleMobileDrawer(false); openServiceDetail('treasury-audits')">BFSI Services (Treasury Audits)</button>
         <button type="button" class="mob-sublink" onclick="toggleMobileDrawer(false); openServiceDetail('transaction-advisory')">Consulting &amp; Advisory</button>
         <button type="button" class="mob-sublink" onclick="toggleMobileDrawer(false); openServiceDetail('cyber-advisory')">Cyber Security</button>
+      </div>
+    </div>
+    <div class="mob-nav-group">
+      <button type="button" class="mob-nav-trigger" onclick="this.parentElement.classList.toggle('open')">
+        <span>Industries</span><span>+</span>
+      </button>
+      <div class="mob-sublinks">
+        <button type="button" class="mob-sublink" onclick="toggleMobileDrawer(false); openServiceDetail('treasury-audits')">BFSI, Banking &amp; NBFCs</button>
+        <button type="button" class="mob-sublink" onclick="toggleMobileDrawer(false); openServiceDetail('ind-as-advisory')">Manufacturing &amp; Auto Ancillary</button>
+        <button type="button" class="mob-sublink" onclick="toggleMobileDrawer(false); openServiceDetail('direct-taxation')">Technology, SaaS &amp; Cross-Border</button>
+        <button type="button" class="mob-sublink" onclick="toggleMobileDrawer(false); openServiceDetail('forensic-fraud')">Pharma &amp; Life Sciences</button>
+        <button type="button" class="mob-sublink" onclick="toggleMobileDrawer(false); openServiceDetail('rera-advisory')">Real Estate &amp; Infrastructure</button>
+        <button type="button" class="mob-sublink" onclick="toggleMobileDrawer(false); openServiceDetail('ma-tax')">Family Offices &amp; Founders</button>
       </div>
     </div>
     <div class="mob-nav-group">
@@ -3743,33 +3845,57 @@
 
     function toggleMobileDrawer(open) {
       const drawer = document.getElementById('mobileDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
       drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      if (btn) btn.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
     }
 
     function updateHeaderTone() {
       const header = document.getElementById('siteHeader');
       const isHome = document.getElementById('homeView').classList.contains('active');
-      if (openMegaKey) {
+      if (openMegaKey || !isHome) {
         header.classList.remove('over-hero');
         return;
       }
-      if (isHome && window.scrollY < 140) {
-        header.classList.add('over-hero');
+
+      const curtain = document.getElementById('heroCurtain');
+      if (window.innerWidth <= 768) {
+        const threshold = curtain ? Math.max(40, curtain.offsetHeight - header.offsetHeight - 12) : 140;
+        header.classList.toggle('over-hero', window.scrollY < threshold);
+        return;
+      }
+
+      const stage = document.getElementById('heroStage');
+      if (stage && curtain) {
+        const rect = stage.getBoundingClientRect();
+        const scrollable = stage.offsetHeight - window.innerHeight;
+        const progress = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
+        const fadeProgress = Math.min(1, Math.max(0, (progress - 0.45) / 0.45));
+        header.classList.toggle('over-hero', fadeProgress < 0.55 && rect.bottom > header.offsetHeight);
       } else {
-        header.classList.remove('over-hero');
+        header.classList.toggle('over-hero', window.scrollY < 140);
       }
     }
 
     /* ==================== SCROLL-DRIVEN ARCHITECTURAL WIPE (Screenshots 1 -> 2 -> 3) ==================== */
     function updateHeroScrollWipe() {
-      if (window.innerWidth <= 768) return;
       const stage = document.getElementById('heroStage');
       const curtain = document.getElementById('heroCurtain');
       const wipeLeft = document.getElementById('wipeLeft');
       const wipeBottom = document.getElementById('wipeBottom');
       const wipeTop = document.getElementById('wipeTop');
       if (!stage || !curtain) return;
+
+      if (window.innerWidth <= 768) {
+        wipeLeft.style.transform = '';
+        wipeBottom.style.transform = '';
+        wipeTop.style.transform = '';
+        curtain.style.opacity = '';
+        curtain.style.pointerEvents = '';
+        return;
+      }
 
       const rect = stage.getBoundingClientRect();
       const scrollable = stage.offsetHeight - window.innerHeight;
@@ -3963,7 +4089,15 @@
       }
     }, { passive: true });
 
-    window.addEventListener('resize', updateHeroScrollWipe);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1120) {
+        toggleMobileDrawer(false);
+      } else {
+        closeMega(true);
+      }
+      updateHeroScrollWipe();
+      updateHeaderTone();
+    });
   </script>
 </body>
 </html>
