@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Lab — Backtest &amp; Style Analysis | Boris Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Boris Advisor Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17L9.5 11.5L13.5 15L20 7.5" stroke="#1600ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="20" cy="7.5" r="2.2" fill="#24f0a2" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Boris Advisor</span>
+          <span class="brand-sub">Clinical Wealth Lab</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">Overview</a></li>
+          <li><a class="nav-link" href="analysis.html">Analysis</a></li>
+          <li><a class="nav-link" href="index.html#market-monitor">Markets</a></li>
+          <li><a class="nav-link" href="insights.html">Knowledge Centre</a></li>
+          <li class="nav-item-dropdown">
+            <button class="nav-link active nav-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+              <span>Tools</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a class="nav-dropdown-item" href="backtest.html" role="menuitem"><strong>Portfolio Lab</strong><span>Custom allocations &amp; growth chart</span></a>
+              <a class="nav-dropdown-item" href="analysis.html#montecarlo" role="menuitem"><strong>Monte Carlo Simulation</strong><span>10,000-path retirement survival</span></a>
+              <a class="nav-dropdown-item" href="analysis.html#optimization" role="menuitem"><strong>Portfolio Optimization</strong><span>Efficient frontier &amp; CVaR</span></a>
+              <a class="nav-dropdown-item" href="analysis.html#tactical" role="menuitem"><strong>Tactical Asset Allocation</strong><span>Momentum &amp; volatility targeting</span></a>
+            </div>
+          </li>
+          <li><a class="nav-link" href="index.html#advisory-tiers">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-region" id="regionToggleBtn" type="button"><span data-region-label>US · USD</span></button>
+        <button class="nav-btn-primary" type="button" data-open-modal="bookingModal">Book Advisory</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <aside class="mobile-drawer-panel" aria-label="Mobile Navigation">
+      <div>
+        <div class="mobile-drawer-header">
+          <span class="brand-name">Boris Advisor</span>
+          <button class="mobile-drawer-close" id="mobileDrawerClose" type="button" aria-label="Close menu">✕</button>
+        </div>
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="index.html">Overview <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="analysis.html">Analysis Tools <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="index.html#market-monitor">Markets Monitor <span>→</span></a></li>
+          <li><a class="mobile-nav-link active" href="backtest.html">Portfolio Lab <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="insights.html">Knowledge Centre <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="index.html#advisory-tiers">Advisory Pricing <span>→</span></a></li>
+        </ul>
+      </div>
+      <div class="mobile-drawer-footer">
+        <button class="btn btn-mint" type="button" data-open-modal="bookingModal" data-close-drawer>Book Consultation ↗</button>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <section class="section-tight">
+      <div class="container">
+        <div class="lab-page-header reveal is-visible">
+          <div>
+            <h1 class="section-title" style="font-size: clamp(1.75rem, 3.2vw, 2.35rem);">Backtest Portfolio Asset Allocation</h1>
+            <p style="color: var(--ink-secondary); margin-top: 6px; max-width: 68ch;">
+              Construct custom allocations, adjust initial capital, and compare simulated returns, drawdowns, and Holdings-Based Style Analysis against the S&amp;P 500 benchmark.
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="exportCsvBtn" class="btn btn-cobalt-outline">Export CSV</button>
+            <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">Print PDF</button>
+          </div>
+        </div>
+
+        <!-- Custom Interactive Allocation Builder -->
+        <div class="lab-card reveal is-visible" style="margin-bottom: 28px;">
+          <div class="lab-controls-bar">
+            <div class="preset-pills" aria-label="Load Preset">
+              <button type="button" class="preset-pill active" data-lab-preset="ivy">Ivy Endowment</button>
+              <button type="button" class="preset-pill" data-lab-preset="swedroe">Precision Value</button>
+              <button type="button" class="preset-pill" data-lab-preset="threefund">Clinical 60/40</button>
+              <button type="button" class="preset-pill" data-lab-preset="growth">Global Growth</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <label style="font-size: 0.84rem; font-weight: 600; color: var(--ink-secondary);">
+                Initial Capital:
+                <select id="initialCapitalSelect" style="margin-left: 6px; padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: 6px;">
+                  <option value="10000" selected>$10,000</option>
+                  <option value="50000">$50,000</option>
+                  <option value="100000">$100,000</option>
+                  <option value="500000">$500,000</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="builder-grid" id="slidersContainer"></div>
+
+          <div class="allocation-status-bar">
+            <div>
+              Total Allocation Weight: <strong id="totalWeightLabel" class="tabular-nums">100%</strong>
+              <span id="weightWarning" style="margin-left: 8px; color: var(--cobalt); font-weight: 600;">Balanced</span>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="normalizeBtn" class="btn btn-outline btn-sm">Auto-Normalize to 100%</button>
+              <button type="button" id="runBacktestBtn" class="btn btn-mint btn-sm">Run Clinical Simulation ↗</button>
+            </div>
+          </div>
+
+          <!-- Results Header (Screenshot 13) -->
+          <h2 id="labResultHeading" style="font-size: 1.45rem; margin-bottom: 14px;">Portfolio Analysis Results (Jan 2012 – Nov 2026)</h2>
+
+          <div class="lab-split-top">
+            <div class="clinical-table-wrap">
+              <table class="clinical-table">
+                <thead>
+                  <tr>
+                    <th>Ticker</th>
+                    <th>Name</th>
+                    <th class="num">Allocation</th>
+                  </tr>
+                </thead>
+                <tbody id="labAllocBody"></tbody>
+              </table>
+            </div>
+
+            <div class="donut-panel">
+              <div class="donut-svg-wrap">
+                <svg id="labDonutSvg" width="178" height="178"></svg>
+                <div class="donut-center-label">
+                  <strong>100%</strong>
+                  <span>Target Mix</span>
+                </div>
+              </div>
+              <div class="donut-legend" id="labDonutLegend"></div>
+            </div>
+          </div>
+
+          <!-- Highlights (Screenshot 14) -->
+          <div class="highlights-grid">
+            <div>
+              <h3 class="highlight-group-title">Return</h3>
+              <p class="highlight-group-sub">Annualized Return vs. Benchmark</p>
+              <div class="highlight-metrics-row">
+                <div class="highlight-metric-box">
+                  <label>Portfolio Return</label>
+                  <span class="metric-pill-lg metric-pill-mint" id="labReturnPill">6.9%</span>
+                </div>
+                <div class="highlight-metric-box">
+                  <label>Benchmark Relative</label>
+                  <span class="metric-pill-lg metric-pill-coral" id="labRelativePill">-7.6%</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="highlight-group-title">Risk</h3>
+              <p class="highlight-group-sub">Volatility and Drawdown</p>
+              <div class="highlight-metrics-row">
+                <div class="highlight-metric-box">
+                  <label>Standard Deviation</label>
+                  <span class="metric-pill-lg metric-pill-mint" id="labStdPill">10.6%</span>
+                </div>
+                <div class="highlight-metric-box">
+                  <label>Drawdown</label>
+                  <span class="metric-pill-lg metric-pill-mint" id="labDdPill">22.0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolio Growth Chart (Screenshot 4) -->
+          <div class="chart-box">
+            <div class="chart-header">
+              <h3 class="chart-title">Portfolio Growth</h3>
+              <div class="chart-legend-inline">
+                <span class="legend-line-item">
+                  <span class="legend-line-swatch" style="background: var(--cobalt);"></span>
+                  <span>Boris Custom Portfolio</span>
+                </span>
+                <span class="legend-line-item">
+                  <span class="legend-line-swatch" style="background: #23e39b;"></span>
+                  <span>State Street SPDR S&amp;P 500 ETF</span>
+                </span>
+              </div>
+            </div>
+            <div class="chart-canvas-container">
+              <canvas id="labGrowthCanvas"></canvas>
+              <div class="chart-tooltip" id="labGrowthTooltip"></div>
+            </div>
+          </div>
+
+          <!-- Performance Summary (Screenshot 6) -->
+          <h3 class="chart-title" style="margin-bottom: 12px;">Performance Summary</h3>
+          <div class="clinical-table-wrap" style="margin-bottom: 30px;">
+            <table class="clinical-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th class="num">Boris Custom Portfolio</th>
+                  <th class="num">State Street SPDR S&amp;P 500 ETF</th>
+                </tr>
+              </thead>
+              <tbody id="labSummaryBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Holdings Based Style Analysis (Screenshot 15) -->
+          <h3 class="chart-title" style="margin-bottom: 12px;">Holdings Based Style Analysis</h3>
+          <div class="clinical-table-wrap" id="montecarlo-section">
+            <table class="clinical-table">
+              <thead>
+                <tr>
+                  <th>Ticker</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th class="num">Weight</th>
+                  <th class="num">SEC Yield</th>
+                  <th class="num">Exp Ratio</th>
+                  <th class="num">Return Contrib</th>
+                  <th class="num">Risk Share</th>
+                </tr>
+              </thead>
+              <tbody id="labStyleBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-row">
+        <span class="footer-copyright">© 2026 Boris Advisor LLC</span>
+        <ul class="footer-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="analysis.html">Analysis Tools</a></li>
+          <li><a href="insights.html">Knowledge Centre</a></li>
+          <li><button type="button" data-open-modal="bookingModal">Schedule Fiduciary Review</button></li>
+        </ul>
+      </div>
+      <p class="footer-disclaimer">
+        Simulated backtesting uses historical asset class proxies and assumes periodic rebalancing. Past returns are not indicative of future results.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button class="modal-close-x" type="button" data-close-modal aria-label="Close modal">✕</button>
+      <h2 style="font-size: 1.45rem; margin-bottom: 8px;">Review This Allocation with Boris Advisor</h2>
+      <form id="bookingForm" class="form-grid">
+        <div class="form-field"><label for="clientName">Full Name</label><input id="clientName" type="text" required placeholder="Alex Morgan" /></div>
+        <div class="form-field"><label for="clientEmail">Email</label><input id="clientEmail" type="email" required placeholder="alex@domain.com" /></div>
+        <div class="form-field full"><label for="clientTier">Advisory Engagement</label><select id="clientTier"><option>Boris Private Advisory (0.45% AUM)</option><option>Family Office Desk Briefing</option></select></div>
+        <div class="form-field full"><button type="submit" class="btn btn-mint" style="width: 100%;">Confirm Diagnostic Session ↗</button></div>
+      </form>
+      <div id="bookingSuccess" style="display: none; margin-top: 16px; padding: 16px; border-radius: 10px; background: #eefcf6;">
+        <p data-booking-summary style="font-size: 0.9rem; color: var(--mint-ink);"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/animations.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const ASSETS = [
+        { ticker: 'VTI', label: 'Vanguard US Total Stock Mkt ETF', color: '#1600ff', category: 'Large Blend', secYield: 1.02, expRatio: 0.03, cagr: 14.3, vol: 14.9, dd: -23.9 },
+        { ticker: 'VXUS', label: 'Vanguard Total International Stock ETF', color: '#24f0a2', category: 'Foreign Large Blend', secYield: 2.48, expRatio: 0.05, cagr: 7.4, vol: 15.8, dd: -27.2 },
+        { ticker: 'BND', label: 'Vanguard Total Bond Market ETF', color: '#6b93c9', category: 'Intermediate Core Bond', secYield: 5.03, expRatio: 0.03, cagr: 2.1, vol: 5.1, dd: -17.1 },
+        { ticker: 'VNQ', label: 'Vanguard Real Estate ETF', color: '#1e6b7b', category: 'Real Estate', secYield: 3.58, expRatio: 0.13, cagr: 6.4, vol: 18.2, dd: -29.4 },
+        { ticker: 'GSG', label: 'iShares S&P GSCI Commodity Trust', color: '#39c0e8', category: 'Commodities Basket', secYield: 0.00, expRatio: 0.75, cagr: 1.4, vol: 19.8, dd: -34.0 }
+      ];
+
+      let weights = [20, 20, 20, 20, 20];
+      const years = ['2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
+      const benchBase = [1, 1.324, 1.502, 1.521, 1.703, 2.075, 1.984, 2.604, 3.082, 3.964, 3.241, 4.092, 5.115, 6.34, 7.542];
+
+      const slidersContainer = document.getElementById('slidersContainer');
+      const growthCanvas = document.getElementById('labGrowthCanvas');
+      const growthTooltip = document.getElementById('labGrowthTooltip');
+      const donutSvg = document.getElementById('labDonutSvg');
+      const donutLegend = document.getElementById('labDonutLegend');
+      const capitalSelect = document.getElementById('initialCapitalSelect');
+
+      const chartCtrl = window.BorisCharts.createGrowthChart(growthCanvas, growthTooltip, {
+        labels: years,
+        portfolioSeries: benchBase.map((v) => v * 10000),
+        benchmarkSeries: benchBase.map((v) => v * 10000),
+        portfolioName: 'Custom Portfolio',
+        benchmarkName: 'S&P 500 ETF'
+      });
+
+      function renderSliders() {
+        slidersContainer.innerHTML = ASSETS.map(
+          (a, i) => `
+          <div class="slider-field">
+            <div class="slider-field-head">
+              <span><strong style="font-family:var(--font-mono);color:var(--cobalt);">${a.ticker}</strong> · ${a.category}</span>
+              <strong class="tabular-nums" id="sliderVal-${i}">${weights[i]}%</strong>
+            </div>
+            <input type="range" min="0" max="100" step="5" value="${weights[i]}" data-slider-idx="${i}" aria-label="${a.ticker} allocation percentage" />
+          </div>
+        `
+        ).join('');
+
+        slidersContainer.querySelectorAll('input[type="range"]').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            const idx = parseInt(inp.dataset.sliderIdx, 10);
+            weights[idx] = parseInt(inp.value, 10);
+            document.getElementById(`sliderVal-${idx}`).textContent = weights[idx] + '%';
+            updateTotalBadge();
+          });
+        });
+        updateTotalBadge();
+      }
+
+      function updateTotalBadge() {
+        const sum = weights.reduce((a, b) => a + b, 0);
+        document.getElementById('totalWeightLabel').textContent = sum + '%';
+        const warn = document.getElementById('weightWarning');
+        if (sum === 100) {
+          warn.textContent = 'Calibrated (100%)';
+          warn.style.color = '#0f8c5e';
+        } else {
+          warn.textContent = `Adjust by ${100 - sum > 0 ? '+' : ''}${100 - sum}% or click Auto-Normalize`;
+          warn.style.color = '#d93848';
+        }
+      }
+
+      function normalizeWeights() {
+        const sum = weights.reduce((a, b) => a + b, 0);
+        if (sum === 0) {
+          weights = [20, 20, 20, 20, 20];
+        } else {
+          const scaled = weights.map((w) => Math.round((w / sum) * 100));
+          const diff = 100 - scaled.reduce((a, b) => a + b, 0);
+          const maxIdx = scaled.indexOf(Math.max(...scaled));
+          scaled[maxIdx] += diff;
+          weights = scaled;
+        }
+        renderSliders();
+        runSimulation();
+      }
+
+      function runSimulation() {
+        const sum = weights.reduce((a, b) => a + b, 0);
+        const norm = sum > 0 ? weights.map((w) => w / sum) : [0.2, 0.2, 0.2, 0.2, 0.2];
+        const initialCap = parseInt(capitalSelect.value, 10) || 10000;
+
+        // Weighted quantitative metrics
+        const portCagr = norm.reduce((acc, w, i) => acc + w * ASSETS[i].cagr, 0);
+        const diversificationDiscount = 0.84;
+        const portVol = norm.reduce((acc, w, i) => acc + w * ASSETS[i].vol, 0) * diversificationDiscount;
+        const portDd = norm.reduce((acc, w, i) => acc + w * ASSETS[i].dd, 0) * 0.88;
+        const sharpe = (portCagr - 2.4) / Math.max(4, portVol);
+        const sortino = sharpe * 1.44;
+        const activeReturn = portCagr - 14.51;
+
+        // Construct growth curve from weighted CAGR + realistic cyclicality
+        const annualCycle = [0, 0.04, 0.01, -0.04, 0.02, 0.03, -0.05, 0.06, 0.03, 0.05, -0.11, 0.04, 0.03, 0.02, 0.01];
+        const portSeries = years.map((_, idx) => {
+          if (idx === 0) return initialCap;
+          const growthFactor = Math.pow(1 + portCagr / 100, idx);
+          const cycleAdj = 1 + annualCycle[idx] * (portVol / 12);
+          return Math.round(initialCap * growthFactor * cycleAdj);
+        });
+        const benchSeries = benchBase.map((f) => Math.round(initialCap * f));
+        const endBal = portSeries[portSeries.length - 1];
+        const benchEnd = benchSeries[benchSeries.length - 1];
+
+        // Update Allocation Table
+        const slices = ASSETS.map((a, i) => ({
+          ticker: a.ticker,
+          label: a.label,
+          weight: +(norm[i] * 100).toFixed(2),
+          color: a.color
+        }));
+
+        document.getElementById('labAllocBody').innerHTML = slices
+          .filter((s) => s.weight > 0)
+          .map(
+            (s) => `
+            <tr>
+              <td><span class="ticker-badge">${s.ticker}</span></td>
+              <td>${s.label}</td>
+              <td class="num"><strong>${s.weight.toFixed(2)}%</strong></td>
+            </tr>
+          `
+          )
+          .join('');
+
+        window.BorisCharts.renderDonutChart(donutSvg, slices, donutLegend);
+
+        // Highlights
+        document.getElementById('labReturnPill').textContent = portCagr.toFixed(1) + '%';
+        const relEl = document.getElementById('labRelativePill');
+        relEl.textContent = (activeReturn >= 0 ? '+' : '') + activeReturn.toFixed(1) + '%';
+        relEl.className = 'metric-pill-lg ' + (activeReturn >= 0 ? 'metric-pill-mint' : 'metric-pill-coral');
+        document.getElementById('labStdPill').textContent = portVol.toFixed(1) + '%';
+        document.getElementById('labDdPill').textContent = Math.abs(portDd).toFixed(1) + '%';
+
+        // Summary Table
+        document.getElementById('labSummaryBody').innerHTML = `
+          <tr><td>Start Balance</td><td class="num">$${initialCap.toLocaleString()}</td><td class="num">$${initialCap.toLocaleString()}</td></tr>
+          <tr><td>End Balance</td><td class="num"><strong>$${endBal.toLocaleString()}</strong></td><td class="num"><strong>$${benchEnd.toLocaleString()}</strong></td></tr>
+          <tr><td>Annualized Return (CAGR)</td><td class="num"><strong>${portCagr.toFixed(2)}%</strong></td><td class="num"><strong>14.51%</strong></td></tr>
+          <tr><td>Standard Deviation</td><td class="num">${portVol.toFixed(2)}%</td><td class="num">13.91%</td></tr>
+          <tr><td>Maximum Drawdown</td><td class="num">${portDd.toFixed(2)}%</td><td class="num">-23.93%</td></tr>
+          <tr><td>Sharpe Ratio</td><td class="num">${sharpe.toFixed(2)}</td><td class="num">0.93</td></tr>
+          <tr><td>Sortino Ratio</td><td class="num">${sortino.toFixed(2)}</td><td class="num">1.49</td></tr>
+          <tr><td>Active Return</td><td class="num">${activeReturn.toFixed(2)}%</td><td class="num">N/A</td></tr>
+        `;
+
+        // Holdings Style Analysis Table
+        const totalGain = Math.max(0, endBal - initialCap);
+        const rawRiskSum = norm.reduce((acc, w, i) => acc + w * ASSETS[i].vol, 0);
+        const weightedYield = norm.reduce((acc, w, i) => acc + w * ASSETS[i].secYield, 0);
+        const weightedExp = norm.reduce((acc, w, i) => acc + w * ASSETS[i].expRatio, 0);
+
+        document.getElementById('labStyleBody').innerHTML =
+          ASSETS.map((a, i) => {
+            if (norm[i] <= 0) return '';
+            const riskShare = ((norm[i] * a.vol) / Math.max(0.01, rawRiskSum)) * 100;
+            const retShare = Math.round(totalGain * ((norm[i] * a.cagr) / Math.max(0.01, portCagr)));
+            return `
+              <tr>
+                <td><span class="ticker-badge">${a.ticker}</span></td>
+                <td>${a.label}</td>
+                <td>${a.category}</td>
+                <td class="num">${(norm[i] * 100).toFixed(2)}%</td>
+                <td class="num">${a.secYield.toFixed(2)}%</td>
+                <td class="num">${a.expRatio.toFixed(2)}%</td>
+                <td class="num">$${retShare.toLocaleString()}</td>
+                <td class="num">${riskShare.toFixed(2)}%</td>
+              </tr>
+            `;
+          }).join('') +
+          `<tr style="background:var(--bg-surface);font-weight:700;">
+            <td colspan="3">Total Portfolio Composite</td>
+            <td class="num">100.00%</td>
+            <td class="num">${weightedYield.toFixed(2)}%</td>
+            <td class="num">${weightedExp.toFixed(2)}%</td>
+            <td class="num">$${totalGain.toLocaleString()}</td>
+            <td class="num">100.00%</td>
+          </tr>`;
+
+        chartCtrl.update({
+          labels: years,
+          portfolioSeries: portSeries,
+          benchmarkSeries: benchSeries,
+          portfolioName: 'Boris Custom Portfolio',
+          benchmarkName: 'S&P 500 ETF'
+        });
+      }
+
+      document.querySelectorAll('[data-lab-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-lab-preset]').forEach((b) => b.classList.toggle('active', b === btn));
+          const map = {
+            ivy: [20, 20, 20, 20, 20],
+            swedroe: [30, 20, 35, 10, 5],
+            threefund: [40, 20, 40, 0, 0],
+            growth: [55, 25, 10, 10, 0]
+          };
+          weights = [...(map[btn.dataset.labPreset] || map.ivy)];
+          renderSliders();
+          runSimulation();
+        });
+      });
+
+      document.getElementById('normalizeBtn').addEventListener('click', normalizeWeights);
+      document.getElementById('runBacktestBtn').addEventListener('click', runSimulation);
+      capitalSelect.addEventListener('change', runSimulation);
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const rows = [['Ticker', 'Asset', 'Allocation (%)']];
+        ASSETS.forEach((a, i) => rows.push([a.ticker, a.label, weights[i]]));
+        const csv = rows.map((r) => r.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'boris-advisor-allocation.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Check URL query param ?preset=...
+      const params = new URLSearchParams(window.location.search);
+      const qPreset = params.get('preset');
+      if (qPreset) {
+        const btn = document.querySelector(`[data-lab-preset="${qPreset}"]`);
+        if (btn) btn.click();
+        else {
+          renderSliders();
+          runSimulation();
+        }
+      } else {
+        renderSliders();
+        runSimulation();
+      }
+    })();
+  </script>
+</body>
+</html>

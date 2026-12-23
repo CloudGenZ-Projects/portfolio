@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Calculators &amp; Tools | Alder &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand__mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg></span>
+        <span><span class="brand__name">Alder &amp; Partners</span><span class="brand__sub">SEBI RIA · Fee-Only</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link is-active" href="calculators.html">Calculators</a></li>
+        <li class="nav-item"><a class="nav-link" href="retirement.html">Retirement Planner</a></li>
+        <li class="nav-item"><a class="nav-link" href="scoring.html">Scoring &amp; Wealth DNA</a></li>
+        <li class="nav-item"><a class="nav-link" href="insights.html">Journal</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" data-open-modal="searchModal" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></button>
+        <button type="button" class="btn btn--ochre btn--sm" data-open-modal="bookModal">Book Review</button>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-quicknav" aria-label="Quick navigation"><div class="mobile-quicknav__track"><a class="quicknav-pill" href="index.html">Home</a><a class="quicknav-pill is-active" href="calculators.html">Calculators</a><a class="quicknav-pill" href="retirement.html">Retirement</a><a class="quicknav-pill" href="scoring.html">Rankings &amp; DNA</a><a class="quicknav-pill" href="insights.html">Journal</a></div></nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer__backdrop" id="mobileBackdrop"></div>
+    <nav class="mobile-drawer__panel">
+      <div class="mobile-drawer__head"><span class="brand__name">Alder &amp; Co.</span><button type="button" class="icon-btn" id="mobileCloseBtn">&times;</button></div>
+      <div class="mobile-acc-item is-open">
+        <button type="button" class="mobile-acc-btn">Navigation <span>+</span></button>
+        <div class="mobile-acc-body">
+          <a href="index.html">Home</a>
+          <a href="calculators.html">All 9 Calculators</a>
+          <a href="retirement.html">Retirement Corpus Planner</a>
+          <a href="scoring.html">Scoring &amp; Wealth DNA&reg;</a>
+          <a href="insights.html">Fiduciary Journal</a>
+        </div>
+      </div>
+      <div class="mobile-drawer__actions"><button type="button" class="btn btn--primary" data-open-modal="bookModal">Book Advisor Call</button></div>
+    </nav>
+  </div>
+
+  <section class="subpage-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Calculators &amp; Tools</span></div>
+      <h1 style="font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:8px;">Financial Calculators &amp; Tools</h1>
+      <p style="margin:0;color:var(--ink-on-dark-muted);max-width:640px;">A comprehensive suite of 9 pure-math calculators crafted to make personal financial decisions effortless and transparent.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Directory Grid matching Screenshot 7 -->
+      <div class="calc-hub-grid" id="fullCalcGrid"></div>
+
+      <!-- Full Interactive Multi-Calculator Workbench -->
+      <div class="workbench" id="fullWorkbench" style="margin-top:34px;">
+        <div id="fullWbInputs"></div>
+        <div class="workbench__output" id="fullWbOutput" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+      <span>&copy; 2026 Alder &amp; Co. Financial Advisory · SEBI RIA INA000019482</span>
+      <a href="index.html" style="color:var(--ochre-bright);">Back to Flagship Home &rarr;</a>
+    </div>
+  </footer>
+
+  <!-- Shared Modals -->
+  <div class="modal-backdrop" id="searchModal"><div class="modal-card"><button type="button" class="modal-close">&times;</button><h3>Search Tools, Rankings &amp; Guides</h3><input type="search" id="commandSearchInput" class="input-control" placeholder="Search..." /><div class="search-results" id="commandSearchResults"></div></div></div>
+  <div class="modal-backdrop" id="bookModal"><div class="modal-card"><button type="button" class="modal-close">&times;</button><h3>Book Your Qualified Financial Advisor</h3><form id="bookingForm"><div class="field-group"><label class="field-label">Full Name</label><input type="text" name="clientName" class="input-control" required /></div><div class="field-group"><label class="field-label">Email</label><input type="email" name="clientEmail" class="input-control" required /></div><div class="field-group"><label class="field-label">Focus</label><select name="primaryGoal" class="select-control"><option>Tax &amp; Loan Optimization</option><option>Complete Financial Plan</option></select></div><div class="field-group"><label class="field-label">Mode</label><select name="meetMode" class="select-control"><option>Google Meet</option><option>In-Person Studio</option></select></div><button type="submit" class="btn btn--primary" style="width:100%;">Confirm Slot &rarr;</button></form><div id="bookingSuccess" style="display:none;"></div></div></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/calculators.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const DATA = window.ALDER_DATA;
+      const CALC = window.ALDER_CALC;
+      const CHARTS = window.ALDER_CHARTS;
+      const grid = document.getElementById("fullCalcGrid");
+      const inEl = document.getElementById("fullWbInputs");
+      const outEl = document.getElementById("fullWbOutput");
+
+      const hashMap = {
+        "#tax-harvesting": "harvest",
+        "#nps-epf-mf": "nps",
+        "#gratuity": "gratuity",
+        "#loan-prepay": "loan",
+        "#advance-tax": "advance",
+        "#tax-regime": "regime",
+        "#mf-commission": "commission",
+        "#floating-rate": "floating"
+      };
+
+      const renderTiles = (activeKey) => {
+        grid.innerHTML = DATA.calculatorsList.map(c => `
+          <div class="calc-tile ${c.embedKey === activeKey ? 'is-active' : ''}" data-key="${c.embedKey}" data-id="${c.id}">
+            <div class="calc-tile__top">
+              <strong>${c.title}</strong>
+              ${c.badge ? `<span class="calc-badge calc-badge--${c.badgeType}">${c.badge}</span>` : ""}
+            </div>
+            <p>${c.desc}</p>
+          </div>
+        `).join("");
+      };
+
+      const loadTool = (key) => {
+        if (key === "retirement") {
+          window.location.href = "retirement.html";
+          return;
+        }
+        renderTiles(key);
+
+        if (key === "harvest") {
+          inEl.innerHTML = `
+            <h3>Tax Harvesting Calculator</h3>
+            <p style="font-size:0.88rem;color:var(--ink-secondary);margin:6px 0 18px;">Use your ₹1.25L annual Equity LTCG exemption before March 31.</p>
+            <div class="field-group"><label class="field-label">Unrealized Equity LTCG <output id="oHL1">₹1,60,000</output></label><input type="range" id="iHL1" min="10000" max="500000" step="5000" value="160000"></div>
+            <div class="field-group"><label class="field-label">Already Booked LTCG This FY <output id="oHL2">₹20,000</output></label><input type="range" id="iHL2" min="0" max="125000" step="5000" value="20000"></div>
+          `;
+          const run = () => {
+            const u = +iHL1.value, o = +iHL2.value;
+            oHL1.textContent = CALC.formatExactINR(u); oHL2.textContent = CALC.formatExactINR(o);
+            const r = CALC.taxHarvest({ unrealizedLTCG: u, otherLTCG: o });
+            outEl.innerHTML = `
+              <div class="result-hero"><span>Tax-Free LTCG You Can Harvest</span><strong>${CALC.formatExactINR(r.harvestable)}</strong></div>
+              <div class="result-kpis">
+                <div class="result-kpi"><span>Future LTCG Tax Saved (12.5%)</span><strong>${CALC.formatExactINR(r.taxSaved)}</strong></div>
+                <div class="result-kpi"><span>Remaining Annual Exemption</span><strong>${CALC.formatExactINR(r.remainingLimit)}</strong></div>
+              </div>
+              <div id="fullChart"></div>`;
+            CHARTS.renderComparisonSVG(document.getElementById("fullChart"), [
+              { label: "Annual Exemption Cap", value: r.exemption, formatted: CALC.formatExactINR(r.exemption), color: "#2e5340" },
+              { label: "Optimal Harvest Now", value: r.harvestable, formatted: CALC.formatExactINR(r.harvestable), color: "#c45b32" }
+            ]);
+          };
+          inEl.querySelectorAll("input").forEach(i => i.addEventListener("input", run)); run();
+        } else if (key === "nps") {
+          inEl.innerHTML = `
+            <h3>NPS vs EPF vs Mutual Fund</h3>
+            <p style="font-size:0.88rem;color:var(--ink-secondary);margin:6px 0 18px;">Compare long-term wealth across India's top 3 accumulation vehicles.</p>
+            <div class="field-group"><label class="field-label">Monthly Contribution <output id="oN1">₹25,000</output></label><input type="range" id="iN1" min="5000" max="150000" step="2500" value="25000"></div>
+            <div class="field-group"><label class="field-label">Investment Years <output id="oN2">22 yrs</output></label><input type="range" id="iN2" min="5" max="35" step="1" value="22"></div>
+            <div class="field-group"><label class="field-label">Income Tax Slab <output id="oN3">30%</output></label><input type="range" id="iN3" min="10" max="30" step="10" value="30"></div>
+          `;
+          const run = () => {
+            const c = +iN1.value, y = +iN2.value, t = +iN3.value;
+            oN1.textContent = CALC.formatExactINR(c); oN2.textContent = `${y} yrs`; oN3.textContent = `${t}%`;
+            const r = CALC.npsVsEpfVsMf({ monthlyContrib: c, years: y, taxBracket: t });
+            outEl.innerHTML = `
+              <div class="result-hero"><span>Mutual Fund Post-Tax Wealth</span><strong>${CALC.formatINR(r.mfNet)}</strong></div>
+              <div class="result-kpis">
+                <div class="result-kpi"><span>EPF Corpus (8.25%)</span><strong>${CALC.formatINR(r.epfGross)}</strong></div>
+                <div class="result-kpi"><span>NPS 60% Tax-Free Lump</span><strong>${CALC.formatINR(r.npsLump)}</strong></div>
+                <div class="result-kpi"><span>NPS Est. Monthly Pension</span><strong>${CALC.formatExactINR(r.npsAnnuityMonthly)}/mo</strong></div>
+                <div class="result-kpi"><span>Total Invested</span><strong>${CALC.formatINR(r.totalInvested)}</strong></div>
+              </div>
+              <div id="fullChart"></div>`;
+            CHARTS.renderComparisonSVG(document.getElementById("fullChart"), [
+              { label: "Direct Equity MF (Net)", value: r.mfNet, formatted: CALC.formatINR(r.mfNet), color: "#2e5340" },
+              { label: "NPS Tier-I (Gross)", value: r.npsGross, formatted: CALC.formatINR(r.npsGross), color: "#d89a2b" },
+              { label: "EPF (8.25% Exempt)", value: r.epfGross, formatted: CALC.formatINR(r.epfGross), color: "#c45b32" }
+            ]);
+          };
+          inEl.querySelectorAll("input").forEach(i => i.addEventListener("input", run)); run();
+        } else if (key === "gratuity") {
+          inEl.innerHTML = `
+            <h3>Statutory Gratuity Calculator</h3>
+            <p style="font-size:0.88rem;color:var(--ink-secondary);margin:6px 0 18px;">Formula: (15 × Last Basic + DA × Completed Years) / 26.</p>
+            <div class="field-group"><label class="field-label">Monthly Basic + DA <output id="oG1">₹1,20,000</output></label><input type="range" id="iG1" min="20000" max="500000" step="5000" value="120000"></div>
+            <div class="field-group"><label class="field-label">Completed Years of Service <output id="oG2">9 yrs</output></label><input type="range" id="iG2" min="1" max="35" step="1" value="9"></div>
+          `;
+          const run = () => {
+            const b = +iG1.value, y = +iG2.value;
+            oG1.textContent = CALC.formatExactINR(b); oG2.textContent = `${y} yrs`;
+            const r = CALC.gratuity({ basicPlusDA: b, yearsService: y });
+            outEl.innerHTML = `
+              <div class="result-hero"><span>${r.eligible ? "Estimated Gratuity Payout" : "Minimum 5 Years Required"}</span><strong>${CALC.formatINR(r.payout)}</strong></div>
+              <div class="result-kpis">
+                <div class="result-kpi"><span>Tax-Free Exempt Portion</span><strong>${CALC.formatINR(Math.min(r.payout, 2000000))}</strong></div>
+                <div class="result-kpi"><span>Taxable Excess</span><strong>${CALC.formatINR(r.taxable)}</strong></div>
+              </div>`;
+          };
+          inEl.querySelectorAll("input").forEach(i => i.addEventListener("input", run)); run();
+        } else if (key === "advance") {
+          inEl.innerHTML = `
+            <h3>Advance Tax Installment Planner</h3>
+            <p style="font-size:0.88rem;color:var(--ink-secondary);margin:6px 0 18px;">Calculate quarterly statutory dates (Jun 15, Sep 15, Dec 15, Mar 15).</p>
+            <div class="field-group"><label class="field-label">Total Annual Tax Liability <output id="oA1">₹4,80,000</output></label><input type="range" id="iA1" min="50000" max="3000000" step="10000" value="480000"></div>
+            <div class="field-group"><label class="field-label">TDS Already Deducted <output id="oA2">₹2,40,000</output></label><input type="range" id="iA2" min="0" max="2000000" step="10000" value="240000"></div>
+          `;
+          const run = () => {
+            const t = +iA1.value, tds = +iA2.value;
+            oA1.textContent = CALC.formatExactINR(t); oA2.textContent = CALC.formatExactINR(tds);
+            const r = CALC.advanceTax({ estimatedTaxLiability: t, tdsDeducted: tds });
+            outEl.innerHTML = `
+              <div class="result-hero"><span>Net Advance Tax Due</span><strong>${CALC.formatExactINR(r.netPayable)}</strong></div>
+              <div class="result-kpis">
+                <div class="result-kpi"><span>By 15 June (15%)</span><strong>${CALC.formatExactINR(r.q1)}</strong></div>
+                <div class="result-kpi"><span>By 15 Sept (45% Cum.)</span><strong>${CALC.formatExactINR(r.q2)}</strong></div>
+                <div class="result-kpi"><span>By 15 Dec (75% Cum.)</span><strong>${CALC.formatExactINR(r.q3)}</strong></div>
+                <div class="result-kpi"><span>By 15 Mar (100% Cum.)</span><strong>${CALC.formatExactINR(r.q4)}</strong></div>
+              </div>`;
+          };
+          inEl.querySelectorAll("input").forEach(i => i.addEventListener("input", run)); run();
+        } else if (key === "floating") {
+          inEl.innerHTML = `
+            <h3>Floating Interest Rate Impact</h3>
+            <p style="font-size:0.88rem;color:var(--ink-secondary);margin:6px 0 18px;">Measure monthly EMI sensitivity when RBI repo rate shifts.</p>
+            <div class="field-group"><label class="field-label">Outstanding Principal <output id="oF1">₹55.00 L</output></label><input type="range" id="iF1" min="500000" max="25000000" step="250000" value="5500000"></div>
+            <div class="field-group"><label class="field-label">Current Rate <output id="oF2">8.6%</output></label><input type="range" id="iF2" min="6.5" max="12" step="0.1" value="8.6"></div>
+            <div class="field-group"><label class="field-label">Reset Rate Scenario <output id="oF3">9.3%</output></label><input type="range" id="iF3" min="6.5" max="12" step="0.1" value="9.3"></div>
+            <div class="field-group"><label class="field-label">Remaining Years <output id="oF4">15 yrs</output></label><input type="range" id="iF4" min="2" max="28" step="1" value="15"></div>
+          `;
+          const run = () => {
+            const p = +iF1.value, r1 = +iF2.value, r2 = +iF3.value, y = +iF4.value;
+            oF1.textContent = CALC.formatINR(p); oF2.textContent = `${r1.toFixed(1)}%`; oF3.textContent = `${r2.toFixed(1)}%`; oF4.textContent = `${y} yrs`;
+            const res = CALC.floatingRate({ outstanding: p, currentRate: r1, newRate: r2, remainingYears: y });
+            outEl.innerHTML = `
+              <div class="result-hero"><span>Monthly EMI Shift</span><strong>${res.deltaMonthly >= 0 ? "+" : ""}${CALC.formatExactINR(res.deltaMonthly)}/mo</strong></div>
+              <div class="result-kpis">
+                <div class="result-kpi"><span>Current EMI</span><strong>${CALC.formatExactINR(res.emiNow)}</strong></div>
+                <div class="result-kpi"><span>New EMI</span><strong>${CALC.formatExactINR(res.emiNew)}</strong></div>
+              </div>`;
+          };
+          inEl.querySelectorAll("input").forEach(i => i.addEventListener("input", run)); run();
+        } else if (key === "regime") {
+          inEl.innerHTML = `
+            <h3>Old vs New Tax Regime (FY 2026–27)</h3>
+            <div class="field-group"><label class="field-label">Annual Income <output id="oFT1">₹24.00 L</output></label><input type="range" id="iFT1" min="600000" max="7500000" step="100000" value="2400000"></div>
+            <div class="field-group"><label class="field-label">Total Deductions (80C+80D+HRA+NPS) <output id="oFT2">₹4,00,000</output></label><input type="range" id="iFT2" min="0" max="800000" step="25000" value="400000"></div>
+          `;
+          const run = () => {
+            const inc = +iFT1.value, ded = +iFT2.value;
+            oFT1.textContent = CALC.formatINR(inc); oFT2.textContent = CALC.formatExactINR(ded);
+            const r = CALC.taxRegime({ annualIncome: inc, ded80C: Math.min(150000, ded), ded80D: 50000, hraOrHomeLoan: Math.max(0, ded - 200000), npsExtra: 50000 });
+            outEl.innerHTML = `
+              <div class="result-hero"><span>Optimal Choice: ${r.better}</span><strong>Saves ${CALC.formatExactINR(r.savings)}/yr</strong></div>
+              <div class="result-kpis">
+                <div class="result-kpi"><span>New Regime Tax</span><strong>${CALC.formatExactINR(r.taxNew)}</strong></div>
+                <div class="result-kpi"><span>Old Regime Tax</span><strong>${CALC.formatExactINR(r.taxOld)}</strong></div>
+              </div>`;
+          };
+          inEl.querySelectorAll("input").forEach(i => i.addEventListener("input", run)); run();
+        } else if (key === "commission") {
+          inEl.innerHTML = `
+            <h3>Mutual Fund Commission Calculator</h3>
+            <div class="field-group"><label class="field-label">Lumpsum Portfolio <output id="oMC1">₹30.00 L</output></label><input type="range" id="iMC1" min="0" max="20000000" step="250000" value="3000000"></div>
+            <div class="field-group"><label class="field-label">Monthly SIP <output id="oMC2">₹45,000</output></label><input type="range" id="iMC2" min="5000" max="300000" step="5000" value="45000"></div>
+            <div class="field-group"><label class="field-label">Years <output id="oMC3">15 yrs</output></label><input type="range" id="iMC3" min="3" max="30" step="1" value="15"></div>
+          `;
+          const run = () => {
+            const l = +iMC1.value, s = +iMC2.value, y = +iMC3.value;
+            oMC1.textContent = CALC.formatINR(l); oMC2.textContent = CALC.formatExactINR(s); oMC3.textContent = `${y} yrs`;
+            const r = CALC.mfCommission({ lumpSum: l, monthlySIP: s, years: y, grossReturn: 12.5, regularTER: 1.75, directTER: 0.65 });
+            outEl.innerHTML = `
+              <div class="result-hero"><span>Wealth Saved in Direct Plans</span><strong>${CALC.formatINR(r.commissionLost)}</strong></div>
+              <div class="result-kpis">
+                <div class="result-kpi"><span>Direct Corpus</span><strong>${CALC.formatINR(r.fvDirect)}</strong></div>
+                <div class="result-kpi"><span>Regular Corpus</span><strong>${CALC.formatINR(r.fvRegular)}</strong></div>
+              </div>`;
+          };
+          inEl.querySelectorAll("input").forEach(i => i.addEventListener("input", run)); run();
+        } else {
+          // Loan Prepay default
+          inEl.innerHTML = `
+            <h3>Loan Prepayment Calculator</h3>
+            <div class="field-group"><label class="field-label">Loan Principal <output id="oLP1">₹65.00 L</output></label><input type="range" id="iLP1" min="1000000" max="30000000" step="250000" value="6500000"></div>
+            <div class="field-group"><label class="field-label">Rate (% p.a.) <output id="oLP2">8.6%</output></label><input type="range" id="iLP2" min="6.5" max="12" step="0.1" value="8.6"></div>
+            <div class="field-group"><label class="field-label">Tenure (Years) <output id="oLP3">18 yrs</output></label><input type="range" id="iLP3" min="3" max="30" step="1" value="18"></div>
+            <div class="field-group"><label class="field-label">Extra Prepay / Month <output id="oLP4">₹25,000</output></label><input type="range" id="iLP4" min="5000" max="150000" step="2500" value="25000"></div>
+          `;
+          const run = () => {
+            const p = +iLP1.value, r = +iLP2.value, t = +iLP3.value, e = +iLP4.value;
+            oLP1.textContent = CALC.formatINR(p); oLP2.textContent = `${r.toFixed(1)}%`; oLP3.textContent = `${t} yrs`; oLP4.textContent = CALC.formatExactINR(e);
+            const res = CALC.loanPrepay({ principal: p, rate: r, tenureYears: t, extraMonthly: e, expectedInvestReturn: 12 });
+            outEl.innerHTML = `
+              <div class="result-hero"><span>Interest Saved by Prepaying</span><strong>${CALC.formatINR(res.interestSaved)}</strong></div>
+              <div class="result-kpis">
+                <div class="result-kpi"><span>Base EMI</span><strong>${CALC.formatExactINR(res.emi)}</strong></div>
+                <div class="result-kpi"><span>Tenure Reduced By</span><strong>${Math.floor(res.monthsSaved/12)}y ${res.monthsSaved%12}m</strong></div>
+                <div class="result-kpi"><span>12% Equity Alternative</span><strong>${CALC.formatINR(res.keepLoanInvestFV)}</strong></div>
+                <div class="result-kpi"><span>Math Verdict</span><strong>${res.winner}</strong></div>
+              </div>`;
+          };
+          inEl.querySelectorAll("input").forEach(i => i.addEventListener("input", run)); run();
+        }
+      };
+
+      grid.addEventListener("click", (e) => {
+        const tile = e.target.closest(".calc-tile");
+        if (tile) loadTool(tile.dataset.key);
+      });
+
+      const initialKey = hashMap[window.location.hash] || "loan";
+      loadTool(initialKey);
+    });
+  </script>
+</body>
+</html>

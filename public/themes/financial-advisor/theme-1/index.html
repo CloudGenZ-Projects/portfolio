@@ -1,47 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WealthVista | Fiduciary Wealth Management & Retirement Roadmaps</title>
-  <meta name="description" content="Plan Today. Prosper Tomorrow. Fiduciary Wealth Management & Retirement Roadmaps. Build, preserve and manage your wealth through thoughtful financial planning.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voloris Advisors — Model Portfolios &amp; Fiduciary Wealth Advisory</title>
+  <meta name="description" content="Explore Voloris low-cost fiduciary model portfolios: multiasset, fixed income, and custom advisor models engineered for predictability and long-term client outcomes." />
 
-  <!-- Google Fonts: DM Sans + Playfair Display -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
-       WEALTHVISTA - DESIGN SYSTEM
-       Identity: Luxury financial consulting, fiduciary, institutional rigor.
-       Colors: Navy, ivory, champagne gold, slate.
-       Typography: DM Sans + Playfair Display.
+       VOLORIS ADVISORS — THEME 1: EDITORIAL ELEGANCE
+       Institutional Fiduciary & Model Portfolio Architecture
+       End-to-End Responsive (320px -> 4K) | Interactive Mobile & Tablet Nav
        ========================================================================== */
     :root {
-      --color-navy: #0F172A;
-      --color-navy-dark: #070B14;
-      --color-navy-card: #1E293B;
-      --color-ivory: #FDFBF7;
-      --color-ivory-warm: #F4EFE6;
-      --color-gold: #C5A059;
-      --color-gold-hover: #b38b3f;
-      --color-gold-light: rgba(197, 160, 89, 0.15);
-      --color-slate: #334155;
-      --color-slate-light: #94A3B8;
-      --color-border: rgba(197, 160, 89, 0.25);
-      --color-border-subtle: rgba(255, 255, 255, 0.08);
+      --crimson: #C2002F;
+      --crimson-dark: #9B0025;
+      --crimson-soft: rgba(194, 0, 47, 0.08);
+      --charcoal: #222222;
+      --charcoal-bar: #2B2B2B;
+      --ink: #1C1C1C;
+      --ink-muted: #555552;
+      --ink-subtle: #70706C;
+      --surface: #FFFFFF;
+      --surface-warm: #F5F5F4;
+      --surface-tint: #F8F8F7;
+      --mint-circle: #E5F2F3;
+      --spotlight: #FFF5DB;
+      --border: #DFDFDC;
+      --border-strong: #C9C9C4;
 
-      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-serif: 'Playfair Display', Georgia, serif;
 
-      --container: 1260px;
-      --radius-sm: 4px;
-      --radius-md: 10px;
-      --radius-lg: 20px;
-      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 15px 35px rgba(15, 23, 42, 0.12);
-      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --container: 1200px;
+      --header-h: 70px;
+      --subnav-h: 54px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.10);
+      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.16);
     }
 
     *, *::before, *::after {
@@ -52,1282 +53,2940 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--color-ivory);
-      color: var(--color-navy);
-      font-family: var(--font-body);
+      font-size: 16px;
+      background: var(--surface);
+      color: var(--ink);
+      overflow-x: clip;
     }
 
     body {
-      background-color: var(--color-ivory);
-      color: var(--color-navy);
-      line-height: 1.7;
-      overflow-x: hidden;
+      font-family: var(--font-sans);
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
     }
 
     img {
-      max-width: 100%;
-      height: auto;
       display: block;
-      object-fit: cover;
+      max-width: 100%;
     }
 
     a {
       color: inherit;
       text-decoration: none;
-      transition: var(--transition);
     }
 
     button {
       font-family: inherit;
-      cursor: pointer;
-      border: none;
+      color: inherit;
       background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
     }
 
     .container {
       width: 100%;
       max-width: var(--container);
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 clamp(16px, 3vw, 32px);
     }
 
-    /* HEADER */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(253, 251, 247, 0.96);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--color-border);
-      padding: 18px 0;
+    section[id],
+    footer[id] {
+      scroll-margin-top: calc(var(--header-h) + var(--subnav-h) + 12px);
     }
 
-    .nav-wrapper {
+    /* ==================== 1. TOP UTILITY BAR ==================== */
+    .utility-bar {
+      background: var(--surface);
+      border-bottom: 1px solid #EFEFED;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      position: relative;
+      z-index: 130;
+    }
+
+    .utility-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+      min-height: 40px;
+      padding: 6px 0;
     }
 
-    .brand-logo {
+    .audience-wrap {
+      position: relative;
+    }
+
+    .audience-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--ink);
+      padding: 4px 2px;
+    }
+
+    .audience-btn svg {
+      color: var(--crimson);
+      transition: transform 0.2s var(--ease);
+    }
+
+    .audience-wrap.is-open .audience-btn svg {
+      transform: rotate(180deg);
+    }
+
+    .audience-menu {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      min-width: 210px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      padding: 6px 0;
+      display: none;
+      z-index: 160;
+    }
+
+    .audience-wrap.is-open .audience-menu {
+      display: block;
+      animation: dropReveal 0.18s var(--ease);
+    }
+
+    .audience-opt {
+      width: 100%;
+      text-align: left;
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      transition: background 0.15s ease;
+    }
+
+    .audience-opt:hover,
+    .audience-opt.is-active {
+      background: var(--surface-warm);
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .utility-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.8vw, 22px);
+    }
+
+    .utility-link {
+      color: var(--ink-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .utility-link:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .btn-signin-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s var(--ease);
+    }
+
+    .btn-signin-pill:hover {
+      background: var(--crimson-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ==================== 2. STICKY EDITORIAL NAVBAR ==================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.25s var(--ease);
+    }
+
+    .site-header.is-scrolled {
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-bar {
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(12px, 2vw, 28px);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-shrink: 0;
+      padding: 4px 0;
+    }
+
+    .brand-word {
+      font-family: var(--font-serif);
+      font-size: clamp(1.32rem, 2vw, 1.68rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--crimson);
+      line-height: 1;
+    }
+
+    .brand-reg {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.8vw, 28px);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 2px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    .nav-trigger::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 2px;
+      background: var(--crimson);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.22s var(--ease);
+    }
+
+    .nav-trigger:hover,
+    .nav-item.is-open .nav-trigger {
+      color: var(--crimson);
+    }
+
+    .nav-trigger:hover::after,
+    .nav-item.is-open .nav-trigger::after {
+      transform: scaleX(1);
+    }
+
+    .nav-chevron {
+      color: var(--crimson);
+      transition: transform 0.22s var(--ease);
+    }
+
+    .nav-item.is-open .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 4px);
+      min-width: 270px;
+      max-width: calc(100vw - 32px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--crimson);
+      box-shadow: var(--shadow-lg);
+      padding: 8px;
+      display: none;
+      z-index: 150;
+    }
+
+    .desktop-nav .nav-item:nth-last-child(-n+2) .nav-dropdown {
+      left: auto;
+      right: 0;
+    }
+
+    .nav-item.is-open .nav-dropdown {
+      display: block;
+      animation: dropReveal 0.2s var(--ease);
+    }
+
+    .dropdown-link {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+      border-radius: 4px;
+      transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+    }
+
+    .dropdown-link:hover {
+      background: var(--surface-warm);
+      color: var(--crimson);
+      padding-left: 16px;
+    }
+
+    .dropdown-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-family: var(--font-serif);
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--color-navy);
-      letter-spacing: 0.5px;
+      flex-shrink: 0;
     }
 
-    .brand-logo span {
-      color: var(--color-gold);
+    .nav-mobile-signin {
+      display: none;
     }
 
-    .nav-links {
+    .search-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .search-icon-btn:hover {
+      background: var(--surface-warm);
+      color: var(--crimson);
+    }
+
+    .hamburger-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .hamburger-btn:hover {
+      background: var(--surface-warm);
+      border-color: var(--crimson);
+    }
+
+    /* Live Search Panel */
+    .search-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      max-height: calc(100vh - var(--header-h));
+      max-height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 22px 0 26px;
+      display: none;
+      z-index: 145;
+    }
+
+    .search-panel.is-open {
+      display: block;
+      animation: dropReveal 0.2s var(--ease);
+    }
+
+    .search-row {
       display: flex;
       align-items: center;
-      gap: 32px;
-      list-style: none;
+      gap: 12px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
     }
 
-    .nav-link {
-      font-size: 0.92rem;
+    .search-row input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 1.05rem;
+      background: transparent;
+      min-width: 0;
+    }
+
+    .search-hits {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .search-hit {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-tint);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .search-hit:hover {
+      border-color: var(--crimson);
+      background: var(--surface);
+    }
+
+    .search-hit small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 3px;
+    }
+
+    .search-hit strong {
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    /* ==================== 3. INTERACTIVE MOBILE & TABLET DRAWER ==================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 18, 18, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(400px, 100vw);
+      max-height: 100vh;
+      max-height: 100dvh;
+      background: var(--surface);
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateX(100%);
+      transition: transform 0.32s var(--ease);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.22);
+      overscroll-behavior: contain;
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface-warm);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .drawer-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 14px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-audience-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      flex-shrink: 0;
+      padding: 4px;
+      background: var(--surface-warm);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .drawer-aud-btn {
+      padding: 7px 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: 6px;
+      color: var(--ink-muted);
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .drawer-aud-btn.is-active {
+      background: var(--surface);
+      color: var(--crimson);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .drawer-acc {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .drawer-acc-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      background: var(--surface-tint);
+      text-align: left;
+    }
+
+    .drawer-acc-btn svg {
+      color: var(--crimson);
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease);
+    }
+
+    .drawer-acc.is-open .drawer-acc-btn svg {
+      transform: rotate(180deg);
+    }
+
+    .drawer-acc-panel {
+      display: none;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .drawer-acc.is-open .drawer-acc-panel {
+      display: flex;
+    }
+
+    .drawer-sublink {
+      text-align: left;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      border-bottom: 1px solid #F2F2F0;
+    }
+
+    .drawer-sublink:last-child {
+      border-bottom: none;
+    }
+
+    .drawer-sublink:hover {
+      background: var(--surface-warm);
+      color: var(--crimson);
+    }
+
+    .drawer-direct {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .drawer-foot {
+      flex-shrink: 0;
+      padding: 12px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-tint);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @keyframes dropReveal {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== 4. 50/50 SPLIT EDITORIAL HERO (Screenshot 1) ==================== */
+    .hero-split {
+      background: var(--surface-warm);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: clamp(360px, 46vw, 480px);
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: clamp(36px, 5vw, 68px) clamp(20px, 4vw, 64px) clamp(36px, 5vw, 68px) clamp(16px, 3vw, 32px);
+      min-width: 0;
+    }
+
+    .hero-left-inner {
+      width: 100%;
+      max-width: 536px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--font-sans);
+      font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 14px;
+      overflow-wrap: break-word;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.95rem, 1.25vw, 1.06rem);
+      color: var(--ink-muted);
+      max-width: 440px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-right {
+      position: relative;
+      min-height: 300px;
+      overflow: hidden;
+      background: #D9D9D6;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.9s var(--ease);
+    }
+
+    .hero-split:hover .hero-right img {
+      transform: scale(1.03);
+    }
+
+    /* ==================== 5. CHARCOAL STICKY SECTION SUB-NAV (Screenshots 1–8) ==================== */
+    .section-subnav-wrap {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 100;
+      background: var(--charcoal-bar);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .section-subnav-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 24px;
+      background: linear-gradient(90deg, transparent, var(--charcoal-bar));
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .section-subnav {
+      display: flex;
+      align-items: stretch;
+      gap: clamp(4px, 1vw, 12px);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .section-subnav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subnav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 15px 16px;
+      font-size: 0.9rem;
       font-weight: 500;
-      color: var(--color-slate);
-      letter-spacing: 0.5px;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.2s ease;
     }
 
-    .nav-link:hover {
-      color: var(--color-gold);
+    .subnav-link:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    /* BUTTONS */
-    .btn {
+    .subnav-link.is-active {
+      color: #FFFFFF;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom-color: var(--crimson);
+    }
+
+    /* ==================== 6. SHARED EDITORIAL TYPOGRAPHY & BUTTONS ==================== */
+    .band {
+      padding: clamp(52px, 7vw, 84px) 0;
+      background: var(--surface);
+    }
+
+    .band--warm {
+      background: var(--surface-warm);
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .display-light {
+      font-family: var(--font-sans);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 300;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .lead-bold {
+      font-size: clamp(1.1rem, 1.8vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .btn-dark-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--charcoal);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s var(--ease);
+    }
+
+    .btn-dark-pill:hover {
+      background: #000000;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 28px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--charcoal);
+      color: var(--ink);
       font-size: 0.88rem;
       font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      border-radius: var(--radius-sm);
-      transition: var(--transition);
+      transition: all 0.2s var(--ease);
     }
 
-    .btn-gold {
-      background: var(--color-gold);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(197, 160, 89, 0.25);
+    .btn-outline-pill:hover {
+      background: var(--charcoal);
+      color: #FFFFFF;
     }
 
-    .btn-gold:hover {
-      background: var(--color-gold-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(197, 160, 89, 0.35);
+    /* ==================== 7. OVERVIEW SPLIT (Screenshot 2) ==================== */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+      gap: clamp(32px, 6vw, 84px);
+      align-items: start;
     }
 
-    .btn-outline {
-      border: 1px solid var(--color-navy);
-      color: var(--color-navy);
-      background: transparent;
+    .overview-prose p {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      line-height: 1.68;
+      margin-bottom: 18px;
     }
 
-    .btn-outline:hover {
-      background: var(--color-navy);
-      color: #fff;
-      transform: translateY(-2px);
+    .sidebar-block {
+      margin-bottom: 34px;
     }
 
-    .mobile-toggle {
-      display: none;
-      font-size: 1.5rem;
-      color: var(--color-navy);
+    .sidebar-block:last-child {
+      margin-bottom: 0;
     }
 
-    /* MOBILE DRAWER */
-    .mobile-drawer {
-      display: none;
-      position: fixed;
-      top: 76px;
-      left: 0;
+    .sidebar-link-row {
       width: 100%;
-      background: var(--color-ivory);
-      border-bottom: 2px solid var(--color-gold);
-      padding: 24px;
-      z-index: 99;
-      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 2px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.32;
+      transition: color 0.18s ease, padding-left 0.2s var(--ease);
     }
 
-    .mobile-drawer.open {
-      display: block;
+    .sidebar-link-row:hover {
+      color: var(--crimson);
+      padding-left: 6px;
     }
 
-    .mobile-drawer ul {
-      list-style: none;
+    .arrow-crimson {
+      color: var(--crimson);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .sidebar-link-row:hover .arrow-crimson {
+      transform: translateX(4px);
+    }
+
+    /* ==================== 8. MODEL PORTFOLIO LINEUP (Screenshot 3) ==================== */
+    .inline-crimson-link {
+      color: var(--crimson);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-weight: 600;
+    }
+
+    .inline-crimson-link:hover {
+      color: var(--crimson-dark);
+    }
+
+    .models-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(24px, 3.5vw, 44px);
+      margin-top: clamp(32px, 5vw, 52px);
+    }
+
+    .model-col {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      padding-top: 20px;
+      border-top: 2px solid var(--border);
+      transition: border-color 0.25s ease, transform 0.25s var(--ease);
     }
 
-    .mobile-drawer a {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--color-navy);
+    .model-col:hover {
+      border-top-color: var(--crimson);
+      transform: translateY(-2px);
     }
 
-    /* 01. HERO SECTION */
-    .hero {
-      position: relative;
-      padding: 90px 0 110px;
-      background: linear-gradient(180deg, var(--color-ivory) 0%, var(--color-ivory-warm) 100%);
-      border-bottom: 1px solid var(--color-border);
+    .model-col h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 50px;
-      align-items: center;
+    .model-col p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      line-height: 1.62;
+      margin-bottom: 20px;
+      flex: 1;
     }
 
-    .hero-eyebrow {
+    .explore-link-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--color-gold-light);
-      border: 1px solid var(--color-border);
-      color: var(--color-gold);
-      padding: 6px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.8rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 22px;
+      color: var(--ink);
+      width: fit-content;
+      transition: color 0.18s ease, gap 0.2s var(--ease);
     }
 
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(3rem, 5.5vw, 4.4rem);
-      line-height: 1.12;
-      font-weight: 700;
-      color: var(--color-navy);
-      margin-bottom: 22px;
-    }
-
-    .hero-title span {
-      color: var(--color-gold);
-      font-style: italic;
-    }
-
-    .hero-subtitle {
-      font-size: 1.15rem;
-      line-height: 1.75;
-      color: var(--color-slate);
-      margin-bottom: 38px;
-      max-width: 530px;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 45px;
-    }
-
-    .hero-fiduciary-bar {
-      display: flex;
-      gap: 36px;
-      border-top: 1px solid var(--color-border);
-      padding-top: 24px;
-    }
-
-    .fiduciary-col h4 {
-      font-family: var(--font-serif);
-      font-size: 2rem;
-      color: var(--color-gold);
-      line-height: 1;
-    }
-
-    .fiduciary-col p {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--color-slate);
-      margin-top: 4px;
-    }
-
-    /* Hero Visual */
-    .hero-visual {
-      position: relative;
-    }
-
-    .hero-card-img {
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--color-border);
-    }
-
-    .hero-card-img img {
-      width: 100%;
-      height: 480px;
-      object-fit: cover;
-    }
-
-    .hero-metric-badge {
-      position: absolute;
-      bottom: -15px;
-      left: -15px;
-      background: var(--color-navy);
-      color: #fff;
-      border: 1px solid var(--color-gold);
-      padding: 16px 22px;
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-md);
-    }
-
-    .hero-metric-badge h5 {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      color: var(--color-gold);
-    }
-
-    .hero-metric-badge span {
-      font-size: 0.78rem;
-      color: var(--color-slate-light);
-    }
-
-    /* SECTION BASICS */
-    .section {
-      padding: 100px 0;
-    }
-
-    .section-navy {
-      background: var(--color-navy);
-      color: #fff;
-    }
-
-    .section-white {
-      background: #ffffff;
-      border-top: 1px solid var(--color-border);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 60px;
-    }
-
-    .section-badge {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--color-gold);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .section-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2.4rem, 4vw, 3.4rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-
-    .section-desc {
-      color: var(--color-slate);
-      font-size: 1.05rem;
-    }
-
-    .section-navy .section-desc {
-      color: var(--color-slate-light);
-    }
-
-    /* 02. FINANCIAL SERVICES */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .service-card {
-      background: #fff;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: 36px 30px;
-      display: flex;
-      flex-direction: column;
-      transition: var(--transition);
-    }
-
-    .service-card:hover {
-      border-color: var(--color-gold);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .service-title {
-      font-family: var(--font-serif);
-      font-size: 1.5rem;
-      color: var(--color-navy);
-      margin-bottom: 12px;
-    }
-
-    .service-desc {
-      color: var(--color-slate);
-      font-size: 0.95rem;
-      line-height: 1.65;
-      margin-bottom: 22px;
-      flex-grow: 1;
-    }
-
-    .service-link {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--color-gold);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* 03. YOUR GOALS. OUR GUIDANCE. */
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
-    }
-
-    .pillar-card {
-      background: var(--color-navy-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: 38px 30px;
-      color: #fff;
-      border-top: 4px solid var(--color-gold);
-    }
-
-    .pillar-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.8rem;
-      margin-bottom: 14px;
-      color: #fff;
-    }
-
-    .pillar-card p {
-      color: var(--color-slate-light);
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    /* 04. PLANNING PROCESS */
-    .process-timeline {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 20px;
-    }
-
-    .process-node {
-      background: #fff;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: 28px 20px;
-      text-align: center;
-      position: relative;
-    }
-
-    .process-step-num {
-      font-family: var(--font-serif);
-      font-size: 1.8rem;
-      color: var(--color-gold);
-      margin-bottom: 8px;
-    }
-
-    .process-step-name {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--color-navy);
-      margin-bottom: 8px;
-    }
-
-    .process-step-desc {
-      font-size: 0.85rem;
-      color: var(--color-slate);
-      line-height: 1.5;
-    }
-
-    /* 05. INTERACTIVE PORTFOLIO OVERVIEW */
-    .portfolio-box {
-      background: #fff;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 44px;
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .portfolio-info h3 {
-      font-family: var(--font-serif);
-      font-size: 2rem;
-      color: var(--color-navy);
-      margin-bottom: 14px;
-    }
-
-    .portfolio-info p {
-      color: var(--color-slate);
-      font-size: 0.95rem;
-      line-height: 1.7;
-      margin-bottom: 24px;
-    }
-
-    .allocation-bars {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .alloc-item-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .alloc-track {
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .alloc-fill {
-      height: 100%;
-      background: var(--color-gold);
-      border-radius: 4px;
-    }
-
-    .illustrative-tag {
-      font-size: 0.75rem;
-      color: var(--color-slate-light);
-      font-style: italic;
-      margin-top: 16px;
-      display: block;
-    }
-
-    /* 06. MEET YOUR FINANCIAL ADVISOR */
-    .advisor-row {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 50px;
-      align-items: center;
-    }
-
-    .advisor-img-box img {
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--color-border);
-      width: 100%;
-      height: 480px;
-      object-fit: cover;
-    }
-
-    .advisor-details h3 {
-      font-family: var(--font-serif);
-      font-size: 2.4rem;
-      color: var(--color-navy);
-      margin-bottom: 6px;
-    }
-
-    .advisor-cred {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--color-gold);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 20px;
-    }
-
-    .advisor-bio {
-      color: var(--color-slate);
-      font-size: 1rem;
-      line-height: 1.8;
-      margin-bottom: 24px;
-    }
-
-    /* 07. FINANCIAL INSIGHTS */
-    .insights-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .insight-card {
-      background: #fff;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      padding: 26px;
-      transition: var(--transition);
-    }
-
-    .insight-card:hover {
-      border-color: var(--color-gold);
-    }
-
-    .insight-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--color-gold);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .insight-title {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      color: var(--color-navy);
-      margin-bottom: 10px;
-      line-height: 1.35;
-    }
-
-    .insight-desc {
-      color: var(--color-slate);
-      font-size: 0.88rem;
-      line-height: 1.6;
-    }
-
-    /* 08. FAQ */
-    .faq-container {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .faq-item {
-      background: #fff;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-
-    .faq-q {
-      width: 100%;
-      padding: 20px 24px;
-      text-align: left;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--color-navy);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .faq-a {
-      display: none;
-      padding: 0 24px 20px;
-      color: var(--color-slate);
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    .faq-item.active .faq-a {
-      display: block;
-    }
-
-    .faq-item.active .faq-q span {
-      transform: rotate(45deg);
-      color: var(--color-gold);
-    }
-
-    /* 09. CONSULTATION CTA */
-    .consult-banner {
-      background: var(--color-navy);
-      color: #fff;
-      border-radius: var(--radius-md);
-      padding: 60px;
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 50px;
-      align-items: center;
-      border: 1px solid var(--color-border);
-    }
-
-    .consult-form-box {
-      background: #fff;
-      color: var(--color-navy);
-      border-radius: var(--radius-sm);
-      padding: 34px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--color-slate);
-      margin-bottom: 6px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      outline: none;
-      transition: var(--transition);
-    }
-
-    .form-control:focus {
-      border-color: var(--color-gold);
-    }
-
-    /* FOOTER */
-    .footer {
-      background: var(--color-navy-dark);
-      color: #fff;
-      padding: 80px 0 36px;
-      border-top: 1px solid var(--color-border-subtle);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1.5fr;
-      gap: 40px;
-      margin-bottom: 60px;
-    }
-
-    .footer-brand p {
-      color: var(--color-slate-light);
-      font-size: 0.92rem;
-      margin-top: 16px;
-      max-width: 320px;
-      line-height: 1.7;
-    }
-
-    .footer-title {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      color: #fff;
-      margin-bottom: 20px;
-    }
-
-    .footer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
+    .explore-link-btn:hover {
+      color: var(--crimson);
       gap: 12px;
     }
 
-    .footer-links a {
-      color: var(--color-slate-light);
-      font-size: 0.9rem;
+    /* ==================== 9. APPROACH & COMPARISON MATRIX (Screenshots 4 & 5) ==================== */
+    .approach-intro {
+      max-width: 820px;
+      margin-bottom: clamp(32px, 4.5vw, 48px);
     }
 
-    .footer-links a:hover {
-      color: var(--color-gold);
+    .approach-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(26px, 5vw, 64px);
+      margin-bottom: clamp(40px, 6vw, 64px);
     }
 
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 30px;
+    .approach-two-col h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .approach-two-col p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.66;
+    }
+
+    .matrix-wrap {
+      overflow-x: auto;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 20px 18px;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.95rem;
+    }
+
+    .matrix-table thead th {
+      padding-top: 0;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--ink-muted);
+    }
+
+    .matrix-col-head {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      color: var(--color-slate-light);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
     }
 
-    /* RESPONSIVE */
+    .mint-illust-circle {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: var(--mint-circle);
+      border: 1px solid #C6DEE0;
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+    }
+
+    .matrix-col-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .matrix-row-label {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 160px;
+      white-space: nowrap;
+    }
+
+    /* Mobile stacked approach cards (hidden on desktop) */
+    .matrix-mobile-cards {
+      display: none;
+    }
+
+    /* ==================== 10. BENEFITS LOW-COST INTERACTIVE VISUAL (Screenshots 6 & 7) ==================== */
+    .benefits-intro {
+      max-width: 820px;
+      margin-bottom: clamp(28px, 4vw, 44px);
+    }
+
+    .calc-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: clamp(28px, 4vw, 44px);
+    }
+
+    .calc-preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-preset-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.16s ease;
+    }
+
+    .calc-preset-btn:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .calc-preset-btn.is-active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .benefits-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .spotlight-box {
+      position: relative;
+      background: var(--surface);
+      padding: 20px 16px 24px 0;
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .spotlight-beam {
+      position: relative;
+      background: linear-gradient(90deg, #FFF5DB 0%, rgba(255, 245, 219, 0.72) 100%);
+      padding: 28px 24px;
+      clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 58%);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .spotlight-amount {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 400;
+      color: var(--crimson);
+      line-height: 1.05;
+      margin: 4px 0 8px;
+    }
+
+    .spotlight-legend {
+      margin-top: 22px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .savings-bars-col {
+      border-left: 1px solid var(--border-strong);
+      padding-left: clamp(20px, 3vw, 36px);
+      display: grid;
+      gap: 28px;
+    }
+
+    .savings-val {
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.08;
+    }
+
+    .savings-sub {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .bar-fill {
+      height: 26px;
+      border-radius: 2px;
+      transition: width 0.45s var(--ease);
+    }
+
+    .bar-fill--industry {
+      background: #8E9296;
+    }
+
+    .bar-fill--wv {
+      background: var(--crimson);
+    }
+
+    .benefits-notes {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* ==================== 11. GETTING STARTED OVERLAP CARD (Screenshot 8) ==================== */
+    .guide-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .guide-media {
+      position: relative;
+      z-index: 2;
+      aspect-ratio: 16 / 10.5;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      background: #1B1B1B;
+    }
+
+    .guide-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .guide-play-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.22s var(--ease), background 0.2s ease;
+    }
+
+    .guide-play-btn:hover {
+      transform: scale(1.08);
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .guide-dark-panel {
+      background: var(--charcoal-bar);
+      color: #FFFFFF;
+      padding: clamp(32px, 5vw, 56px) clamp(26px, 4.5vw, 52px) clamp(32px, 5vw, 56px) clamp(36px, 6vw, 76px);
+      margin-left: -48px;
+      margin-top: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .guide-dark-panel h3 {
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+
+    .guide-dark-panel p {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    /* ==================== 12. INSIGHTS & EXPANDABLE SUBTOPICS (Screenshot 9) ==================== */
+    .insight-feature-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 28px;
+      align-items: center;
+      padding: 22px 0 28px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      width: 100%;
+    }
+
+    .insight-feature-row:hover h3 {
+      color: var(--crimson);
+    }
+
+    .insight-feature-row h3 {
+      font-size: clamp(1.15rem, 1.8vw, 1.38rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 4px 0 8px;
+      transition: color 0.18s ease;
+    }
+
+    .insight-feature-row p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .insight-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9.5;
+      overflow: hidden;
+      background: var(--surface-warm);
+    }
+
+    .insight-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .subtopic-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subtopic-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 2px;
+      text-align: left;
+      font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+      font-weight: 700;
+      color: var(--ink);
+      transition: color 0.18s ease;
+    }
+
+    .subtopic-trigger:hover {
+      color: var(--crimson);
+    }
+
+    .subtopic-trigger svg {
+      transition: transform 0.22s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .subtopic-item.is-open .subtopic-trigger svg {
+      transform: rotate(90deg);
+      color: var(--crimson);
+    }
+
+    .subtopic-panel {
+      display: none;
+      padding: 0 2px 20px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      max-width: 780px;
+      line-height: 1.65;
+    }
+
+    .subtopic-item.is-open .subtopic-panel {
+      display: block;
+      animation: dropReveal 0.2s var(--ease);
+    }
+
+    /* ==================== 13. EDITORIAL FOOTER (Screenshot 10) ==================== */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: clamp(44px, 6vw, 64px) 0 0;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .footer-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+      padding: 36px 0 42px;
+    }
+
+    .footer-cols h4 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .footer-cols ul {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-cols button,
+    .footer-cols a {
+      text-align: left;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      transition: color 0.16s ease;
+    }
+
+    .footer-cols button:hover,
+    .footer-cols a:hover {
+      color: var(--crimson);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-legal-band {
+      background: var(--surface-warm);
+      padding: 24px 0 32px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* ==================== 14. FEEDBACK TAB & MODALS ==================== */
+    .feedback-tab {
+      position: fixed;
+      right: 0;
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 95;
+      background: #333333;
+      color: #FFFFFF;
+      writing-mode: vertical-rl;
+      padding: 14px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 6px 0 0 6px;
+      box-shadow: var(--shadow-md);
+      transition: background 0.18s ease;
+    }
+
+    .feedback-tab:hover {
+      background: var(--crimson);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(18, 18, 18, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.is-open {
+      display: flex;
+      animation: dropReveal 0.2s var(--ease);
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top: 4px solid var(--crimson);
+      box-shadow: var(--shadow-lg);
+      padding: clamp(22px, 4vw, 32px);
+      position: relative;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h3 {
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.22;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-warm);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-field {
+      margin-bottom: 14px;
+    }
+
+    .modal-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .modal-field input,
+    .modal-field select,
+    .modal-field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      font-size: 0.92rem;
+    }
+
+    .modal-checklist {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .modal-checklist li {
+      display: flex;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .modal-checklist li::before {
+      content: '✓';
+      color: var(--crimson);
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--charcoal);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==================== 15. END-TO-END RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 1140px) {
+      .desktop-nav {
+        gap: 14px;
+      }
+      .nav-trigger {
+        font-size: 0.86rem;
+      }
+    }
+
     @media (max-width: 1024px) {
-      .hero-grid, .portfolio-box, .advisor-row, .consult-banner {
+      .utility-bar,
+      .desktop-nav {
+        display: none;
+      }
+      .hamburger-btn {
+        display: inline-flex;
+      }
+      .nav-mobile-signin {
+        display: inline-flex;
+      }
+      .hero-left {
+        justify-content: flex-start;
+        padding: 36px 24px;
+      }
+      .overview-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .benefits-stage {
         grid-template-columns: 1fr;
       }
-      .hero-content {
-        text-align: center;
+      .savings-bars-col {
+        border-left: none;
+        border-top: 1px solid var(--border-strong);
+        padding-left: 0;
+        padding-top: 26px;
       }
-      .hero-subtitle {
-        margin: 0 auto 38px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-split {
+        grid-template-columns: 1fr;
+        min-height: auto;
       }
-      .hero-cta-group, .hero-fiduciary-bar {
-        justify-content: center;
+      .hero-right {
+        order: -1;
+        width: 100%;
+        min-height: 0;
+        height: clamp(220px, 46vw, 380px);
       }
-      .services-grid, .pillars-grid, .process-timeline, .insights-grid {
+      .hero-left {
+        padding: 28px clamp(16px, 4vw, 32px) 34px;
+      }
+      .models-grid-3,
+      .approach-two-col {
         grid-template-columns: 1fr;
       }
-      .footer-grid {
+      .guide-stage {
+        grid-template-columns: 1fr;
+      }
+      .guide-dark-panel {
+        margin-left: 0;
+        margin-top: 0;
+        padding: 28px 22px;
+      }
+      .footer-top,
+      .footer-cols {
         grid-template-columns: 1fr 1fr;
       }
     }
 
-    @media (max-width: 768px) {
-      .desktop-nav, .header-cta {
+    @media (max-width: 700px) {
+      :root {
+        --header-h: 62px;
+        --subnav-h: 48px;
+      }
+      .subnav-link {
+        padding: 12px 14px;
+        font-size: 0.85rem;
+      }
+      .matrix-wrap {
         display: none;
       }
-      .mobile-toggle {
-        display: block;
+      .matrix-mobile-cards {
+        display: grid;
+        gap: 16px;
       }
-      .footer-grid {
+      .matrix-mobile-card {
+        border: 1px solid var(--border);
+        background: var(--surface-tint);
+        padding: 16px;
+        border-top: 3px solid var(--crimson);
+      }
+      .matrix-mobile-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .matrix-mobile-badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--mint-circle);
+        border: 1px solid #C6DEE0;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .matrix-mobile-card h4 {
+        font-size: 1.02rem;
+        font-weight: 700;
+        margin-bottom: 0;
+      }
+      .matrix-mobile-pair {
+        display: grid;
+        grid-template-columns: 82px minmax(0, 1fr);
+        gap: 8px 10px;
+        padding: 8px 0;
+        border-top: 1px solid var(--border);
+        font-size: 0.86rem;
+      }
+      .matrix-mobile-pair strong {
+        color: var(--ink);
+      }
+      .matrix-mobile-pair span {
+        color: var(--ink-muted);
+      }
+      .insight-feature-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .insight-thumb {
+        order: -1;
+      }
+      .feedback-tab {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .nav-mobile-signin {
+        display: none;
+      }
+      .section-subnav-wrap::after {
+        opacity: 1;
+      }
+      .subnav-link {
+        padding: 11px 11px;
+        font-size: 0.8rem;
+      }
+      .hero-right {
+        height: clamp(190px, 50vw, 250px);
+      }
+      .hero-left {
+        padding: 22px 16px 28px;
+      }
+      .hero-title {
+        font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .hero-actions .btn-dark-pill,
+      .hero-actions .btn-outline-pill,
+      .guide-dark-panel .btn-signin-pill {
+        width: 100%;
+      }
+      .guide-play-btn {
+        width: 46px;
+        height: 46px;
+        top: 14px;
+        left: 14px;
+      }
+      .calc-selector-bar {
+        padding: 14px;
+      }
+      .calc-preset-group {
+        width: 100%;
+        gap: 6px;
+      }
+      .calc-preset-btn {
+        flex: 1 1 auto;
+        padding: 7px 10px;
+        font-size: 0.78rem;
+        text-align: center;
+      }
+      .spotlight-box {
+        grid-template-columns: 1fr;
+        padding: 10px 0;
+      }
+      .spotlight-person {
+        display: none;
+      }
+      .spotlight-beam {
+        clip-path: none;
+        min-height: auto;
+        padding: 18px 16px;
+        border-left: 4px solid var(--crimson);
+      }
+      .search-hits {
+        grid-template-columns: 1fr;
+        max-height: 55dvh;
+      }
+      .footer-top,
+      .footer-cols {
         grid-template-columns: 1fr;
       }
-      .footer-bottom {
-        flex-direction: column;
-        gap: 16px;
-        text-align: center;
+    }
+
+    @media (max-width: 420px) {
+      .bar-row {
+        gap: 10px;
+        font-size: 0.8rem;
+      }
+      .bar-fill--industry {
+        max-width: 40%;
+      }
+      .bar-fill--wv {
+        max-width: 14%;
+      }
+      .sidebar-link-row {
+        font-size: 0.96rem;
+        padding: 14px 2px;
+      }
+      .drawer-body {
+        padding: 12px 16px 18px;
+      }
+      .drawer-foot {
+        padding: 10px 16px 14px;
+      }
+      .drawer-foot .btn-outline-pill,
+      .drawer-foot .btn-signin-pill {
+        width: 100%;
+        padding: 10px 12px !important;
+        font-size: 0.85rem !important;
+      }
+    }
+
+    @media (max-height: 500px) {
+      .drawer-head {
+        padding: 10px 16px;
+      }
+      .drawer-body {
+        padding: 10px 16px 14px;
+        gap: 8px;
+      }
+      .drawer-foot {
+        padding: 8px 16px 10px;
+      }
+      .drawer-foot .btn-outline-pill,
+      .drawer-foot .btn-signin-pill {
+        padding: 9px 12px !important;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-reg {
+        display: none;
+      }
+      .hamburger-btn {
+        width: 38px;
+        height: 38px;
+      }
+      .search-icon-btn {
+        width: 36px;
+        height: 36px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="container nav-wrapper">
-      <a href="#" class="brand-logo">
-        Wealth<span>Vista</span>
-      </a>
-
-      <nav class="desktop-nav">
-        <ul class="nav-links">
-          <li><a href="#services" class="nav-link">Services</a></li>
-          <li><a href="#approach" class="nav-link">Our Approach</a></li>
-          <li><a href="#process" class="nav-link">Process</a></li>
-          <li><a href="#portfolio" class="nav-link">Portfolios</a></li>
-          <li><a href="#advisor" class="nav-link">About</a></li>
-          <li><a href="#insights" class="nav-link">Insights</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-cta">
-        <a href="#consultation" class="btn btn-gold">Schedule a Call ✦</a>
+  <!-- ==================== 1. TOP UTILITY BAR ==================== -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="audience-wrap" id="audienceWrap">
+        <button type="button" class="audience-btn" id="audienceBtn" aria-expanded="false" onclick="toggleAudienceMenu(event)">
+          <span id="audienceLabel">Financial advisors</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="audience-menu" role="menu">
+          <button type="button" class="audience-opt is-active" onclick="selectAudience('Financial advisors', this)"><span>Financial advisors</span><span>✓</span></button>
+          <button type="button" class="audience-opt" onclick="selectAudience('Institutional RIAs', this)"><span>Institutional RIAs</span><span></span></button>
+          <button type="button" class="audience-opt" onclick="selectAudience('Private Wealth', this)"><span>Private Wealth</span><span></span></button>
+        </div>
       </div>
 
-      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      <div class="utility-right">
+        <button type="button" class="utility-link" onclick="openInfoModal('Tax Center', 'Access tax-loss harvesting guides, municipal bond state-tax equivalents, and year-end distribution estimates for advisor model accounts.')">Tax Center</button>
+        <button type="button" class="utility-link" onclick="openContactModal('Advisor Strategy Inquiry')">Contact us</button>
+        <button type="button" class="utility-link" onclick="openSubscribeModal()">Subscribe</button>
+        <button type="button" class="utility-link" onclick="openSignInModal('register')">Register</button>
+        <button type="button" class="btn-signin-pill" onclick="openSignInModal('signin')">Sign in</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STICKY MAIN NAVBAR ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-bar">
+      <a href="#top" class="brand-mark" aria-label="Voloris Advisors Home">
+        <span class="brand-word">Voloris</span>
+        <span class="brand-reg">Advisors</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <div class="nav-item" data-nav-dd>
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            <span>Investments &amp; models</span>
+            <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="#our-models" class="dropdown-link" data-close-dd><span>All Model Portfolios</span><span class="dropdown-tag">Lineup</span></a>
+            <button type="button" class="dropdown-link" data-close-dd onclick="openModelModal('multiasset')"><span>Multiasset Models</span><span>→</span></button>
+            <button type="button" class="dropdown-link" data-close-dd onclick="openModelModal('fixed-income')"><span>Fixed Income Models</span><span>→</span></button>
+            <button type="button" class="dropdown-link" data-close-dd onclick="openModelModal('custom')"><span>Custom &amp; Tax-Managed Models</span><span>→</span></button>
+          </div>
+        </div>
+
+        <div class="nav-item" data-nav-dd>
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            <span>Insights</span>
+            <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="#insights" class="dropdown-link" data-close-dd><span>Product News &amp; Capital Markets</span><span>→</span></a>
+            <button type="button" class="dropdown-link" data-close-dd onclick="openInsightModal()"><span>Fixed Income Capital Preservation</span><span>→</span></button>
+            <a href="#approach" class="dropdown-link" data-close-dd><span>Strategic vs. Dynamic Approach</span><span>→</span></a>
+          </div>
+        </div>
+
+        <div class="nav-item" data-nav-dd>
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            <span>Tools</span>
+            <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="#benefits" class="dropdown-link" data-close-dd><span>Fee Savings Estimator (0.08% avg)</span><span class="dropdown-tag">Live</span></a>
+            <button type="button" class="dropdown-link" data-close-dd onclick="openCompareModal()"><span>Portfolio Model Comparator</span><span>→</span></button>
+            <button type="button" class="dropdown-link" data-close-dd onclick="openSubscribeModal()"><span>Subscribe to Model Updates</span><span>→</span></button>
+          </div>
+        </div>
+
+        <div class="nav-item" data-nav-dd>
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            <span>Advisor's Alpha</span>
+            <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="#getting-started" class="dropdown-link" data-close-dd><span>Practice Transformation Guide</span><span>→</span></a>
+            <button type="button" class="dropdown-link" data-close-dd onclick="openInfoModal('Behavioral Coaching & Rebalancing', 'Systematic rebalancing and low-cost ETF allocation preserve advisor hours for holistic estate, tax, and retirement planning.')"><span>Behavioral Coaching</span><span>→</span></button>
+          </div>
+        </div>
+
+        <a href="#overview" class="nav-trigger">Why Voloris</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-signin-pill nav-mobile-signin" onclick="openSignInModal('signin')">Sign in</button>
+        <button type="button" class="search-icon-btn" id="searchToggleBtn" aria-label="Search site" aria-expanded="false" onclick="toggleSearch()">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
+        </button>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleDrawer(true)">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
     </div>
 
-    <!-- Mobile Drawer -->
-    <div class="mobile-drawer" id="mobileDrawer">
-      <ul>
-        <li><a href="#services" onclick="toggleMenu()">Financial Services</a></li>
-        <li><a href="#approach" onclick="toggleMenu()">Our Approach</a></li>
-        <li><a href="#process" onclick="toggleMenu()">Planning Process</a></li>
-        <li><a href="#portfolio" onclick="toggleMenu()">Portfolio Overview</a></li>
-        <li><a href="#advisor" onclick="toggleMenu()">Meet Your Advisor</a></li>
-        <li><a href="#insights" onclick="toggleMenu()">Financial Insights</a></li>
-        <li><a href="#consultation" class="btn btn-gold" style="width: 100%; margin-top: 10px;" onclick="toggleMenu()">Schedule Consultation</a></li>
-      </ul>
+    <!-- Search Dropdown -->
+    <div class="search-panel" id="searchPanel" role="region" aria-label="Site Search">
+      <div class="container">
+        <div class="search-row">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#C2002F" stroke-width="2.2"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
+          <input type="search" id="searchInput" placeholder="Search multiasset models, fixed income, expense ratio, custom portfolios..." oninput="renderSearchHits(this.value)" />
+          <button type="button" class="modal-close" aria-label="Close search" onclick="toggleSearch(false)">✕</button>
+        </div>
+        <div class="search-hits" id="searchHits"></div>
+      </div>
     </div>
   </header>
 
-  <!-- 01. HERO SECTION -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="hero-eyebrow">Fiduciary Wealth Advisory</div>
-        <h1 class="hero-title">Plan Today. <br><span>Prosper Tomorrow.</span></h1>
-        <p class="hero-subtitle">Fiduciary Wealth Management & Retirement Roadmaps. Build, preserve and manage your wealth through thoughtful financial planning and personalized investment guidance.</p>
-        
-        <div class="hero-cta-group">
-          <a href="#consultation" class="btn btn-gold">Schedule a Consultation ✦</a>
-          <a href="#services" class="btn btn-outline">Explore Our Services</a>
-        </div>
+  <!-- ==================== 3. INTERACTIVE MOBILE & TABLET DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand-mark"><span class="brand-word" style="font-size:1.35rem;">Voloris</span></span>
+      <button type="button" class="drawer-close" aria-label="Close menu" onclick="toggleDrawer(false)">✕</button>
+    </div>
 
-        <div class="hero-fiduciary-bar">
-          <div class="fiduciary-col">
-            <h4>$680M+</h4>
-            <p>Assets Under Advisory</p>
+    <div class="drawer-body">
+      <div class="drawer-audience-bar" role="group" aria-label="Audience Switcher">
+        <button type="button" class="drawer-aud-btn is-active" onclick="selectAudience('Financial advisors', this, true)">Advisors</button>
+        <button type="button" class="drawer-aud-btn" onclick="selectAudience('Institutional RIAs', this, true)">RIAs</button>
+        <button type="button" class="drawer-aud-btn" onclick="selectAudience('Private Wealth', this, true)">Private</button>
+      </div>
+
+      <div class="drawer-acc is-open">
+        <button type="button" class="drawer-acc-btn" aria-expanded="true" onclick="toggleDrawerAcc(this)">
+          <span>Investments &amp; models</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="drawer-acc-panel">
+          <a href="#our-models" class="drawer-sublink" onclick="toggleDrawer(false)">Model Portfolio Lineup</a>
+          <button type="button" class="drawer-sublink" onclick="toggleDrawer(false); openModelModal('multiasset')">Multiasset Models</button>
+          <button type="button" class="drawer-sublink" onclick="toggleDrawer(false); openModelModal('fixed-income')">Fixed Income Models</button>
+          <button type="button" class="drawer-sublink" onclick="toggleDrawer(false); openModelModal('custom')">Custom Models</button>
+        </div>
+      </div>
+
+      <div class="drawer-acc">
+        <button type="button" class="drawer-acc-btn" aria-expanded="false" onclick="toggleDrawerAcc(this)">
+          <span>Insights &amp; Approach</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="drawer-acc-panel">
+          <a href="#approach" class="drawer-sublink" onclick="toggleDrawer(false)">Strategic vs. Dynamic Approach</a>
+          <a href="#insights" class="drawer-sublink" onclick="toggleDrawer(false)">Product News &amp; Insights</a>
+          <button type="button" class="drawer-sublink" onclick="toggleDrawer(false); openInfoModal('Tax Center', 'Access tax-loss harvesting guides and municipal bond tools for advisor portfolios.')">Tax Center</button>
+        </div>
+      </div>
+
+      <div class="drawer-acc">
+        <button type="button" class="drawer-acc-btn" aria-expanded="false" onclick="toggleDrawerAcc(this)">
+          <span>Tools &amp; Advisor's Alpha</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="drawer-acc-panel">
+          <a href="#benefits" class="drawer-sublink" onclick="toggleDrawer(false)">Low-Cost Savings Calculator</a>
+          <button type="button" class="drawer-sublink" onclick="toggleDrawer(false); openCompareModal()">Compare Models</button>
+          <button type="button" class="drawer-sublink" onclick="toggleDrawer(false); openSubscribeModal()">Subscribe to Models</button>
+        </div>
+      </div>
+
+      <a href="#getting-started" class="drawer-direct" onclick="toggleDrawer(false)"><span>Getting Started Guide</span><span>→</span></a>
+      <button type="button" class="drawer-direct" onclick="toggleDrawer(false); openContactModal('Advisor Inquiry')"><span>Contact Advisory Desk</span><span>→</span></button>
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="btn-outline-pill" onclick="toggleDrawer(false); openSignInModal('register')">Register</button>
+      <button type="button" class="btn-signin-pill" style="padding:11px 16px;font-size:0.88rem;" onclick="toggleDrawer(false); openSignInModal('signin')">Sign in</button>
+    </div>
+  </aside>
+
+  <!-- ==================== 4. 50/50 SPLIT EDITORIAL HERO ==================== -->
+  <main id="top">
+    <section class="hero-split" aria-label="Model Portfolios Hero">
+      <div class="hero-left">
+        <div class="hero-left-inner">
+          <span class="hero-kicker" id="heroAudienceTag">Fiduciary Advisor Solutions</span>
+          <h1 class="hero-title">Model portfolios</h1>
+          <p class="hero-lead">Institutional-grade, low-cost asset allocation built to scale your advisory practice with confidence and fee clarity.</p>
+          <div class="hero-actions">
+            <a href="#our-models" class="btn-dark-pill">See our models <span aria-hidden="true">→</span></a>
+            <button type="button" class="btn-outline-pill" onclick="openCompareModal()">Compare models</button>
           </div>
-          <div class="fiduciary-col">
-            <h4>100%</h4>
-            <p>Fiduciary Standard of Care</p>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="assets/hero-advisor.jpg" alt="Voloris financial advisor reviewing model portfolio strategy with client" />
+      </div>
+    </section>
+
+    <!-- ==================== 5. CHARCOAL STICKY SECTION SUB-NAV ==================== -->
+    <div class="section-subnav-wrap">
+      <nav class="container section-subnav" aria-label="Page sections">
+        <a href="#overview" class="subnav-link is-active" data-sec="overview">Overview</a>
+        <a href="#our-models" class="subnav-link" data-sec="our-models">Our models</a>
+        <a href="#approach" class="subnav-link" data-sec="approach">Approach</a>
+        <a href="#benefits" class="subnav-link" data-sec="benefits">Benefits</a>
+        <a href="#getting-started" class="subnav-link" data-sec="getting-started">Getting started</a>
+      </nav>
+    </div>
+
+    <!-- ==================== 6. OVERVIEW (Screenshot 2) ==================== -->
+    <section class="band" id="overview">
+      <div class="container overview-grid">
+        <div class="overview-prose">
+          <span class="eyebrow">Overview</span>
+          <h2 class="display-light">Explore Voloris's model portfolio options</h2>
+          <p class="lead-bold">Our low-cost model portfolios offer predictability and a long-term investment perspective.</p>
+          <p>Clients have different investment goals, so we have created a selection of innovative, low-cost model portfolios to meet those needs—with the added benefit of giving advisors more time to focus on other business activities.</p>
+          <p>Voloris model portfolios are diversified and rigorously managed with a goal of putting clients first and giving them the best chance for investment success.</p>
+          <div style="margin-top:28px;">
+            <a href="#our-models" class="btn-dark-pill">See our models <span aria-hidden="true">→</span></a>
           </div>
-          <div class="fiduciary-col">
-            <h4>20+ Yrs</h4>
-            <p>Institutional Experience</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-card-img">
-          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85" alt="Senior financial advisor consulting executive client">
-        </div>
-        <div class="hero-metric-badge">
-          <h5>True Fee-Only Fiduciary</h5>
-          <span>Zero Commission Conflicts · Client Interests Always First</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02. FINANCIAL SERVICES -->
-  <section class="section" id="services">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">Comprehensive Solutions</span>
-        <h2 class="section-title">Financial Services</h2>
-        <p class="section-desc">Sophisticated wealth strategies tailored to executive careers, high-net-worth families, and business founders.</p>
-      </div>
-
-      <div class="services-grid">
-        <!-- 1. Investment Management -->
-        <div class="service-card">
-          <h3 class="service-title">Investment Management</h3>
-          <p class="service-desc">Portfolio construction and ongoing investment oversight utilizing evidence-based factor diversification, low expense ratios, and automated rebalancing.</p>
-          <a href="#consultation" class="service-link">Explore Service →</a>
         </div>
 
-        <!-- 2. Retirement Planning -->
-        <div class="service-card">
-          <h3 class="service-title">Retirement Planning</h3>
-          <p class="service-desc">Create a long-term retirement income strategy designed to support your lifestyle goals, model Monte Carlo longevity probabilities, and navigate Social Security timing.</p>
-          <a href="#consultation" class="service-link">Explore Service →</a>
-        </div>
-
-        <!-- 3. Financial Planning -->
-        <div class="service-card">
-          <h3 class="service-title">Financial Planning</h3>
-          <p class="service-desc">Align financial decisions with your life goals. Comprehensive cash flow modeling, major capital purchase evaluations, and education funding roadmaps.</p>
-          <a href="#consultation" class="service-link">Explore Service →</a>
-        </div>
-
-        <!-- 4. Tax-Efficient Strategies -->
-        <div class="service-card">
-          <h3 class="service-title">Tax-Efficient Strategies</h3>
-          <p class="service-desc">Explore tax-aware financial planning approaches, including asset location optimization, Roth IRA conversions, tax-loss harvesting, and charitable gifting.</p>
-          <a href="#consultation" class="service-link">Explore Service →</a>
-        </div>
-
-        <!-- 5. Estate Planning Coordination -->
-        <div class="service-card">
-          <h3 class="service-title">Estate Planning Coordination</h3>
-          <p class="service-desc">Coordinate wealth transfer planning with legal professionals to protect multi-generational assets, structure trusts, and minimize probate friction.</p>
-          <a href="#consultation" class="service-link">Explore Service →</a>
-        </div>
-
-        <!-- 6. Business Owner Advisory -->
-        <div class="service-card">
-          <h3 class="service-title">Business Owner Advisory</h3>
-          <p class="service-desc">Financial guidance for entrepreneurs and executives. Key-man protections, defined-benefit cash balance plans, liquidity event planning, and exit strategy.</p>
-          <a href="#consultation" class="service-link">Explore Service →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03. YOUR GOALS. OUR GUIDANCE. -->
-  <section class="section section-navy" id="approach">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge" style="color: var(--color-gold);">Three Core Pillars</span>
-        <h2 class="section-title" style="color: #fff;">Your Goals. Our Guidance.</h2>
-        <p class="section-desc">A structured framework to protect your family's future across every life stage.</p>
-      </div>
-
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <h3>Build Wealth</h3>
-          <p>Disciplined, low-cost institutional global market exposure designed to capture long-term equity premiums without market-timing emotional traps.</p>
-        </div>
-
-        <div class="pillar-card">
-          <h3>Preserve Wealth</h3>
-          <p>Defensive portfolio positioning, fixed-income ladders, and comprehensive risk mitigation to insulate your capital against market downturns and inflation.</p>
-        </div>
-
-        <div class="pillar-card">
-          <h3>Plan Your Legacy</h3>
-          <p>Thoughtful wealth transfer strategies that prepare heirs, support philanthropic passions, and ensure your values endure for generations.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04. OUR FINANCIAL PLANNING PROCESS -->
-  <section class="section" id="process">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">Methodical Execution</span>
-        <h2 class="section-title">Our Financial Planning Process</h2>
-        <p class="section-desc">Five clear phases ensuring your roadmap remains dynamic and aligned as your life evolves.</p>
-      </div>
-
-      <div class="process-timeline">
-        <div class="process-node">
-          <div class="process-step-num">01</div>
-          <div class="process-step-name">Discovery</div>
-          <p class="process-step-desc">In-depth discussion of your values, risk appetite, family priorities, and long-term vision.</p>
-        </div>
-
-        <div class="process-node">
-          <div class="process-step-num">02</div>
-          <div class="process-step-name">Assessment</div>
-          <p class="process-step-desc">Thorough audit of your existing assets, debt, tax returns, and employer benefits.</p>
-        </div>
-
-        <div class="process-node">
-          <div class="process-step-num">03</div>
-          <div class="process-step-name">Strategy</div>
-          <p class="process-step-desc">Customized financial roadmap with asset allocation models and tax-smart recommendations.</p>
-        </div>
-
-        <div class="process-node">
-          <div class="process-step-num">04</div>
-          <div class="process-step-name">Implementation</div>
-          <p class="process-step-desc">Seamless account onboarding, custodian transfer, and disciplined portfolio execution.</p>
-        </div>
-
-        <div class="process-node">
-          <div class="process-step-num">05</div>
-          <div class="process-step-name">Ongoing Reviews</div>
-          <p class="process-step-desc">Semi-annual milestone reviews, tax harvesting adjustments, and life-event updates.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05. INTERACTIVE PORTFOLIO OVERVIEW -->
-  <section class="section section-white" id="portfolio">
-    <div class="container">
-      <div class="portfolio-box">
-        <div class="portfolio-info">
-          <span class="section-badge">Asset Allocation Modeling</span>
-          <h3>Interactive Portfolio Overview</h3>
-          <p>Proper asset allocation accounts for over 90% of long-term investment return variation. We build globally diversified, tax-located portfolios balancing growth with capital preservation.</p>
-          
-          <div class="allocation-bars">
-            <div>
-              <div class="alloc-item-header">
-                <span>Global Equities (US & International Developed)</span>
-                <span>55%</span>
-              </div>
-              <div class="alloc-track"><div class="alloc-fill" style="width: 55%;"></div></div>
-            </div>
-
-            <div>
-              <div class="alloc-item-header">
-                <span>Fixed Income & Short-Term Treasuries</span>
-                <span>25%</span>
-              </div>
-              <div class="alloc-track"><div class="alloc-fill" style="width: 25%; background: var(--color-navy);"></div></div>
-            </div>
-
-            <div>
-              <div class="alloc-item-header">
-                <span>Real Assets & Inflation Protected (TIPS / REITs)</span>
-                <span>10%</span>
-              </div>
-              <div class="alloc-track"><div class="alloc-fill" style="width: 10%; background: #475569;"></div></div>
-            </div>
-
-            <div>
-              <div class="alloc-item-header">
-                <span>Strategic Liquidity & Cash Reserves</span>
-                <span>10%</span>
-              </div>
-              <div class="alloc-track"><div class="alloc-fill" style="width: 10%; background: #94a3b8;"></div></div>
-            </div>
+        <aside aria-label="Related topics and tools">
+          <div class="sidebar-block">
+            <span class="eyebrow">Explore Related Topics</span>
+            <button type="button" class="sidebar-link-row" onclick="openModelModal('fixed-income')">
+              <span>Fixed income model portfolios</span>
+              <span class="arrow-crimson" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="sidebar-link-row" onclick="openInfoModal('Transform Your Advisory Practice', 'Outsourcing portfolio construction and rebalancing to fiduciary model portfolios frees 8+ hours per advisor each week for tax planning, estate conversations, and client acquisition.')">
+              <span>How model portfolios can transform your practice</span>
+              <span class="arrow-crimson" aria-hidden="true">→</span>
+            </button>
           </div>
 
-          <span class="illustrative-tag">*Sample allocation shown for illustrative purposes only. Individual client allocations are customized based on personal risk profile and timeline.</span>
+          <div class="sidebar-block">
+            <span class="eyebrow">Explore Relevant Tools &amp; Resources</span>
+            <button type="button" class="sidebar-link-row" onclick="openSubscribeModal()">
+              <span>Subscribe to our models</span>
+              <span class="arrow-crimson" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="sidebar-link-row" onclick="openCompareModal()">
+              <span>Compare models</span>
+              <span class="arrow-crimson" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 7. OUR MODELS LINEUP (Screenshot 3) ==================== -->
+    <section class="band band--warm" id="our-models">
+      <div class="container">
+        <span class="eyebrow">Our Models</span>
+        <h2 class="display-light">Model portfolio lineup</h2>
+        <p class="lead-bold">The right portfolio for the right client</p>
+        <p style="max-width:860px; color:var(--ink-muted); font-size:0.98rem;">
+          Voloris model portfolios are built to give you the ability to choose a portfolio that matches the risk profile of your client.
+          <button type="button" class="inline-crimson-link" onclick="openCompareModal()">Select from portfolios</button>
+          weighted toward bonds, equities, or somewhere in between—whatever best aligns with the needs of each client you're advising.
+        </p>
+
+        <div class="models-grid-3">
+          <article class="model-col">
+            <h3>Multiasset models</h3>
+            <p>Our globally diversified multiasset portfolios designed to provide total return and efficient full portfolio solutions.</p>
+            <button type="button" class="explore-link-btn" onclick="openModelModal('multiasset')">
+              <span>Explore Multiasset models</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="model-col">
+            <h3>Fixed income models</h3>
+            <p>Our single asset class models designed to be paired with higher risk assets to diversify overall portfolios.</p>
+            <button type="button" class="explore-link-btn" onclick="openModelModal('fixed-income')">
+              <span>Explore Fixed income models</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="model-col">
+            <h3>Custom models</h3>
+            <p>Voloris custom models give you the flexibility to deliver investment solutions grounded in your approach.</p>
+            <button type="button" class="explore-link-btn" onclick="openModelModal('custom')">
+              <span>Explore custom models</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. APPROACH & MATRIX (Screenshots 4 & 5) ==================== -->
+    <section class="band" id="approach">
+      <div class="container">
+        <div class="approach-intro">
+          <span class="eyebrow">Approach</span>
+          <h2 class="display-light">How Voloris builds its model portfolios</h2>
+          <p class="lead-bold">There are several ways to build and manage model portfolios. Voloris uses two key portfolio approaches.</p>
         </div>
 
-        <div style="background: var(--color-navy); padding: 34px; border-radius: var(--radius-sm); color: #fff; border: 1px solid var(--color-gold);">
-          <h4 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-gold); margin-bottom: 12px;">Institutional Custody</h4>
-          <p style="font-size: 0.9rem; color: var(--color-slate-light); line-height: 1.7; margin-bottom: 18px;">
-            All client assets are custodied with independent, publicly traded institutions (Charles Schwab & Fidelity Institutional). WealthVista never takes direct possession of your funds.
+        <div class="approach-two-col">
+          <div>
+            <h3>Strategic model portfolios</h3>
+            <p>Strategic models are designed with long-term goals in mind. Through a broadly diversified set of products, the models are designed to have low volatility, and they typically trade on an annual basis.</p>
+          </div>
+          <div>
+            <h3>Dynamic model portfolios</h3>
+            <p>Dynamic models seek to outperform a benchmark and manage volatility. They take a medium- to long-term perspective and maintain the flexibility to adjust portfolio allocations based on updates to our prevailing quarterly 10-year forecasts.</p>
+          </div>
+        </div>
+
+        <!-- Desktop / Tablet Matrix Table -->
+        <div class="matrix-wrap">
+          <table class="matrix-table" aria-label="Comparison of Strategic and Dynamic Model Portfolios">
+            <thead>
+              <tr>
+                <th></th>
+                <th>
+                  <div class="matrix-col-head">
+                    <div class="mint-illust-circle" aria-hidden="true">
+                      <svg width="88" height="72" viewBox="0 0 88 72" fill="none">
+                        <rect x="8" y="24" width="18" height="40" fill="#7FB5BC" stroke="#1C1C1C" stroke-width="1.6"/>
+                        <rect x="35" y="34" width="18" height="30" fill="#D4D4D0" stroke="#1C1C1C" stroke-width="1.6"/>
+                        <rect x="62" y="14" width="18" height="50" fill="#BA7B14" stroke="#1C1C1C" stroke-width="1.6"/>
+                        <polyline points="4,46 28,44 44,54 84,36" stroke="#C2002F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <span class="matrix-col-title">Trade frequency</span>
+                  </div>
+                </th>
+                <th>
+                  <div class="matrix-col-head">
+                    <div class="mint-illust-circle" aria-hidden="true">
+                      <svg width="86" height="72" viewBox="0 0 86 72" fill="none">
+                        <circle cx="36" cy="40" r="21" fill="#D4D4D0" stroke="#1C1C1C" stroke-width="1.6" stroke-dasharray="7 5"/>
+                        <circle cx="36" cy="40" r="9" fill="#E5F2F3" stroke="#1C1C1C" stroke-width="1.6"/>
+                        <circle cx="67" cy="22" r="11" fill="#C2002F" stroke="#1C1C1C" stroke-width="1.6" stroke-dasharray="5 3"/>
+                        <circle cx="67" cy="22" r="4" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"/>
+                      </svg>
+                    </div>
+                    <span class="matrix-col-title">Asset allocation</span>
+                  </div>
+                </th>
+                <th>
+                  <div class="matrix-col-head">
+                    <div class="mint-illust-circle" aria-hidden="true">
+                      <svg width="86" height="72" viewBox="0 0 86 72" fill="none">
+                        <polygon points="16,12 16,60 72,60" fill="#D4D4D0" stroke="#1C1C1C" stroke-width="1.6"/>
+                        <polygon points="28,34 28,50 48,50" fill="#E5F2F3" stroke="#1C1C1C" stroke-width="1.5"/>
+                        <line x1="16" y1="22" x2="22" y2="22" stroke="#1C1C1C" stroke-width="1.5"/>
+                        <line x1="16" y1="32" x2="22" y2="32" stroke="#1C1C1C" stroke-width="1.5"/>
+                        <line x1="16" y1="42" x2="22" y2="42" stroke="#1C1C1C" stroke-width="1.5"/>
+                        <path d="M58 14 L66 20 L42 52 L33 54 L36 45 Z" fill="#C2002F" stroke="#1C1C1C" stroke-width="1.5"/>
+                      </svg>
+                    </div>
+                    <span class="matrix-col-title">Design process</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="matrix-row-label">Strategic</td>
+                <td>1x per year</td>
+                <td>Based on 20+ year outlook.</td>
+                <td>Based on prevailing market capitalization.</td>
+              </tr>
+              <tr>
+                <td class="matrix-row-label">Dynamic</td>
+                <td>2–4x per year</td>
+                <td>Based on Voloris's 10-year market outlook.</td>
+                <td>Based on Voloris's market projections.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Stacked Matrix Cards -->
+        <div class="matrix-mobile-cards">
+          <div class="matrix-mobile-card">
+            <div class="matrix-mobile-head">
+              <div class="matrix-mobile-badge" aria-hidden="true">
+                <svg width="26" height="22" viewBox="0 0 88 72" fill="none">
+                  <rect x="8" y="24" width="18" height="40" fill="#7FB5BC" stroke="#1C1C1C" stroke-width="2.5"/>
+                  <rect x="35" y="34" width="18" height="30" fill="#D4D4D0" stroke="#1C1C1C" stroke-width="2.5"/>
+                  <rect x="62" y="14" width="18" height="50" fill="#BA7B14" stroke="#1C1C1C" stroke-width="2.5"/>
+                  <polyline points="4,46 28,44 44,54 84,36" stroke="#C2002F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>Trade frequency</h4>
+            </div>
+            <div class="matrix-mobile-pair"><strong>Strategic</strong><span>1x per year</span></div>
+            <div class="matrix-mobile-pair"><strong>Dynamic</strong><span>2–4x per year</span></div>
+          </div>
+          <div class="matrix-mobile-card">
+            <div class="matrix-mobile-head">
+              <div class="matrix-mobile-badge" aria-hidden="true">
+                <svg width="26" height="22" viewBox="0 0 86 72" fill="none">
+                  <circle cx="36" cy="40" r="21" fill="#D4D4D0" stroke="#1C1C1C" stroke-width="2.5" stroke-dasharray="7 5"/>
+                  <circle cx="36" cy="40" r="9" fill="#E5F2F3" stroke="#1C1C1C" stroke-width="2.5"/>
+                  <circle cx="67" cy="22" r="11" fill="#C2002F" stroke="#1C1C1C" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <h4>Asset allocation</h4>
+            </div>
+            <div class="matrix-mobile-pair"><strong>Strategic</strong><span>Based on 20+ year outlook.</span></div>
+            <div class="matrix-mobile-pair"><strong>Dynamic</strong><span>Based on Voloris's 10-year market outlook.</span></div>
+          </div>
+          <div class="matrix-mobile-card">
+            <div class="matrix-mobile-head">
+              <div class="matrix-mobile-badge" aria-hidden="true">
+                <svg width="26" height="22" viewBox="0 0 86 72" fill="none">
+                  <polygon points="16,12 16,60 72,60" fill="#D4D4D0" stroke="#1C1C1C" stroke-width="2.5"/>
+                  <path d="M58 14 L66 20 L42 52 L33 54 L36 45 Z" fill="#C2002F" stroke="#1C1C1C" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <h4>Design process</h4>
+            </div>
+            <div class="matrix-mobile-pair"><strong>Strategic</strong><span>Based on prevailing market capitalization.</span></div>
+            <div class="matrix-mobile-pair"><strong>Dynamic</strong><span>Based on Voloris's market projections.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. BENEFITS: LOW-COST ADVANTAGE (Screenshots 6 & 7) ==================== -->
+    <section class="band band--warm" id="benefits">
+      <div class="container">
+        <div class="benefits-intro">
+          <span class="eyebrow">Benefits</span>
+          <h2 class="display-light">Voloris's low-cost advantage</h2>
+          <p class="lead-bold">The average cost of Voloris model portfolios is 80% less than the industry average.<sup>1</sup></p>
+          <p style="font-size:0.94rem; color:var(--ink-muted);">
+            Below, you can see how the difference in cost potentially translates into dollars and cents. For example, with an initial investment of <strong id="benefitSummaryAmt">$250K</strong>, you could save more than <strong id="benefitSummarySave">$132K ($132,440)</strong> in fees over 30 years.
           </p>
-          <div style="font-size: 0.82rem; font-weight: 700; color: #fff; border-top: 1px solid var(--color-border-subtle); padding-top: 14px;">
-            ✓ SIPC Insured Account Protections up to $500,000
+        </div>
+
+        <h3 style="font-size:1.35rem; font-weight:700; margin-bottom:16px;">Amount you can save with Voloris</h3>
+
+        <!-- Interactive Investment Selector -->
+        <div class="calc-selector-bar">
+          <div>
+            <strong style="font-size:0.9rem; display:block;">Select initial client investment</strong>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">Compare compounded fee savings at 6% hypothetical annual return</span>
+          </div>
+          <div class="calc-preset-group" role="group" aria-label="Investment amount presets">
+            <button type="button" class="calc-preset-btn" data-amt="100000" onclick="setSavingsAmount(100000, this)">$100K</button>
+            <button type="button" class="calc-preset-btn is-active" data-amt="250000" onclick="setSavingsAmount(250000, this)">$250K</button>
+            <button type="button" class="calc-preset-btn" data-amt="500000" onclick="setSavingsAmount(500000, this)">$500K</button>
+            <button type="button" class="calc-preset-btn" data-amt="1000000" onclick="setSavingsAmount(1000000, this)">$1M</button>
+            <button type="button" class="calc-preset-btn" data-amt="2500000" onclick="setSavingsAmount(2500000, this)">$2.5M</button>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 06. MEET YOUR FINANCIAL ADVISOR -->
-  <section class="section" id="advisor">
-    <div class="container advisor-row">
-      <div class="advisor-img-box">
-        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80" alt="Arthur Vance, CFP, CFA">
-      </div>
-      <div class="advisor-details">
-        <span class="section-badge">Leadership & Lineage</span>
-        <h3>Arthur Vance, CFP®, CFA</h3>
-        <div class="advisor-cred">Founder & Principal Fiduciary Wealth Advisor</div>
-        <p class="advisor-bio">
-          With over two decades of capital markets and wealth management experience, Arthur founded WealthVista to provide transparent, commission-free financial guidance. Formerly a Senior Vice President of Portfolio Strategy at Merrill Lynch, he holds both the Certified Financial Planner (CFP®) and Chartered Financial Analyst (CFA) designations.
+        <div class="benefits-stage">
+          <div class="spotlight-box">
+            <!-- Minimalist Advisor Silhouette + Spotlight -->
+            <div class="spotlight-person" aria-hidden="true">
+              <svg width="108" height="220" viewBox="0 0 108 220" fill="none">
+                <circle cx="52" cy="36" r="14" fill="#1C1C1C"/>
+                <path d="M38 30 C28 34 26 48 34 56 C40 50 40 38 38 30 Z" fill="#1C1C1C"/>
+                <path d="M34 56 L66 56 L72 128 L30 128 Z" fill="#0F766E" stroke="#1C1C1C" stroke-width="1.5"/>
+                <path d="M62 66 L94 52 L98 62 L66 80 Z" fill="#D1D1CE" stroke="#1C1C1C" stroke-width="1.5"/>
+                <rect x="34" y="128" width="14" height="68" fill="#0F766E" stroke="#1C1C1C" stroke-width="1.5"/>
+                <rect x="52" y="128" width="14" height="68" fill="#0F766E" stroke="#1C1C1C" stroke-width="1.5"/>
+                <path d="M34 196 L48 196 L52 210 L32 210 Z" fill="#C2002F"/>
+                <path d="M52 196 L66 196 L70 210 L50 210 Z" fill="#C2002F"/>
+              </svg>
+            </div>
+
+            <div class="spotlight-beam">
+              <span style="font-size:1.05rem; color:var(--ink);">For example, a</span>
+              <div class="spotlight-amount" id="spotlightAmt">$250,000</div>
+              <span style="font-size:1.05rem; color:var(--ink);">initial investment could save you:</span>
+
+              <div class="spotlight-legend">
+                <div class="legend-item">
+                  <span class="legend-dot" style="background:#8E9296;"></span>
+                  <span>Industry average model expense ratio: 0.41%</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot" style="background:var(--crimson);"></span>
+                  <span>Voloris average model expense ratio: 0.08%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="savings-bars-col">
+            <div>
+              <div class="savings-val" id="save30Val">$132,440</div>
+              <div class="savings-sub">over 30 years</div>
+              <div class="bar-row">
+                <div class="bar-fill bar-fill--industry" id="bar30Ind" style="width:140px;"></div>
+                <span id="cost30Ind">Industry cost $166,504</span>
+              </div>
+              <div class="bar-row">
+                <div class="bar-fill bar-fill--wv" id="bar30Wv" style="width:30px;"></div>
+                <span id="cost30Wv">Voloris cost $34,064</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="savings-val" id="save20Val">$51,147</div>
+              <div class="savings-sub">over 20 years</div>
+              <div class="bar-row">
+                <div class="bar-fill bar-fill--industry" id="bar20Ind" style="width:88px;"></div>
+                <span id="cost20Ind">Industry cost $63,247</span>
+              </div>
+              <div class="bar-row">
+                <div class="bar-fill bar-fill--wv" id="bar20Wv" style="width:18px;"></div>
+                <span id="cost20Wv">Voloris cost $12,100</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="savings-val" id="save10Val">$14,408</div>
+              <div class="savings-sub">over 10 years</div>
+              <div class="bar-row">
+                <div class="bar-fill bar-fill--industry" id="bar10Ind" style="width:36px;"></div>
+                <span id="cost10Ind">Industry cost $18,021</span>
+              </div>
+              <div class="bar-row">
+                <div class="bar-fill bar-fill--wv" id="bar10Wv" style="width:8px;"></div>
+                <span id="cost10Wv">Voloris cost $3,213</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="benefits-notes">
+          <strong>Notes:</strong> This hypothetical illustration assumes a 6% return for all examples. Rate is not guaranteed. If the rate of return were altered, results would vary from those shown. The final balance shown is after costs. This example doesn't represent any particular investment and doesn't account for inflation.
         </p>
-        <p class="advisor-bio" style="font-style: italic; border-left: 2px solid var(--color-gold); padding-left: 20px;">
-          "True wealth management is not about beating the market next Tuesday; it is about building an unshakeable foundation so your family never worries about market volatility again."
-        </p>
-        <a href="#consultation" class="btn btn-gold">Schedule an Introductory Call ✦</a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 07. FINANCIAL INSIGHTS -->
-  <section class="section section-white" id="insights">
+    <!-- ==================== 10. GETTING STARTED OVERLAP GUIDE (Screenshot 8) ==================== -->
+    <section class="band" id="getting-started">
+      <div class="container">
+        <span class="eyebrow">Getting Started</span>
+        <h2 class="display-light">How to get started using model portfolios</h2>
+
+        <div class="guide-stage">
+          <div class="guide-media">
+            <img src="assets/guide-speaker.jpg" alt="Senior portfolio strategist introducing model portfolio onboarding" />
+            <button type="button" class="guide-play-btn" aria-label="Play Model Portfolio Walkthrough" onclick="openWalkthroughModal()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+          </div>
+
+          <div class="guide-dark-panel">
+            <h3>Your guide on how to get started using model portfolios.</h3>
+            <p>Model portfolios offer a streamlined way to align client goals with professionally managed strategies. In this briefing, our senior product strategist walks you through practical steps on how to implement scalable fiduciary solutions across custodial platforms.</p>
+            <button type="button" class="btn-signin-pill" style="padding:10px 22px; font-size:0.86rem;" onclick="openWalkthroughModal()">Watch 3-minute briefing →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 11. INSIGHTS & EXPLORE SUBTOPICS (Screenshot 9) ==================== -->
+    <section class="band" id="insights" style="padding-top: 12px;">
+      <div class="container">
+        <h2 style="font-size:1.35rem; font-weight:400; margin-bottom:10px;">Insights</h2>
+
+        <button type="button" class="insight-feature-row" onclick="openInsightModal()">
+          <div>
+            <span class="eyebrow">Product News</span>
+            <h3>New fixed income model portfolios: Capital preservation and active total return</h3>
+            <p>Voloris has launched two new fixed income model portfolios that complement our existing bond models—giving you more options to satisfy a variety of client needs. Read this brief to learn more.</p>
+          </div>
+          <div class="insight-thumb">
+            <img src="assets/insight-team.jpg" alt="Fixed income portfolio specialists discussing yield curves" />
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section class="band band--warm" id="subtopics">
+      <div class="container">
+        <h2 class="display-light" style="margin-bottom:24px;">Explore subtopics</h2>
+
+        <div class="subtopic-item">
+          <button type="button" class="subtopic-trigger" onclick="this.parentElement.classList.toggle('is-open')">
+            <span>Fixed income model portfolios</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div class="subtopic-panel">
+            Explore treasury, investment-grade corporate, and municipal ladders engineered to stabilize equity volatility, target predictable income distributions, and optimize tax-equivalent yield.
+          </div>
+        </div>
+
+        <div class="subtopic-item">
+          <button type="button" class="subtopic-trigger" onclick="this.parentElement.classList.toggle('is-open')">
+            <span>How model portfolios can transform your practice</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div class="subtopic-panel">
+            Standardizing core investment sleeves across client tiers frees advisor capacity for high-touch retirement cash-flow modeling, executive stock option strategy, and multi-generational estate planning.
+          </div>
+        </div>
+
+        <div class="subtopic-item">
+          <button type="button" class="subtopic-trigger" onclick="this.parentElement.classList.toggle('is-open')">
+            <span>Tax-managed transitions &amp; direct indexing</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div class="subtopic-panel">
+            Stage concentrated legacy holdings into diversified model allocations within an annual capital-gains budget while harvesting offsetting tax losses automatically.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 12. EDITORIAL FOOTER (Screenshot 10) ==================== -->
+  <footer class="site-footer" id="footer">
     <div class="container">
-      <div class="section-header">
-        <span class="section-badge">Thought Leadership</span>
-        <h2 class="section-title">Financial Insights</h2>
-        <p class="section-desc">Educational whitepapers, retirement guides, and wealth management strategies.</p>
-      </div>
-
-      <div class="insights-grid">
-        <div class="insight-card">
-          <div class="insight-tag">Retirement Planning</div>
-          <h4 class="insight-title">The Sequence of Returns Risk in Early Retirement</h4>
-          <p class="insight-desc">How market downturns in your first 5 years of retirement impact portfolio survivability, and how buffer assets mitigate this risk.</p>
-        </div>
-
-        <div class="insight-card">
-          <div class="insight-tag">Investment Fundamentals</div>
-          <h4 class="insight-title">Why Market Timing Consistently Fails Long-Term Investors</h4>
-          <p class="insight-desc">Examining 50 years of S&P 500 returns and the devastating compounding cost of missing the market's 10 best trading days.</p>
-        </div>
-
-        <div class="insight-card">
-          <div class="insight-tag">Tax Strategies</div>
-          <h4 class="insight-title">Strategic Roth Conversions During Low-Income Years</h4>
-          <p class="insight-desc">How executive career gaps, early retirement bridges, or market dips create generational tax arbitrage windows.</p>
-        </div>
-
-        <div class="insight-card">
-          <div class="insight-tag">Estate & Legacy</div>
-          <h4 class="insight-title">Revocable Living Trusts vs Wills: Protecting Privacy</h4>
-          <p class="insight-desc">Why high-net-worth families utilize living trusts to avoid costly public probate and ensure seamless multi-generational transfer.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 08. FAQ -->
-  <section class="section" id="faq">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">Clear Clarity</span>
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-desc">Transparent answers regarding our fiduciary standard, fee structure, and client relationships.</p>
-      </div>
-
-      <div class="faq-container">
-        <div class="faq-item active">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            What does it mean that WealthVista is a Fiduciary?
-            <span>+</span>
-          </button>
-          <div class="faq-a">
-            As a Registered Investment Advisor (RIA), we are legally bound to the fiduciary standard. This means we are required by law to put your interests ahead of our own at all times. We do not sell proprietary products, accept third-party commissions, or earn referral kickbacks.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            How are your advisory fees structured?
-            <span>+</span>
-          </button>
-          <div class="faq-a">
-            We charge a transparent, tiered percentage fee based on Assets Under Management (AUM), starting at 0.85% annually and scaling down as your portfolio grows. There are no hidden trading charges or termination fees.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            What is your typical client portfolio size?
-            <span>+</span>
-          </button>
-          <div class="faq-a">
-            Our private wealth practice typically works with individuals and families who have $500,000 or more in investable assets. We also offer specialized fixed-fee financial planning arrangements for emerging high-income professionals.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            Where are my funds held?
-            <span>+</span>
-          </button>
-          <div class="faq-a">
-            Your assets are held in your name at Charles Schwab or Fidelity Institutional. WealthVista has limited trading authority to manage your portfolio according to your approved investment policy statement, but cannot withdraw funds.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09. CONSULTATION CTA -->
-  <section class="section" id="consultation">
-    <div class="container">
-      <div class="consult-banner">
+      <div class="footer-top">
         <div>
-          <span class="section-badge" style="color: var(--color-gold);">Complimentary Strategy Call</span>
-          <h3 style="font-family: var(--font-serif); font-size: clamp(2.4rem, 4vw, 3.4rem); margin-bottom: 16px;">Schedule a Confidential Consultation</h3>
-          <p style="color: var(--color-slate-light); font-size: 1.05rem; line-height: 1.7; margin-bottom: 24px;">
-            Take the first step toward lifelong financial clarity. Meet with a Principal Advisor to review your current portfolio, retirement trajectory, and tax minimization opportunities.
-          </p>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.95rem; color: #fff;">
-            <li>✓ 30-Minute introductory discovery video call</li>
-            <li>✓ High-level review of your current asset allocation</li>
-            <li>✓ Zero sales pressure or product pitches</li>
+          <span class="brand-word" style="font-size:1.7rem;">Voloris</span>
+          <div class="footer-contact-row">
+            <a href="tel:8005552798" class="footer-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>800-555-2798</span>
+            </a>
+            <button type="button" class="footer-contact-item" onclick="openContactModal('Advisor Support Desk')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Contact us</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="font-size:0.9rem; color:var(--ink-muted);">
+          <button type="button" class="inline-crimson-link" onclick="openInfoModal('Tax Center', 'Access tax-loss harvesting guides, municipal bond state-tax equivalents, and year-end distribution schedules.')">Tax center</button>
+          <span> — Your source for important tax information on all Voloris fiduciary investment strategies.</span>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h4>Investments &amp; models</h4>
+          <ul>
+            <li><a href="#our-models">View all investments</a></li>
+            <li><a href="#our-models">Why model portfolios?</a></li>
+            <li><button type="button" onclick="openModelModal('multiasset')">Multiasset Models</button></li>
+            <li><button type="button" onclick="openModelModal('fixed-income')">Fixed income</button></li>
+            <li><button type="button" onclick="openModelModal('custom')">Personalized indexing</button></li>
           </ul>
         </div>
-
-        <div class="consult-form-box">
-          <form id="consultForm" onsubmit="handleConsultSubmit(event)">
-            <div class="form-group">
-              <label class="form-label">Full Name *</label>
-              <input type="text" class="form-control" placeholder="e.g. Eleanor Vance" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Email Address *</label>
-              <input type="email" class="form-control" placeholder="eleanor@email.com" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Approximate Investable Assets</label>
-              <select class="form-control">
-                <option>$500,000 – $1,000,000</option>
-                <option>$1,000,000 – $3,000,000</option>
-                <option>$3,000,000 – $10,000,000+</option>
-                <option>Business Owner Seeking Exit Strategy</option>
-              </select>
-            </div>
-            <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 10px;">Request Introductory Call ✦</button>
-          </form>
-          <div id="consultSuccess" style="display: none; margin-top: 15px; color: var(--color-gold); text-align: center; font-weight: 700; font-size: 0.9rem;">
-            ✓ Consultation request received. Arthur Vance's executive assistant will reach out with calendar times.
-          </div>
+        <div>
+          <h4>Insights</h4>
+          <ul>
+            <li><a href="#insights">View all insights</a></li>
+            <li><button type="button" onclick="openInsightModal()">Economy &amp; markets</button></li>
+            <li><a href="#approach">Portfolio construction</a></li>
+            <li><a href="#getting-started">Client relationships</a></li>
+            <li><button type="button" onclick="openSubscribeModal()">Subscribe</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="#benefits">Portfolio analytics</a></li>
+            <li><button type="button" onclick="openCompareModal()">Fund Comparison Tool</button></li>
+            <li><button type="button" onclick="openModelModal('multiasset')">Find similar funds</button></li>
+            <li><button type="button" onclick="openContactModal('Partner with Portfolio Solutions')">Partner with Portfolio Solutions</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Advisor's Alpha</h4>
+          <ul>
+            <li><a href="#overview">Advisor's Alpha overview</a></li>
+            <li><a href="#benefits">Wealth management center</a></li>
+            <li><a href="#getting-started">Conversation Studio</a></li>
+            <li><button type="button" onclick="openInfoModal('Behavioral Coaching', 'Structured communication playbooks for navigating market drawdowns with clients.')">Behavioral coaching</button></li>
+          </ul>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="brand-logo" style="color: #fff;">
-          Wealth<span style="color: var(--color-gold);">Vista</span>
-        </div>
-        <p>Fee-only fiduciary wealth management, comprehensive retirement modeling, and estate coordination for individuals and families.</p>
-      </div>
-
-      <div>
-        <h4 class="footer-title">Services</h4>
-        <ul class="footer-links">
-          <li><a href="#services">Investment Management</a></li>
-          <li><a href="#services">Retirement Roadmaps</a></li>
-          <li><a href="#services">Tax-Efficient Strategies</a></li>
-          <li><a href="#services">Estate Coordination</a></li>
-          <li><a href="#services">Business Owner Advisory</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="footer-title">About & Process</h4>
-        <ul class="footer-links">
-          <li><a href="#approach">Our Fiduciary Philosophy</a></li>
-          <li><a href="#process">5-Step Planning Process</a></li>
-          <li><a href="#advisor">Meet Arthur Vance, CFA</a></li>
-          <li><a href="#insights">Financial Insights</a></li>
-          <li><a href="#faq">Client FAQs</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="footer-title">Headquarters</h4>
-        <p style="color: var(--color-slate-light); font-size: 0.9rem; line-height: 1.8;">
-          750 Wealth Tower, 42nd Floor<br>
-          Financial District, Boston, MA 02110<br>
-          <strong style="color: #fff;">Direct Line:</strong> <a href="tel:18005559898" style="color: var(--color-gold);">+1 (800) 555-9898</a><br>
-          <a href="mailto:fiduciary@wealthvista.com" style="color: var(--color-slate-light);">fiduciary@wealthvista.com</a>
-        </p>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <div>© 2026 WealthVista Fiduciary Advisors LLC. Member FINRA/SIPC. All rights reserved.</div>
-      <div style="display: flex; gap: 24px;">
-        <a href="#services">Services</a>
-        <a href="#approach">Approach</a>
-        <a href="#insights">Insights</a>
-        <a href="#faq">Disclosures</a>
-        <a href="#consultation">Contact</a>
+    <div class="footer-legal-band">
+      <div class="container">
+        <p style="margin-bottom:8px;">All investing is subject to risk including the possible loss of the money you invest. Diversification does not ensure a profit or protect against a loss.</p>
+        <p>© 2026 Voloris Advisors LLC. Registered Fiduciary Investment Advisor. Theme 1: Editorial Elegance.</p>
       </div>
     </div>
   </footer>
 
+  <!-- Right Vertical Feedback Tab -->
+  <button type="button" class="feedback-tab" onclick="openContactModal('Page Feedback')">Feedback</button>
+
+  <!-- ==================== MODAL DIALOG ==================== -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if (event.target === this) closeModal()">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modalTag" style="margin-bottom:4px;">Voloris Advisors</span>
+          <h3 id="modalTitle">Details</h3>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close dialog" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    function toggleMenu() {
+    const MODEL_DATA = {
+      multiasset: {
+        tag: 'Multiasset Models',
+        title: 'Globally Diversified Multiasset Models',
+        desc: 'Core equity/bond allocations spanning 20/80 Income, 60/40 Balanced, and 80/20 Growth sleeves built with institutional index ETFs.',
+        items: [
+          'Weighted average expense ratio: 0.06% – 0.09%',
+          'Automatic threshold & annual strategic rebalancing',
+          'Broad US, Developed International & Emerging Market exposure',
+          'Available across major RIA custodians with zero platform overlay fee'
+        ]
+      },
+      'fixed-income': {
+        tag: 'Fixed Income Models',
+        title: 'Capital Preservation & Active Total Return Bond Models',
+        desc: 'Single-asset-class fixed income sleeves engineered to pair cleanly with client equity holdings or standalone liquidity buckets.',
+        items: [
+          'Core Total Bond, Short-Duration Liquidity & Tax-Exempt Municipal sleeves',
+          'Duration & credit-quality discipline anchored to Treasury curves',
+          'Tax-equivalent yield comparison tools for high-bracket clients',
+          'Low turnover designed to minimize unintended capital gains'
+        ]
+      },
+      custom: {
+        tag: 'Custom Models',
+        title: 'Custom & Tax-Managed Indexing Models',
+        desc: 'Tailored asset allocation, legacy concentrated-stock transition budgets, and values-aligned tilts delivered at institutional scale.',
+        items: [
+          'Custom capital-gains transition budgets for existing client holdings',
+          'Automated daily tax-loss harvesting at lot level',
+          'Advisor-directed tilt & sector exclusion controls',
+          'Dedicated portfolio consulting desk for practices over $50M AUM'
+        ]
+      }
+    };
+
+    const SEARCH_ITEMS = [
+      { tag: 'Models', title: 'Multiasset Model Portfolios', fn: "openModelModal('multiasset')" },
+      { tag: 'Models', title: 'Fixed Income Model Portfolios', fn: "openModelModal('fixed-income')" },
+      { tag: 'Models', title: 'Custom & Tax-Managed Models', fn: "openModelModal('custom')" },
+      { tag: 'Benefits', title: '80% Fee Savings Estimator (0.08% avg)', fn: "document.getElementById('benefits').scrollIntoView({behavior:'smooth'})" },
+      { tag: 'Approach', title: 'Strategic vs. Dynamic Portfolio Matrix', fn: "document.getElementById('approach').scrollIntoView({behavior:'smooth'})" },
+      { tag: 'Insights', title: 'Capital Preservation & Active Total Return', fn: 'openInsightModal()' },
+      { tag: 'Guide', title: 'Getting Started Video Briefing', fn: 'openWalkthroughModal()' }
+    ];
+
+    /* ==================== DROPDOWNS, AUDIENCE & MOBILE DRAWER ==================== */
+    const navItems = Array.from(document.querySelectorAll('[data-nav-dd]'));
+
+    function closeNavDropdowns(except = null) {
+      navItems.forEach((item) => {
+        if (item !== except) {
+          item.classList.remove('is-open');
+          const btn = item.querySelector('.nav-trigger');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    navItems.forEach((item) => {
+      const btn = item.querySelector('.nav-trigger');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !item.classList.contains('is-open');
+        closeNavDropdowns(open ? item : null);
+        item.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      item.querySelectorAll('[data-close-dd]').forEach((el) => {
+        el.addEventListener('click', () => closeNavDropdowns());
+      });
+    });
+
+    function toggleAudienceMenu(e) {
+      e.stopPropagation();
+      const wrap = document.getElementById('audienceWrap');
+      const open = wrap.classList.toggle('is-open');
+      document.getElementById('audienceBtn').setAttribute('aria-expanded', String(open));
+    }
+
+    function selectAudience(label, btn, fromDrawer = false) {
+      document.getElementById('audienceLabel').textContent = label;
+      document.getElementById('heroAudienceTag').textContent = `${label} · Fiduciary Desk`;
+      document.getElementById('audienceWrap').classList.remove('is-open');
+      document.getElementById('audienceBtn').setAttribute('aria-expanded', 'false');
+
+      document.querySelectorAll('.audience-opt').forEach((opt) => {
+        const active = opt.firstElementChild.textContent === label;
+        opt.classList.toggle('is-active', active);
+        opt.lastElementChild.textContent = active ? '✓' : '';
+      });
+      document.querySelectorAll('.drawer-aud-btn').forEach((b) => {
+        b.classList.toggle('is-active', label.toLowerCase().includes(b.textContent.toLowerCase()));
+      });
+      if (!fromDrawer) showToast(`Switched view to ${label}`);
+    }
+
+    function toggleDrawerAcc(btn) {
+      const card = btn.parentElement;
+      const open = card.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    function toggleDrawer(open) {
       const drawer = document.getElementById('mobileDrawer');
-      drawer.classList.toggle('open');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const btn = document.getElementById('hamburgerBtn');
+      drawer.classList.toggle('is-open', open);
+      backdrop.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      btn.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('no-scroll', open);
     }
-    document.getElementById('mobileMenuBtn').addEventListener('click', toggleMenu);
 
-    function toggleFaq(btn) {
-      btn.parentElement.classList.toggle('active');
+    function toggleSearch(force) {
+      const panel = document.getElementById('searchPanel');
+      const btn = document.getElementById('searchToggleBtn');
+      const open = typeof force === 'boolean' ? force : !panel.classList.contains('is-open');
+      closeNavDropdowns();
+      panel.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        renderSearchHits(document.getElementById('searchInput').value);
+        setTimeout(() => document.getElementById('searchInput').focus(), 40);
+      }
     }
 
-    function handleConsultSubmit(e) {
-      e.preventDefault();
-      document.getElementById('consultSuccess').style.display = 'block';
-      setTimeout(() => {
-        document.getElementById('consultForm').reset();
-      }, 1000);
+    function renderSearchHits(query) {
+      const q = (query || '').trim().toLowerCase();
+      const hits = SEARCH_ITEMS.filter((i) => !q || `${i.tag} ${i.title}`.toLowerCase().includes(q));
+      const box = document.getElementById('searchHits');
+      if (!hits.length) {
+        box.innerHTML = `<p style="color:var(--ink-muted);font-size:0.88rem;">No matching topics for "${query.replace(/[<>]/g, '')}".</p>`;
+        return;
+      }
+      box.innerHTML = hits.map((h) => `
+        <button type="button" class="search-hit" onclick="toggleSearch(false); ${h.fn}">
+          <small>${h.tag}</small>
+          <strong>${h.title}</strong>
+        </button>
+      `).join('');
     }
+
+    /* ==================== INTERACTIVE LOW-COST SAVINGS CALCULATOR ==================== */
+    function setSavingsAmount(amount, btn) {
+      document.querySelectorAll('.calc-preset-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+
+      const scale = amount / 250000;
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+      const shortAmt = amount >= 1000000 ? `$${(amount / 1000000).toFixed(amount % 1000000 === 0 ? 0 : 1)}M` : `$${Math.round(amount / 1000)}K`;
+
+      const save30 = 132440 * scale;
+      const ind30 = 166504 * scale;
+      const wv30 = 34064 * scale;
+
+      const save20 = 51147 * scale;
+      const ind20 = 63247 * scale;
+      const wv20 = 12100 * scale;
+
+      const save10 = 14408 * scale;
+      const ind10 = 18021 * scale;
+      const wv10 = 3213 * scale;
+
+      document.getElementById('spotlightAmt').textContent = fmt(amount);
+      document.getElementById('benefitSummaryAmt').textContent = shortAmt;
+      document.getElementById('benefitSummarySave').textContent = `$${Math.round(save30 / 1000)}K (${fmt(save30)})`;
+
+      document.getElementById('save30Val').textContent = fmt(save30);
+      document.getElementById('cost30Ind').textContent = `Industry cost ${fmt(ind30)}`;
+      document.getElementById('cost30Wv').textContent = `Voloris cost ${fmt(wv30)}`;
+
+      document.getElementById('save20Val').textContent = fmt(save20);
+      document.getElementById('cost20Ind').textContent = `Industry cost ${fmt(ind20)}`;
+      document.getElementById('cost20Wv').textContent = `Voloris cost ${fmt(wv20)}`;
+
+      document.getElementById('save10Val').textContent = fmt(save10);
+      document.getElementById('cost10Ind').textContent = `Industry cost ${fmt(ind10)}`;
+      document.getElementById('cost10Wv').textContent = `Voloris cost ${fmt(wv10)}`;
+    }
+
+    /* ==================== MODALS ==================== */
+    function openModal(tag, title, bodyHtml) {
+      document.getElementById('modalTag').textContent = tag;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      document.getElementById('modalOverlay').classList.add('is-open');
+      document.body.classList.add('no-scroll');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('is-open');
+      if (!document.getElementById('mobileDrawer').classList.contains('is-open')) {
+        document.body.classList.remove('no-scroll');
+      }
+    }
+
+    function openModelModal(key) {
+      const m = MODEL_DATA[key] || MODEL_DATA.multiasset;
+      openModal(m.tag, m.title, `
+        <p style="color:var(--ink-muted); margin-bottom:14px;">${m.desc}</p>
+        <ul class="modal-checklist">${m.items.map((i) => `<li>${i}</li>`).join('')}</ul>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-dark-pill" onclick="openContactModal('${m.title}')">Request Model Fact Sheet →</button>
+          <button type="button" class="btn-outline-pill" onclick="closeModal()">Close</button>
+        </div>
+      `);
+    }
+
+    function openCompareModal() {
+      openModal('Portfolio Comparator', 'Compare Model Allocations & Fee Structure', `
+        <p style="color:var(--ink-muted); margin-bottom:16px;">Side-by-side summary across Voloris core model sleeves:</p>
+        <div style="display:grid; gap:10px; margin-bottom:20px;">
+          <div style="padding:12px 14px; border:1px solid var(--border); background:var(--surface-tint);">
+            <strong>Multiasset Balanced (60/40)</strong>
+            <div style="font-size:0.84rem; color:var(--ink-muted);">Expense Ratio: 0.08% · Strategic Annual Rebalance · Global Equity + Core Bond</div>
+          </div>
+          <div style="padding:12px 14px; border:1px solid var(--border); background:var(--surface-tint);">
+            <strong>Fixed Income Capital Preservation</strong>
+            <div style="font-size:0.84rem; color:var(--ink-muted);">Expense Ratio: 0.07% · Short/Intermediate Treasury &amp; IG Credit</div>
+          </div>
+          <div style="padding:12px 14px; border:1px solid var(--border); background:var(--surface-tint);">
+            <strong>Custom Direct-Indexed Core</strong>
+            <div style="font-size:0.84rem; color:var(--ink-muted);">Expense Ratio: 0.11% · Lot-Level Tax-Loss Harvesting &amp; ESG/Tilt Controls</div>
+          </div>
+        </div>
+        <button type="button" class="btn-dark-pill" onclick="openContactModal('Model Portfolio Comparison')">Schedule Strategy Review →</button>
+      `);
+    }
+
+    function openWalkthroughModal() {
+      openModal('Getting Started · Video Briefing', 'Implementing Model Portfolios in 3 Steps', `
+        <p style="color:var(--ink-muted); margin-bottom:14px;">Presented by Pat Moore, Senior Model Portfolio Strategist:</p>
+        <ul class="modal-checklist">
+          <li><strong>Step 1 — Map Client Risk Tiers:</strong> Match household time horizons to 20/80 through 100/0 sleeves.</li>
+          <li><strong>Step 2 — Tax-Managed Transition:</strong> Establish an annual capital gains budget for legacy positions.</li>
+          <li><strong>Step 3 — Automate Rebalancing:</strong> Enable custodian model drift alerts and quarterly fee reporting.</li>
+        </ul>
+        <button type="button" class="btn-dark-pill" onclick="openContactModal('Onboarding Walkthrough')">Request Custodian Setup Guide →</button>
+      `);
+    }
+
+    function openInsightModal() {
+      openModal('Product News · Fixed Income', 'New fixed income model portfolios: Capital preservation and active total return', `
+        <p style="color:var(--ink-muted); margin-bottom:12px;">Fixed income markets now offer compelling real yields alongside renewed diversification benefits against equity drawdowns.</p>
+        <p style="color:var(--ink-muted); margin-bottom:18px;">Our two newly launched sleeves—Capital Preservation Short Duration and Active Total Return—give advisors targeted duration control with institutional pricing averaging under 0.09%.</p>
+        <button type="button" class="btn-dark-pill" onclick="openSubscribeModal()">Subscribe for Quarterly Briefings →</button>
+      `);
+    }
+
+    function openInfoModal(title, text) {
+      openModal('Voloris Resources', title, `<p style="color:var(--ink-muted); margin-bottom:20px;">${text}</p><button type="button" class="btn-dark-pill" onclick="closeModal()">Done</button>`);
+    }
+
+    function openContactModal(topic) {
+      openModal('Advisor Desk', topic || 'Contact Voloris Advisors', `
+        <form onsubmit="event.preventDefault(); closeModal(); showToast('Request received — an advisor strategist will reply within 1 business day.');">
+          <div class="modal-field"><label for="mName">Full Name</label><input id="mName" type="text" required placeholder="e.g. Morgan Ellis, CFP" /></div>
+          <div class="modal-field"><label for="mEmail">Work Email</label><input id="mEmail" type="email" required placeholder="advisor@firm.com" /></div>
+          <div class="modal-field"><label for="mMsg">Notes / AUM Context</label><textarea id="mMsg" rows="3" required placeholder="Share custodian platform or model inquiry..."></textarea></div>
+          <button type="submit" class="btn-dark-pill" style="width:100%;">Submit Request →</button>
+        </form>
+      `);
+    }
+
+    function openSubscribeModal() {
+      openModal('Model Updates', 'Subscribe to Voloris Model Briefings', `
+        <p style="color:var(--ink-muted); margin-bottom:14px;">Receive monthly allocation commentary, rebalance notices, and 10-year capital market outlook summaries.</p>
+        <form onsubmit="event.preventDefault(); closeModal(); showToast('Subscribed to Voloris model updates.');">
+          <div class="modal-field"><label for="subEmail">Advisor Email</label><input id="subEmail" type="email" required placeholder="name@advisoryfirm.com" /></div>
+          <button type="submit" class="btn-signin-pill" style="width:100%; padding:12px 18px; font-size:0.9rem;">Subscribe</button>
+        </form>
+      `);
+    }
+
+    function openSignInModal(mode) {
+      const isReg = mode === 'register';
+      openModal('Advisor Portal', isReg ? 'Register Your Advisory Practice' : 'Sign in to Voloris Advisors', `
+        <form onsubmit="event.preventDefault(); closeModal(); showToast('${isReg ? 'Practice registration request submitted.' : 'Signed in to Advisor Preview Workspace.'}');">
+          ${isReg ? '<div class="modal-field"><label for="firmName">Advisory Firm / RIA Name</label><input id="firmName" type="text" required placeholder="Firm LLC" /></div>' : ''}
+          <div class="modal-field"><label for="loginEmail">Advisor Email</label><input id="loginEmail" type="email" required placeholder="name@firm.com" /></div>
+          <div class="modal-field"><label for="loginPass">Password</label><input id="loginPass" type="password" required placeholder="••••••••" /></div>
+          <button type="submit" class="btn-signin-pill" style="width:100%; padding:12px 18px; font-size:0.9rem;">${isReg ? 'Create Advisor Account' : 'Sign in'}</button>
+        </form>
+      `);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2800);
+    }
+
+    /* ==================== SCROLL SPY & GLOBAL EVENTS ==================== */
+    const subnavLinks = Array.from(document.querySelectorAll('.subnav-link'));
+    const trackedSections = subnavLinks.map((l) => document.getElementById(l.dataset.sec)).filter(Boolean);
+
+    function onScroll() {
+      const y = window.scrollY;
+      document.getElementById('siteHeader').classList.toggle('is-scrolled', y > 10);
+
+      let current = 'overview';
+      trackedSections.forEach((sec) => {
+        if (y + 180 >= sec.offsetTop) current = sec.id;
+      });
+      subnavLinks.forEach((l) => {
+        const active = l.dataset.sec === current;
+        l.classList.toggle('is-active', active);
+        if (active && window.innerWidth <= 700 && l.parentElement) {
+          l.parentElement.scrollLeft = Math.max(0, l.offsetLeft - 16);
+        }
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1024 && document.getElementById('mobileDrawer').classList.contains('is-open')) {
+        toggleDrawer(false);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-nav-dd]')) closeNavDropdowns();
+      if (!e.target.closest('#audienceWrap')) {
+        document.getElementById('audienceWrap').classList.remove('is-open');
+        document.getElementById('audienceBtn').setAttribute('aria-expanded', 'false');
+      }
+      if (!e.target.closest('#siteHeader') && document.getElementById('searchPanel').classList.contains('is-open')) {
+        toggleSearch(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeNavDropdowns();
+        toggleSearch(false);
+        toggleDrawer(false);
+        closeModal();
+      }
+    });
   </script>
 </body>
 </html>

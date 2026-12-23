@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Polaris Properties Canada — AI Clinical Real Estate Advisory &amp; MLS® Listings</title>
+  <meta name="description" content="Polaris Properties is Canada's AI-assisted modern clinical real estate brokerage. Explore verified residential, commercial, and land listings across Toronto, Vancouver, Calgary, Montréal, and Ottawa." />
+  <meta name="theme-color" content="#0B1F3A" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Quick Clinical Page Reveal -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-mark">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 4L28.5 19.5L44 24L28.5 28.5L24 44L19.5 28.5L4 24L19.5 19.5L24 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+          <circle cx="24" cy="24" r="4" fill="#C81E2B" />
+        </svg>
+      </div>
+      <span class="loader-label">POLARIS AI • CANADA REALTY</span>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Top Clinical Utility Bar -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <div class="top-left">
+        <a href="mailto:advisory@polarisproperties.ca" class="top-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>advisory@polarisproperties.ca</span>
+        </a>
+        <span class="top-divider hide-sm" aria-hidden="true"></span>
+        <a href="tel:+14165550194" class="top-link hide-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+1 (416) 555-0194</span>
+        </a>
+        <span class="top-divider hide-md" aria-hidden="true"></span>
+        <span class="top-badge hide-md">
+          <span class="pulse-dot"></span>
+          <span data-i18n="top.canadaLicensed">CREA MLS® &amp; RECO Verified Brokerage</span>
+        </span>
+      </div>
+
+      <div class="top-right">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        </div>
+        <a href="#quick-enquiry" class="top-cta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          <span data-i18n="top.sendEmail">Send Enquiry</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Canadian Market Ticker -->
+  <div class="market-ticker" aria-label="Canadian Real Estate Benchmark Ticker">
+    <div class="ticker-track">
+      <div class="ticker-items">
+        <span class="ticker-item"><strong class="tk-city">TORONTO (GTA)</strong> Benchmark $1,118,400 CAD <em class="tk-up">▲ +2.8% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">VANCOUVER (GVA)</strong> Benchmark $1,204,900 CAD <em class="tk-up">▲ +3.1% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">CALGARY (CREB)</strong> Benchmark $594,200 CAD <em class="tk-up">▲ +6.4% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">MONTRÉAL (CMA)</strong> Benchmark $548,700 CAD <em class="tk-up">▲ +4.2% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">OTTAWA (OREB)</strong> Benchmark $652,100 CAD <em class="tk-up">▲ +2.1% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">HALIFAX (NSAR)</strong> Benchmark $569,800 CAD <em class="tk-up">▲ +5.1% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">POLARIS AI PULSE</strong> 98.6% AVM Confidence <em class="tk-neutral">BoC 3.25%</em></span>
+      </div>
+      <div class="ticker-items" aria-hidden="true">
+        <span class="ticker-item"><strong class="tk-city">TORONTO (GTA)</strong> Benchmark $1,118,400 CAD <em class="tk-up">▲ +2.8% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">VANCOUVER (GVA)</strong> Benchmark $1,204,900 CAD <em class="tk-up">▲ +3.1% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">CALGARY (CREB)</strong> Benchmark $594,200 CAD <em class="tk-up">▲ +6.4% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">MONTRÉAL (CMA)</strong> Benchmark $548,700 CAD <em class="tk-up">▲ +4.2% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">OTTAWA (OREB)</strong> Benchmark $652,100 CAD <em class="tk-up">▲ +2.1% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">HALIFAX (NSAR)</strong> Benchmark $569,800 CAD <em class="tk-up">▲ +5.1% YoY</em></span>
+        <span class="ticker-item"><strong class="tk-city">POLARIS AI PULSE</strong> 98.6% AVM Confidence <em class="tk-neutral">BoC 3.25%</em></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Clinical Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Polaris Properties Canada Home">
+        <div class="brand-emblem">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="9" fill="#0B1F3A" />
+            <path d="M9 28V17L20 9L31 17V28" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M20 11L21.9 16.1L27 18L21.9 19.9L20 25L18.1 19.9L13 18L18.1 16.1L20 11Z" fill="#C81E2B" />
+            <line x1="7" y1="31" x2="33" y2="31" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-name">Polaris <strong>Properties</strong></span>
+          <span class="brand-sub">CANADA • AI CLINICAL REALTY</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-i18n="nav.home">Home</a></li>
+          <li><a href="#listings" class="nav-link" data-i18n="nav.listings">Listings</a></li>
+          <li><a href="#ai-studio" class="nav-link nav-ai-link" data-i18n="nav.ai">Polaris AI</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="nav-link nav-drop-btn" aria-expanded="false">
+              <span data-i18n="nav.services">Services</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-dropdown">
+              <a href="#services" data-service-jump="brokerage">Real Estate Brokerage</a>
+              <a href="#services" data-service-jump="management">Property Management</a>
+              <a href="#services" data-service-jump="consultation">Real Estate Advisory</a>
+              <a href="#services" data-service-jump="commercial">Commercial &amp; Land</a>
+              <a href="#services" data-service-jump="staging">Architectural Staging</a>
+              <a href="#services" data-service-jump="relocation">Cross-Canada Relocation</a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <button type="button" class="nav-link nav-drop-btn" aria-expanded="false">
+              <span data-i18n="nav.sell">Sell / Post</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-dropdown">
+              <a href="#wizard" data-wizard-tab="sell">Sell a Residential Home</a>
+              <a href="#wizard" data-wizard-tab="sell">List Commercial / Land</a>
+              <a href="#wizard" data-wizard-tab="requirement">Post Buyer Requirement</a>
+              <a href="#calculators" data-calc-tab="proceeds">Seller Net Proceeds Tool</a>
+            </div>
+          </li>
+          <li><a href="#about" class="nav-link" data-i18n="nav.profile">Profile</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="nav-link nav-drop-btn" aria-expanded="false">
+              <span data-i18n="nav.more">Tools</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-dropdown">
+              <a href="#market-intel">Canadian Market Pulse</a>
+              <a href="#calculators" data-calc-tab="mortgage">Mortgage &amp; CMHC Calculator</a>
+              <a href="#calculators" data-calc-tab="area">Area Converter (Sq.Ft / m²)</a>
+              <a href="#reviews">Verified Client Reviews</a>
+              <a href="#contact-hub">Canadian Offices</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openSearchModal" aria-label="Search Properties (Ctrl+K)" title="Search MLS® &amp; Listings (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn saved-btn" id="openSavedDrawer" aria-label="Saved Properties">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="saved-badge" id="savedCountBadge">0</span>
+        </button>
+
+        <a href="#ai-studio" class="btn btn-primary btn-sm hide-xs">
+          <span data-i18n="nav.bookAudit">AI Valuation</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile & Tablet Responsive Slide-Out Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <div class="brand-copy">
+        <span class="brand-name">Polaris <strong>Properties</strong></span>
+        <span class="brand-sub">CANADA • AI CLINICAL</span>
+      </div>
+      <button type="button" class="close-drawer" id="closeMobileDrawer" aria-label="Close Menu">&times;</button>
+    </div>
+    <div class="mobile-drawer-body">
+      <div class="md-lang-row">
+        <span>Language / Langue</span>
+        <div class="lang-switch md-lang-switch" role="group" aria-label="Mobile Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        </div>
+      </div>
+
+      <a href="#home" class="m-link">Home</a>
+      <a href="#listings" class="m-link">Featured Canadian Listings</a>
+      <a href="#ai-studio" class="m-link m-link-ai">✦ Polaris AI™ Match &amp; Valuation</a>
+      <a href="#market-intel" class="m-link">Canadian Market Pulse</a>
+
+      <div class="m-accordion">
+        <button type="button" class="m-acc-btn" aria-expanded="false">
+          <span>Our Services</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="m-acc-panel" hidden>
+          <a href="#services" class="m-sublink" data-service-jump="brokerage">Real Estate Brokerage</a>
+          <a href="#services" class="m-sublink" data-service-jump="management">Property Management</a>
+          <a href="#services" class="m-sublink" data-service-jump="consultation">Real Estate Advisory</a>
+          <a href="#services" class="m-sublink" data-service-jump="commercial">Commercial &amp; Land</a>
+          <a href="#services" class="m-sublink" data-service-jump="staging">Architectural Staging</a>
+        </div>
+      </div>
+
+      <div class="m-accordion">
+        <button type="button" class="m-acc-btn" aria-expanded="false">
+          <span>Calculators &amp; Tools</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="m-acc-panel" hidden>
+          <a href="#calculators" class="m-sublink" data-calc-tab="mortgage">Mortgage &amp; CMHC Calculator</a>
+          <a href="#calculators" class="m-sublink" data-calc-tab="area">Area Converter (Sq.Ft / m²)</a>
+          <a href="#calculators" class="m-sublink" data-calc-tab="proceeds">Seller Net Proceeds</a>
+        </div>
+      </div>
+
+      <a href="#wizard" class="m-link" data-wizard-tab="sell">Sell Property</a>
+      <a href="#wizard" class="m-link" data-wizard-tab="requirement">Post Requirement</a>
+      <a href="#about" class="m-link">About Polaris Profile</a>
+      <a href="#reviews" class="m-link">Client Reviews</a>
+      <a href="#quick-enquiry" class="m-link">Quick Enquiry</a>
+
+      <div class="mobile-drawer-cta">
+        <a href="#ai-studio" class="btn btn-primary btn-full m-link-close">Run AI Home Valuation</a>
+        <a href="tel:+14165550194" class="btn btn-outline-navy btn-full">Call +1 (416) 555-0194</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="mainContent">
+    <!-- ==================== 1. HERO SHOWCASE & AI CLINICAL SEARCH ==================== -->
+    <section class="hero" id="home">
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide active" data-slide="0">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=85" alt="Modern glass residential estate in Oakville, Ontario" />
+        </div>
+        <div class="hero-slide" data-slide="1">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85" alt="Coal Harbour penthouse interior overlooking Vancouver waterfront" />
+        </div>
+        <div class="hero-slide" data-slide="2">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=85" alt="Architectural modern home in Mount Royal, Calgary" />
+        </div>
+        <div class="hero-slide" data-slide="3">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85" alt="Executive family residence in Rockcliffe Park, Ottawa" />
+        </div>
+      </div>
+
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+      <div class="ai-aurora-orb orb-1" aria-hidden="true"></div>
+      <div class="ai-aurora-orb orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="clinical-pill ai-pill reveal-hero">
+              <span class="ai-spark" aria-hidden="true">✦</span>
+              <span class="pill-dot"></span>
+              <span class="pill-text" data-i18n="hero.pill">CANADA'S CLINICAL REAL ESTATE PLATFORM • ON • BC • AB • QC</span>
+            </div>
+
+            <h1 class="hero-title reveal-hero" data-i18n="hero.title">
+              AI-Driven Precision Across <span class="text-gradient">Canada's Prime</span> Markets.
+            </h1>
+
+            <p class="hero-subtitle reveal-hero" data-i18n="hero.subtitle">
+              Residential estates, urban penthouses, and institutional commercial land powered by Polaris AI™ clinical valuation, RECO/BCFSA compliance, and end-to-end digital closing.
+            </p>
+
+            <div class="hero-ctas reveal-hero">
+              <a href="#listings" class="btn btn-primary btn-lg btn-shimmer">
+                <span data-i18n="hero.exploreBtn">Explore Canadian Listings</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#ai-studio" class="btn btn-ai-glow btn-lg">
+                <span class="ai-spark-btn" aria-hidden="true">✦</span>
+                <span data-i18n="hero.aiBtn">Try Polaris AI™ Match</span>
+              </a>
+              <a href="#calculators" class="btn btn-glass btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/></svg>
+                <span data-i18n="hero.calcBtn">CMHC Mortgage Tool</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Floating AI Clinical Spotlight Card -->
+          <div class="hero-spotlight reveal-hero">
+            <div class="spotlight-card ai-border-glow animate-float">
+              <div class="ai-scan-beam" aria-hidden="true"></div>
+              <div class="spotlight-head">
+                <span class="spotlight-tag">✦ AI MLS® SPOTLIGHT</span>
+                <span class="spotlight-mls mono" id="heroSpotlightMls">MLS® W9384210</span>
+              </div>
+              <h2 class="spotlight-title" id="heroSpotlightTitle">420 Lakeshore Promenade, Oakville ON</h2>
+              <p class="spotlight-specs" id="heroSpotlightSpecs">4 Bed • 5 Bath • 4,120 Sq.Ft (383 m²) • Waterfront</p>
+              <div class="spotlight-price-row">
+                <div>
+                  <span class="sp-label">Asking Price (CAD)</span>
+                  <div class="sp-price mono" id="heroSpotlightPrice">$2,890,000</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="heroSpotlightAction">Inspect Listing</button>
+              </div>
+              <div class="spotlight-telemetry">
+                <div class="tele-item">
+                  <span>AI Valuation Confidence</span>
+                  <strong class="mono text-emerald" id="heroSpotlightConf">98.6% Match</strong>
+                </div>
+                <div class="tele-item">
+                  <span>Title &amp; Zoning</span>
+                  <strong class="mono text-sky">Verified ✓</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide Controls -->
+            <div class="hero-slider-controls">
+              <button type="button" class="slider-arrow" id="heroPrev" aria-label="Previous featured showcase">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <div class="slider-dots" id="heroDots" role="tablist" aria-label="Hero slides">
+                <button type="button" class="s-dot active" data-slide="0" aria-label="Slide 1"></button>
+                <button type="button" class="s-dot" data-slide="1" aria-label="Slide 2"></button>
+                <button type="button" class="s-dot" data-slide="2" aria-label="Slide 3"></button>
+                <button type="button" class="s-dot" data-slide="3" aria-label="Slide 4"></button>
+              </div>
+              <button type="button" class="slider-arrow" id="heroNext" aria-label="Next featured showcase">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated Canadian MLS® Search Bar -->
+        <div class="hero-search-dock reveal-hero">
+          <div class="search-intent-tabs" role="tablist" aria-label="Transaction Type">
+            <button type="button" class="intent-tab active" data-intent="sale">Buy Property</button>
+            <button type="button" class="intent-tab" data-intent="lease">Lease / Rent</button>
+            <button type="button" class="intent-tab" data-intent="commercial">Commercial</button>
+            <button type="button" class="intent-tab" data-intent="land">Land &amp; Acreage</button>
+          </div>
+          <form class="hero-search-form" id="heroSearchForm">
+            <div class="hs-field">
+              <label for="hsProvince">Province / City</label>
+              <select id="hsProvince">
+                <option value="all">All Canada</option>
+                <option value="ON">Ontario (Toronto / Ottawa / Oakville)</option>
+                <option value="BC">British Columbia (Vancouver / Whistler)</option>
+                <option value="AB">Alberta (Calgary / Edmonton)</option>
+                <option value="QC">Quebec (Montréal / Laval)</option>
+                <option value="NS">Nova Scotia (Halifax)</option>
+              </select>
+            </div>
+            <div class="hs-field">
+              <label for="hsType">Property Type</label>
+              <select id="hsType">
+                <option value="all">All Asset Classes</option>
+                <option value="Residential">Detached &amp; Townhomes</option>
+                <option value="Condos">Condos &amp; Penthouses</option>
+                <option value="Commercial">Commercial / Retail</option>
+                <option value="Land">Development &amp; Inst. Land</option>
+              </select>
+            </div>
+            <div class="hs-field">
+              <label for="hsBudget">Max Budget (CAD)</label>
+              <select id="hsBudget">
+                <option value="all">Any Budget</option>
+                <option value="750000">Up to $750,000 CAD</option>
+                <option value="1250000">Up to $1,250,000 CAD</option>
+                <option value="2000000">Up to $2,000,000 CAD</option>
+                <option value="4000000">Up to $4,000,000+ CAD</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary hs-submit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Search MLS®</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CLINICAL TELEMETRY STATS STRIP ==================== -->
+    <section class="stats-strip">
+      <div class="container">
+        <div class="stats-grid" data-stagger>
+          <div class="stat-card reveal-up">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="stat-body">
+              <div class="stat-num mono"><span class="counter" data-target="1.84" data-decimals="2" data-prefix="$" data-suffix="B+">$0</span></div>
+              <div class="stat-label" data-i18n="stats.volume">CAD Closed Volume</div>
+            </div>
+          </div>
+
+          <div class="stat-card reveal-up">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div class="stat-body">
+              <div class="stat-num mono"><span class="counter" data-target="1420" data-decimals="0" data-suffix="+">0</span></div>
+              <div class="stat-label" data-i18n="stats.listings">Verified Canadian Properties</div>
+            </div>
+          </div>
+
+          <div class="stat-card reveal-up">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="stat-body">
+              <div class="stat-num mono"><span class="counter" data-target="14" data-decimals="0" data-suffix=" Days">0</span></div>
+              <div class="stat-label" data-i18n="stats.days">Avg. Offer Acceptance</div>
+            </div>
+          </div>
+
+          <div class="stat-card reveal-up">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div class="stat-body">
+              <div class="stat-num mono"><span class="counter" data-target="99.4" data-decimals="1" data-suffix="%">0</span></div>
+              <div class="stat-label" data-i18n="stats.ratio">Ask-to-Sale Precision</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FEATURED PROPERTIES IN CANADA ==================== -->
+    <section class="section section-light" id="listings">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <span class="eyebrow">CURATED PORTFOLIO • MLS® VERIFIED</span>
+            <h2 class="section-title">
+              <span class="accent-crimson" data-i18n="listings.headingPrefix">Featured</span>
+              <span data-i18n="listings.headingSuffix">Properties in Canada</span>
+            </h2>
+            <div class="clinical-underline"><span></span><span></span></div>
+          </div>
+          <p class="section-desc">
+            Every listing undergoes Polaris clinical due diligence — verified zoning, MPAC/BC Assessment cross-check, AI price indexing, and transparent CAD pricing.
+          </p>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="listings-toolbar reveal-up">
+          <div class="filter-group" id="categoryFilterGroup" role="tablist" aria-label="Filter by property category">
+            <button type="button" class="filter-pill active" data-cat="all">All Listings</button>
+            <button type="button" class="filter-pill" data-cat="Residential">Residential</button>
+            <button type="button" class="filter-pill" data-cat="Condos">Condos &amp; Lofts</button>
+            <button type="button" class="filter-pill" data-cat="Commercial">Commercial</button>
+            <button type="button" class="filter-pill" data-cat="Land">Land &amp; Acreage</button>
+          </div>
+
+          <div class="toolbar-right">
+            <select id="provinceFilter" class="clinical-select" aria-label="Filter by Canadian province">
+              <option value="all">All Provinces</option>
+              <option value="ON">Ontario (ON)</option>
+              <option value="BC">British Columbia (BC)</option>
+              <option value="AB">Alberta (AB)</option>
+              <option value="QC">Quebec (QC)</option>
+              <option value="NS">Nova Scotia (NS)</option>
+            </select>
+
+            <select id="sortFilter" class="clinical-select" aria-label="Sort properties">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="area-desc">Largest Area (Sq.Ft)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dynamic Property Cards Grid -->
+        <div class="properties-grid" id="propertiesGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-listings" id="emptyListings" hidden>
+          <p>No Canadian properties match your current filters.</p>
+          <button type="button" class="btn btn-outline-navy" id="resetFiltersBtn">Reset All Filters</button>
+        </div>
+
+        <!-- View All / Expand Toggle -->
+        <div class="section-center-cta reveal-up">
+          <button type="button" class="btn btn-outline-navy btn-lg" id="toggleAllListingsBtn">
+            <span>View All Canadian Listings (9)</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. POLARIS AI™ PROPERTY MATCHMAKER & AVM STUDIO ==================== -->
+    <section class="section section-ai-studio" id="ai-studio">
+      <div class="ai-grid-bg" aria-hidden="true"></div>
+      <div class="container ai-container">
+        <div class="section-head reveal-up">
+          <div>
+            <span class="eyebrow eyebrow-light">✦ POLARIS NEURAL ENGINE • ON • BC • AB • QC</span>
+            <h2 class="section-title text-white">Polaris <span class="text-gradient">AI™ Diagnostic</span> Studio</h2>
+            <div class="clinical-underline"><span></span><span></span></div>
+          </div>
+          <p class="section-desc text-slate-300">
+            Run an instant AI property match scan across Canadian MLS® telemetry, or compute a real-time Automated Valuation Model (AVM) estimate for your Canadian address.
+          </p>
+        </div>
+
+        <div class="ai-studio-shell reveal-up">
+          <div class="ai-mode-tabs" role="tablist" aria-label="AI Studio Modes">
+            <button type="button" class="ai-tab active" data-aitab="match">
+              <span>✦ AI Property Matchmaker</span>
+            </button>
+            <button type="button" class="ai-tab" data-aitab="avm">
+              <span>◈ AI Instant Home Valuation (AVM)</span>
+            </button>
+          </div>
+
+          <!-- AI TAB 1: MATCHMAKER -->
+          <div class="ai-panel active" id="aiPanel-match">
+            <div class="ai-two-col">
+              <form class="ai-controls-card" id="aiMatchForm">
+                <h3>1. Configure Buyer / Investor Signals</h3>
+                <div class="ai-goal-chips" id="aiGoalChips" role="group" aria-label="Investment Priority">
+                  <button type="button" class="ai-chip active" data-goal="waterfront">Waterfront &amp; Luxury</button>
+                  <button type="button" class="ai-chip" data-goal="family">Family &amp; Top Schools</button>
+                  <button type="button" class="ai-chip" data-goal="yield">High Cap-Rate / Lease</button>
+                  <button type="button" class="ai-chip" data-goal="commercial">Commercial &amp; Land</button>
+                </div>
+
+                <div class="ai-form-row">
+                  <div class="ai-field">
+                    <label for="aiProvSelect">Target Canadian Province</label>
+                    <select id="aiProvSelect">
+                      <option value="all">All Canada (National Scan)</option>
+                      <option value="ON">Ontario (ON)</option>
+                      <option value="BC">British Columbia (BC)</option>
+                      <option value="AB">Alberta (AB)</option>
+                      <option value="QC">Quebec (QC)</option>
+                      <option value="NS">Nova Scotia (NS)</option>
+                    </select>
+                  </div>
+                  <div class="ai-field">
+                    <div class="rg-head" style="color:#E2E8F0;">
+                      <label for="aiBudgetRange">Max Target Budget</label>
+                      <strong class="mono" id="aiBudgetOut">$3,500,000 CAD</strong>
+                    </div>
+                    <input type="range" id="aiBudgetRange" min="750000" max="5000000" step="100000" value="3500000" />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-ai-primary btn-lg btn-full" id="runAiMatchBtn">
+                  <span>✦ Run AI Clinical Match Scan</span>
+                </button>
+              </form>
+
+              <div class="ai-output-card" id="aiMatchOutput">
+                <div class="ai-scan-overlay" id="aiMatchScanner" hidden>
+                  <div class="scanner-beam"></div>
+                  <span class="mono" id="aiScanStatus">Scanning Canadian MLS® comparables...</span>
+                </div>
+                <div class="ai-output-head">
+                  <span class="mono text-sky">TOP AI MATCHES</span>
+                  <span class="ai-live-pill">NEURAL SCORE ACTIVE</span>
+                </div>
+                <div class="ai-results-list" id="aiMatchResults"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI TAB 2: INSTANT HOME VALUATION (AVM) -->
+          <div class="ai-panel" id="aiPanel-avm" hidden>
+            <div class="ai-two-col">
+              <form class="ai-controls-card" id="aiAvmForm">
+                <h3>1. Enter Canadian Property Parameters</h3>
+                <div class="ai-form-row">
+                  <div class="ai-field">
+                    <label for="avmCity">City &amp; Province</label>
+                    <select id="avmCity">
+                      <option value="toronto" data-psf="915">Toronto / GTA, ON ($915/sq.ft base)</option>
+                      <option value="vancouver" data-psf="1045">Vancouver / GVA, BC ($1,045/sq.ft base)</option>
+                      <option value="calgary" data-psf="438">Calgary, AB ($438/sq.ft base)</option>
+                      <option value="montreal" data-psf="562">Montréal, QC ($562/sq.ft base)</option>
+                      <option value="ottawa" data-psf="490">Ottawa, ON ($490/sq.ft base)</option>
+                    </select>
+                  </div>
+                  <div class="ai-field">
+                    <label for="avmPostal">Canadian Postal Prefix</label>
+                    <input type="text" id="avmPostal" value="M5J 2T3" maxlength="7" placeholder="e.g. M5J 2T3" />
+                  </div>
+                </div>
+
+                <div class="ai-form-row">
+                  <div class="ai-field">
+                    <div class="rg-head" style="color:#E2E8F0;">
+                      <label for="avmSqft">Finished Area</label>
+                      <strong class="mono" id="avmSqftOut">2,450 sq.ft</strong>
+                    </div>
+                    <input type="range" id="avmSqft" min="600" max="6500" step="50" value="2450" />
+                  </div>
+                  <div class="ai-field">
+                    <label for="avmCondition">Interior Condition</label>
+                    <select id="avmCondition">
+                      <option value="1.12">Architectural / Renovated (+12%)</option>
+                      <option value="1.0" selected>Well-Maintained Standard (Base)</option>
+                      <option value="0.90">Original / Needs Update (-10%)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-ai-primary btn-lg btn-full">
+                  <span>◈ Run AI Valuation Diagnostic</span>
+                </button>
+              </form>
+
+              <div class="ai-output-card" id="aiAvmOutput">
+                <div class="ai-scan-overlay" id="aiAvmScanner" hidden>
+                  <div class="scanner-beam"></div>
+                  <span class="mono">Cross-checking MPAC / BC Assessment comps...</span>
+                </div>
+                <div class="ai-output-head">
+                  <span class="mono text-sky">POLARIS AI™ AVM REPORT</span>
+                  <span class="ai-live-pill" id="avmConfBadge">96.4% CONFIDENCE</span>
+                </div>
+                <div class="avm-main-val mono" id="avmMidVal">$2,241,750 CAD</div>
+                <div class="avm-range-bar">
+                  <span class="mono" id="avmLowVal">Low: $2,129,600</span>
+                  <span class="mono" id="avmHighVal">High: $2,353,800</span>
+                </div>
+                <div class="avm-strategy-box" id="avmStrategyBox">
+                  Recommended Strategy: Price at <strong>98.5%</strong> of neighborhood median for a 14-day multi-offer window.
+                </div>
+                <a href="#wizard" class="btn btn-glass btn-full" data-wizard-tab="sell">Book Human Broker Verification →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CANADIAN MARKET PULSE & NEIGHBOURHOOD EXPLORER ==================== -->
+    <section class="section section-clinical-alt" id="market-intel">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <span class="eyebrow">MARKET TELEMETRY • REAL-TIME INSIGHTS</span>
+            <h2 class="section-title"><span class="accent-crimson">Canadian</span> Neighbourhood Intelligence</h2>
+            <div class="clinical-underline"><span></span><span></span></div>
+          </div>
+          <p class="section-desc">
+            Compare live benchmark prices, days-on-market velocity, transit scores, and 6-month price trajectory across Canada's five major metropolitan hubs.
+          </p>
+        </div>
+
+        <div class="intel-shell reveal-up">
+          <div class="intel-city-tabs" id="intelCityTabs" role="tablist" aria-label="Canadian Cities">
+            <button type="button" class="city-tab active" data-city="toronto">Toronto, ON</button>
+            <button type="button" class="city-tab" data-city="vancouver">Vancouver, BC</button>
+            <button type="button" class="city-tab" data-city="calgary">Calgary, AB</button>
+            <button type="button" class="city-tab" data-city="montreal">Montréal, QC</button>
+            <button type="button" class="city-tab" data-city="ottawa">Ottawa, ON</button>
+          </div>
+
+          <div class="intel-grid">
+            <div class="intel-metrics-panel">
+              <div class="intel-header">
+                <div>
+                  <span class="intel-province-tag" id="intelProvinceTag">ONTARIO • GTA</span>
+                  <h3 class="intel-city-name" id="intelCityName">Toronto Metropolitan</h3>
+                </div>
+                <span class="intel-yoy-badge mono" id="intelYoy">+2.8% YoY</span>
+              </div>
+
+              <div class="intel-kpis">
+                <div class="intel-kpi">
+                  <span class="ik-label">Composite Benchmark</span>
+                  <strong class="ik-val mono" id="intelBenchmark">$1,118,400 CAD</strong>
+                </div>
+                <div class="intel-kpi">
+                  <span class="ik-label">Price / Sq.Ft</span>
+                  <strong class="ik-val mono" id="intelPsf">$915 CAD</strong>
+                </div>
+                <div class="intel-kpi">
+                  <span class="ik-label">Avg. Days on Market</span>
+                  <strong class="ik-val mono" id="intelDom">16 Days</strong>
+                </div>
+                <div class="intel-kpi">
+                  <span class="ik-label">Rental Gross Yield</span>
+                  <strong class="ik-val mono" id="intelYield">4.35%</strong>
+                </div>
+              </div>
+
+              <div class="intel-bars">
+                <div class="score-bar-row">
+                  <div class="sb-meta"><span>Transit &amp; Rail Connectivity</span><strong class="mono" id="scoreTransitVal">94/100</strong></div>
+                  <div class="sb-track"><div class="sb-fill" id="scoreTransitBar" style="width: 94%"></div></div>
+                </div>
+                <div class="score-bar-row">
+                  <div class="sb-meta"><span>School &amp; University District Rating</span><strong class="mono" id="scoreSchoolVal">91/100</strong></div>
+                  <div class="sb-track"><div class="sb-fill sb-sky" id="scoreSchoolBar" style="width: 91%"></div></div>
+                </div>
+                <div class="score-bar-row">
+                  <div class="sb-meta"><span>5-Year Capital Resilience Index</span><strong class="mono" id="scoreResilienceVal">96/100</strong></div>
+                  <div class="sb-track"><div class="sb-fill sb-emerald" id="scoreResilienceBar" style="width: 96%"></div></div>
+                </div>
+              </div>
+
+              <div class="intel-top-areas">
+                <span class="areas-label">High-Demand Neighbourhoods:</span>
+                <div class="area-chips" id="intelAreaChips"></div>
+              </div>
+            </div>
+
+            <div class="intel-chart-panel">
+              <div class="chart-head">
+                <div>
+                  <h4>6-Month Benchmark Velocity (CAD)</h4>
+                  <p>Composite MLS® HPI Index Trajectory</p>
+                </div>
+                <span class="chart-live-pill">LIVE DATA</span>
+              </div>
+              <div class="svg-chart-wrap" id="intelChartWrap">
+                <svg id="intelTrendSvg" viewBox="0 0 540 240" preserveAspectRatio="none" aria-label="6-month price trend chart"></svg>
+              </div>
+              <div class="chart-months" id="intelChartMonths"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SERVICES WE OFFER ==================== -->
+    <section class="section section-light" id="services">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <span class="eyebrow">END-TO-END CLINICAL ADVISORY</span>
+            <h2 class="section-title"><span class="accent-crimson" data-i18n="services.prefix">Services</span> <span data-i18n="services.suffix">We Offer</span></h2>
+            <div class="clinical-underline"><span></span><span></span></div>
+          </div>
+          <div class="carousel-nav-group">
+            <button type="button" class="circle-nav-btn" id="servicePrevBtn" aria-label="Previous services">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="circle-nav-btn" id="serviceNextBtn" aria-label="Next services">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="services-viewport reveal-up">
+          <div class="services-track" id="servicesTrack"></div>
+        </div>
+
+        <div class="services-dots" id="servicesDots" role="tablist" aria-label="Services slides"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. POLARIS 5-STAGE CLINICAL PROCESS ==================== -->
+    <section class="section section-navy-subtle">
+      <div class="container">
+        <div class="section-head centered reveal-up">
+          <span class="eyebrow eyebrow-light">SURGICAL PRECISION • ZERO GUESSWORK</span>
+          <h2 class="section-title text-white">The Polaris 5-Stage Clinical Protocol</h2>
+          <p class="section-desc text-slate-300">
+            How our licensed Canadian REALTORS® take every transaction from initial AI diagnostic to seamless digital title transfer.
+          </p>
+        </div>
+
+        <div class="process-timeline" data-stagger>
+          <div class="process-line" aria-hidden="true"></div>
+          <article class="process-step reveal-up">
+            <div class="step-num mono">01</div>
+            <h3>AI Telemetry Audit</h3>
+            <p>Comparative MPAC, BC Assessment, and live MLS® absorption data establish an exact valuation band.</p>
+          </article>
+          <article class="process-step reveal-up">
+            <div class="step-num mono">02</div>
+            <h3>Title &amp; Zoning Scrub</h3>
+            <p>Pre-listing status certificate review, survey verification, and municipal zoning compliance checks.</p>
+          </article>
+          <article class="process-step reveal-up">
+            <div class="step-num mono">03</div>
+            <h3>Architectural Staging</h3>
+            <p>Editorial photography, 3D Matterport twin, drone aerials, and targeted Canadian &amp; global buyer syndication.</p>
+          </article>
+          <article class="process-step reveal-up">
+            <div class="step-num mono">04</div>
+            <h3>Tactical Negotiation</h3>
+            <p>Structured offer presentation, deposit protection, and inspection condition management under RECO/BCFSA rules.</p>
+          </article>
+          <article class="process-step reveal-up">
+            <div class="step-num mono">05</div>
+            <h3>Digital Closing</h3>
+            <p>Coordinated lawyer trust transfer, Land Transfer Tax reconciliation, and white-glove key handover.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. ABOUT POLARIS PROPERTIES & TEAM ==================== -->
+    <section class="section section-light" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual reveal-left">
+            <div class="about-photo-frame">
+              <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1000&q=85" alt="Polaris Properties Canadian advisory team and architectural model" />
+              <div class="about-floating-card animate-float-slow">
+                <div class="afc-badge">🇨🇦 NATIONAL BROKERAGE</div>
+                <div class="afc-stat mono">18+ Years</div>
+                <div class="afc-sub">Serving Homebuyers, Investors &amp; Institutions Across Canada</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content reveal-right">
+            <span class="eyebrow">BROKERAGE PROFILE • CANADA</span>
+            <h2 class="section-title">About <span class="accent-crimson">Polaris Properties</span></h2>
+            <div class="clinical-underline"><span></span><span></span></div>
+
+            <div class="about-tabs" role="tablist">
+              <button type="button" class="about-tab active" data-about-tab="overview">Clinical Overview</button>
+              <button type="button" class="about-tab" data-about-tab="compliance">Canadian Compliance</button>
+              <button type="button" class="about-tab" data-about-tab="advisors">Lead Advisors</button>
+            </div>
+
+            <div class="about-panel active" id="aboutPanel-overview">
+              <p>
+                Headquartered in Toronto's Financial District with regional hubs in Vancouver, Calgary, Montréal, and Ottawa, <strong>Polaris Properties</strong> is a premier Canadian real estate brokerage and AI-assisted advisory firm serving both residential and commercial clients.
+              </p>
+              <p>
+                Our core values of ethical representation, clinical data transparency, and strict adherence to provincial statutory norms set us apart. Whether you are acquiring a waterfront home, divesting commercial land, or leasing corporate assets, our experienced specialists guide every legal, financial, and negotiation step.
+              </p>
+              <ul class="clinical-checklist">
+                <li>Zero hidden brokerage fees — itemized commission &amp; closing schedules upfront</li>
+                <li>Direct integration with CREA MLS®, TRESA (Ontario), BCFSA, RECA, and OACIQ</li>
+                <li>Bilingual English &amp; French closing documentation across Canada</li>
+              </ul>
+            </div>
+
+            <div class="about-panel" id="aboutPanel-compliance" hidden>
+              <p>
+                Every transaction at Polaris Properties is audited against federal and provincial Canadian real estate frameworks before offers are exchanged:
+              </p>
+              <div class="compliance-grid">
+                <div class="comp-box">
+                  <strong>RECO / TRESA (ON)</strong>
+                  <span>Full Ontario Trust in Real Estate Services Act disclosures &amp; escrow safety.</span>
+                </div>
+                <div class="comp-box">
+                  <strong>BCFSA &amp; RECA (BC / AB)</strong>
+                  <span>Compliant dual-agency prohibitions &amp; verified strata/condo document audits.</span>
+                </div>
+                <div class="comp-box">
+                  <strong>FINTRAC &amp; Title</strong>
+                  <span>Streamlined digital KYC verification &amp; title insurance coordination.</span>
+                </div>
+                <div class="comp-box">
+                  <strong>OACIQ (Quebec)</strong>
+                  <span>Bilingual promise-to-purchase &amp; certificate of location verification.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-panel" id="aboutPanel-advisors" hidden>
+              <div class="advisors-mini-grid">
+                <div class="advisor-mini">
+                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=240&q=80" alt="Claire Beaumont, Broker of Record" />
+                  <div>
+                    <strong>Claire Beaumont</strong>
+                    <span>Broker of Record • Toronto &amp; Montréal</span>
+                    <em class="mono">RECO #4829104</em>
+                  </div>
+                </div>
+                <div class="advisor-mini">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80" alt="Marcus Chen, Managing Partner West" />
+                  <div>
+                    <strong>Marcus Chen</strong>
+                    <span>Managing Partner • Vancouver &amp; Calgary</span>
+                    <em class="mono">BCFSA #910384</em>
+                  </div>
+                </div>
+                <div class="advisor-mini">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&q=80" alt="Liam Fraser, Commercial Director" />
+                  <div>
+                    <strong>Liam Fraser</strong>
+                    <span>Director, Commercial &amp; Land • National</span>
+                    <em class="mono">CCIM • SIOR</em>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <a href="#quick-enquiry" class="btn btn-primary">Schedule Advisory Call</a>
+              <a href="#wizard" class="btn btn-outline-navy" data-wizard-tab="sell">Request Free CMA Valuation</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. INTERACTIVE CANADIAN CALCULATORS SUITE ==================== -->
+    <section class="section section-clinical-alt" id="calculators">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <span class="eyebrow">CLINICAL FINANCIAL SUITE • CANADA RULES</span>
+            <h2 class="section-title"><span class="accent-crimson">Canadian</span> Mortgage, Tax &amp; Area Tools</h2>
+            <div class="clinical-underline"><span></span><span></span></div>
+          </div>
+          <p class="section-desc">
+            Engineered with authentic Canadian semi-annual mortgage compounding, automatic CMHC default insurance tiers, provincial Land Transfer Tax, and metric area conversion.
+          </p>
+        </div>
+
+        <div class="calc-shell reveal-up">
+          <div class="calc-tabs" role="tablist" aria-label="Calculator Tools">
+            <button type="button" class="calc-tab active" data-calc="mortgage">Mortgage &amp; CMHC Calculator</button>
+            <button type="button" class="calc-tab" data-calc="area">Area Converter (Sq.Ft / m² / Acres)</button>
+            <button type="button" class="calc-tab" data-calc="proceeds">Seller Net Proceeds Estimator</button>
+          </div>
+
+          <!-- TAB 1: CANADIAN MORTGAGE & CMHC -->
+          <div class="calc-panel active" id="calcPanel-mortgage">
+            <div class="calc-two-col">
+              <div class="calc-inputs">
+                <div class="range-group">
+                  <div class="rg-head">
+                    <label for="calcPrice">Property Purchase Price (CAD)</label>
+                    <strong class="mono" id="calcPriceOut">$950,000</strong>
+                  </div>
+                  <input type="range" id="calcPrice" min="250000" max="4000000" step="10000" value="950000" />
+                </div>
+
+                <div class="range-group">
+                  <div class="rg-head">
+                    <label for="calcDownPct">Down Payment (<span id="calcDownDollar" class="mono">$190,000</span>)</label>
+                    <strong class="mono" id="calcDownPctOut">20%</strong>
+                  </div>
+                  <input type="range" id="calcDownPct" min="5" max="50" step="1" value="20" />
+                  <small class="calc-hint" id="cmhcHint">20%+ down payment: CMHC mortgage default insurance waived.</small>
+                </div>
+
+                <div class="calc-mini-row">
+                  <div class="range-group">
+                    <div class="rg-head">
+                      <label for="calcRate">Interest Rate</label>
+                      <strong class="mono" id="calcRateOut">4.29%</strong>
+                    </div>
+                    <input type="range" id="calcRate" min="2.0" max="8.0" step="0.05" value="4.29" />
+                  </div>
+
+                  <div class="field-box">
+                    <label for="calcAmort">Amortization</label>
+                    <select id="calcAmort" class="clinical-select">
+                      <option value="25" selected>25 Years (Standard)</option>
+                      <option value="30">30 Years (20%+ / First-Time)</option>
+                      <option value="20">20 Years</option>
+                      <option value="15">15 Years</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="calc-mini-row">
+                  <div class="field-box">
+                    <label for="calcFreq">Payment Frequency</label>
+                    <select id="calcFreq" class="clinical-select">
+                      <option value="monthly" selected>Monthly (12/yr)</option>
+                      <option value="biweekly">Bi-Weekly (26/yr)</option>
+                      <option value="accel">Accelerated Bi-Weekly</option>
+                    </select>
+                  </div>
+                  <div class="field-box">
+                    <label for="calcProvince">Province (Land Transfer Tax)</label>
+                    <select id="calcProvince" class="clinical-select">
+                      <option value="ON">Ontario (Provincial LTT)</option>
+                      <option value="ON_TOR">Toronto, ON (Prov. + Municipal)</option>
+                      <option value="BC">British Columbia (PTT)</option>
+                      <option value="AB">Alberta (Title Fee Only!)</option>
+                      <option value="QC">Quebec (Welcome Tax)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="calcFirstTime" />
+                  <span>Apply Canadian First-Time Home Buyer LTT Rebate</span>
+                </label>
+              </div>
+
+              <div class="calc-results">
+                <div class="donut-result-wrap">
+                  <svg class="donut-svg" viewBox="0 0 180 180" aria-hidden="true">
+                    <circle class="donut-bg" cx="90" cy="90" r="70" />
+                    <circle class="donut-seg seg-principal" id="segPrincipal" cx="90" cy="90" r="70" />
+                    <circle class="donut-seg seg-tax" id="segTax" cx="90" cy="90" r="70" />
+                    <circle class="donut-seg seg-cmhc" id="segCmhc" cx="90" cy="90" r="70" />
+                  </svg>
+                  <div class="donut-center">
+                    <span id="calcFreqLabel">Monthly Est.</span>
+                    <strong class="mono" id="calcPaymentMain">$4,122</strong>
+                    <small>CAD</small>
+                  </div>
+                </div>
+
+                <div class="calc-breakdown">
+                  <div class="cb-row">
+                    <span><i class="dot-navy"></i> Mortgage Principal &amp; Interest</span>
+                    <strong class="mono" id="outPI">$4,122</strong>
+                  </div>
+                  <div class="cb-row">
+                    <span><i class="dot-sky"></i> Est. Property Tax + Heating</span>
+                    <strong class="mono" id="outPropTax">$495</strong>
+                  </div>
+                  <div class="cb-row">
+                    <span><i class="dot-crimson"></i> CMHC Insurance Added</span>
+                    <strong class="mono" id="outCmhc">$0</strong>
+                  </div>
+                  <div class="cb-row cb-highlight">
+                    <span>Est. Provincial Land Transfer Tax</span>
+                    <strong class="mono" id="outLtt">$15,475 CAD</strong>
+                  </div>
+                  <div class="cb-row">
+                    <span>Minimum Qualifying Stress-Test Rate</span>
+                    <strong class="mono" id="outStress">6.29%</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: CANADIAN AREA CONVERTER -->
+          <div class="calc-panel" id="calcPanel-area" hidden>
+            <div class="area-converter-grid">
+              <div class="area-inputs-card">
+                <h3>Instant Canadian Imperial ↔ Metric Area Converter</h3>
+                <p>Edit any field below — all Canadian residential &amp; commercial land units synchronize in real time.</p>
+                <div class="area-fields">
+                  <div class="area-field">
+                    <label for="areaSqft">Square Feet (Sq. Ft.)</label>
+                    <input type="number" id="areaSqft" value="2400" min="0" step="any" class="mono" />
+                  </div>
+                  <div class="area-field">
+                    <label for="areaSqm">Square Metres (m²)</label>
+                    <input type="number" id="areaSqm" value="222.97" min="0" step="any" class="mono" />
+                  </div>
+                  <div class="area-field">
+                    <label for="areaAcres">Acres</label>
+                    <input type="number" id="areaAcres" value="0.0551" min="0" step="any" class="mono" />
+                  </div>
+                  <div class="area-field">
+                    <label for="areaHectares">Hectares (ha)</label>
+                    <input type="number" id="areaHectares" value="0.0223" min="0" step="any" class="mono" />
+                  </div>
+                  <div class="area-field">
+                    <label for="areaSqyd">Square Yards (Sq. Yd.)</label>
+                    <input type="number" id="areaSqyd" value="266.67" min="0" step="any" class="mono" />
+                  </div>
+                </div>
+                <div class="area-presets">
+                  <span>Quick Canadian Presets:</span>
+                  <button type="button" class="preset-chip" data-sqft="850">Downtown Condo (850 sq.ft)</button>
+                  <button type="button" class="preset-chip" data-sqft="2600">Suburban Detached (2,600 sq.ft)</button>
+                  <button type="button" class="preset-chip" data-sqft="43560">1 Acre Rural Lot</button>
+                  <button type="button" class="preset-chip" data-sqft="107639">1 Hectare Commercial</button>
+                </div>
+              </div>
+
+              <div class="area-visual-card">
+                <h4>Visual Footprint Comparison</h4>
+                <div class="footprint-stage">
+                  <div class="footprint-box" id="footprintBox">
+                    <span class="mono" id="footprintLabel">2,400 sq.ft</span>
+                  </div>
+                </div>
+                <p class="footprint-note" id="footprintContext">Equivalent to a spacious 4-bedroom Canadian detached residence (~223 m²).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: SELLER NET PROCEEDS -->
+          <div class="calc-panel" id="calcPanel-proceeds" hidden>
+            <div class="calc-two-col">
+              <div class="calc-inputs">
+                <div class="range-group">
+                  <div class="rg-head">
+                    <label for="sellEstPrice">Expected Sale Price (CAD)</label>
+                    <strong class="mono" id="sellEstPriceOut">$1,250,000</strong>
+                  </div>
+                  <input type="range" id="sellEstPrice" min="300000" max="5000000" step="10000" value="1250000" />
+                </div>
+                <div class="range-group">
+                  <div class="rg-head">
+                    <label for="sellMortgage">Remaining Mortgage Balance (CAD)</label>
+                    <strong class="mono" id="sellMortgageOut">$480,000</strong>
+                  </div>
+                  <input type="range" id="sellMortgage" min="0" max="3000000" step="10000" value="480000" />
+                </div>
+                <div class="calc-mini-row">
+                  <div class="field-box">
+                    <label for="sellComm">Total Brokerage Rate (%)</label>
+                    <select id="sellComm" class="clinical-select">
+                      <option value="4.0">4.0% (Polaris Clinical Tier)</option>
+                      <option value="4.5">4.5% (Standard Split)</option>
+                      <option value="5.0" selected>5.0% (Full Architectural Package)</option>
+                    </select>
+                  </div>
+                  <div class="field-box">
+                    <label for="sellLegal">Legal &amp; Discharge Est. (CAD)</label>
+                    <input type="number" id="sellLegal" value="2850" min="0" class="clinical-input mono" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="proceeds-summary">
+                <span class="ps-label">Estimated Net Cash Proceeds (CAD)</span>
+                <div class="ps-total mono" id="sellNetTotal">$704,650</div>
+                <div class="ps-rows">
+                  <div><span>Gross Sale Price</span><strong class="mono" id="sellGrossOut">$1,250,000</strong></div>
+                  <div><span>Less Remaining Mortgage</span><strong class="mono text-crimson" id="sellMortDeduct">-$480,000</strong></div>
+                  <div><span>Less Brokerage + HST (13% ON ref.)</span><strong class="mono text-crimson" id="sellCommDeduct">-$70,625</strong></div>
+                  <div><span>Less Legal &amp; Staging Allowance</span><strong class="mono text-crimson" id="sellLegalDeduct">-$2,850</strong></div>
+                </div>
+                <a href="#wizard" class="btn btn-primary btn-full" data-wizard-tab="sell">Lock In Custom Equity Valuation</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. SELL PROPERTY & POST REQUIREMENT WIZARD ==================== -->
+    <section class="section section-light" id="wizard">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <span class="eyebrow">DIRECT BROKERAGE DESK</span>
+            <h2 class="section-title"><span class="accent-crimson">Sell Property</span> or Post a Requirement</h2>
+            <div class="clinical-underline"><span></span><span></span></div>
+          </div>
+          <p class="section-desc">
+            Submit your Canadian property for an institutional-grade Comparative Market Analysis, or register an off-market buyer/commercial requirement.
+          </p>
+        </div>
+
+        <div class="wizard-shell reveal-up">
+          <div class="wizard-mode-switch" role="tablist">
+            <button type="button" class="w-mode-btn active" data-wmode="sell">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+              <span>Sell / Lease My Property</span>
+            </button>
+            <button type="button" class="w-mode-btn" data-wmode="requirement">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Post Buyer / Tenant Requirement</span>
+            </button>
+          </div>
+
+          <form class="wizard-form" id="wizardForm">
+            <input type="hidden" id="wizardModeInput" value="sell" />
+            <div class="wizard-grid">
+              <div class="wf-field">
+                <label for="wizName">Full Name *</label>
+                <input type="text" id="wizName" required placeholder="e.g., Jordan Tremblay" />
+              </div>
+              <div class="wf-field">
+                <label for="wizPhone">Canadian Mobile *</label>
+                <input type="tel" id="wizPhone" required placeholder="+1 (416) 555-0148" />
+              </div>
+              <div class="wf-field">
+                <label for="wizEmail">Email Address *</label>
+                <input type="email" id="wizEmail" required placeholder="name@domain.ca" />
+              </div>
+              <div class="wf-field">
+                <label for="wizProvince">Province &amp; City *</label>
+                <select id="wizProvince" required>
+                  <option value="Toronto, ON">Toronto / GTA, Ontario</option>
+                  <option value="Ottawa, ON">Ottawa, Ontario</option>
+                  <option value="Vancouver, BC">Vancouver / GVA, British Columbia</option>
+                  <option value="Calgary, AB">Calgary, Alberta</option>
+                  <option value="Montréal, QC">Montréal, Quebec</option>
+                  <option value="Halifax, NS">Halifax, Nova Scotia</option>
+                </select>
+              </div>
+              <div class="wf-field">
+                <label for="wizClass">Property Asset Class *</label>
+                <select id="wizClass" required>
+                  <option value="Detached Residential">Detached / Semi-Detached Home</option>
+                  <option value="Luxury Condo / Penthouse">Condo / Penthouse</option>
+                  <option value="Commercial / Retail">Commercial / Retail Plaza</option>
+                  <option value="Industrial / Institutional Land">Industrial / Institutional Land</option>
+                  <option value="Multi-Family Investment">Multi-Family / Multiplex</option>
+                </select>
+              </div>
+              <div class="wf-field">
+                <label for="wizValue" id="wizValueLabel">Estimated Value / Target Price (CAD)</label>
+                <input type="text" id="wizValue" placeholder="e.g., $1,350,000 CAD" />
+              </div>
+              <div class="wf-field wf-full">
+                <label for="wizNotes" id="wizNotesLabel">Property Address / Key Details or Specific Requirements</label>
+                <textarea id="wizNotes" rows="3" placeholder="Share street/postal prefix, lot dimensions, desired closing timeline, or must-have amenities..."></textarea>
+              </div>
+            </div>
+
+            <div class="wizard-footer">
+              <span class="wf-compliance">Protected under Canadian PIPEDA privacy standards • Direct Broker Response &lt; 2 hrs</span>
+              <button type="submit" class="btn btn-primary btn-lg" id="wizardSubmitBtn">Submit Property Valuation Request</button>
+            </div>
+          </form>
+
+          <div class="wizard-success" id="wizardSuccess" hidden>
+            <div class="ws-icon">✓</div>
+            <h3 id="wsTitle">Valuation Dossier Registered</h3>
+            <p id="wsDesc">Your Canadian regional desk has received your file. Reference <strong class="mono" id="wsRef">POL-CA-4821</strong> has been assigned.</p>
+            <button type="button" class="btn btn-outline-navy" id="wizardResetBtn">Submit Another Request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 11. CLIENT REVIEWS (POLARIS NAVY BAND) ==================== -->
+    <section class="section section-reviews" id="reviews">
+      <div class="container">
+        <div class="section-head centered reveal-up">
+          <span class="eyebrow eyebrow-light">VERIFIED TRANSACTIONS • 4.98 / 5.0 RATING</span>
+          <h2 class="section-title text-white">Client Reviews</h2>
+          <div class="clinical-underline centered-line"><span></span><span></span></div>
+        </div>
+
+        <div class="reviews-carousel-wrap reveal-up">
+          <button type="button" class="rev-arrow rev-prev" id="reviewPrevBtn" aria-label="Previous client reviews">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <div class="reviews-viewport">
+            <div class="reviews-track" id="reviewsTrack"></div>
+          </div>
+
+          <button type="button" class="rev-arrow rev-next" id="reviewNextBtn" aria-label="Next client reviews">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="reviews-mobile-controls">
+          <button type="button" class="rev-arrow-sm" id="reviewPrevMob" aria-label="Previous review">‹</button>
+          <button type="button" class="btn btn-white-outline" id="openAllReviewsBtn">View All Verified Reviews (6)</button>
+          <button type="button" class="rev-arrow-sm" id="reviewNextMob" aria-label="Next review">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 12. QUICK ENQUIRY SECTION ==================== -->
+    <section class="section section-enquiry" id="quick-enquiry">
+      <div class="enquiry-bg" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1600&q=80" alt="" />
+        <div class="enquiry-scrim"></div>
+      </div>
+
+      <div class="container enquiry-container">
+        <div class="enquiry-card reveal-up">
+          <div class="enquiry-head">
+            <span class="eyebrow">DIRECT ADVISORY DESK</span>
+            <h2 class="section-title"><span class="accent-crimson">Quick</span> Enquiry</h2>
+            <div class="clinical-underline"><span></span><span></span></div>
+          </div>
+
+          <form class="enquiry-form" id="quickEnquiryForm">
+            <div class="eq-grid">
+              <input type="text" id="eqName" required placeholder="Your Full Name" aria-label="Your Full Name" />
+              <input type="email" id="eqEmail" required placeholder="Email Address (e.g. you@canada.ca)" aria-label="Email Address" />
+
+              <div class="phone-group">
+                <span class="phone-prefix">🇨🇦 +1</span>
+                <input type="tel" id="eqPhone" required placeholder="(416) 555-0199" aria-label="Canadian Phone Number" />
+              </div>
+
+              <select id="eqIntent" aria-label="Enquiry Intent">
+                <option value="Buy a Property">Buy a Property</option>
+                <option value="Sell a Property">Sell a Property</option>
+                <option value="Commercial & Land">Commercial &amp; Inst. Land</option>
+                <option value="Property Management">Property Management</option>
+                <option value="Mortgage Pre-Approval">Mortgage &amp; CMHC Consultation</option>
+              </select>
+
+              <textarea id="eqMessage" rows="4" required class="eq-full" placeholder="Tell us your target Canadian city, property criteria, or preferred viewing time..."></textarea>
+            </div>
+
+            <div class="eq-actions">
+              <button type="submit" class="btn btn-primary btn-lg btn-shimmer">Send Message</button>
+            </div>
+          </form>
+
+          <div class="eq-success" id="eqSuccess" hidden>
+            <strong>Message Dispatched to Polaris Canada Desk ✓</strong>
+            <p>A licensed Canadian REALTOR® will contact you within 30 business minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 13. CONTACT TOUCHPOINTS STRIP ==================== -->
+    <section class="section section-light section-tight" id="contact-hub">
+      <div class="container">
+        <div class="contact-strip" data-stagger>
+          <div class="contact-item reveal-up">
+            <div class="ci-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3>Canadian HQ</h3>
+            <p>181 Bay Street, Suite 2400<br/>Toronto, ON M5J 2T3, Canada</p>
+          </div>
+
+          <div class="contact-item reveal-up">
+            <div class="ci-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3>Toll-Free &amp; Direct</h3>
+            <p><a href="tel:+14165550194">+1 (416) 555-0194</a><br/><a href="tel:+16045550128">+1 (604) 555-0128 (West)</a></p>
+          </div>
+
+          <div class="contact-item reveal-up">
+            <div class="ci-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <h3>Advisory Email</h3>
+            <p><a href="mailto:advisory@polarisproperties.ca">advisory@polarisproperties.ca</a><br/><a href="mailto:commercial@polarisproperties.ca">commercial@polarisproperties.ca</a></p>
+          </div>
+
+          <div class="contact-item reveal-up">
+            <div class="ci-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Client Portal</h3>
+            <p>www.polarisproperties.ca<br/>RECO • BCFSA • RECA • OACIQ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 14. CLINICAL CANADIAN FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-top-band">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h4>Quick Contact</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+              <span>Polaris Properties Canada Inc.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Claire Beaumont, Broker of Record</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>181 Bay Street, Suite 2400, Toronto, ON M5J 2T3</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>+1 (416) 555-0194</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <a href="mailto:advisory@polarisproperties.ca">advisory@polarisproperties.ca</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-links-wide">
+          <h4>General Links</h4>
+          <div class="footer-links-cols">
+            <ul>
+              <li><a href="#home">› Home</a></li>
+              <li><a href="#listings">› Canadian Listings</a></li>
+              <li><a href="#ai-studio">› Polaris AI™ Studio</a></li>
+              <li><a href="#calculators" data-calc-tab="area">› Area Converter</a></li>
+            </ul>
+            <ul>
+              <li><a href="#wizard" data-wizard-tab="sell">› Sell Property</a></li>
+              <li><a href="#wizard" data-wizard-tab="requirement">› Post Requirement</a></li>
+              <li><a href="#calculators" data-calc-tab="mortgage">› Mortgage Calculator</a></li>
+              <li><a href="#market-intel">› Market Intelligence</a></li>
+            </ul>
+            <ul>
+              <li><a href="#about">› Brokerage Profile</a></li>
+              <li><a href="#services">› Our Services</a></li>
+              <li><a href="#reviews">› Client Reviews</a></li>
+              <li><a href="#quick-enquiry">› Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Weekly Canadian Brief</h4>
+          <p class="footer-news-desc">Get BoC rate updates, AI valuation alerts, and quarterly CMA reports.</p>
+          <form class="footer-news-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" required placeholder="Enter email..." aria-label="Newsletter email" />
+            <button type="submit">Join</button>
+          </form>
+          <div class="visitor-box">
+            <span>Visitor No. :</span>
+            <div class="odometer mono" id="visitorOdometer" aria-label="Visitor counter">
+              <span>0</span><span>8</span><span>4</span><span>2</span><span>9</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-band">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 Polaris Properties Canada Inc. Brokerage. All Rights Reserved. MLS®, REALTOR®, and the REALTOR® logos are controlled by CREA.</p>
+        <div class="footer-badges">
+          <span class="crea-seal">🇨🇦 CREA / MLS® MEMBER</span>
+          <span class="crea-seal">RECO • BCFSA • RECA</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING INTERACTIVE CONTROLS ==================== -->
+  <!-- Compare Properties Dock -->
+  <div class="compare-dock" id="compareDock" hidden>
+    <div class="compare-dock-inner">
+      <div class="cd-left">
+        <span class="cd-pill mono" id="compareCountLabel">0/3</span>
+        <span>Properties selected to compare</span>
+      </div>
+      <div class="cd-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="openCompareModalBtn">Compare</button>
+        <button type="button" class="btn btn-glass-dark btn-sm" id="clearCompareBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Polaris AI Copilot Widget -->
+  <div class="floating-actions">
+    <button type="button" class="fab-advisor" id="openChatWidget" aria-label="Chat with Polaris AI Canadian Advisor">
+      <span class="ai-fab-spark" aria-hidden="true">✦</span>
+      <span>Polaris AI™ Desk</span>
+    </button>
+
+    <button type="button" class="fab-top" id="backToTopBtn" aria-label="Scroll back to top">
+      <svg class="progress-ring" viewBox="0 0 44 44">
+        <circle class="pr-bg" cx="22" cy="22" r="19" />
+        <circle class="pr-val" id="scrollRingCircle" cx="22" cy="22" r="19" />
+      </svg>
+      <svg class="arrow-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Live AI Copilot Popover -->
+  <div class="chat-popover" id="chatPopover" hidden aria-label="Polaris AI Advisor Desk">
+    <div class="cp-head">
+      <div>
+        <strong>✦ Polaris AI™ Canada Copilot</strong>
+        <span><i class="pulse-dot"></i> Neural MLS® + Broker Online</span>
+      </div>
+      <button type="button" id="closeChatWidget" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="cp-body" id="chatMessages">
+      <div class="chat-msg bot">
+        Bonjour / Hello! I'm Polaris AI™. Ask me about Toronto, Vancouver, Calgary, or Montréal pricing, CMHC rules, Land Transfer Tax, or book a tour.
+      </div>
+    </div>
+    <div class="cp-quick-replies">
+      <button type="button" data-qmsg="Toronto vs Calgary prices">Toronto vs Calgary</button>
+      <button type="button" data-qmsg="How does CMHC work?">CMHC rules</button>
+      <button type="button" data-qmsg="Book a private tour">Book tour</button>
+    </div>
+    <form class="cp-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ask Polaris AI™ or a REALTOR®..." autocomplete="off" />
+      <button type="submit" aria-label="Send">→</button>
+    </form>
+  </div>
+
+  <!-- ==================== MODALS & DRAWERS ==================== -->
+  <!-- Property Detail Modal -->
+  <div class="modal-overlay" id="propertyModal" hidden aria-modal="true" role="dialog" aria-labelledby="pmTitle">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" data-close-modal="propertyModal" aria-label="Close modal">&times;</button>
+      <div class="pm-body" id="propertyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Service Detail Modal -->
+  <div class="modal-overlay" id="serviceModal" hidden aria-modal="true" role="dialog" aria-labelledby="smTitle">
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close" data-close-modal="serviceModal" aria-label="Close modal">&times;</button>
+      <div class="sm-body" id="serviceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Spotlight Search Modal (Ctrl+K) -->
+  <div class="modal-overlay" id="searchModal" hidden aria-modal="true" role="dialog" aria-label="Search Properties">
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close" data-close-modal="searchModal" aria-label="Close search">&times;</button>
+      <div class="search-modal-inner">
+        <h3>✦ Search Polaris Canada MLS® Portfolio</h3>
+        <div class="sm-input-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="spotlightInput" placeholder="Search city, neighbourhood, MLS® ID, or property type..." />
+        </div>
+        <div class="sm-results" id="spotlightResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal-overlay" id="compareModal" hidden aria-modal="true" role="dialog" aria-label="Compare Properties">
+    <div class="modal-dialog modal-xl">
+      <button type="button" class="modal-close" data-close-modal="compareModal" aria-label="Close comparison">&times;</button>
+      <div class="cm-body" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- All Reviews Modal -->
+  <div class="modal-overlay" id="reviewsModal" hidden aria-modal="true" role="dialog" aria-label="All Client Reviews">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" data-close-modal="reviewsModal" aria-label="Close reviews">&times;</button>
+      <div class="rm-body" id="reviewsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Saved Properties Drawer -->
+  <div class="saved-drawer-backdrop" id="savedBackdrop" hidden></div>
+  <aside class="saved-drawer" id="savedDrawer" hidden aria-label="Saved Properties">
+    <div class="sd-head">
+      <h3>Saved Properties (<span id="sdCount">0</span>)</h3>
+      <button type="button" class="close-drawer" id="closeSavedDrawer" aria-label="Close saved drawer">&times;</button>
+    </div>
+    <div class="sd-list" id="savedDrawerList"></div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

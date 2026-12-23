@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boris Advisor | Modern Clinical Wealth &amp; Portfolio Advisory</title>
+  <meta name="description" content="Boris Advisor delivers clinical, evidence-based portfolio diagnostics, quantitative backtesting, and fiduciary wealth management." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Boris Advisor Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17L9.5 11.5L13.5 15L20 7.5" stroke="#1600ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="20" cy="7.5" r="2.2" fill="#24f0a2" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Boris Advisor</span>
+          <span class="brand-sub">Clinical Wealth Lab</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link active" href="index.html">Overview</a></li>
+          <li><a class="nav-link" href="analysis.html">Analysis</a></li>
+          <li><a class="nav-link" href="#market-monitor">Markets</a></li>
+          <li><a class="nav-link" href="insights.html">Knowledge Centre</a></li>
+          <li class="nav-item-dropdown">
+            <button class="nav-link nav-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+              <span>Tools</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a class="nav-dropdown-item" href="backtest.html" role="menuitem"><strong>Portfolio Lab</strong><span>Custom allocations &amp; growth chart</span></a>
+              <a class="nav-dropdown-item" href="analysis.html#montecarlo" role="menuitem"><strong>Monte Carlo Simulation</strong><span>10,000-path retirement survival</span></a>
+              <a class="nav-dropdown-item" href="analysis.html#optimization" role="menuitem"><strong>Portfolio Optimization</strong><span>Efficient frontier &amp; CVaR</span></a>
+              <a class="nav-dropdown-item" href="analysis.html#tactical" role="menuitem"><strong>Tactical Asset Allocation</strong><span>Momentum &amp; volatility targeting</span></a>
+            </div>
+          </li>
+          <li><a class="nav-link" href="#advisory-tiers">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-region" id="regionToggleBtn" type="button" title="Switch reporting region">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span data-region-label>US · USD</span>
+        </button>
+        <button class="nav-btn-ghost" type="button" data-open-modal="loginModal">Client Login</button>
+        <button class="nav-btn-primary" type="button" data-open-modal="bookingModal">Book Advisory</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <aside class="mobile-drawer-panel" aria-label="Mobile Navigation">
+      <div>
+        <div class="mobile-drawer-header">
+          <span class="brand-name">Boris Advisor</span>
+          <button class="mobile-drawer-close" id="mobileDrawerClose" type="button" aria-label="Close menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link active" href="index.html">Overview <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="analysis.html">Analysis Tools <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="#market-monitor" data-close-drawer>Markets Monitor <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="backtest.html">Portfolio Lab <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="insights.html">Knowledge Centre <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="#advisory-tiers" data-close-drawer>Advisory Pricing <span>→</span></a></li>
+        </ul>
+      </div>
+      <div class="mobile-drawer-footer">
+        <button class="btn btn-outline" type="button" data-open-modal="loginModal" data-close-drawer>Client Login</button>
+        <button class="btn btn-mint" type="button" data-open-modal="bookingModal" data-close-drawer>Book Consultation ↗</button>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal is-visible">
+            <div class="hero-eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Boris Fiduciary Engine · Q4 Live Calibration</span>
+            </div>
+            <h1 class="hero-title">
+              Clarity for
+              <span class="accent-cobalt">Better Investors.</span>
+            </h1>
+            <p class="hero-subtitle">
+              Your Wealth Strategy, Explained. Boris Advisor pairs institutional-grade portfolio diagnostics with transparent fiduciary guidance.
+            </p>
+            <div class="hero-cta-row">
+              <a href="backtest.html" class="btn btn-mint">
+                <span>Get Started</span>
+                <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+              <button type="button" class="btn btn-outline" data-open-modal="bookingModal">
+                <span>Schedule Diagnostic</span>
+              </button>
+            </div>
+            <div class="hero-trust-strip">
+              <span class="hero-trust-item"><strong>SEC &amp; RIA</strong> Fiduciary Standard</span>
+              <span class="hero-trust-item"><strong>0%</strong> Commission Conflicts</span>
+              <span class="hero-trust-item"><strong>10,000+</strong> Monte Carlo Paths</span>
+            </div>
+          </div>
+
+          <!-- Market Monitor Card -->
+          <div class="monitor-card reveal reveal-delay-1 is-visible" id="market-monitor">
+            <div class="monitor-top-bar">
+              <span class="monitor-badge">Live Model Telemetry</span>
+              <a href="backtest.html" class="monitor-dashboard-link">
+                Open Portfolio Lab <span>&raquo;</span>
+              </a>
+            </div>
+            <h2 class="monitor-heading">Market Monitor – Top Core Portfolios</h2>
+            <div class="monitor-table-wrap">
+              <table class="monitor-table" aria-label="Top Model Portfolios">
+                <thead>
+                  <tr>
+                    <th>Portfolio</th>
+                    <th>YTD</th>
+                    <th>1Y</th>
+                    <th>3Y</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="monitor-row" data-monitor-model="ivy" title="Load Ivy Endowment in diagnostic below">
+                    <td><span class="portfolio-name-link">Boris Ivy Endowment Core</span></td>
+                    <td><span class="perf-pill tier-4">13.12%</span></td>
+                    <td><span class="perf-pill tier-4">13.15%</span></td>
+                    <td><span class="perf-pill tier-3">13.22%</span></td>
+                  </tr>
+                  <tr class="monitor-row" data-monitor-model="swedroe" title="Load Precision Value Tilt">
+                    <td><span class="portfolio-name-link">Boris Precision Value Tilt</span></td>
+                    <td><span class="perf-pill tier-1">5.96%</span></td>
+                    <td><span class="perf-pill tier-2">8.16%</span></td>
+                    <td><span class="perf-pill tier-2">11.44%</span></td>
+                  </tr>
+                  <tr class="monitor-row" data-monitor-model="growth" title="Load Global Growth Alpha">
+                    <td><span class="portfolio-name-link">Boris Global Growth Alpha</span></td>
+                    <td><span class="perf-pill tier-2">6.74%</span></td>
+                    <td><span class="perf-pill tier-2">8.11%</span></td>
+                    <td><span class="perf-pill tier-3">13.62%</span></td>
+                  </tr>
+                  <tr class="monitor-row" data-monitor-model="threefund" title="Load Clinical Three-Fund 60/40">
+                    <td><span class="portfolio-name-link">Boris Clinical Three-Fund 60/40</span></td>
+                    <td><span class="perf-pill tier-1">6.04%</span></td>
+                    <td><span class="perf-pill tier-1">7.12%</span></td>
+                    <td><span class="perf-pill tier-4">14.93%</span></td>
+                  </tr>
+                  <tr class="monitor-row" data-monitor-model="threefund" title="Load Tax-Managed Core Four">
+                    <td><span class="portfolio-name-link">Boris Tax-Managed Core Four</span></td>
+                    <td><span class="perf-pill tier-1">6.01%</span></td>
+                    <td><span class="perf-pill tier-1">7.08%</span></td>
+                    <td><span class="perf-pill tier-4">14.89%</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Curved Callout Bridge -->
+        <div class="hero-callout-bridge reveal">
+          <span>Investment’s clearest clinical benchmark</span>
+          <svg class="curved-arrow-svg" viewBox="0 0 70 50" fill="none" aria-hidden="true">
+            <path class="curved-arrow-path" d="M4 6C28 6 48 20 56 42M56 42L47 38M56 42L60 32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Parametric Wave + Join the Outperformance -->
+    <section class="section outperformance-section">
+      <div class="container">
+        <div class="outperformance-grid">
+          <div class="mesh-stage reveal">
+            <canvas id="parametricWaveCanvas" aria-hidden="true"></canvas>
+            <h2 class="mesh-headline">
+              Design<span class="dot">.</span><br />
+              Analyze<span class="dot">.</span><br />
+              Compare<span class="dot">.</span>
+            </h2>
+          </div>
+
+          <div class="reveal reveal-delay-1">
+            <h2 class="outperformance-title">
+              Join the
+              <span class="accent">Outperformance</span>
+            </h2>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-value" data-count-to="2.4" data-prefix="$" data-suffix="B+" data-decimals="1">$2.4B+</div>
+                <div class="stat-label">Assets Modeled Annually</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" data-count-to="100" data-suffix="+">100+</div>
+                <div class="stat-label">Institutional Indices</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" data-count-to="30">30</div>
+                <div class="stat-label">Global Factor Models</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" data-count-to="187650">187,650</div>
+                <div class="stat-label">Tracked Securities</div>
+              </div>
+            </div>
+
+            <a href="backtest.html" class="btn btn-outline">
+              <span>Launch Portfolio Lab</span>
+              <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#24f0a2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Most Popular Advisory Tools Bento Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <h2 class="section-title">
+            Most Popular <span class="accent">Analysis Tools</span>
+          </h2>
+          <a href="analysis.html" class="btn btn-dark">
+            <span>See all the Advisory Tools</span>
+            <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#24f0a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="bento-tools-grid">
+          <a href="backtest.html" class="bento-card bento-card-dark reveal">
+            <canvas id="reticleCanvas" aria-hidden="true"></canvas>
+            <div class="bento-content">
+              <h3 class="bento-title" style="margin-bottom: 14px;">Portfolio<br />Performance</h3>
+              <p class="bento-desc">
+                Portfolio backtesting is a clinical process of simulating an investment strategy using verified historical regimes. Test drawdowns, Sharpe ratios, and real after-inflation survival before committing capital.
+              </p>
+            </div>
+            <span class="bento-link-arrow">Open Backtest Engine →</span>
+          </a>
+
+          <a href="analysis.html#optimization" class="bento-card bento-card-cobalt reveal reveal-delay-1">
+            <p class="bento-desc">
+              Create and compare efficient-frontier portfolio models aligned strictly to your liquidity and retirement horizons.
+            </p>
+            <div>
+              <h3 class="bento-title">Portfolio<br />Optimization</h3>
+              <span class="bento-link-arrow">Explore Frontier →</span>
+            </div>
+          </a>
+
+          <a href="analysis.html#montecarlo" class="bento-card bento-card-slate-sm reveal reveal-delay-2">
+            <p class="bento-desc">
+              Model the probability of 10,000+ market regimes and better quantify sequence-of-returns risk.
+            </p>
+            <div>
+              <h3 class="bento-title">Monte-Carlo<br />Simulation</h3>
+              <span class="bento-link-arrow">Run Scenarios →</span>
+            </div>
+          </a>
+
+          <a href="analysis.html#tactical" class="bento-card bento-card-slate-tall reveal reveal-delay-3">
+            <p class="bento-desc">
+              Tactical allocation models grounded in moving averages, dual momentum, volatility targeting, and systematic tax-loss harvesting for superior risk-adjusted outcomes.
+            </p>
+            <div>
+              <h3 class="bento-title">Tactical Models</h3>
+              <span class="bento-link-arrow">Inspect Strategies →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Live Interactive Portfolio Diagnostic Preview -->
+    <section class="section lab-preview-section" id="diagnostic-lab">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <h2 class="section-title">Clinical <span class="accent">Portfolio Diagnostic</span></h2>
+            <p style="color: var(--ink-secondary); margin-top: 6px;">
+              Switch between Boris Advisor core models or click any row in the Market Monitor above.
+            </p>
+          </div>
+          <a href="backtest.html" class="btn btn-cobalt-outline">Customize Weights in Full Lab →</a>
+        </div>
+
+        <div class="lab-card reveal">
+          <div class="lab-controls-bar">
+            <div class="preset-pills" role="tablist" aria-label="Model Portfolio Presets">
+              <button type="button" class="preset-pill active" data-home-preset="ivy">Ivy Endowment Core</button>
+              <button type="button" class="preset-pill" data-home-preset="swedroe">Precision Value Tilt</button>
+              <button type="button" class="preset-pill" data-home-preset="threefund">Clinical 60/40</button>
+              <button type="button" class="preset-pill" data-home-preset="growth">Global Growth Alpha</button>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);">
+              Window: Jan 2012 – Nov 2026 · Benchmark: SPY
+            </div>
+          </div>
+
+          <h3 id="homePortfolioTitle" style="font-size: 1.3rem; color: var(--cobalt); margin-bottom: 18px;">Boris Ivy Endowment Core</h3>
+
+          <!-- Allocation Table + Donut Chart -->
+          <div class="lab-split-top">
+            <div class="clinical-table-wrap">
+              <table class="clinical-table" aria-label="Model Holdings Allocation">
+                <thead>
+                  <tr>
+                    <th>Ticker</th>
+                    <th>Asset Sleeve</th>
+                    <th class="num">Allocation</th>
+                  </tr>
+                </thead>
+                <tbody id="homeAllocBody"></tbody>
+              </table>
+            </div>
+
+            <div class="donut-panel">
+              <div class="donut-svg-wrap">
+                <svg id="homeDonutSvg" width="178" height="178" aria-label="Allocation Donut Chart"></svg>
+                <div class="donut-center-label">
+                  <strong>100%</strong>
+                  <span>Allocated</span>
+                </div>
+              </div>
+              <div class="donut-legend" id="homeDonutLegend"></div>
+            </div>
+          </div>
+
+          <!-- Return & Risk Highlights -->
+          <div class="highlights-grid">
+            <div>
+              <h4 class="highlight-group-title">Return</h4>
+              <p class="highlight-group-sub">Annualized Return vs. S&amp;P 500 Benchmark</p>
+              <div class="highlight-metrics-row">
+                <div class="highlight-metric-box">
+                  <label>Portfolio Return</label>
+                  <span class="metric-pill-lg metric-pill-mint" id="homeHighlightReturn">6.9%</span>
+                </div>
+                <div class="highlight-metric-box">
+                  <label>Benchmark Relative</label>
+                  <span class="metric-pill-lg metric-pill-coral" id="homeHighlightRelative">-7.6%</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="highlight-group-title">Risk</h4>
+              <p class="highlight-group-sub">Volatility and Maximum Peak-to-Trough Drawdown</p>
+              <div class="highlight-metrics-row">
+                <div class="highlight-metric-box">
+                  <label>Standard Deviation</label>
+                  <span class="metric-pill-lg metric-pill-mint" id="homeHighlightStd">10.6%</span>
+                </div>
+                <div class="highlight-metric-box">
+                  <label>Drawdown</label>
+                  <span class="metric-pill-lg metric-pill-mint" id="homeHighlightDrawdown">22.0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Portfolio Growth Chart -->
+          <div class="chart-box">
+            <div class="chart-header">
+              <h4 class="chart-title">Portfolio Growth ($10,000 Initial)</h4>
+              <div class="chart-legend-inline">
+                <span class="legend-line-item">
+                  <span class="legend-line-swatch" style="background: var(--cobalt);"></span>
+                  <span id="homeLegendPort">Boris Ivy Endowment Core</span>
+                </span>
+                <span class="legend-line-item">
+                  <span class="legend-line-swatch" style="background: #23e39b;"></span>
+                  <span>State Street SPDR S&amp;P 500 ETF</span>
+                </span>
+              </div>
+            </div>
+            <div class="chart-canvas-container">
+              <canvas id="homeGrowthCanvas"></canvas>
+              <div class="chart-tooltip" id="homeGrowthTooltip"></div>
+            </div>
+          </div>
+
+          <!-- Performance Summary Table -->
+          <h4 class="chart-title" style="margin-bottom: 12px;">Performance Summary</h4>
+          <div class="clinical-table-wrap">
+            <table class="clinical-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th class="num" id="sumPortCol">Boris Ivy Endowment Core</th>
+                  <th class="num">State Street SPDR S&amp;P 500 ETF</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Start Balance</td>
+                  <td class="num">$10,000</td>
+                  <td class="num">$10,000</td>
+                </tr>
+                <tr>
+                  <td>End Balance</td>
+                  <td class="num"><span class="info-tip" data-tip="Ending balance assuming reinvestment of all dividends.">i</span><strong id="sumEndPort">$27,015</strong></td>
+                  <td class="num"><span class="info-tip" data-tip="Benchmark ending balance over identical holding window.">i</span><strong>$75,420</strong></td>
+                </tr>
+                <tr>
+                  <td>Annualized Return (CAGR)</td>
+                  <td class="num"><span class="info-tip" data-tip="Compound Annual Growth Rate across the full analysis window.">i</span><strong id="sumCagrPort">6.89%</strong></td>
+                  <td class="num"><span class="info-tip" data-tip="Benchmark CAGR across identical timeframe.">i</span><strong>14.51%</strong></td>
+                </tr>
+                <tr>
+                  <td>Standard Deviation</td>
+                  <td class="num" id="sumStdPort">10.61%</td>
+                  <td class="num">13.91%</td>
+                </tr>
+                <tr>
+                  <td>Best Year</td>
+                  <td class="num" id="sumBestPort">22.42%</td>
+                  <td class="num">32.31%</td>
+                </tr>
+                <tr>
+                  <td>Worst Year</td>
+                  <td class="num" id="sumWorstPort">-10.18%</td>
+                  <td class="num">-18.17%</td>
+                </tr>
+                <tr>
+                  <td>Maximum Drawdown</td>
+                  <td class="num"><span class="info-tip" data-tip="Largest peak-to-trough decline observed during the test period.">i</span><span id="sumDdPort">-21.97%</span></td>
+                  <td class="num"><span class="info-tip" data-tip="Benchmark peak-to-trough decline.">i</span>-23.93%</td>
+                </tr>
+                <tr>
+                  <td>Sharpe Ratio</td>
+                  <td class="num" id="sumSharpePort">0.52</td>
+                  <td class="num">0.93</td>
+                </tr>
+                <tr>
+                  <td>Sortino Ratio</td>
+                  <td class="num" id="sumSortinoPort">0.74</td>
+                  <td class="num">1.49</td>
+                </tr>
+                <tr>
+                  <td>Active Return</td>
+                  <td class="num" id="sumActivePort">-7.62%</td>
+                  <td class="num">N/A</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Insights Cards -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <h2 class="section-title"><span class="accent">Insights</span></h2>
+          <a href="insights.html" class="monitor-dashboard-link">Visit Knowledge Centre &raquo;</a>
+        </div>
+
+        <div class="insights-grid">
+          <a href="insights.html#article-1" class="insight-card reveal">
+            <div>
+              <div class="insight-thumb">
+                <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="225" fill="#EAF2FF" />
+                  <circle cx="315" cy="65" r="56" fill="#1600FF" opacity="0.14" />
+                  <path d="M0 180 Q95 125 180 155 T400 110 L400 225 L0 225 Z" fill="#1600FF" opacity="0.16" />
+                  <path d="M35 165 L125 122 L205 138 L295 82 L365 92" stroke="#1600FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="295" cy="82" r="7" fill="#24F0A2" stroke="#1600FF" stroke-width="2.5" />
+                </svg>
+              </div>
+              <h3 class="insight-card-title">Why consider systematic factor diversification in late-cycle equity markets?</h3>
+              <div class="insight-meta-row">
+                <span class="partner-pill">Boris Research</span>
+                <span class="meta-tag-text">Portfolio Strategy</span>
+              </div>
+              <p class="insight-excerpt">
+                Concentrated index leadership creates hidden drawdown risk. Clinical factor balancing lowers tail volatility without forfeiting long-term compounding.
+              </p>
+            </div>
+            <div class="insight-footer-arrow">↗</div>
+          </a>
+
+          <a href="insights.html#article-2" class="insight-card reveal reveal-delay-1">
+            <div>
+              <div class="insight-thumb">
+                <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="225" fill="#0B0E17" />
+                  <g stroke="#24F0A2" stroke-opacity="0.28" stroke-width="1">
+                    <line x1="0" y1="60" x2="400" y2="60" />
+                    <line x1="0" y1="120" x2="400" y2="120" />
+                    <line x1="0" y1="180" x2="400" y2="180" />
+                    <line x1="100" y1="0" x2="100" y2="225" />
+                    <line x1="200" y1="0" x2="200" y2="225" />
+                    <line x1="300" y1="0" x2="300" y2="225" />
+                  </g>
+                  <rect x="64" y="110" width="44" height="70" rx="4" fill="#1600FF" />
+                  <rect x="134" y="84" width="44" height="96" rx="4" fill="#24F0A2" />
+                  <rect x="204" y="62" width="44" height="118" rx="4" fill="#1600FF" />
+                  <rect x="274" y="42" width="44" height="138" rx="4" fill="#24F0A2" />
+                </svg>
+              </div>
+              <h3 class="insight-card-title">Debunking three persistent myths about tax-loss harvesting</h3>
+              <div class="insight-meta-row">
+                <span class="partner-pill">Boris Tax Desk</span>
+                <span class="meta-tag-text">Tax Optimization</span>
+              </div>
+              <p class="insight-excerpt">
+                Automated loss harvesting isn’t deferral-only noise when paired with charitable gifting, step-up planning, and bracket management.
+              </p>
+            </div>
+            <div class="insight-footer-arrow">↗</div>
+          </a>
+
+          <a href="insights.html#article-3" class="insight-card reveal reveal-delay-2">
+            <div>
+              <div class="insight-thumb">
+                <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="225" fill="#F2F4FA" />
+                  <circle cx="200" cy="112" r="76" stroke="#1600FF" stroke-width="2" stroke-dasharray="6 6" />
+                  <circle cx="200" cy="112" r="48" stroke="#24F0A2" stroke-width="4" />
+                  <circle cx="200" cy="112" r="14" fill="#1600FF" />
+                  <path d="M200 36V188M124 112H276" stroke="#0F141E" stroke-opacity="0.18" stroke-width="1.5" />
+                </svg>
+              </div>
+              <h3 class="insight-card-title">Stress-testing retirement withdrawal rates under sticky inflation</h3>
+              <div class="insight-meta-row">
+                <span class="partner-pill">Boris Retirement Lab</span>
+                <span class="meta-tag-text">Fiduciary Note</span>
+              </div>
+              <p class="insight-excerpt">
+                How dynamic guardrails and TIPS ladders improve 30-year portfolio survival probabilities by 14.8% compared with rigid 4% rules.
+              </p>
+            </div>
+            <div class="insight-footer-arrow">↗</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Advisory Tiers / Pricing -->
+    <section class="section lab-preview-section" id="advisory-tiers">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <h2 class="section-title">Transparent <span class="accent">Fiduciary Pricing</span></h2>
+            <p style="color: var(--ink-secondary); margin-top: 6px;">
+              Flat, conflict-free clinical advisory models calibrated for individuals, executives, and family offices.
+            </p>
+          </div>
+        </div>
+
+        <div class="advisory-tiers-grid">
+          <div class="tier-card reveal">
+            <div>
+              <span class="tier-tag">SELF-DIRECTED LAB</span>
+              <h3 class="tier-name">Clinical Quant</h3>
+              <p style="font-size: 0.88rem; color: var(--ink-secondary);">Full access to Boris Advisor’s backtesting, factor, and Monte Carlo engine.</p>
+              <div class="tier-price">$39 <span>/ month</span></div>
+              <ul class="tier-features">
+                <li><span class="tier-check">✓</span> Unlimited portfolio backtests &amp; benchmarks</li>
+                <li><span class="tier-check">✓</span> 10,000-path Monte Carlo simulator</li>
+                <li><span class="tier-check">✓</span> Export PDF &amp; CSV audit reports</li>
+              </ul>
+            </div>
+            <a href="backtest.html" class="btn btn-outline" style="width: 100%;">Start in Portfolio Lab</a>
+          </div>
+
+          <div class="tier-card featured reveal reveal-delay-1">
+            <div>
+              <span class="tier-tag">MOST POPULAR · FIDUCIARY</span>
+              <h3 class="tier-name">Boris Private Advisory</h3>
+              <p style="font-size: 0.88rem; color: var(--ink-secondary);">Dedicated fiduciary advisor + automated tax-loss &amp; rebalancing oversight.</p>
+              <div class="tier-price">0.45% <span>AUM / yr</span></div>
+              <ul class="tier-features">
+                <li><span class="tier-check">✓</span> Quarterly 1-on-1 clinical wealth reviews</li>
+                <li><span class="tier-check">✓</span> Daily tax-loss harvesting &amp; drift guards</li>
+                <li><span class="tier-check">✓</span> Custom RSU, equity &amp; estate roadmapping</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-mint" style="width: 100%;" data-open-modal="bookingModal">Book Advisory Intro ↗</button>
+          </div>
+
+          <div class="tier-card reveal reveal-delay-2">
+            <div>
+              <span class="tier-tag">INSTITUTIONAL &amp; FAMILY</span>
+              <h3 class="tier-name">Family Office Desk</h3>
+              <p style="font-size: 0.88rem; color: var(--ink-secondary);">Multi-entity custody aggregation, factor attribution, and trust architecture.</p>
+              <div class="tier-price">Custom <span>flat retainer</span></div>
+              <ul class="tier-features">
+                <li><span class="tier-check">✓</span> Multi-custodian consolidated reporting</li>
+                <li><span class="tier-check">✓</span> Private credit &amp; alternative risk modeling</li>
+                <li><span class="tier-check">✓</span> CPA &amp; estate counsel coordination</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-dark" style="width: 100%;" data-open-modal="bookingModal">Request Desk Briefing →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-row">
+        <span class="footer-copyright">© 2026 Boris Advisor LLC</span>
+        <ul class="footer-links">
+          <li><a href="analysis.html">Analysis Tools</a></li>
+          <li><a href="backtest.html">Portfolio Lab</a></li>
+          <li><a href="insights.html">Knowledge Centre</a></li>
+          <li><button type="button" data-open-modal="bookingModal">Contact</button></li>
+          <li><button type="button" data-open-modal="agreementModal">User Agreement &amp; Disclosures</button></li>
+        </ul>
+      </div>
+      <p class="footer-disclaimer">
+        For educational, diagnostic, and fiduciary advisory illustration purposes. Past and hypothetical backtest results do not guarantee future performance. Investing involves risk, including possible loss of principal. Boris Advisor provides personalized investment guidance strictly under signed advisory engagement agreements.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Compliance Modal Trigger (Screenshot 1/5 cookie-like circular badge) -->
+  <button class="floating-compliance-btn" type="button" data-open-modal="agreementModal" title="User Agreement &amp; Clinical Disclosures" aria-label="Open User Agreement and Disclosures">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
+  </button>
+
+  <!-- Modal 1: Book Advisory Consultation -->
+  <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close-x" type="button" data-close-modal aria-label="Close modal">✕</button>
+      <span class="monitor-badge" style="margin-bottom: 10px; display: inline-block;">Fiduciary Intake</span>
+      <h2 id="bookingModalTitle" style="font-size: 1.5rem; margin-bottom: 6px;">Schedule a Boris Advisor Review</h2>
+      <p style="font-size: 0.9rem; color: var(--ink-secondary);">
+        Receive a clinical 1-on-1 portfolio audit, drawdown stress test, and fee-transparency breakdown.
+      </p>
+
+      <form id="bookingForm" class="form-grid">
+        <div class="form-field">
+          <label for="clientName">Full Name</label>
+          <input id="clientName" type="text" required placeholder="Alex Morgan" />
+        </div>
+        <div class="form-field">
+          <label for="clientEmail">Work or Personal Email</label>
+          <input id="clientEmail" type="email" required placeholder="alex@domain.com" />
+        </div>
+        <div class="form-field">
+          <label for="clientTier">Advisory Engagement</label>
+          <select id="clientTier">
+            <option>Boris Private Advisory (0.45% AUM)</option>
+            <option>Clinical Quant Software ($39/mo)</option>
+            <option>Family Office Desk Briefing</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="clientAssets">Investable Assets Range</label>
+          <select id="clientAssets">
+            <option>$250k – $1M</option>
+            <option>$1M – $5M</option>
+            <option>$5M – $25M+</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="clientNotes">Primary Financial Goal</label>
+          <textarea id="clientNotes" rows="3" placeholder="e.g., Tax-efficient equity diversification, retirement drawdown planning..."></textarea>
+        </div>
+        <div class="form-field full" style="margin-top: 6px;">
+          <button type="submit" class="btn btn-mint" style="width: 100%;">Confirm Diagnostic Session ↗</button>
+        </div>
+      </form>
+
+      <div id="bookingSuccess" style="display: none; margin-top: 18px; padding: 20px; border-radius: 12px; background: #eefcf6; border: 1px solid #9beed0;">
+        <h3 style="color: var(--mint-ink); margin-bottom: 6px;">Session Scheduled</h3>
+        <p data-booking-summary style="font-size: 0.9rem; color: var(--mint-ink); margin-bottom: 14px;"></p>
+        <button type="button" id="bookingResetBtn" class="btn btn-outline btn-sm">Schedule Another</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Client Login -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <button class="modal-close-x" type="button" data-close-modal aria-label="Close modal">✕</button>
+      <h2 id="loginModalTitle" style="font-size: 1.4rem; margin-bottom: 6px;">Boris Client Portal</h2>
+      <p style="font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 16px;">Access your live custodian telemetry and quarterly fiduciary briefs.</p>
+      <form onsubmit="event.preventDefault(); document.getElementById('loginNotice').style.display='block';" class="form-grid" style="grid-template-columns: 1fr;">
+        <div class="form-field">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" required placeholder="client@borisadvisor.com" />
+        </div>
+        <div class="form-field">
+          <label for="loginPass">Passkey / Password</label>
+          <input id="loginPass" type="password" required placeholder="••••••••••••" />
+        </div>
+        <button type="submit" class="btn btn-dark" style="width: 100%; margin-top: 6px;">Sign In Securely →</button>
+        <p id="loginNotice" style="display: none; font-size: 0.84rem; color: var(--cobalt); background: var(--cobalt-soft); padding: 10px 12px; border-radius: 8px;">
+          Demo environment: Single sign-on is simulated. Explore live tools directly in the <a href="backtest.html" style="text-decoration: underline;">Portfolio Lab</a>.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: User Agreement & Disclosures (Screenshot 1) -->
+  <div class="modal-overlay" id="agreementModal" role="dialog" aria-modal="true" aria-labelledby="agreementTitle">
+    <div class="modal-dialog">
+      <button class="modal-close-x" type="button" data-close-modal aria-label="Close modal">✕</button>
+      <h2 id="agreementTitle" style="font-size: 1.6rem; margin-bottom: 12px;">User Agreement &amp; Disclosures</h2>
+      <p style="font-size: 0.9rem; color: var(--ink-secondary); margin-bottom: 12px;">
+        By using Boris Advisor’s analytical suite, you confirm that you have read and understood these clinical disclosures:
+      </p>
+      <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 20px;">
+        <li><strong>Educational &amp; Diagnostic Use:</strong> Self-directed backtests and Monte Carlo projections are quantitative models and do not constitute individualized tax or legal advice.</li>
+        <li><strong>Hypothetical Limitations:</strong> Simulated historical outputs do not guarantee future market performance.</li>
+        <li><strong>Principal Risk:</strong> All investments carry risk of principal loss. Fiduciary recommendations require formal onboarding.</li>
+        <li><strong>Zero Third-Party Kickbacks:</strong> Boris Advisor operates strictly on transparent fee structures with zero commission bias.</li>
+      </ul>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn btn-cobalt-outline" data-close-modal>I Acknowledge &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/animations.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retirement Corpus Calculator | Alder &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand__mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg></span>
+        <span><span class="brand__name">Alder &amp; Partners</span><span class="brand__sub">SEBI RIA · Fee-Only</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="calculators.html">Calculators</a></li>
+        <li class="nav-item"><a class="nav-link is-active" href="retirement.html">Retirement Planner</a></li>
+        <li class="nav-item"><a class="nav-link" href="scoring.html">Scoring &amp; Wealth DNA</a></li>
+        <li class="nav-item"><a class="nav-link" href="insights.html">Journal</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" class="btn btn--ochre btn--sm" data-open-modal="bookModal">Book Review</button>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-quicknav" aria-label="Quick navigation"><div class="mobile-quicknav__track"><a class="quicknav-pill" href="index.html">Home</a><a class="quicknav-pill" href="calculators.html">Calculators</a><a class="quicknav-pill is-active" href="retirement.html">Retirement</a><a class="quicknav-pill" href="scoring.html">Rankings &amp; DNA</a><a class="quicknav-pill" href="insights.html">Journal</a></div></nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer__backdrop" id="mobileBackdrop"></div>
+    <nav class="mobile-drawer__panel">
+      <div class="mobile-drawer__head"><span class="brand__name">Alder &amp; Co.</span><button type="button" class="icon-btn" id="mobileCloseBtn">&times;</button></div>
+      <div class="mobile-acc-item is-open">
+        <button type="button" class="mobile-acc-btn">Navigation <span>+</span></button>
+        <div class="mobile-acc-body">
+          <a href="index.html">Home</a>
+          <a href="calculators.html">All 9 Calculators</a>
+          <a href="retirement.html">Retirement Corpus Planner</a>
+          <a href="scoring.html">Scoring &amp; Wealth DNA&reg;</a>
+          <a href="insights.html">Journal</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Subpage Banner matching Screenshot 8 -->
+  <section class="subpage-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="calculators.html">&lsaquo; Calculators</a></div>
+      <h1 style="font-size:clamp(2rem,3.6vw,2.75rem);margin-bottom:8px;">Retirement Corpus Calculator</h1>
+      <p style="margin:0;color:var(--ink-on-dark-muted);">Calculate the exact inflation-adjusted corpus needed for your desired lifestyle after retirement.</p>
+    </div>
+  </section>
+
+  <!-- Main Multi-Section Calculator + Sticky Advisor Card (Screenshot 8) -->
+  <section class="section">
+    <div class="container retirement-layout">
+      <div style="background:var(--ivory);border:1px solid var(--border-warm);border-radius:var(--radius-xl);padding:32px;box-shadow:var(--shadow-sm);">
+        <h2 style="font-size:1.65rem;margin-bottom:8px;">Retirement is a big decision; start with clarity</h2>
+        <p style="color:var(--ink-secondary);margin:0 0 28px;">Model your timeline, dependents, inflation expectations, and post-retirement drawdown rate below.</p>
+
+        <div style="display:grid;gap:24px;">
+          <div style="padding:20px;background:var(--parchment);border-radius:var(--radius-md);border:1px solid var(--border-warm);">
+            <h3 style="font-size:1.15rem;margin-bottom:14px;">1. Age &amp; Horizon</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;">
+              <div>
+                <label class="field-label" for="retCurAge">Current Age</label>
+                <input type="number" id="retCurAge" class="input-control" value="32" min="20" max="65" />
+              </div>
+              <div>
+                <label class="field-label" for="retTargetAge">Retirement Age</label>
+                <input type="number" id="retTargetAge" class="input-control" value="55" min="35" max="75" />
+              </div>
+              <div>
+                <label class="field-label" for="retLifeAge">Life Expectancy</label>
+                <input type="number" id="retLifeAge" class="input-control" value="88" min="70" max="100" />
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:20px;background:var(--parchment);border-radius:var(--radius-md);border:1px solid var(--border-warm);">
+            <h3 style="font-size:1.15rem;margin-bottom:14px;">2. Dependents &amp; Monthly Lifestyle</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+              <div>
+                <label class="field-label" for="retMonthlyExp">Current Monthly Expense (₹)</label>
+                <input type="number" id="retMonthlyExp" class="input-control" value="110000" min="15000" step="5000" />
+              </div>
+              <div>
+                <label class="field-label" for="retExisting">Existing Retirement Corpus (₹)</label>
+                <input type="number" id="retExisting" class="input-control" value="3500000" min="0" step="100000" />
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:20px;background:var(--parchment);border-radius:var(--radius-md);border:1px solid var(--border-warm);">
+            <h3 style="font-size:1.15rem;margin-bottom:14px;">3. Inflation &amp; Return Assumptions</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;">
+              <div>
+                <label class="field-label" for="retInf">Inflation (% p.a.)</label>
+                <input type="number" id="retInf" class="input-control" value="6.5" min="3" max="11" step="0.25" />
+              </div>
+              <div>
+                <label class="field-label" for="retPre">Pre-Retire Return (%)</label>
+                <input type="number" id="retPre" class="input-control" value="12.0" min="6" max="16" step="0.25" />
+              </div>
+              <div>
+                <label class="field-label" for="retPost">Post-Retire Return (%)</label>
+                <input type="number" id="retPost" class="input-control" value="7.8" min="4" max="12" step="0.25" />
+              </div>
+            </div>
+          </div>
+
+          <div class="workbench__output" id="retResultBox" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Sticky Advisor Card matching Screenshot 8 -->
+      <aside class="sticky-advisor-card">
+        <h3 style="font-size:1.35rem;text-align:center;">Plan Your Retirement with Our Qualified Financial Advisors</h3>
+        <div class="sticky-advisor-card__photo">
+          <img src="assets/images/advisors-team.jpg" alt="Qualified Financial Advisors" />
+        </div>
+        <div style="font-size:0.86rem;font-weight:700;margin-bottom:10px;">Our Advisory Includes:</div>
+        <ul style="list-style:none;padding:0;margin:0 0 18px;display:grid;gap:9px;font-size:0.89rem;color:var(--ink-secondary);">
+          <li>&#10003; Personalised 3-Bucket Retirement Plan</li>
+          <li>&#10003; Risk, Medical Inflation &amp; Goal Alignment</li>
+          <li>&#10003; EPF vs NPS vs Equity SWP Sequencing</li>
+          <li>&#10003; Will Creation &amp; Nominee Audit</li>
+        </ul>
+        <button type="button" class="btn btn--primary" style="width:100%;" data-open-modal="bookModal">Schedule 1-on-1 Review &rarr;</button>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+      <span>&copy; 2026 Alder &amp; Co. Financial Advisory · SEBI RIA INA000019482</span>
+      <a href="calculators.html" style="color:var(--ochre-bright);">View All 9 Calculators &rarr;</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="bookModal"><div class="modal-card"><button type="button" class="modal-close">&times;</button><h3>Book Your Retirement Advisor</h3><form id="bookingForm"><div class="field-group"><label class="field-label">Full Name</label><input type="text" name="clientName" class="input-control" required /></div><div class="field-group"><label class="field-label">Email</label><input type="email" name="clientEmail" class="input-control" required /></div><div class="field-group"><label class="field-label">Focus</label><select name="primaryGoal" class="select-control"><option>Retirement Corpus &amp; Drawdown Plan</option></select></div><div class="field-group"><label class="field-label">Mode</label><select name="meetMode" class="select-control"><option>Google Meet</option><option>In-Person Studio</option></select></div><button type="submit" class="btn btn--primary" style="width:100%;">Confirm Slot &rarr;</button></form><div id="bookingSuccess" style="display:none;"></div></div></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/calculators.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const CALC = window.ALDER_CALC;
+      const CHARTS = window.ALDER_CHARTS;
+      const ids = ["retCurAge","retTargetAge","retLifeAge","retMonthlyExp","retExisting","retInf","retPre","retPost"];
+      const box = document.getElementById("retResultBox");
+
+      const recalc = () => {
+        const currentAge = Math.max(18, +retCurAge.value || 30);
+        const retireAge = Math.max(currentAge + 2, +retTargetAge.value || 55);
+        const lifeExpectancy = Math.max(retireAge + 5, +retLifeAge.value || 88);
+        const monthlyExpense = Math.max(10000, +retMonthlyExp.value || 100000);
+        const existingCorpus = Math.max(0, +retExisting.value || 0);
+        const inflationRate = +retInf.value || 6.5;
+        const preReturn = +retPre.value || 12;
+        const postReturn = +retPost.value || 7.8;
+
+        const r = CALC.retirement({ currentAge, retireAge, lifeExpectancy, monthlyExpense, inflationRate, preReturn, postReturn, existingCorpus });
+        box.innerHTML = `
+          <div class="result-hero">
+            <span>Target Corpus Needed at Age ${retireAge}</span>
+            <strong>${CALC.formatINR(r.corpusNeeded)}</strong>
+          </div>
+          <div class="result-kpis">
+            <div class="result-kpi"><span>Monthly SIP Required</span><strong>${CALC.formatExactINR(r.monthlySIP)}/mo</strong></div>
+            <div class="result-kpi"><span>Future Monthly Expense</span><strong>${CALC.formatExactINR(r.monthlyAtRetire)}/mo</strong></div>
+            <div class="result-kpi"><span>Existing Corpus Growth</span><strong>${CALC.formatINR(r.fvExisting)}</strong></div>
+            <div class="result-kpi"><span>Retirement Duration</span><strong>${r.retireYears} Years</strong></div>
+          </div>
+          <div id="retCurveSlot"></div>
+        `;
+        CHARTS.renderRetirementCurveSVG(document.getElementById("retCurveSlot"), r.points, retireAge);
+      };
+
+      ids.forEach(id => document.getElementById(id)?.addEventListener("input", recalc));
+      recalc();
+    });
+  </script>
+</body>
+</html>

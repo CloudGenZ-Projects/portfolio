@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Centre — Collective Wisdom | Boris Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Boris Advisor Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17L9.5 11.5L13.5 15L20 7.5" stroke="#1600ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="20" cy="7.5" r="2.2" fill="#24f0a2" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Boris Advisor</span>
+          <span class="brand-sub">Knowledge Centre</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">Overview</a></li>
+          <li><a class="nav-link" href="analysis.html">Analysis</a></li>
+          <li><a class="nav-link" href="index.html#market-monitor">Markets</a></li>
+          <li><a class="nav-link active" href="insights.html">Knowledge Centre</a></li>
+          <li class="nav-item-dropdown">
+            <button class="nav-link nav-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+              <span>Tools</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a class="nav-dropdown-item" href="backtest.html" role="menuitem"><strong>Portfolio Lab</strong><span>Custom allocations &amp; growth chart</span></a>
+              <a class="nav-dropdown-item" href="analysis.html#montecarlo" role="menuitem"><strong>Monte Carlo Simulation</strong><span>10,000-path retirement survival</span></a>
+              <a class="nav-dropdown-item" href="analysis.html#optimization" role="menuitem"><strong>Portfolio Optimization</strong><span>Efficient frontier &amp; CVaR</span></a>
+              <a class="nav-dropdown-item" href="analysis.html#tactical" role="menuitem"><strong>Tactical Asset Allocation</strong><span>Momentum &amp; volatility targeting</span></a>
+            </div>
+          </li>
+          <li><a class="nav-link" href="index.html#advisory-tiers">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-btn-primary" type="button" data-open-modal="bookingModal">Book Advisory</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <aside class="mobile-drawer-panel" aria-label="Mobile Navigation">
+      <div>
+        <div class="mobile-drawer-header">
+          <span class="brand-name">Boris Advisor</span>
+          <button class="mobile-drawer-close" id="mobileDrawerClose" type="button" aria-label="Close menu">✕</button>
+        </div>
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="index.html">Overview <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="analysis.html">Analysis Tools <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="index.html#market-monitor">Markets Monitor <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="backtest.html">Portfolio Lab <span>→</span></a></li>
+          <li><a class="mobile-nav-link active" href="insights.html">Knowledge Centre <span>→</span></a></li>
+          <li><a class="mobile-nav-link" href="index.html#advisory-tiers">Advisory Pricing <span>→</span></a></li>
+        </ul>
+      </div>
+      <div class="mobile-drawer-footer">
+        <button class="btn btn-mint" type="button" data-open-modal="bookingModal" data-close-drawer>Book Consultation ↗</button>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- Obsidian Dark Hero (Screenshot 2) -->
+    <section class="kc-hero-dark">
+      <div class="container">
+        <div class="kc-hero-grid">
+          <div class="reveal is-visible">
+            <h1 class="kc-hero-title">
+              Collective
+              <span class="cobalt-italic">Wisdom.</span>
+            </h1>
+            <p class="kc-hero-sub">
+              Harnessing and empiricising clinical fiduciary perspectives.
+            </p>
+          </div>
+
+          <div class="kc-search-stage reveal reveal-delay-1 is-visible">
+            <div class="kc-orbital-ring" aria-hidden="true"></div>
+            <form class="kc-search-bar" onsubmit="event.preventDefault();">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2b19ff" stroke-width="2.4" style="margin-right: 10px; flex-shrink: 0;">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input id="kcSearchInput" type="search" placeholder="Search Insights (e.g., tax, factor, inflation, retirement)..." aria-label="Search Knowledge Centre articles" />
+              <button type="submit" class="kc-search-submit" aria-label="Search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thought Leadership & FO Insights (Screenshot 11) -->
+    <section class="section">
+      <div class="container">
+        <div class="thought-leadership-grid reveal">
+          <div>
+            <div class="tl-kicker">Thought Leadership</div>
+            <div><span class="tl-pill">Boris Advisory Desk</span></div>
+            <h2 class="tl-title">Data without clinical discipline is noise. Here’s how to cut through it.</h2>
+            <button type="button" class="tl-link" data-open-article="0" style="background:none;border:none;padding:0;">Read More &raquo;</button>
+          </div>
+
+          <div>
+            <div class="tl-kicker">FO Insights</div>
+            <div><span class="tl-pill">Boris Family Office</span></div>
+            <h2 class="tl-title">How Family Offices Can Leverage Factor Analysis to Outperform.</h2>
+            <button type="button" class="tl-link" data-open-article="1" style="background:none;border:none;padding:0;">Read More &raquo;</button>
+          </div>
+        </div>
+
+        <!-- Partner & Research Insights Grid (Screenshot 12) -->
+        <div style="margin-bottom: 24px;" class="reveal">
+          <div class="tl-kicker">Research &amp; Partner Insights</div>
+        </div>
+
+        <div class="insights-grid" id="kcArticlesGrid">
+          <article class="insight-card reveal" id="article-1" data-keywords="factor diversification late cycle equity risk" data-open-article="2">
+            <div>
+              <div class="insight-thumb">
+                <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="225" fill="#F2F4FB" />
+                  <circle cx="205" cy="98" r="54" fill="#1600FF" />
+                  <path d="M90 190L140 130L190 148L240 100L315 112L315 190Z" fill="#0B0E17" opacity="0.82" />
+                </svg>
+              </div>
+              <div class="insight-meta-row">
+                <span class="partner-pill">Boris Research</span>
+                <span class="meta-tag-text">December 15, 2026</span>
+              </div>
+              <h3 class="insight-card-title" style="color: var(--cobalt); text-decoration: none;">Systematic Deal Diligence &amp; Factor Neutrality</h3>
+            </div>
+            <div class="insight-footer-arrow">↗</div>
+          </article>
+
+          <article class="insight-card reveal reveal-delay-1" id="article-2" data-keywords="tax loss harvesting etf growth stocks" data-open-article="3">
+            <div>
+              <div class="insight-thumb">
+                <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="225" fill="#E9F3FF" />
+                  <rect x="65" y="120" width="52" height="75" rx="6" fill="#1600FF" />
+                  <rect x="145" y="88" width="52" height="107" rx="6" fill="#24F0A2" />
+                  <rect x="225" y="54" width="52" height="141" rx="6" fill="#1600FF" />
+                  <rect x="305" y="38" width="32" height="157" rx="6" fill="#0B0E17" />
+                </svg>
+              </div>
+              <div class="insight-meta-row">
+                <span class="partner-pill">Boris Tax Desk</span>
+                <span class="meta-tag-text">November 9, 2026</span>
+              </div>
+              <h3 class="insight-card-title" style="color: var(--cobalt); text-decoration: none;">Debunking three myths about automated tax-loss harvesting</h3>
+            </div>
+            <div class="insight-footer-arrow">↗</div>
+          </article>
+
+          <article class="insight-card reveal reveal-delay-2" id="article-3" data-keywords="inflation retirement withdrawal monte carlo machine learning" data-open-article="4">
+            <div>
+              <div class="insight-thumb">
+                <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="225" fill="#0A0D14" />
+                  <circle cx="200" cy="112" r="74" stroke="#24F0A2" stroke-width="2" />
+                  <circle cx="200" cy="112" r="46" stroke="#1600FF" stroke-width="4" />
+                  <path d="M120 112H280M200 32V192" stroke="#FFFFFF" stroke-opacity="0.2" />
+                </svg>
+              </div>
+              <div class="insight-meta-row">
+                <span class="partner-pill">Boris Retirement Lab</span>
+                <span class="meta-tag-text">October 18, 2026</span>
+              </div>
+              <h3 class="insight-card-title" style="color: var(--cobalt); text-decoration: none;">Stress-testing withdrawal guardrails under sticky inflation</h3>
+            </div>
+            <div class="insight-footer-arrow">↗</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-row">
+        <span class="footer-copyright">© 2026 Boris Advisor LLC</span>
+        <ul class="footer-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="analysis.html">Analysis Tools</a></li>
+          <li><a href="backtest.html">Portfolio Lab</a></li>
+          <li><button type="button" data-open-modal="bookingModal">Contact</button></li>
+        </ul>
+      </div>
+      <p class="footer-disclaimer">
+        Research publications reflect Boris Advisor’s quantitative methodology and are provided for educational insight.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-overlay" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
+    <div class="modal-dialog">
+      <button class="modal-close-x" type="button" data-close-modal aria-label="Close modal">✕</button>
+      <span class="partner-pill" id="articleTag" style="margin-bottom: 12px;">Boris Research</span>
+      <h2 id="articleTitle" style="font-size: 1.55rem; line-height: 1.25; margin-bottom: 14px;">Article Title</h2>
+      <div id="articleBody" style="font-size: 0.94rem; color: var(--ink-secondary); display: flex; flex-direction: column; gap: 12px;"></div>
+      <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <a href="backtest.html" class="btn btn-mint btn-sm">Test in Portfolio Lab ↗</a>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal>Close Brief</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button class="modal-close-x" type="button" data-close-modal aria-label="Close modal">✕</button>
+      <h2 style="font-size: 1.45rem; margin-bottom: 8px;">Schedule a Boris Advisor Review</h2>
+      <form id="bookingForm" class="form-grid">
+        <div class="form-field"><label for="clientName">Full Name</label><input id="clientName" type="text" required placeholder="Alex Morgan" /></div>
+        <div class="form-field"><label for="clientEmail">Email</label><input id="clientEmail" type="email" required placeholder="alex@domain.com" /></div>
+        <div class="form-field full"><button type="submit" class="btn btn-mint" style="width: 100%;">Confirm Diagnostic Session ↗</button></div>
+      </form>
+      <div id="bookingSuccess" style="display: none; margin-top: 16px; padding: 16px; border-radius: 10px; background: #eefcf6;">
+        <p data-booking-summary style="font-size: 0.9rem; color: var(--mint-ink);"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const ARTICLES = [
+        {
+          tag: 'Boris Advisory Desk',
+          title: 'Data without clinical discipline is noise. Here’s how to cut through it.',
+          paragraphs: [
+            'Modern investors are flooded with headline commentary, short-term yield oscillations, and overlapping ETF products. Without a disciplined quantitative baseline, portfolio decisions drift toward behavioral chasing.',
+            'At Boris Advisor, every portfolio review begins with three empirical diagnostics: factor exposure concentration, peak-to-trough drawdown capacity, and after-tax fee drag.',
+            'By anchoring allocation bands to verifiable risk budgets rather than market predictions, clients preserve compounding velocity across complete market cycles.'
+          ]
+        },
+        {
+          tag: 'Boris Family Office',
+          title: 'How Family Offices Can Leverage Factor Analysis to Outperform.',
+          paragraphs: [
+            'Many multi-manager portfolios appear diversified by name count while remaining heavily correlated to a single growth-beta factor.',
+            'Using Fama-French multi-factor decomposition, Boris Advisor isolates redundant equity sleeves and reallocates risk capital toward compensated value, quality, and duration diversifiers.'
+          ]
+        },
+        {
+          tag: 'Boris Research · Dec 15, 2026',
+          title: 'Systematic Deal Diligence & Factor Neutrality',
+          paragraphs: [
+            'Evaluating concentrated equity or private holdings requires benchmarking against sector-neutral public proxies rather than raw cash hurdles.',
+            'Clinical diligence quantifies true idiosyncratic alpha separately from market beta.'
+          ]
+        },
+        {
+          tag: 'Boris Tax Desk · Nov 9, 2026',
+          title: 'Debunking three myths about automated tax-loss harvesting',
+          paragraphs: [
+            'Myth 1: Harvesting only defers taxes. In reality, pairing harvested losses with charitable appreciated-share gifting or step-up basis turns temporary deferrals into permanent tax alpha.',
+            'Myth 2: Wash-sale rules prevent maintaining market exposure. Direct-index and correlated proxy pairs maintain continuous factor alignment without triggering wash sales.'
+          ]
+        },
+        {
+          tag: 'Boris Retirement Lab · Oct 18, 2026',
+          title: 'Stress-testing withdrawal guardrails under sticky inflation',
+          paragraphs: [
+            'Fixed inflation-adjusted withdrawals suffer severely when poor real equity returns hit during the first five years of retirement.',
+            'Dynamic clinical guardrails combined with short-to-intermediate TIPS ladders raise 30-year survival rates above 94% across 10,000 Monte Carlo regimes.'
+          ]
+        }
+      ];
+
+      document.querySelectorAll('[data-open-article]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const idx = parseInt(el.dataset.openArticle, 10);
+          const art = ARTICLES[idx] || ARTICLES[0];
+          document.getElementById('articleTag').textContent = art.tag;
+          document.getElementById('articleTitle').textContent = art.title;
+          document.getElementById('articleBody').innerHTML = art.paragraphs.map((p) => `<p>${p}</p>`).join('');
+          window.BorisModals.openModal('articleModal');
+        });
+      });
+
+      const searchInput = document.getElementById('kcSearchInput');
+      const cards = document.querySelectorAll('#kcArticlesGrid .insight-card');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.trim().toLowerCase();
+          cards.forEach((card) => {
+            const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+            card.style.display = !q || text.includes(q) ? 'flex' : 'none';
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
