@@ -12,9 +12,6 @@
 </head>
 <body>
 
-  <!-- CSS-Only Mobile Menu Toggle -->
-  <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true" />
-
   <!-- Top Utility Bar -->
   <div class="top-bar">
     <div class="container top-bar-inner">
@@ -31,8 +28,8 @@
     </div>
   </div>
 
-  <!-- Header & CSS-Only Drawer -->
-  <header class="site-header">
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#home" class="brand-script">Ovation</a>
 
@@ -46,38 +43,39 @@
         <a href="#enquiry">Contact</a>
       </nav>
 
-      <label for="nav-toggle" class="menu-trigger" aria-label="Toggle navigation menu">
+      <button type="button" id="menuToggleBtn" class="menu-trigger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
         <span>MENU</span>
         <span class="menu-lines" aria-hidden="true"></span>
-      </label>
+      </button>
     </div>
-
-    <aside class="css-drawer" aria-label="Mobile Navigation">
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-          <span class="brand-script light">Ovation</span>
-          <label for="nav-toggle" style="font-size:28px; cursor:pointer; padding:6px 10px;" aria-label="Close menu">&times;</label>
-        </div>
-        <nav class="drawer-links">
-          <a href="#home">Home</a>
-          <a href="#experience">Photography Experience</a>
-          <a href="#collections">Signature Collections</a>
-          <a href="#signature">About &amp; Signature</a>
-          <a href="#behind-lens">Behind the Lens</a>
-          <a href="#services">Creative Services</a>
-          <a href="#investment">Photography Investment</a>
-          <a href="#reviews">Client Experiences</a>
-          <a href="#journal">Journal &amp; Inspiration</a>
-          <a href="#enquiry">Start Your Story</a>
-          <a href="#legal">Legal &amp; FAQs</a>
-        </nav>
-      </div>
-      <div style="font-size:12px; color:rgba(255,255,255,0.72); padding-top:20px;">
-        <div>Moran Street, Berlin &bull; London &bull; Worldwide</div>
-        <div style="margin-top:4px;">+99 76 486 856 &bull; hello@ovationstudio.com</div>
-      </div>
-    </aside>
   </header>
+
+  <!-- Mobile Navigation Drawer (Outside header so fixed positioning & scroll work cleanly) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="css-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-top">
+      <div class="drawer-header">
+        <a href="#home" class="brand-script light drawer-brand">Ovation</a>
+        <button type="button" id="drawerCloseBtn" class="drawer-close" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="drawer-links" aria-label="Mobile Menu Links">
+        <a href="#home">Home</a>
+        <a href="#experience">Experience</a>
+        <a href="#collections">Collections</a>
+        <a href="#services">Services</a>
+        <a href="#investment">Pricing</a>
+        <a href="#journal">Journal</a>
+        <a href="#enquiry">Contact</a>
+      </nav>
+    </div>
+    <div class="drawer-footer">
+      <a href="#enquiry" class="btn-terra drawer-cta">Book a Consultation</a>
+      <div class="drawer-meta">
+        <div>Moran Street, Berlin &bull; London &bull; Worldwide</div>
+        <div>+99 76 486 856 &bull; hello@ovationstudio.com</div>
+      </div>
+    </div>
+  </aside>
 
   <main>
     <!-- 1. Hero & Brand Introduction -->
@@ -657,5 +655,57 @@
     <div class="footer-copy">&copy; 2026 Ovation Studio. All Rights Reserved.</div>
   </footer>
 
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('menuToggleBtn');
+      var closeBtn = document.getElementById('drawerCloseBtn');
+      var drawer = document.getElementById('mobileDrawer');
+      var backdrop = document.getElementById('drawerBackdrop');
+      if (!toggleBtn || !drawer) return;
+
+      function setDrawer(open) {
+        drawer.classList.toggle('is-open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        toggleBtn.classList.toggle('is-active', open);
+        if (backdrop) backdrop.hidden = !open;
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        setDrawer(!drawer.classList.contains('is-open'));
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          setDrawer(false);
+        });
+      }
+
+      if (backdrop) {
+        backdrop.addEventListener('click', function () {
+          setDrawer(false);
+        });
+      }
+
+      drawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setDrawer(false);
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+          setDrawer(false);
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 1024 && drawer.classList.contains('is-open')) {
+          setDrawer(false);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

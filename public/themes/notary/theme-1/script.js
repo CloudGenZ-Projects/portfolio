@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    rokcynotary™ — Editorial Elegance Interactive Script
    ========================================================= */
 
@@ -143,8 +143,18 @@ document.addEventListener("DOMContentLoaded", () => {
   hamburgerBtn?.addEventListener("click", () => setDrawerOpen(true));
   drawerCloseBtn?.addEventListener("click", () => setDrawerOpen(false));
   mobileBackdrop?.addEventListener("click", () => setDrawerOpen(false));
-  document.querySelectorAll(".mobile-link").forEach((link) => {
-    link.addEventListener("click", () => setDrawerOpen(false));
+  mobileDrawer?.querySelectorAll(".mobile-link, [data-open-modal]").forEach((el) => {
+    el.addEventListener("click", () => setDrawerOpen(false));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileDrawer?.classList.contains("open")) {
+      setDrawerOpen(false);
+    }
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1024 && mobileDrawer?.classList.contains("open")) {
+      setDrawerOpen(false);
+    }
   });
 
   /* ---------------------------------------------------------

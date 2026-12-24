@@ -29,7 +29,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -41,7 +41,7 @@ body {
   background: var(--bg-white);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 button,
@@ -248,13 +248,7 @@ section[id] {
   transform: translateY(-1px);
 }
 
-/* CSS-Only Mobile Menu Drawer */
-.nav-toggle-input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
+/* Mobile Menu Trigger & Responsive Drawer */
 .menu-trigger {
   display: inline-flex;
   align-items: center;
@@ -262,6 +256,8 @@ section[id] {
   gap: 10px;
   min-height: 44px;
   padding: 6px 4px;
+  border: 0;
+  background: transparent;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -278,34 +274,73 @@ section[id] {
   border-top: 1.5px solid var(--ink);
   border-bottom: 1.5px solid var(--ink);
   display: inline-block;
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-.nav-toggle-input:checked ~ .site-header .menu-lines {
+.menu-trigger.is-active .menu-lines {
   transform: scaleX(0.75);
   border-color: var(--terracotta);
 }
 
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 1050;
+}
+
 .css-drawer {
   position: fixed;
-  top: 70px;
-  left: 0;
+  top: 0;
   right: 0;
   bottom: 0;
+  width: min(360px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
   background: var(--bg-dark);
   color: #ffffff;
-  padding: 28px 20px 36px;
+  padding: 20px 24px max(28px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transform: translateX(-104%);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  gap: 24px;
+  visibility: hidden;
+  transform: translateX(104%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s;
   overflow-y: auto;
-  z-index: 999;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  z-index: 1100;
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.25);
 }
 
-.nav-toggle-input:checked ~ .site-header .css-drawer {
+.css-drawer.is-open {
+  visibility: visible;
   transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 12px;
+}
+
+.drawer-close {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .drawer-links {
@@ -314,7 +349,7 @@ section[id] {
 }
 
 .drawer-links a {
-  min-height: 46px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -322,11 +357,32 @@ section[id] {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   border-bottom: 1px solid var(--border-light);
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
+  transition: color 0.2s ease, padding-left 0.2s ease;
 }
 
 .drawer-links a:hover {
   color: var(--terracotta);
+  padding-left: 4px;
+}
+
+.drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+.drawer-cta {
+  width: 100%;
+  text-align: center;
+}
+
+.drawer-meta {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* ---------- 01. Hero & Brand Introduction ---------- */
@@ -1130,7 +1186,8 @@ details[open] > *:not(summary) {
   }
 
   .menu-trigger,
-  .css-drawer {
+  .css-drawer,
+  .drawer-backdrop {
     display: none;
   }
 
