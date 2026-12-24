@@ -7,7 +7,7 @@ window.MORPHIS_DATA = {
   heroSlides: [
     {
       id: 'hero-1',
-      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85',
+      image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&q=85',
       badge: 'TORONTO • VANCOUVER • LONDON • EDINBURGH',
       title: 'Timeless Photography & Cinema Across Canada & the UK',
       subtitle: 'Editorial weddings, intimate pre-wedding stories, unscripted candids, and luxury product imagery crafted with quiet light.'
@@ -21,7 +21,7 @@ window.MORPHIS_DATA = {
     },
     {
       id: 'hero-3',
-      image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&q=85',
+      image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1800&q=85',
       badge: 'KENSINGTON & COTSWOLDS • UNITED KINGDOM',
       title: 'Unscripted Moments, Preserved in True Colour',
       subtitle: 'Dual-country teams capturing every glance, toast, and heirloom detail without intruding on your celebration.'
@@ -172,7 +172,7 @@ window.MORPHIS_DATA = {
       title: 'Canada & UK Wedding Cinema 2026',
       subtitle: 'Toronto, Banff, Kew Gardens & Scottish Highlands',
       duration: '04:18 • 4K Anamorphic',
-      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85',
+      image: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=85',
       summary: 'A curated montage of vows, speeches, and golden-hour portraits filmed across Ontario, Alberta, London, and Edinburgh.'
     },
     {

@@ -148,15 +148,21 @@
   /* -------------------- 3. Full-Bleed Hero Slider -------------------- */
   let heroTimer = null;
 
+  function buildUnsplashSrcset(url, widths) {
+    if (!url || !url.includes('images.unsplash.com')) return '';
+    return widths.map((w) => `${url.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`).join(', ');
+  }
+
   function renderHero() {
     heroSlides.innerHTML = DATA.heroSlides
-      .map(
-        (s, i) => `
+      .map((s, i) => {
+        const srcset = buildUnsplashSrcset(s.image, [640, 1080, 1800]);
+        return `
         <div class="hero-slide ${i === state.heroIndex ? 'active' : ''}">
-          <img src="${s.image}" alt="${s.title}" />
+          <img src="${s.image}" ${srcset ? `srcset="${srcset}" sizes="100vw"` : ''} alt="${s.title}" ${i > 0 ? 'loading="lazy"' : ''} decoding="async" />
         </div>
-      `
-      )
+      `;
+      })
       .join('');
 
     heroDots.innerHTML = DATA.heroSlides
