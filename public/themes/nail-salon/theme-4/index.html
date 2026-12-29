@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boris Nail Shop | Bolvita Nail Studio, Nail Cutting &amp; Shop — Canada</title>
+  <meta name="description" content="Boris Nail Shop &amp; Bolvita Nail — Canada's premier nail salon, precision nail cutting &amp; shaping studio, and luxury nail care shop across Toronto, Vancouver, Montreal, Calgary &amp; Ottawa." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS for Interactive Canada Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Promotions">
+    <div class="announcement-track">
+      <span>Upto 20% off on all Services &nbsp;•&nbsp; Free Canadian Shipping on Bolvita Nail Orders $75+ CAD &nbsp;•&nbsp; Precision Nail Cutting &amp; Gel Artistry Across Canada</span>
+    </div>
+  </div>
+
+  <!-- Sticky Responsive Navbar -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <!-- Mobile Menu Toggle -->
+      <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Left Navigation Links (Desktop) -->
+      <ul class="nav-links nav-left">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#nail-cutting-studio">Nail Studio</a></li>
+        <li><a href="#shop">Bolvita Shop</a></li>
+        <li class="nav-dropdown">
+          <button class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Our Academy
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="#nail-cutting-studio">Precision Nail Cutting Course</a></li>
+            <li><a href="#services">Bolvita Gel Artistry</a></li>
+            <li><a href="#franchise">Salon Business Program</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- Center Crest Logo -->
+      <a href="#top" class="brand-crest" aria-label="Boris Nail Shop Home">
+        <div class="crest-badge">
+          <svg class="crest-hex" viewBox="0 0 100 112" aria-hidden="true">
+            <defs>
+              <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff6b9d" />
+                <stop offset="55%" stop-color="#e91e63" />
+                <stop offset="100%" stop-color="#c2185b" />
+              </linearGradient>
+            </defs>
+            <polygon points="50,4 93,28 93,84 50,108 7,84 7,28" fill="url(#crestGrad)" stroke="#d4af37" stroke-width="2.5"/>
+            <polygon points="50,10 87,31 87,81 50,102 13,81 13,31" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+          </svg>
+          <div class="crest-text">
+            <span class="crest-top">BORIS</span>
+            <span class="crest-mid">NAIL SHOP</span>
+            <span class="crest-bot">BOLVITA NAIL</span>
+          </div>
+        </div>
+        <span class="crest-subtitle">STUDIO &amp; ACADEMY</span>
+      </a>
+
+      <!-- Right Navigation Links (Desktop) -->
+      <ul class="nav-links nav-right">
+        <li><a href="#franchise">Franchise</a></li>
+        <li><a href="#book" class="js-open-booking">Book an appointment</a></li>
+        <li><a href="#outlets">Locations</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+
+      <!-- Cart Button (Visible on all devices) -->
+      <button class="cart-btn" id="cartToggleBtn" aria-label="Open shopping bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile / Tablet Slide-Out Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <div class="mobile-brand">
+        <strong>BORIS NAIL SHOP</strong>
+        <span>Bolvita Nail • Canada</span>
+      </div>
+      <button class="drawer-close" id="drawerClose" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#services">Our Services</a></li>
+      <li><a href="#nail-cutting-studio">Animated Nail Cutting Studio</a></li>
+      <li><a href="#shop">Bolvita Nail Shop</a></li>
+      <li><a href="#outlets">Canadian Locations &amp; Map</a></li>
+      <li><a href="#franchise">Franchise</a></li>
+      <li><a href="#reviews">Client Reviews</a></li>
+    </ul>
+    <div class="mobile-drawer-actions">
+      <button class="btn btn-dark btn-full js-open-booking">Book an Appointment</button>
+      <button class="btn btn-magenta btn-full js-open-franchise">Franchise Enquiry</button>
+    </div>
+  </aside>
+
+  <!-- Floating Right-Side Action Tabs -->
+  <div class="floating-side-tabs" aria-label="Quick Actions">
+    <button class="side-tab side-tab-franchise js-open-franchise" type="button">Franchise</button>
+    <button class="side-tab side-tab-book js-open-booking" type="button">Book An Appointment</button>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <!-- Left Tall Image -->
+        <div class="hero-media hero-media-left reveal">
+          <img
+            src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80"
+            alt="Luxury facial and spa care at Boris Nail Shop"
+            loading="eager"
+          />
+        </div>
+
+        <!-- Center Brand & CTA -->
+        <div class="hero-center reveal">
+          <div class="hero-crest-wrap">
+            <svg class="hero-crest-svg" viewBox="0 0 100 112" aria-hidden="true">
+              <polygon points="50,4 93,28 93,84 50,108 7,84 7,28" fill="url(#crestGrad)" stroke="#d4af37" stroke-width="2.5"/>
+            </svg>
+            <div class="hero-crest-inner">
+              <span>BORIS</span>
+              <strong>NAIL SHOP</strong>
+              <small>BOLVITA NAIL</small>
+            </div>
+          </div>
+          <span class="hero-crest-caption">STUDIO &amp; ACADEMY • CANADA</span>
+
+          <h1 class="hero-title">BORIS NAIL SHOP</h1>
+          <p class="hero-subtitle">
+            Treat Yourself to Luxury <strong>Bolvita Nail</strong> Care, Precision Nail Cutting &amp; Boutique Nail Shop
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn btn-dark js-open-booking" type="button">Book an Appointment</button>
+            <a href="#shop" class="btn btn-outline-dark">Shop Bolvita Nail</a>
+          </div>
+
+          <div class="hero-canada-pill">
+            <span class="maple-dot" aria-hidden="true">🍁</span>
+            <span>Toronto • Vancouver • Montreal • Calgary • Ottawa</span>
+          </div>
+        </div>
+
+        <!-- Right Manicure Close-up Image -->
+        <div class="hero-media hero-media-right reveal">
+          <img
+            src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80"
+            alt="Precision Bolvita Nail gel polish manicure"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-section section-pad" id="why-us">
+      <div class="container">
+        <h2 class="section-heading reveal">Why Choose Us?</h2>
+
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 28c0-9 4-16 8-16s4 7 4 16"/>
+                <path d="M34 28c0-8 4-14 7-14s3 6 3 14"/>
+                <path d="M18 38c0-6 5-10 14-10s14 4 14 10c0 7-5 12-14 12s-14-5-14-12z"/>
+                <circle cx="48" cy="44" r="4"/>
+              </svg>
+            </div>
+            <h3>Cruelty-Free &amp; Bolvita Pure</h3>
+            <p>
+              All Bolvita Nail polishes and treatments are 100% vegan, 10-free, and Health Canada compliant, reflecting our commitment to clean beauty.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="32" cy="32" r="20"/>
+                <path d="M32 18c-8 6-10 16-2 24 8-8 10-18 2-24z"/>
+                <path d="M32 18v26"/>
+              </svg>
+            </div>
+            <h3>Proven Success</h3>
+            <p>
+              Our hybrid salon &amp; nail shop model is thriving across Canada, with flagship studios and Bolvita Nail bars in major Canadian cities.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="32" cy="30" r="16"/>
+                <path d="M18 26h28M22 36h20"/>
+                <path d="M32 14a20 20 0 0 0 0 32M32 14a20 20 0 0 1 0 32"/>
+                <path d="M14 44c3-5 8-6 12-4-2 5-7 7-12 4z"/>
+              </svg>
+            </div>
+            <h3>Quality &amp; Innovation</h3>
+            <p>
+              We use hospital-grade sterilization, precision nail cutting tools, and Bolvita UV-cured gels to set new Canadian industry standards.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 36c4 8 10 12 20 12s16-4 20-12"/>
+                <path d="M16 28l8 8M48 28l-8 8"/>
+                <path d="M32 28c-3-4-9-4-9 1 0 4 9 9 9 9s9-5 9-9c0-5-6-5-9-1z"/>
+              </svg>
+            </div>
+            <h3>Professional Community</h3>
+            <p>
+              Join a passionate network of certified Canadian nail technicians trained at the Boris &amp; Bolvita Nail Academy.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Animated Nail Cutting & Bolvita Nail Studio -->
+    <section class="studio-section section-pad" id="nail-cutting-studio">
+      <div class="container">
+        <div class="studio-header reveal">
+          <span class="eyebrow-pill">Interactive Animated Experience</span>
+          <h2 class="section-heading">Precision Nail Cutting &amp; Bolvita Polish Studio</h2>
+          <p class="section-sub">
+            Preview your custom nail shape, watch our animated precision nail cutting &amp; filing ritual, and test signature Bolvita Nail shades before you book or shop.
+          </p>
+        </div>
+
+        <div class="studio-workspace reveal">
+          <!-- Left: Animated Nail Stage -->
+          <div class="nail-stage" id="nailStage">
+            <div class="stage-badges">
+              <span class="stage-badge" id="activeShapeBadge">Shape: Almond</span>
+              <span class="stage-badge stage-badge-shade" id="activeShadeBadge">Shade: Bolvita Rose</span>
+            </div>
+
+            <!-- Animated SVG Hand & Nails + Clippers + Sparkles -->
+            <div class="nail-canvas-wrap">
+              <svg class="nail-svg" viewBox="0 0 420 340" aria-label="Interactive animated nail cutting preview">
+                <defs>
+                  <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f6d1c1"/>
+                    <stop offset="100%" stop-color="#e5b39f"/>
+                  </linearGradient>
+                  <linearGradient id="nailShine" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,255,255,0.65)"/>
+                    <stop offset="50%" stop-color="rgba(255,255,255,0.1)"/>
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Stylized Palm & 4 Fingers -->
+                <g class="hand-base">
+                  <!-- Palm -->
+                  <path d="M95,340 L95,210 C95,185 115,175 135,175 L285,175 C305,175 325,185 325,210 L325,340 Z" fill="url(#skinGrad)"/>
+                  <!-- Finger 1 -->
+                  <rect x="102" y="108" width="44" height="120" rx="22" fill="url(#skinGrad)"/>
+                  <!-- Finger 2 -->
+                  <rect x="158" y="82" width="46" height="146" rx="23" fill="url(#skinGrad)"/>
+                  <!-- Finger 3 -->
+                  <rect x="216" y="92" width="46" height="136" rx="23" fill="url(#skinGrad)"/>
+                  <!-- Finger 4 -->
+                  <rect x="274" y="122" width="42" height="106" rx="21" fill="url(#skinGrad)"/>
+                </g>
+
+                <!-- Cuticle lines -->
+                <g stroke="#d49b87" stroke-width="1.5" fill="none" opacity="0.65">
+                  <path d="M112,146 Q124,154 136,146"/>
+                  <path d="M168,122 Q181,130 194,122"/>
+                  <path d="M226,132 Q239,140 252,132"/>
+                  <path d="M283,158 Q295,166 307,158"/>
+                </g>
+
+                <!-- Nails (dynamically morphed by shape & colored by Bolvita shade) -->
+                <g id="nailsGroup">
+                  <path id="nail1" class="nail-plate" d="M111,146 L111,106 Q124,84 137,106 L137,146 Q124,153 111,146 Z" fill="#e91e63"/>
+                  <path id="nail2" class="nail-plate" d="M167,122 L167,78 Q181,54 195,78 L195,122 Q181,129 167,122 Z" fill="#e91e63"/>
+                  <path id="nail3" class="nail-plate" d="M225,132 L225,88 Q239,64 253,88 L253,132 Q239,139 225,132 Z" fill="#e91e63"/>
+                  <path id="nail4" class="nail-plate" d="M282,158 L282,120 Q295,100 308,120 L308,158 Q295,165 282,158 Z" fill="#e91e63"/>
+                </g>
+
+                <!-- Gloss Highlights -->
+                <g class="nail-highlights" pointer-events="none">
+                  <ellipse cx="120" cy="122" rx="4" ry="15" fill="url(#nailShine)"/>
+                  <ellipse cx="177" cy="96" rx="4.5" ry="18" fill="url(#nailShine)"/>
+                  <ellipse cx="235" cy="106" rx="4.5" ry="18" fill="url(#nailShine)"/>
+                  <ellipse cx="291" cy="136" rx="3.5" ry="14" fill="url(#nailShine)"/>
+                </g>
+
+                <!-- Animated Nail Clipper / Precision Trimmer -->
+                <g id="animatedClipper" class="clipper-tool" opacity="0">
+                  <path d="M180,32 L238,14 L244,24 L190,46 Z" fill="#475569"/>
+                  <path d="M180,32 L232,48 L228,58 L175,40 Z" fill="#94a3b8"/>
+                  <circle cx="184" cy="36" r="4" fill="#e2e8f0"/>
+                </g>
+
+                <!-- Animated Nail File -->
+                <g id="animatedFile" class="file-tool" opacity="0">
+                  <rect x="135" y="42" width="110" height="14" rx="7" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+                  <line x1="145" y1="49" x2="235" y2="49" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-dasharray="4 4"/>
+                </g>
+
+                <!-- Animated Sparkles & Cut Snippets -->
+                <g id="sparkleBurst" class="sparkle-burst">
+                  <circle cx="124" cy="86" r="3" fill="#ffd166"/>
+                  <circle cx="181" cy="58" r="4" fill="#ff6b9d"/>
+                  <circle cx="239" cy="68" r="3.5" fill="#ffd166"/>
+                  <circle cx="295" cy="102" r="3" fill="#ff6b9d"/>
+                </g>
+              </svg>
+
+              <div class="stage-status" id="stageStatus">
+                Ready — Select a shape or click <strong>Animate Nail Cut &amp; Polish</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Controls -->
+          <div class="studio-controls">
+            <div class="control-block">
+              <h3>1. Choose Nail Shape</h3>
+              <div class="shape-pills" role="group" aria-label="Nail shapes">
+                <button class="shape-btn active" data-shape="almond" type="button">Almond</button>
+                <button class="shape-btn" data-shape="square" type="button">Square</button>
+                <button class="shape-btn" data-shape="coffin" type="button">Coffin</button>
+                <button class="shape-btn" data-shape="stiletto" type="button">Stiletto</button>
+                <button class="shape-btn" data-shape="round" type="button">Natural Round</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <h3>2. Pick Bolvita Nail Gel Shade</h3>
+              <div class="shade-swatches" role="group" aria-label="Bolvita Nail gel shades">
+                <button class="swatch-btn active" data-color="#e91e63" data-name="Bolvita Rose" style="--swatch:#e91e63" title="Bolvita Rose" type="button"></button>
+                <button class="swatch-btn" data-color="#b91c1c" data-name="Maple Crimson" style="--swatch:#b91c1c" title="Maple Crimson" type="button"></button>
+                <button class="swatch-btn" data-color="#f4a2b8" data-name="Toronto Blush" style="--swatch:#f4a2b8" title="Toronto Blush" type="button"></button>
+                <button class="swatch-btn" data-color="#7c3aed" data-name="Vancouver Plum" style="--swatch:#7c3aed" title="Vancouver Plum" type="button"></button>
+                <button class="swatch-btn" data-color="#1e293b" data-name="Midnight Onyx" style="--swatch:#1e293b" title="Midnight Onyx" type="button"></button>
+                <button class="swatch-btn" data-color="#f8fafc" data-name="French Pearl" style="--swatch:#f8fafc" title="French Pearl" type="button"></button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <h3>3. Run Animated Salon Ritual</h3>
+              <div class="ritual-actions">
+                <button class="btn btn-magenta" id="animateCutBtn" type="button">
+                  ✂️ Animate Nail Cut &amp; File
+                </button>
+                <button class="btn btn-dark js-open-booking" data-service="Precision Nail Cutting &amp; Bolvita Gel" type="button">
+                  Book This Look
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Services Section (Blush Pink Band) -->
+    <section class="services-section section-pad" id="services">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <h2 class="section-heading">Our Services</h2>
+          <p class="section-sub">Don't miss out on our most popular Canadian salon &amp; nail cutting services</p>
+        </div>
+
+        <div class="carousel-wrapper reveal">
+          <div class="services-grid" id="servicesGrid">
+            <!-- Populated by JS for clean pagination & filtering -->
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="serviceDots" aria-label="Services pages">
+          <button class="dot active" data-page="0" aria-label="Services page 1"></button>
+          <button class="dot" data-page="1" aria-label="Services page 2"></button>
+        </div>
+
+        <div class="center-cta reveal">
+          <button class="btn btn-dark btn-lg js-open-booking" type="button">Book an appointment</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bolvita Nail Shop Section (E-Commerce Integrated) -->
+    <section class="shop-section section-pad" id="shop">
+      <div class="container">
+        <div class="shop-header reveal">
+          <div>
+            <span class="eyebrow-pill">Boris Nail Shop • Online Store</span>
+            <h2 class="section-heading text-left">Shop Bolvita Nail</h2>
+            <p class="section-sub text-left">Salon-grade Bolvita Nail polishes, precision nail cutting kits &amp; cuticle care — shipped across Canada in CAD.</p>
+          </div>
+          <div class="shop-filters" role="tablist" aria-label="Product categories">
+            <button class="filter-chip active" data-category="all" type="button">All Products</button>
+            <button class="filter-chip" data-category="gel" type="button">Gel Polish</button>
+            <button class="filter-chip" data-category="tools" type="button">Nail Cutting Kits</button>
+            <button class="filter-chip" data-category="care" type="button">Cuticle &amp; Care</button>
+            <button class="filter-chip" data-category="presson" type="button">Press-On Sets</button>
+          </div>
+        </div>
+
+        <div class="shop-grid" id="shopGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section section-pad" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image reveal">
+            <img
+              src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"
+              alt="Boris Nail Shop &amp; Bolvita Nail luxury salon interior"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="about-content reveal">
+            <span class="eyebrow-text">About Us</span>
+            <h2 class="about-title">Welcome to Boris Nail Shop</h2>
+            <p>
+              Boris Nail Shop, home of the signature <strong>Bolvita Nail</strong> collection, is a premier Canadian nails and beauty sanctuary. Since opening our first flagship studio in Toronto, we have blended precision nail cutting, Russian manicure artistry, and luxury spa pedicures with an integrated boutique nail shop.
+            </p>
+            <p>
+              Whether you're visiting our studios in Toronto, Vancouver, Montreal, Calgary, or Ottawa—or ordering Bolvita Nail kits online—every detail is crafted to make you feel confident, pampered, and radiant.
+            </p>
+
+            <div class="about-stats">
+              <div class="stat-item">
+                <span class="stat-number" data-target="299860" data-suffix="+">0</span>
+                <span class="stat-label">Happy Clients</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" data-target="100" data-suffix="%">0</span>
+                <span class="stat-label">Client Satisfaction</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Outlets & Interactive Canada Map (Blush Pink Band) -->
+    <section class="outlets-section section-pad" id="outlets">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <h2 class="section-heading">Our Outlets Across Canada</h2>
+          <p class="section-sub">Click any studio card or map pin to view hours, directions, and book instantly</p>
+        </div>
+
+        <div class="outlets-grid reveal" id="outletsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <!-- Interactive Canada Map Container -->
+        <div class="map-panel reveal">
+          <div class="map-sidebar" id="mapSidebar">
+            <span class="eyebrow-pill">Selected Studio</span>
+            <h3 id="mapStudioName">Toronto — Yorkville Flagship</h3>
+            <p id="mapStudioAddress">118 Cumberland St, Toronto, ON M5R 1A6</p>
+            <p class="map-meta" id="mapStudioHours">Mon–Sun: 10:00 AM – 8:00 PM EST</p>
+            <p class="map-meta" id="mapStudioPhone">+1 (416) 555-0194</p>
+            <div class="map-actions">
+              <button class="btn btn-dark js-open-booking" id="mapBookBtn" type="button">Book This Studio</button>
+              <a class="btn btn-outline-dark" id="mapDirectionsBtn" href="https://maps.google.com/?q=118+Cumberland+St,+Toronto,+ON" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+          <div id="canadaMap" class="canada-map" aria-label="Interactive map of Boris Nail Shop locations in Canada"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner With Us / Franchise Section -->
+    <section class="franchise-section section-pad" id="franchise">
+      <div class="container">
+        <div class="franchise-grid">
+          <div class="franchise-content reveal">
+            <span class="eyebrow-text">Partner With Us</span>
+            <h2 class="franchise-title">Canada's Fastest Growing Nail &amp; Beauty Brand</h2>
+            <p>
+              By joining Boris Nail Shop &amp; Bolvita Nail, you not only invest in a profitable dual-revenue salon and retail business, but also become part of a brand dedicated to precision, clean beauty, and excellence across Canada.
+            </p>
+            <button class="btn btn-slate js-open-franchise" type="button">Franchise Enquiry</button>
+          </div>
+
+          <div class="franchise-visual reveal">
+            <div class="franchise-photo-card">
+              <img
+                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80"
+                alt="Boris Nail Shop pink luxury salon interior"
+                loading="lazy"
+              />
+            </div>
+            <div class="franchise-emblem" aria-label="Boris Nail Shop Emblem">
+              <div class="emblem-inner">
+                <span>BORIS</span>
+                <small>BOLVITA NAIL</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Reviews Section (Blush Pink Band) -->
+    <section class="reviews-section section-pad" id="reviews">
+      <div class="container">
+        <div class="reviews-layout reveal">
+          <!-- Left Summary -->
+          <div class="reviews-summary">
+            <div class="reviews-brand-row">
+              <div class="reviews-avatar" aria-hidden="true">B</div>
+              <div>
+                <h3>Boris Nail Shop</h3>
+                <div class="rating-row">
+                  <span class="rating-score">4.7</span>
+                  <span class="stars" aria-label="4.7 out of 5 stars">★★★★★</span>
+                </div>
+                <p class="reviews-count">Based on 485 Canadian reviews</p>
+                <p class="powered-by">
+                  powered by <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+                </p>
+              </div>
+            </div>
+            <button class="google-review-btn" id="openReviewToastBtn" type="button">
+              review us on <span class="g-badge">G</span>
+            </button>
+          </div>
+
+          <!-- Right Carousel -->
+          <div class="reviews-carousel-wrap">
+            <button class="carousel-arrow prev" id="revPrev" aria-label="Previous reviews">&#8249;</button>
+            <div class="reviews-track" id="reviewsTrack">
+              <!-- Populated by script.js -->
+            </div>
+            <button class="carousel-arrow next" id="revNext" aria-label="Next reviews">&#8250;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Black Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3 class="footer-brand">About <span class="text-magenta">BORIS</span></h3>
+          <p>
+            Welcome to Boris Nail Shop &amp; Bolvita Nail Canada. Our commitment to precision nail cutting, clean beauty, and luxury care ensures every visit feels as confident &amp; beautiful as you are.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#franchise">Franchise</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#shop">Bolvita Nail Shop</a></li>
+            <li><a href="#nail-cutting-studio">Nail Cutting Studio</a></li>
+            <li><a href="#outlets">Locations</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Useful Link</h4>
+          <ul>
+            <li><a href="#privacy" class="js-info-link" data-topic="Privacy Policy">Privacy Policy</a></li>
+            <li><a href="#terms" class="js-info-link" data-topic="Terms and Conditions">Terms and Conditions</a></li>
+            <li><a href="#shipping" class="js-info-link" data-topic="Canadian Shipping &amp; Returns">Canadian Shipping &amp; Returns</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Boris Nail Shop &amp; Bolvita Nail &bull; Crafted for Canada 🍁</span>
+        <div class="footer-socials">
+          <a href="#instagram">Instagram</a>
+          <span>|</span>
+          <a href="#facebook">Facebook</a>
+          <span>|</span>
+          <a href="#tiktok">TikTok</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Bag Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping Bag">
+    <div class="cart-header">
+      <h3>Your Bolvita Nail Bag</h3>
+      <button class="drawer-close" id="cartCloseBtn" aria-label="Close shopping bag">&times;</button>
+    </div>
+    <div class="cart-body" id="cartItemsContainer">
+      <!-- Populated by script.js -->
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-totals">
+        <div class="total-row"><span>Subtotal (CAD)</span><strong id="cartSubtotal">$0.00</strong></div>
+        <div class="total-row"><span>Shipping (Canada)</span><strong id="cartShipping">$9.95</strong></div>
+        <div class="total-row total-grand"><span>Estimated Total</span><strong id="cartTotal">$0.00</strong></div>
+      </div>
+      <button class="btn btn-magenta btn-full" id="checkoutBtn" type="button">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Appointment Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-labelledby="bookingModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal="bookingModal" aria-label="Close booking modal">&times;</button>
+      <span class="eyebrow-pill">Boris Nail Shop • Canada</span>
+      <h2 id="bookingModalTitle">Book Your Appointment</h2>
+      <p class="modal-sub">Reserve your precision nail cutting, Bolvita gel manicure, or luxury pedicure at any Canadian studio.</p>
+
+      <form id="bookingForm" class="modal-form">
+        <div class="form-row">
+          <label>
+            Canadian Studio
+            <select name="studio" id="bookingStudioSelect" required>
+              <option value="Toronto — Yorkville Flagship">Toronto — Yorkville Flagship</option>
+              <option value="Vancouver — Kitsilano">Vancouver — Kitsilano</option>
+              <option value="Montreal — Plateau-Mont-Royal">Montreal — Plateau-Mont-Royal</option>
+              <option value="Calgary — 17th Ave SW">Calgary — 17th Ave SW</option>
+              <option value="Ottawa — ByWard Market">Ottawa — ByWard Market</option>
+            </select>
+          </label>
+          <label>
+            Service
+            <select name="service" id="bookingServiceSelect" required>
+              <option value="Precision Nail Cutting &amp; Bolvita Gel ($55 CAD)">Precision Nail Cutting &amp; Bolvita Gel ($55 CAD)</option>
+              <option value="Bolvita Luxury Spa Pedicure ($75 CAD)">Bolvita Luxury Spa Pedicure ($75 CAD)</option>
+              <option value="Russian E-File Manicure ($65 CAD)">Russian E-File Manicure ($65 CAD)</option>
+              <option value="Custom Nail Art &amp; Extensions ($95 CAD)">Custom Nail Art &amp; Extensions ($95 CAD)</option>
+              <option value="Signature Hydrating Facial ($110 CAD)">Signature Hydrating Facial ($110 CAD)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Preferred Date
+            <input type="date" name="date" id="bookingDate" required />
+          </label>
+          <label>
+            Time Slot
+            <select name="time" required>
+              <option value="10:30 AM">10:30 AM</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="2:00 PM">2:00 PM</option>
+              <option value="4:30 PM">4:30 PM</option>
+              <option value="6:15 PM">6:15 PM</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Full Name
+            <input type="text" name="name" placeholder="e.g. Chloe Tremblay" required />
+          </label>
+          <label>
+            Canadian Phone
+            <input type="tel" name="phone" placeholder="+1 (416) 555-0142" required />
+          </label>
+        </div>
+
+        <button class="btn btn-dark btn-full" type="submit">Confirm Appointment</button>
+      </form>
+
+      <div class="form-success" id="bookingSuccess" hidden>
+        <div class="success-icon">✓</div>
+        <h3>Appointment Confirmed!</h3>
+        <p id="bookingConfirmText"></p>
+        <button class="btn btn-magenta" data-close-modal="bookingModal" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Franchise Enquiry Modal -->
+  <div class="modal-backdrop" id="franchiseModal" aria-hidden="true" role="dialog" aria-labelledby="franchiseModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal="franchiseModal" aria-label="Close franchise modal">&times;</button>
+      <span class="eyebrow-pill">Partner With Us</span>
+      <h2 id="franchiseModalTitle">Canadian Franchise Enquiry</h2>
+      <p class="modal-sub">Open a Boris Nail Shop &amp; Bolvita Nail Boutique in your Canadian city.</p>
+
+      <form id="franchiseForm" class="modal-form">
+        <div class="form-row">
+          <label>
+            Your Name
+            <input type="text" name="name" placeholder="Full Name" required />
+          </label>
+          <label>
+            Email Address
+            <input type="email" name="email" placeholder="you@example.ca" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Province / City
+            <select name="city" required>
+              <option value="Toronto / GTA, ON">Toronto / GTA, ON</option>
+              <option value="Vancouver / Lower Mainland, BC">Vancouver / Lower Mainland, BC</option>
+              <option value="Montreal, QC">Montreal, QC</option>
+              <option value="Calgary / Edmonton, AB">Calgary / Edmonton, AB</option>
+              <option value="Ottawa, ON">Ottawa, ON</option>
+              <option value="Halifax, NS">Halifax, NS</option>
+            </select>
+          </label>
+          <label>
+            Investment Readiness
+            <select name="budget" required>
+              <option value="$100K – $150K CAD">$100K – $150K CAD</option>
+              <option value="$150K – $250K CAD">$150K – $250K CAD</option>
+              <option value="$250K+ CAD (Multi-Unit)">$250K+ CAD (Multi-Unit)</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn btn-magenta btn-full" type="submit">Request Franchise Deck</button>
+      </form>
+
+      <div class="form-success" id="franchiseSuccess" hidden>
+        <div class="success-icon">✓</div>
+        <h3>Franchise Request Received!</h3>
+        <p id="franchiseConfirmText"></p>
+        <button class="btn btn-dark" data-close-modal="franchiseModal" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true" role="dialog" aria-labelledby="checkoutModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal="checkoutModal" aria-label="Close checkout modal">&times;</button>
+      <span class="eyebrow-pill">Bolvita Nail Shop • Canada</span>
+      <h2 id="checkoutModalTitle">Express Canadian Checkout</h2>
+      <p class="modal-sub" id="checkoutSummaryLine">Complete your Bolvita Nail order.</p>
+
+      <form id="checkoutForm" class="modal-form">
+        <div class="form-row">
+          <label>
+            Full Name
+            <input type="text" name="name" placeholder="Liam Bouchard" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="liam@example.ca" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Canadian Street Address
+            <input type="text" name="address" placeholder="240 Queen St W, Toronto, ON" required />
+          </label>
+          <label>
+            Postal Code
+            <input type="text" name="postal" placeholder="M5V 1Z7" required />
+          </label>
+        </div>
+        <button class="btn btn-magenta btn-full" type="submit">Place Order (CAD)</button>
+      </form>
+
+      <div class="form-success" id="checkoutSuccess" hidden>
+        <div class="success-icon">✓</div>
+        <h3>Order Confirmed!</h3>
+        <p id="checkoutConfirmText"></p>
+        <button class="btn btn-dark" data-close-modal="checkoutModal" type="button">Continue Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>

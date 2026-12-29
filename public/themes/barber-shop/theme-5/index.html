@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BORIS BARBER SHOP | Precision Cuts &amp; Modern Grooming</title>
+  <meta name="description" content="Boris Barber Shop — 5,000+ clients trust us for a reason. Expert cuts, premium facials, zero compromise. Your look, perfected." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Cursor Glow (Desktop pointer devices) -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       NAVBAR (Fixed, Glassmorphic, Fully Responsive)
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand-badge" aria-label="Boris Barber Shop Home">
+        <div class="brand-circle">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" stroke="#111111" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <!-- Crossed Barber Shears & Razor Emblem -->
+            <path d="M22 20L42 40M42 20L22 40" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20" cy="42" r="3.5" stroke="#111111" stroke-width="2"/>
+            <circle cx="44" cy="42" r="3.5" stroke="#111111" stroke-width="2"/>
+            <path d="M27 16C29 14 35 14 37 16" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+            <text x="32" y="53" text-anchor="middle" fill="#111111" font-family="Plus Jakarta Sans, sans-serif" font-size="6.5" font-weight="800" letter-spacing="0.8">BORIS</text>
+          </svg>
+        </div>
+        <span class="brand-wordmark">
+          <strong>BORIS</strong><span>BARBER SHOP</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active">HOME</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#services" class="nav-link">SERVICES</a>
+        <a href="#book" class="nav-link">BOOK</a>
+        <a href="#locations" class="nav-link">FRANCHISE</a>
+        <a href="#locations" class="nav-link">CONTACT</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#book" class="btn-pill-white btn-nav-cta">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Book Now</span>
+        </a>
+
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="ham-line"></span>
+          <span class="ham-line"></span>
+          <span class="ham-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile & Tablet Slide-Out Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="brand-badge">
+        <div class="brand-circle brand-circle-sm">
+          <svg viewBox="0 0 64 64" width="32" height="32" fill="none" aria-hidden="true">
+            <path d="M22 20L42 40M42 20L22 40" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="20" cy="42" r="3.5" stroke="#111111" stroke-width="2"/>
+            <circle cx="44" cy="42" r="3.5" stroke="#111111" stroke-width="2"/>
+            <text x="32" y="53" text-anchor="middle" fill="#111111" font-family="Plus Jakarta Sans, sans-serif" font-size="7" font-weight="800">BORIS</text>
+          </svg>
+        </div>
+        <span class="brand-wordmark">
+          <strong>BORIS</strong><span>BARBER SHOP</span>
+        </span>
+      </div>
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close navigation menu">&times;</button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Mobile Links">
+      <a href="#home" class="drawer-link active">HOME</a>
+      <a href="#about" class="drawer-link">ABOUT</a>
+      <a href="#services" class="drawer-link">SERVICES</a>
+      <a href="#work" class="drawer-link">REAL WORK</a>
+      <a href="#book" class="drawer-link">BOOK</a>
+      <a href="#locations" class="drawer-link">FRANCHISE</a>
+      <a href="#locations" class="drawer-link">CONTACT</a>
+    </nav>
+
+    <div class="drawer-footer">
+      <a href="#book" class="btn-pill-white drawer-cta">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Book Appointment</span>
+      </a>
+      <a href="tel:+15559669322" class="drawer-phone">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>+1 (555) 966-9322</span>
+      </a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- =====================================================================
+         1. HERO SECTION
+         ===================================================================== -->
+    <section class="hero-section" id="home">
+      <div class="hero-bg-wrap" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2000&q=80"
+          alt=""
+          class="hero-bg-img"
+          loading="eager"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="hero-eyebrow hero-anim" style="--delay: 0.08s">MOST TRUSTED BARBER &amp; GROOMING SALON SINCE 2014</p>
+        <h1 class="hero-title hero-anim" style="--delay: 0.2s">
+          BORIS BARBER<br />SHOP
+        </h1>
+        <p class="hero-subtitle hero-anim" style="--delay: 0.34s">
+          5,000+ clients trust us for a reason. Expert cuts, premium facials, zero compromise. Your look, perfected.
+        </p>
+        <div class="hero-actions hero-anim" style="--delay: 0.46s">
+          <a href="#book" class="btn-pill-white btn-hero">Book Now</a>
+          <a href="#services" class="btn-pill-outline btn-hero">See What We Do</a>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-mouse" aria-label="Scroll to Why Choose Us">
+        <span class="mouse-outline">
+          <span class="mouse-wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- =====================================================================
+         2. WHY CHOOSE US / STATS SECTION
+         ===================================================================== -->
+    <section class="about-section section-pad" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal-left">
+          <span class="section-eyebrow">WHY CHOOSE US</span>
+          <h2 class="about-heading">
+            Not Just Haircuts.<br />Confidence.
+          </h2>
+          <p class="about-text">
+            10 years of craft. Two prime locations. 15+ trained barbers who actually listen. We don't do rushed cuts. Every client gets the time and attention they deserve.
+          </p>
+          <p class="about-text">
+            Walk out looking sharp, feeling sharper. Whether it's a clean fade, a classic cut, or a full grooming session, we deliver results, not excuses.
+          </p>
+        </div>
+
+        <div class="stats-grid reveal-stagger">
+          <div class="stat-card" data-tilt>
+            <div class="stat-value">
+              <span class="counter" data-target="10">0</span><span>+</span>
+            </div>
+            <div class="stat-label">YEARS OF CRAFT</div>
+          </div>
+
+          <div class="stat-card" data-tilt>
+            <div class="stat-value">
+              <span class="counter" data-target="5000">0</span><span>+</span>
+            </div>
+            <div class="stat-label">CLIENTS SERVED</div>
+          </div>
+
+          <div class="stat-card" data-tilt>
+            <div class="stat-value">
+              <span class="counter" data-target="15">0</span><span>+</span>
+            </div>
+            <div class="stat-label">TRAINED BARBERS</div>
+          </div>
+
+          <div class="stat-card" data-tilt>
+            <div class="stat-value">
+              <span class="counter" data-target="2">0</span>
+            </div>
+            <div class="stat-label">PRIME LOCATIONS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. PICK YOUR SERVICE SECTION
+         ===================================================================== -->
+    <section class="services-section section-pad" id="services">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">WHAT WE DO BEST</span>
+          <h2 class="section-heading">Pick Your <span class="heading-muted">Service</span></h2>
+        </div>
+
+        <div class="services-grid reveal-stagger">
+          <!-- Service Card 1 -->
+          <article class="service-card" data-service="Haircut">
+            <div class="service-media">
+              <img
+                src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=80"
+                alt="Precision haircut and fade at Boris Barber Shop"
+                loading="lazy"
+              />
+              <div class="service-media-overlay"></div>
+              <div class="service-media-caption">
+                <span class="service-tag">MEN &amp; WOMEN</span>
+                <h3 class="service-title">Haircut</h3>
+              </div>
+            </div>
+            <div class="service-body">
+              <p class="service-desc">
+                Clean fades, classic cuts, or something new. Tell us what you want and we'll make it happen.
+              </p>
+              <a href="#book" class="service-link" data-select-service="Haircut">
+                <span>Get This</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Service Card 2 -->
+          <article class="service-card" data-service="Facial">
+            <div class="service-media">
+              <img
+                src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80"
+                alt="Deep clean grooming facial treatment"
+                loading="lazy"
+              />
+              <div class="service-media-overlay"></div>
+              <div class="service-media-caption">
+                <span class="service-tag">DEEP CLEAN</span>
+                <h3 class="service-title">Facial</h3>
+              </div>
+            </div>
+            <div class="service-body">
+              <p class="service-desc">
+                Tired skin? Dull face? Our facials clear out the gunk and bring back the glow.
+              </p>
+              <a href="#book" class="service-link" data-select-service="Facial">
+                <span>Get This</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Service Card 3 -->
+          <article class="service-card" data-service="Hydrafacial">
+            <div class="service-media">
+              <img
+                src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"
+                alt="Premium medical-grade Hydrafacial session"
+                loading="lazy"
+              />
+              <div class="service-media-overlay"></div>
+              <div class="service-media-caption">
+                <span class="service-tag">PREMIUM</span>
+                <h3 class="service-title">Hydrafacial</h3>
+              </div>
+            </div>
+            <div class="service-body">
+              <p class="service-desc">
+                The real deal. Medical-grade hydration that you'll see and feel instantly.
+              </p>
+              <a href="#book" class="service-link" data-select-service="Hydrafacial">
+                <span>Get This</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Service Card 4 -->
+          <article class="service-card" data-service="Pedicure & Manicure">
+            <div class="service-media">
+              <img
+                src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=900&q=80"
+                alt="Professional pedicure and manicure grooming"
+                loading="lazy"
+              />
+              <div class="service-media-overlay"></div>
+              <div class="service-media-caption">
+                <span class="service-tag">FULL SERVICE</span>
+                <h3 class="service-title">Pedicure &amp; Manicure</h3>
+              </div>
+            </div>
+            <div class="service-body">
+              <p class="service-desc">
+                Hands and feet done right. Professional care, not a quick polish job.
+              </p>
+              <a href="#book" class="service-link" data-select-service="Pedicure & Manicure">
+                <span>Get This</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. REAL WORK / GALLERY SHOWCASE
+         ===================================================================== -->
+    <section class="work-section section-pad" id="work">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">SEE THE RESULTS</span>
+          <h2 class="section-heading">Real <span class="heading-muted">Work</span></h2>
+        </div>
+      </div>
+
+      <div class="gallery-marquee-wrap reveal-up">
+        <div class="gallery-track" id="galleryTrack">
+          <!-- Set 1 -->
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80" alt="Boris Barber Shop modern salon lounge" loading="lazy" />
+          </div>
+          <div class="gallery-card gallery-card-featured">
+            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80" alt="Boris Barber Shop signature interior" loading="lazy" />
+            <div class="gallery-badge">
+              <span>BORIS BARBER SHOP</span>
+              <small>Signature Grooming Lounge</small>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=80" alt="Precision fade haircut in progress" loading="lazy" />
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=900&q=80" alt="Classic hot towel shave & beard sculpting" loading="lazy" />
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="Luxury grooming stations and mirrors" loading="lazy" />
+          </div>
+          <!-- Set 2 (Duplicated via CSS/DOM for seamless infinite loop) -->
+          <div class="gallery-card" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy" />
+          </div>
+          <div class="gallery-card gallery-card-featured" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy" />
+            <div class="gallery-badge">
+              <span>BORIS BARBER SHOP</span>
+              <small>Signature Grooming Lounge</small>
+            </div>
+          </div>
+          <div class="gallery-card" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy" />
+          </div>
+          <div class="gallery-card" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy" />
+          </div>
+          <div class="gallery-card" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. BOOK YOUR SLOT SECTION
+         ===================================================================== -->
+    <section class="book-section section-pad" id="book">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <h2 class="section-heading">Book Your <span class="heading-muted">Slot</span></h2>
+        </div>
+
+        <div class="booking-card reveal-up">
+          <form id="bookingForm" class="booking-form" novalidate>
+            <div class="form-grid">
+              <!-- Full Name -->
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  <input type="text" id="fullName" name="fullName" placeholder="John Doe" required autocomplete="name" />
+                </div>
+              </div>
+
+              <!-- Phone Number -->
+              <div class="form-group">
+                <label for="phoneNumber">Phone Number</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                  <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="9876543210" required autocomplete="tel" />
+                </div>
+              </div>
+
+              <!-- Branch -->
+              <div class="form-group">
+                <label for="branchSelect">Branch</label>
+                <div class="input-wrap select-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <select id="branchSelect" name="branch" required>
+                    <option value="" disabled selected>Select a branch</option>
+                    <option value="Boris Barber Shop — Downtown">Boris Barber Shop — Downtown</option>
+                    <option value="Boris Barber Shop — Westside">Boris Barber Shop — Westside</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Date -->
+              <div class="form-group">
+                <label for="bookingDate">Date</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <input type="date" id="bookingDate" name="date" required />
+                </div>
+              </div>
+
+              <!-- Time Slot -->
+              <div class="form-group">
+                <label for="timeSlot">Time Slot</label>
+                <div class="input-wrap select-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  <select id="timeSlot" name="timeSlot" required disabled>
+                    <option value="" disabled selected>Select branch &amp; date first</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Optional Service Pill Selector (populated when clicked from service cards or selectable) -->
+              <div class="form-group">
+                <label for="serviceSelect">Service</label>
+                <div class="input-wrap select-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="6" cy="6" r="3"/>
+                    <circle cx="6" cy="18" r="3"/>
+                    <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+                    <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+                    <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+                  </svg>
+                  <select id="serviceSelect" name="service" required>
+                    <option value="Haircut" selected>Haircut (Men &amp; Women)</option>
+                    <option value="Facial">Deep Clean Facial</option>
+                    <option value="Hydrafacial">Premium Hydrafacial</option>
+                    <option value="Pedicure & Manicure">Pedicure &amp; Manicure</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+
+            <button type="submit" class="btn-pill-white btn-submit">
+              Book Appointment
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. FIND US / TWO LOCATIONS SECTION
+         ===================================================================== -->
+    <section class="locations-section section-pad" id="locations">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">FIND US</span>
+          <h2 class="section-heading">Two <span class="heading-muted">Locations</span></h2>
+          <p class="section-sub">Downtown or Westside. Pick what's closer. Same quality at both.</p>
+        </div>
+
+        <div class="locations-grid reveal-stagger">
+          <!-- Location 1 -->
+          <article class="location-card">
+            <h3 class="location-title">Boris Barber Shop — Downtown</h3>
+            <div class="location-row">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>428 Mercer Avenue, Suite 104, Downtown District, NY 10013</span>
+            </div>
+            <div class="location-row">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <a href="tel:+15559669322">+1 (555) 966-9322</a>
+            </div>
+            <p class="franchise-note">For franchise queries, contact this number</p>
+          </article>
+
+          <!-- Location 2 -->
+          <article class="location-card">
+            <h3 class="location-title">Boris Barber Shop — Westside</h3>
+            <div class="location-row">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>712 Westgate Boulevard, Plaza 54, Westside, NY 10024</span>
+            </div>
+            <div class="location-row">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <a href="tel:+15559669322">+1 (555) 966-9322</a>
+            </div>
+            <p class="franchise-note">For franchise queries, contact this number</p>
+          </article>
+        </div>
+
+        <!-- Business Hours & Call Us Strip -->
+        <div class="info-strip-grid reveal-stagger">
+          <div class="info-card">
+            <div class="info-icon-circle">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="info-meta">
+              <h4>Business Hours</h4>
+              <p>Mon - Sun: 10 AM - 10 PM</p>
+            </div>
+          </div>
+
+          <a href="tel:+15559669322" class="info-card info-card-link">
+            <div class="info-icon-circle">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="info-meta">
+              <h4>Call Us</h4>
+              <p>+1 (555) 966-9322</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- =====================================================================
+             7. CTA BANNER ("Stop scrolling. Start booking.")
+             ===================================================================== -->
+        <div class="cta-banner reveal-up">
+          <h2 class="cta-title">Stop scrolling. Start booking.</h2>
+          <p class="cta-sub">
+            Walk-ins welcome. But if you want a guaranteed slot, book now. Takes 30 seconds.
+          </p>
+          <a href="#book" class="btn-pill-white btn-cta-lg">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Book Appointment</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       8. FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">BORIS BARBER <span>SHOP</span></div>
+          <p class="footer-tagline">Most Trusted Grooming &amp; Salon Since 2014</p>
+        </div>
+
+        <a href="tel:+15559669322" class="footer-phone">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+1 (555) 966-9322</span>
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 BORIS BARBER SHOP. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal-backdrop" id="bookingModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h3 id="modalTitle" class="modal-title">Slot Reserved!</h3>
+      <p class="modal-desc" id="modalSummary"></p>
+      <button type="button" class="btn-pill-white modal-close-btn" id="closeModalBtn">Done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

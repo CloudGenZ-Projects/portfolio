@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Jhons Salon — Hair, Skin, Bridal &amp; Innovation Services</title>
+  <meta name="description" content="Jhons Salon — Runway-inspired hair, skin, bridal, and innovation rituals with curated salon-grade products." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- DUAL-TIER HEADER & RESPONSIVE NAVBAR -->
+  <header class="site-header" id="siteHeader">
+    <!-- Top Black Bar -->
+    <div class="header-top-bar">
+      <div class="container header-top-inner">
+        <a href="#hero" class="brand-wordmark" aria-label="Jhons Salon Home">
+          JHONS<span>SALON</span>
+        </a>
+
+        <div class="header-top-actions">
+          <button type="button" class="icon-btn" data-open-modal="searchModal" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-open-modal="accountModal" aria-label="Account">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-open-modal="locatorModal" aria-label="Track / Express Delivery">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7V9z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-open-modal="wishlistModal" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.35-9.5-8.5C.6 9.3 2.5 5 6.5 5c2.2 0 4 1.2 5.5 3 1.5-1.8 3.3-3 5.5-3 4 0 5.9 4.3 4 7.5C19 16.65 12 21 12 21z"/></svg>
+          </button>
+          <button type="button" class="icon-btn cart-btn" data-open-modal="cartModal" aria-label="Shopping Bag">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 12h11.6l2-8H6.2"/></svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+          <button type="button" class="btn-gold-pill" data-open-modal="bookingModal">BOOK APPOINTMENT</button>
+        </div>
+
+        <!-- Mobile / Tablet Right Controls -->
+        <div class="mobile-top-controls">
+          <button type="button" class="btn-gold-pill btn-sm-pill" data-open-modal="bookingModal">BOOK</button>
+          <button type="button" class="icon-btn cart-btn" data-open-modal="cartModal" aria-label="Cart">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 12h11.6l2-8H6.2"/></svg>
+            <span class="cart-count" id="cartCountMobile">0</span>
+          </button>
+          <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom White Category Nav Bar (Desktop) -->
+    <nav class="header-sub-nav" aria-label="Category Navigation">
+      <div class="container sub-nav-inner">
+        <div class="sub-nav-item has-dd">
+          <button type="button" class="sub-nav-link">WOMEN SERVICES <span aria-hidden="true">⌄</span></button>
+          <div class="sub-dd-menu">
+            <a href="#innovation">Haircut &amp; Couture Colour</a>
+            <a href="#innovation">K-Ssence Skin Rituals</a>
+            <a href="#bridal">Bridal &amp; Party Makeup</a>
+          </div>
+        </div>
+        <div class="sub-nav-item has-dd">
+          <button type="button" class="sub-nav-link">MEN SERVICES <span aria-hidden="true">⌄</span></button>
+          <div class="sub-dd-menu">
+            <a href="#innovation">Precision Grooming</a>
+            <a href="#innovation">Beard &amp; Scalp Detox</a>
+          </div>
+        </div>
+        <div class="sub-nav-item has-dd">
+          <button type="button" class="sub-nav-link">SHOP <span aria-hidden="true">⌄</span></button>
+          <div class="sub-dd-menu">
+            <a href="#products" data-tab-jump="trending">Trending Bestsellers</a>
+            <a href="#products" data-tab-jump="hair">Hair Care</a>
+            <a href="#products" data-tab-jump="skin">Skin Care</a>
+            <a href="#products" data-tab-jump="makeup">Makeup</a>
+          </div>
+        </div>
+        <a href="#bridal" class="sub-nav-link">BRIDAL</a>
+        <a href="#rewards" class="sub-nav-link">RUNWAY REWARDS</a>
+        <a href="#hero" class="sub-nav-link">OFFERS</a>
+        <div class="sub-nav-item has-dd">
+          <button type="button" class="sub-nav-link">FRANCHISE <span aria-hidden="true">⌄</span></button>
+          <div class="sub-dd-menu">
+            <a href="#franchise">Partner With Jhons</a>
+            <a href="#franchise">Salon Academy</a>
+          </div>
+        </div>
+        <button type="button" class="sub-nav-link" data-open-modal="locatorModal">SALON LOCATOR</button>
+        <div class="sub-nav-item has-dd">
+          <button type="button" class="sub-nav-link">CONTACT <span aria-hidden="true">⌄</span></button>
+          <div class="sub-dd-menu">
+            <a href="#footer">Customer Care</a>
+            <a href="#bookingModal" data-open-modal="bookingModal">Book Callback</a>
+          </div>
+        </div>
+        <a href="#trends" class="sub-nav-link">CONTENT HUB</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile & Tablet Slide-Over Drawer (Outside header for smooth scrolling) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand-wordmark">JHONS<span>SALON</span></span>
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#hero" class="drawer-link">OFFERS &amp; PROMOTIONS</a>
+      <a href="#bridal" class="drawer-link">BRIDAL — MAYA COLLECTION</a>
+      <a href="#innovation" class="drawer-link">INNOVATION SERVICES</a>
+      <a href="#products" class="drawer-link">PRODUCT SPOTLIGHT</a>
+      <a href="#trends" class="drawer-link">RUNWAY TRENDS</a>
+      <a href="#rewards" class="drawer-link">RUNWAY REWARDS</a>
+      <a href="#franchise" class="drawer-link">FRANCHISE &amp; ACADEMY</a>
+      <button type="button" class="drawer-link drawer-btn-item" data-open-modal="locatorModal">SALON LOCATOR</button>
+    </nav>
+    <div class="drawer-footer">
+      <button type="button" class="btn-gold-pill drawer-cta" data-open-modal="bookingModal">BOOK APPOINTMENT</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- 1. BOLD KINETIC PROMO HERO CAROUSEL -->
+    <section class="hero-section" id="hero">
+      <div class="hero-slides" id="heroSlides">
+        <!-- Slide 1: Ring in the Glow / Up to 30% Off -->
+        <div class="hero-slide active">
+          <div class="hero-bg-glitter"></div>
+          <div class="container hero-slide-grid">
+            <div class="hero-ring-col">
+              <div class="diamond-ring-badge">
+                <div class="ring-gem">💎</div>
+                <div class="ring-text">
+                  <strong>RING<br />IN THE<br />GLOW</strong>
+                  <span>JHONS SIGNATURE</span>
+                </div>
+              </div>
+              <div class="hero-sub-script">FOR A HAPPY <em>NEW You</em></div>
+            </div>
+
+            <div class="hero-model-col">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=facearea&facepad=2.4&w=700&h=820&q=85" alt="Jhons Salon radiant glow model" />
+            </div>
+
+            <div class="hero-offer-col">
+              <div class="offer-eyebrow">UPTO</div>
+              <div class="offer-big">30<span>%</span></div>
+              <div class="offer-sub">OFF*</div>
+              <p class="offer-desc">&amp; SPIN TO WIN A<br />LUXURY GLOW HAMPER</p>
+              <button type="button" class="btn-gold-metallic" data-open-modal="spinModal">SPIN NOW</button>
+            </div>
+          </div>
+          <span class="hero-tc">*T&amp;C Apply.</span>
+        </div>
+
+        <!-- Slide 2: Festive & Bridal Glow -->
+        <div class="hero-slide">
+          <div class="hero-bg-glitter hero-bg-warm"></div>
+          <div class="container hero-slide-grid">
+            <div class="hero-ring-col">
+              <div class="diamond-ring-badge">
+                <div class="ring-gem">✨</div>
+                <div class="ring-text">
+                  <strong>GLASS<br />SHINE<br />HAIR</strong>
+                  <span>K-SSENCE SERIES</span>
+                </div>
+              </div>
+              <div class="hero-sub-script">KOREAN-INSPIRED <em>SILK</em></div>
+            </div>
+
+            <div class="hero-model-col">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2.4&w=700&h=820&q=85" alt="Jhons Salon glass shine hair" />
+            </div>
+
+            <div class="hero-offer-col">
+              <div class="offer-eyebrow">FLAT</div>
+              <div class="offer-big">25<span>%</span></div>
+              <div class="offer-sub">OFF*</div>
+              <p class="offer-desc">ON FIRST K-SSENCE<br />HEAD &amp; FACE RITUAL</p>
+              <button type="button" class="btn-gold-metallic" data-open-modal="bookingModal">BOOK RITUAL</button>
+            </div>
+          </div>
+          <span class="hero-tc">*T&amp;C Apply.</span>
+        </div>
+      </div>
+
+      <button type="button" class="hero-nav prev" id="heroPrev" aria-label="Previous slide">‹</button>
+      <button type="button" class="hero-nav next" id="heroNext" aria-label="Next slide">›</button>
+      <div class="hero-dots" id="heroDots">
+        <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+      </div>
+    </section>
+
+    <!-- 2. YOUR VISION, OUR EXPERTISE (Bridal / Maya Showcase) -->
+    <section class="vision-section" id="bridal">
+      <div class="container">
+        <h2 class="section-title-clean">YOUR VISION, OUR EXPERTISE</h2>
+
+        <div class="vision-banner">
+          <div class="vision-copy">
+            <div class="vision-brand">JHONS SALON</div>
+            <div class="vision-presents">PRESENTS</div>
+            <div class="vision-maya">Maya</div>
+            <p class="vision-tagline">Couture Bridal Hair, Draped Artistry &amp; Luminous Skin</p>
+            <div class="vision-actions">
+              <button type="button" class="vision-play-btn" data-open-modal="bridalModal" aria-label="Watch Maya Bridal Film">▶</button>
+              <button type="button" class="btn-gold-pill" data-open-modal="bookingModal">BOOK BRIDAL TRIAL</button>
+            </div>
+          </div>
+          <div class="vision-models">
+            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=facearea&facepad=2.4&w=900&h=640&q=85" alt="Jhons Salon Maya Bridal Collection" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INNOVATION SERVICES (Large Card + 4 Vertical Service Cards) -->
+    <section class="innovation-section" id="innovation">
+      <div class="container">
+        <h2 class="section-title-clean">INNOVATION SERVICES</h2>
+
+        <div class="innovation-grid">
+          <div class="innov-feature-card">
+            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=facearea&facepad=2.5&w=800&h=680&q=85" alt="Jhons Perfect Radiance Facial" loading="lazy" />
+            <div class="innov-feature-overlay">
+              <div class="innov-feature-title">JHONS PERFECT RADIANCE</div>
+              <button type="button" class="btn-gold-metallic btn-sm-gold" data-open-modal="bookingModal">EXPLORE NOW</button>
+            </div>
+          </div>
+
+          <button type="button" class="innov-tall-card" data-open-modal="bookingModal">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=facearea&facepad=2.5&w=500&h=780&q=85" alt="K-Ssence Peels" loading="lazy" />
+            <span class="innov-vertical-label">K-SSENCE PEELS</span>
+          </button>
+
+          <button type="button" class="innov-tall-card" data-open-modal="bookingModal">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=facearea&facepad=2.5&w=500&h=780&q=85" alt="K-Ssence Face Rituals" loading="lazy" />
+            <span class="innov-vertical-label">K-SSENCE FACE RITUALS</span>
+          </button>
+
+          <button type="button" class="innov-tall-card" data-open-modal="bookingModal">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=facearea&facepad=2.5&w=500&h=780&q=85" alt="K-Ssence Head Rituals" loading="lazy" />
+            <span class="innov-vertical-label">K-SSENCE HEAD RITUALS</span>
+          </button>
+
+          <button type="button" class="innov-tall-card" data-open-modal="bookingModal">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=facearea&facepad=2.5&w=500&h=780&q=85" alt="Glass Shine Hair" loading="lazy" />
+            <span class="innov-vertical-label">GLASS SHINE HAIR</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRODUCT SPOTLIGHT (Tabs + Carousel Grid + Add to Bag) -->
+    <section class="products-section" id="products">
+      <div class="container">
+        <h2 class="section-title-clean">PRODUCT SPOTLIGHT</h2>
+
+        <div class="product-tabs" role="tablist" aria-label="Product Categories">
+          <button type="button" class="prod-tab active" data-prod-tab="trending" role="tab" aria-selected="true">TRENDING</button>
+          <button type="button" class="prod-tab" data-prod-tab="skin" role="tab" aria-selected="false">SKIN</button>
+          <button type="button" class="prod-tab" data-prod-tab="hair" role="tab" aria-selected="false">HAIR</button>
+          <button type="button" class="prod-tab" data-prod-tab="makeup" role="tab" aria-selected="false">MAKEUP</button>
+        </div>
+
+        <div class="products-carousel-wrap">
+          <button type="button" class="prod-arrow prev" id="prodPrev" aria-label="Previous products">‹</button>
+          <div class="products-grid" id="productsGrid"></div>
+          <button type="button" class="prod-arrow next" id="prodNext" aria-label="Next products">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RUNWAY TRENDS & LOOKBOOK (Extra Section) -->
+    <section class="trends-section" id="trends">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="gold-kicker">CONTENT HUB · SEASON 2026</span>
+            <h2 class="section-title-left">RUNWAY TRENDS &amp; CURATED LOOKS</h2>
+          </div>
+          <button type="button" class="btn-outline-dark" data-open-modal="bookingModal">CONSULT A DIRECTOR</button>
+        </div>
+
+        <div class="trends-grid">
+          <article class="trend-card">
+            <div class="trend-img-wrap">
+              <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=facearea&facepad=2.4&w=700&h=520&q=85" alt="Espresso Gloss Balayage" loading="lazy" />
+              <span class="trend-tag">HAIR COLOUR</span>
+            </div>
+            <div class="trend-body">
+              <h3>Espresso Gloss &amp; Caramel Ribbons</h3>
+              <p>High-shine ammonia-free glossing paired with face-framing dimensional highlights.</p>
+              <button type="button" class="trend-link" data-open-modal="bookingModal">Book Look →</button>
+            </div>
+          </article>
+
+          <article class="trend-card">
+            <div class="trend-img-wrap">
+              <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=facearea&facepad=2.4&w=700&h=520&q=85" alt="Glass Skin Hydra Peel" loading="lazy" />
+              <span class="trend-tag">SKIN LAB</span>
+            </div>
+            <div class="trend-body">
+              <h3>K-Ssence Hydra Glass Peel</h3>
+              <p>Multi-step gentle exfoliation and peptide infusion for instant red-carpet luminosity.</p>
+              <button type="button" class="trend-link" data-open-modal="bookingModal">Book Look →</button>
+            </div>
+          </article>
+
+          <article class="trend-card">
+            <div class="trend-img-wrap">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2.4&w=700&h=520&q=85" alt="Men's Editorial Grooming" loading="lazy" />
+              <span class="trend-tag">MEN'S EDIT</span>
+            </div>
+            <div class="trend-body">
+              <h3>Tailored Taper &amp; Charcoal Detox</h3>
+              <p>Bespoke scissor-over-comb shaping finished with a cooling eucalyptus scalp ritual.</p>
+              <button type="button" class="trend-link" data-open-modal="bookingModal">Book Look →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RUNWAY REWARDS & FRANCHISE (Extra Section) -->
+    <section class="rewards-section" id="rewards">
+      <div class="container rewards-grid">
+        <div class="rewards-card">
+          <span class="gold-kicker">LOYALTY PROGRAM</span>
+          <h2>JHONS RUNWAY REWARDS</h2>
+          <p>Earn 10% back in Runway Points on every salon service, bridal package, and e-Shop order. Unlock priority weekend slots and birthday complimentary blowouts.</p>
+          <ul class="rewards-perks">
+            <li>✓ Instant 500 Welcome Points on First Visit</li>
+            <li>✓ Complimentary K-Ssence Hair Spa on Gold Tier</li>
+            <li>✓ Exclusive Early Access to Bridal &amp; Festive Offers</li>
+          </ul>
+          <button type="button" class="btn-gold-pill" data-open-modal="accountModal">JOIN RUNWAY REWARDS</button>
+        </div>
+
+        <div class="franchise-card" id="franchise">
+          <span class="gold-kicker">PARTNER WITH US</span>
+          <h2>OWN A JHONS SALON FRANCHISE</h2>
+          <p>Join one of the fastest-growing luxury salon networks with turnkey studio design, master academy training, and national marketing support.</p>
+          <div class="franchise-stats">
+            <div><strong>250+</strong><span>Salons Nationwide</span></div>
+            <div><strong>4,500+</strong><span>Certified Stylists</span></div>
+            <div><strong>35+</strong><span>Cities</span></div>
+          </div>
+          <button type="button" class="btn-outline-gold" data-open-modal="bookingModal">REQUEST FRANCHISE DECK</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. BLACK 5-COLUMN FOOTER (Matches Screenshot 4) -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-top-box">
+        <a href="#hero" class="brand-wordmark">JHONS<span>SALON</span></a>
+        <div class="footer-social-circles">
+          <a href="#footer" aria-label="WhatsApp">WA</a>
+          <a href="#footer" aria-label="Facebook">f</a>
+          <a href="#footer" aria-label="Instagram">ig</a>
+          <a href="#footer" aria-label="X">𝕏</a>
+          <a href="#footer" aria-label="YouTube">▶</a>
+        </div>
+        <div class="footer-app-badges">
+          <a href="#footer" class="store-badge"><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
+          <a href="#footer" class="store-badge"><span><small>Download on the</small><strong>App Store</strong></span></a>
+        </div>
+      </div>
+
+      <div class="footer-links-grid">
+        <div>
+          <h4>Know Us</h4>
+          <ul>
+            <li><a href="#trends">About Us</a></li>
+            <li><a href="#footer">Contact Us</a></li>
+            <li><button type="button" data-open-modal="locatorModal">Salon Locator</button></li>
+            <li><a href="#trends">Blogs</a></li>
+            <li><a href="#franchise">Careers</a></li>
+            <li><a href="#trends">Content Hub</a></li>
+            <li><a href="#franchise">Become a Partner</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#innovation">Men Services</a></li>
+            <li><a href="#innovation">Women Services</a></li>
+            <li><a href="#hero">Offers</a></li>
+            <li><a href="#bridal">Bridal</a></li>
+            <li><a href="#rewards">Runway Rewards</a></li>
+            <li><button type="button" data-open-modal="bookingModal">Book Appointment</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#products">Hair Care</a></li>
+            <li><a href="#products">Skin Care</a></li>
+            <li><a href="#products">Makeup</a></li>
+            <li><a href="#products">Brands</a></li>
+            <li><a href="#products">Trending</a></li>
+            <li><a href="#products">Kits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Customer Service</h4>
+          <ul>
+            <li><button type="button" data-open-modal="locatorModal">Track Order</button></li>
+            <li><a href="#footer">Shipping Policy</a></li>
+            <li><a href="#footer">Replacement &amp; Refunds</a></li>
+            <li><a href="#footer">Terms &amp; Conditions</a></li>
+            <li><a href="#footer">Privacy Notice</a></li>
+            <li><a href="#footer">Accessibility</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect with us</h4>
+          <ul class="footer-contact-list">
+            <li><a href="tel:18001231952">1800 123 1952</a></li>
+            <li><a href="mailto:care@jhonssalon.com">care@jhonssalon.com</a></li>
+            <li class="muted-note">(for Salon services)</li>
+            <li><a href="mailto:shop@jhonssalon.com">shop@jhonssalon.com</a></li>
+            <li class="muted-note">(for Products)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-caution">
+        <h4>Caution Notice</h4>
+        <p>Please Be Aware: Always book appointments and purchase Jhons Salon products only through our official website or verified salon receptions. We never request payment via unauthorized personal links.</p>
+        <p class="copyright-line">&copy; 2026 Jhons Salon. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Concierge Button -->
+  <button type="button" class="whatsapp-fab" data-open-modal="bookingModal" aria-label="Chat & Book with Jhons Salon">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="#ffffff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.67-1.4 1.29-1.94 1.37-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.13.07.75-.17 1.42z"/></svg>
+  </button>
+
+  <!-- MODAL: BOOK APPOINTMENT -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      <h3 id="bookingTitle">Book Your Jhons Salon Appointment</h3>
+      <p class="modal-sub">Select your preferred service and salon studio.</p>
+      <form id="bookingForm" class="modal-form">
+        <input type="text" id="bookName" placeholder="Full Name*" required />
+        <input type="tel" id="bookPhone" placeholder="Mobile Number*" required />
+        <select id="bookService" required>
+          <option value="">Select Service*</option>
+          <option value="K-Ssence Face & Head Ritual">K-Ssence Face &amp; Head Ritual</option>
+          <option value="Glass Shine Hair Treatment">Glass Shine Hair Treatment</option>
+          <option value="Maya Bridal Trial">Maya Bridal Trial</option>
+          <option value="Women's Cut & Couture Colour">Women's Cut &amp; Couture Colour</option>
+          <option value="Men's Precision Grooming">Men's Precision Grooming</option>
+        </select>
+        <input type="date" id="bookDate" required />
+        <button type="submit" class="btn-gold-pill modal-full">CONFIRM APPOINTMENT</button>
+      </form>
+      <div id="bookingSuccess" class="modal-success" hidden>
+        <p id="bookingSuccessMsg"></p>
+        <button type="button" class="btn-gold-pill modal-full" data-close-modal>DONE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SPIN TO WIN -->
+  <div class="modal-backdrop" id="spinModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="spinTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      <h3 id="spinTitle">Ring In The Glow — Spin &amp; Win!</h3>
+      <p class="modal-sub">Tap below to reveal your exclusive Jhons Salon reward.</p>
+      <div class="spin-wheel-box" id="spinResult">🎁 Ready to Spin!</div>
+      <button type="button" class="btn-gold-metallic modal-full" id="spinActionBtn">SPIN NOW</button>
+    </div>
+  </div>
+
+  <!-- MODAL: SHOPPING BAG / SEARCH / LOCATOR / ACCOUNT -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      <h3 id="cartTitle">Your Shopping Bag</h3>
+      <div id="cartItemsList" class="cart-list"></div>
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button type="button" class="btn-gold-pill modal-full" id="checkoutBtn">PROCEED TO CHECKOUT</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="locatorModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="locatorTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      <h3 id="locatorTitle">Jhons Salon Locator</h3>
+      <p class="modal-sub">250+ Flagship Studios across major metro cities.</p>
+      <div class="locator-list">
+        <div class="locator-item"><strong>Jhons Salon — Flagship Galleria</strong><span>Open Daily · 10:00 AM – 9:00 PM</span></div>
+        <div class="locator-item"><strong>Jhons Salon — Grand Central Studio</strong><span>Open Daily · 10:00 AM – 9:30 PM</span></div>
+        <div class="locator-item"><strong>Jhons Salon — High Street Promenade</strong><span>Open Daily · 10:00 AM – 9:00 PM</span></div>
+      </div>
+      <button type="button" class="btn-gold-pill modal-full" data-open-modal="bookingModal" data-close-modal>BOOK AT NEAREST SALON</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      <h3 id="searchTitle">Search Services &amp; Products</h3>
+      <input type="search" id="siteSearchInput" class="search-input" placeholder="Try: Keratin, K-Ssence, Bridal, Shampoo..." />
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="accountModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      <h3 id="accountTitle">Runway Rewards Member Sign In</h3>
+      <p class="modal-sub">Sign in to view your loyalty points and appointments.</p>
+      <form class="modal-form" onsubmit="event.preventDefault(); document.querySelectorAll('.modal-backdrop.is-open').forEach(m=>m.classList.remove('is-open')); document.body.style.overflow='';">
+        <input type="email" placeholder="Email Address*" required />
+        <input type="password" placeholder="Password*" required />
+        <button type="submit" class="btn-gold-pill modal-full">SIGN IN</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="wishlistModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      <h3 id="wishlistTitle">Saved Favorites</h3>
+      <p class="modal-sub">Tap the heart icon on any product in Product Spotlight to save it here.</p>
+      <div id="wishlistItems" class="cart-list"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="bridalModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bridalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      <h3 id="bridalTitle">Jhons Salon Presents: Maya Bridal</h3>
+      <p class="modal-sub">Bespoke bridal hair, airbrush HD makeup, and pre-bridal K-Ssence skin prep tailored for your big day.</p>
+      <button type="button" class="btn-gold-pill modal-full" data-open-modal="bookingModal" data-close-modal>BOOK BRIDAL CONSULTATION</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

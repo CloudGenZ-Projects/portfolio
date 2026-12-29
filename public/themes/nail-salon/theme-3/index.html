@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bolvita Alpha Nail — Nail Art, Precision Cutting, Extensions &amp; Care Shop | Canada</title>
+  <meta name="description" content="Bolvita Alpha Nail — Canada's premier nail salon &amp; care shop across Toronto, Vancouver, Montreal, Calgary &amp; Ottawa. Gel polish, precision nail cutting, Gel-X extensions, custom nail art &amp; curated nail care." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- STICKY DOUBLE-TIER HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-top">
+        <div class="header-left">
+          <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <button type="button" class="btn-outline-pill" data-open-booking>Book an Appointment</button>
+        </div>
+
+        <a href="#top" class="brand-wordmark" aria-label="Bolvita Alpha Nail Home">
+          <span class="brand-main">BOLVITA</span>
+          <span class="brand-sub">ALPHA NAIL</span>
+        </a>
+
+        <div class="header-actions">
+          <nav class="header-nav" aria-label="Primary Navigation">
+            <a href="#services">Services</a>
+            <a href="#nail-craft">Nail Craft</a>
+            <a href="#shop">Shop</a>
+            <a href="#prep">Prep Guide</a>
+            <a href="#salons">Salons</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#menu">Giftcard</a>
+          </nav>
+
+          <button type="button" class="bag-btn" id="openCartBtn" aria-label="Open shopping bag">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="bag-label-text">Bag</span>
+            <span class="bag-count" id="bagCount">0</span>
+          </button>
+
+          <a href="#menu" class="btn-crimson-rect">BOLVITA MENU</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Category Bar (Exact Screenshot Strip) -->
+    <div class="category-bar">
+      <div class="container">
+        <div class="category-scroll" role="navigation" aria-label="Service Categories">
+          <a href="#nail-craft" class="cat-pill">Nail Cutting &amp; Prep</a>
+          <a href="#menu" class="cat-pill">Manicure &amp; Pedicure</a>
+          <a href="#services" class="cat-pill">Gel Polish</a>
+          <a href="#services" class="cat-pill">Powder Dip</a>
+          <a href="#services" class="cat-pill">Extensions</a>
+          <a href="#gallery" class="cat-pill">Chrome &amp; Swirls</a>
+          <a href="#services" class="cat-pill">Bridal Nails</a>
+          <a href="#gallery" class="cat-pill active">Nail art</a>
+          <a href="#shop" class="cat-pill">Alpha Shop</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE & TABLET NAVIGATION DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <a href="#top" class="brand-wordmark">
+        <span class="brand-main">BOLVITA</span>
+        <span class="brand-sub">ALPHA NAIL</span>
+      </a>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#top">Home</a>
+      <a href="#glance">At a Glance</a>
+      <a href="#nail-craft">Animated Nail Cutting &amp; Craft</a>
+      <a href="#gallery">Nails Made at Bolvita</a>
+      <a href="#services">Nail Services</a>
+      <a href="#shop">Bolvita Alpha Nail Shop</a>
+      <a href="#prep">Before Your Appointment</a>
+      <a href="#reviews">Client Stories</a>
+      <a href="#salons">Canadian Studios &amp; Map</a>
+      <a href="#menu">Full Nail Menu (CAD)</a>
+      <a href="#faqs">Nail Art Questions</a>
+      <a href="#contact">Contact &amp; Corporate</a>
+    </nav>
+    <div class="drawer-foot">
+      <button type="button" class="btn-crimson-pill" data-open-booking>Book an Appointment</button>
+      <a href="https://wa.me/14165550192" target="_blank" rel="noopener noreferrer" class="btn-outline-pill">WhatsApp +1 (416) 555-0192</a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- BREADCRUMB -->
+    <div class="container breadcrumb-bar">
+      <a href="#top">Home</a> / <a href="#services">Services</a> / <span>Nail art &amp; cutting</span>
+    </div>
+
+    <!-- 1. HERO SPLIT SECTION (Exact Screenshot 1) -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <h1 class="hero-title">
+            Nail art, cutting &amp; extensions, <span class="editorial-italic">finished in detail</span>
+          </h1>
+          <p class="hero-desc">
+            Precision nail cutting, gel polish, Gel-X extensions and bespoke nail art from $25 CAD, at all 12 Bolvita Alpha Nail studios in Toronto, Vancouver, Montreal, Calgary and Ottawa. Keep it clean with one colour, add chrome or French tips, or shop our salon-grade nail care delivered Canada-wide.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-crimson-pill" data-open-booking>Book an Appointment</button>
+            <a href="#nail-craft" class="btn-outline-pill">Try Animated Nail Cutting</a>
+            <a href="#shop" class="btn-outline-pill">Shop Nail Care</a>
+          </div>
+        </div>
+
+        <div class="hero-media reveal">
+          <div class="hero-image-frame">
+            <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1000&q=85" alt="Bolvita Alpha Nail shimmer French tip nail art on plush white backdrop" />
+            <div class="hero-float-badge">
+              <strong>Canada's #1 Nail Studio &amp; Shop</strong>
+              <span>12 Studios • Toronto • Vancouver • Montreal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AT A GLANCE 4-COLUMN STRIP (Exact Screenshot 2) -->
+    <section class="glance-section" id="glance">
+      <div class="container">
+        <p class="micro-kicker">NAIL ART AT BOLVITA ALPHA NAIL, AT A GLANCE</p>
+        <div class="glance-grid">
+          <div class="glance-item reveal">
+            <h3>Services</h3>
+            <p>Precision nail cutting &amp; shaping, Russian cuticle care, gel polish, powder dip, acrylic, Gel-X extensions, infills, chrome &amp; bridal nail design.</p>
+          </div>
+          <div class="glance-item reveal">
+            <h3>Where</h3>
+            <p>All 12 Bolvita Alpha Nail studios in Toronto, Vancouver, Montreal, Calgary and Ottawa, open 7 days a week.</p>
+          </div>
+          <div class="glance-item reveal">
+            <h3>Prices</h3>
+            <p>Cut &amp; file from $25 CAD, gel polish $48 CAD, extensions from $95 CAD. All prices are listed in the <a href="#menu">nail menu</a> below.</p>
+          </div>
+          <div class="glance-item reveal">
+            <h3>Booking</h3>
+            <p>Book online in 30 seconds, message on WhatsApp at +1 (416) 555-0192, or <a href="#salons">choose your nearest Canadian studio</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CLOSE UP & 3-COLUMN FEATURE STRIP (Exact Screenshot 3) -->
+    <section class="editorial-section">
+      <div class="container">
+        <h2 class="section-heading crimson reveal">Nails that look <span class="editorial-italic">finished</span>, close up</h2>
+        <p class="section-lead reveal">
+          Good nails start before the colour goes on. We cut, shape, file and prep your nails first, then build the look you want, from a single glossy shade to Gel-X extensions, mirror chrome or hand-painted art. Bring a picture or ask your nail artist for ideas, and we will suit the design to your nail length and shape.
+        </p>
+
+        <div class="three-col-features">
+          <div class="feature-line-card reveal">
+            <h3>Prep first</h3>
+            <p>Every set starts with precision cutting, diamond-bit filing and clean cuticles, so the finish sits flush and lasts.</p>
+          </div>
+          <div class="feature-line-card reveal">
+            <h3>Your design, your way</h3>
+            <p>Minimal, French, chrome, aura or a full custom set, tailored in short, medium or long lengths.</p>
+          </div>
+          <div class="feature-line-card reveal">
+            <h3>Made to last</h3>
+            <p>Health-Canada-compliant gel, powder dip and extensions, with infills and repairs when your nails grow out.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ANIMATED NAIL CUTTING & SHAPING STUDIO -->
+    <section class="nail-craft-section" id="nail-craft">
+      <div class="container">
+        <p class="micro-kicker">INTERACTIVE NAIL CUTTING &amp; SHAPING</p>
+        <h2 class="section-heading crimson">Watch your <span class="editorial-italic">cut &amp; shape</span> come to life</h2>
+        <p class="section-lead">Preview our 3-step precision nail cutting, diamond filing, and UV gloss cure across five signature shapes before you sit in the chair.</p>
+
+        <div class="craft-layout">
+          <!-- Animated SVG Stage -->
+          <div class="craft-stage anim-cut" id="craftStage">
+            <span class="craft-stage-tag" id="craftStageTag">Step 1: Precision Cut</span>
+            <span class="craft-stage-status" id="craftShapeLabel">Almond Shape</span>
+
+            <div class="nail-svg-wrap">
+              <!-- Animated Clipper -->
+              <svg class="clipper-tool" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M14 44 L44 14 C48 10 54 14 50 18 L24 46 Z" fill="#1e1e1e" />
+                <path d="M10 34 L38 12" stroke="#c81e1e" stroke-width="4" stroke-linecap="round" />
+                <circle class="cut-spark" cx="12" cy="48" r="4" fill="#c81e1e" />
+              </svg>
+
+              <!-- Animated Diamond File -->
+              <svg class="file-tool" viewBox="0 0 110 24" fill="none" aria-hidden="true">
+                <rect x="2" y="6" width="106" height="12" rx="6" fill="#c81e1e" />
+                <rect x="10" y="9" width="90" height="6" rx="3" fill="#f3f3f3" />
+              </svg>
+
+              <!-- Finger & Morphing Nail Tip SVG -->
+              <svg viewBox="0 0 220 260" width="220" height="260" aria-label="Animated nail cutting and shaping preview">
+                <defs>
+                  <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f2cbb8" />
+                    <stop offset="100%" stop-color="#e3b19b" />
+                  </linearGradient>
+                  <linearGradient id="nailGloss" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+                    <stop offset="50%" stop-color="#f9d5dc" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#c81e1e" stop-opacity="0.82" />
+                  </linearGradient>
+                </defs>
+                <!-- Finger base -->
+                <path d="M62 255 L68 125 C70 92 150 92 152 125 L158 255 Z" fill="url(#skinGrad)" stroke="#d79f87" stroke-width="1.5" />
+                <!-- Cuticle arc -->
+                <path d="M79 148 Q110 162 141 148" fill="none" stroke="#d1967d" stroke-width="2" />
+                <!-- Dynamic Nail Plate -->
+                <path id="nailTipPath" class="nail-tip-path" d="M78 148 C78 102 92 34 110 26 C128 34 142 102 142 148 Q110 160 78 148 Z" fill="url(#nailGloss)" stroke="#ffffff" stroke-width="2" />
+                <!-- Gloss Shine Sweep -->
+                <ellipse class="gloss-sweep" cx="102" cy="86" rx="10" ry="26" fill="rgba(255,255,255,0.65)" transform="rotate(-12 102 86)" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="craft-controls">
+            <div>
+              <p class="craft-group-label">1. Select Nail Shape</p>
+              <div class="shape-pills" id="shapeSelector">
+                <button type="button" class="shape-btn active" data-shape="almond">Almond</button>
+                <button type="button" class="shape-btn" data-shape="coffin">Coffin</button>
+                <button type="button" class="shape-btn" data-shape="square">Square</button>
+                <button type="button" class="shape-btn" data-shape="stiletto">Stiletto</button>
+                <button type="button" class="shape-btn" data-shape="natural">Short Natural</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="craft-group-label">2. Animate Prep Stage</p>
+              <div class="step-pills" id="stepSelector">
+                <button type="button" class="step-btn active" data-step="cut">1. Precision Cut</button>
+                <button type="button" class="step-btn" data-step="file">2. Diamond File</button>
+                <button type="button" class="step-btn" data-step="cure">3. Cuticle &amp; Gloss Cure</button>
+              </div>
+            </div>
+
+            <div class="craft-summary-box">
+              <div>
+                <strong id="craftSummaryTitle">Almond Shape — Precision Cut &amp; File</strong>
+                <div style="font-size: 0.84rem; color: var(--text-muted);" id="craftSummaryDesc">Includes sterilized stainless nipper trim, 180-grit shaping &amp; cuticle oil finish ($25 CAD).</div>
+              </div>
+              <button type="button" class="btn-crimson-pill" id="bookShapeBtn">Book This Shape</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NAILS MADE AT BOLVITA GALLERY (Exact Screenshot 4) -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <h2 class="section-heading crimson reveal">Nails <span class="editorial-italic" style="color: var(--text-main);">made at Bolvita</span></h2>
+        <p class="section-lead reveal">Real clients, photographed at our Canadian studios.</p>
+
+        <div class="gallery-grid">
+          <article class="gallery-card reveal" data-look="Glossy red, almond shape">
+            <div class="gallery-thumb">
+              <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" alt="Glossy crimson red almond shape nails" loading="lazy" />
+            </div>
+            <p class="gallery-caption">Glossy red, almond shape</p>
+          </article>
+
+          <article class="gallery-card reveal" data-look="Cobalt blue floral nail art">
+            <div class="gallery-thumb">
+              <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80" alt="Blue floral nail art" loading="lazy" />
+            </div>
+            <p class="gallery-caption">Blue floral nail art</p>
+          </article>
+
+          <article class="gallery-card reveal" data-look="Silver chrome swirls">
+            <div class="gallery-thumb">
+              <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=80" alt="Silver chrome swirl nail art" loading="lazy" />
+            </div>
+            <p class="gallery-caption">Silver chrome swirls</p>
+          </article>
+
+          <article class="gallery-card reveal" data-look="Blush cat-eye aura">
+            <div class="gallery-thumb">
+              <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Blush pink cat-eye aura nails" loading="lazy" />
+            </div>
+            <p class="gallery-caption">Blush cat-eye aura</p>
+          </article>
+
+          <article class="gallery-card reveal" data-look="Minimalist nude &amp; gold">
+            <div class="gallery-thumb">
+              <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80" alt="Minimalist nude and gold foil tips" loading="lazy" />
+            </div>
+            <p class="gallery-caption">Minimalist nude &amp; gold</p>
+          </article>
+
+          <article class="gallery-card reveal" data-look="Classic French coffin">
+            <div class="gallery-thumb">
+              <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80" alt="Classic French coffin tips" loading="lazy" />
+            </div>
+            <p class="gallery-caption">Classic French coffin</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHICH NAIL SERVICE IS RIGHT FOR YOU? (Exact Screenshot 5) -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <h2 class="section-heading crimson reveal"><span class="editorial-italic">Which</span> nail service is right for you?</h2>
+        <p class="section-lead reveal">Start with the look you want. Your nail artist checks your natural nails first and suggests what will suit them and last.</p>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div>
+              <h3>Cut &amp; precision file</h3>
+              <p class="service-meta-label">FINISH</p>
+              <p class="service-meta-val">Clean, balanced shape &amp; buffed shine</p>
+              <p class="service-meta-label">BEST FOR</p>
+              <p class="service-meta-val">Natural nails needing crisp length &amp; cuticle care.</p>
+            </div>
+            <div class="service-card-foot">
+              <span>Cut &amp; file $25 CAD</span>
+              <button type="button" class="service-book-link" data-book-service="Cut &amp; File ($25 CAD)">Book &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <h3>Gel polish</h3>
+              <p class="service-meta-label">FINISH</p>
+              <p class="service-meta-val">Glossy colour, LED-cured to set</p>
+              <p class="service-meta-label">BEST FOR</p>
+              <p class="service-meta-val">Everyday nails you want chip-free for 2–3 weeks.</p>
+            </div>
+            <div class="service-card-foot">
+              <span>Gel polish application $48 CAD</span>
+              <button type="button" class="service-book-link" data-book-service="Gel Polish Application ($48 CAD)">Book &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <h3>Powder dip</h3>
+              <p class="service-meta-label">FINISH</p>
+              <p class="service-meta-val">Strong, lightweight even colour</p>
+              <p class="service-meta-label">BEST FOR</p>
+              <p class="service-meta-val">Natural nails that need extra strength without UV.</p>
+            </div>
+            <div class="service-card-foot">
+              <span>From $65 CAD</span>
+              <button type="button" class="service-book-link" data-book-service="Powder Dip Polish ($65 CAD)">Book &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <h3>Extensions</h3>
+              <p class="service-meta-label">FINISH</p>
+              <p class="service-meta-val">Longer nails, sculpted to you</p>
+              <p class="service-meta-label">BEST FOR</p>
+              <p class="service-meta-val">Short or uneven nails, or statement length.</p>
+            </div>
+            <div class="service-card-foot">
+              <span>From $95 CAD (Gel-X)</span>
+              <button type="button" class="service-book-link" data-book-service="Gel-X Extensions ($95 CAD)">Book &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <h3>Chrome &amp; nail art</h3>
+              <p class="service-meta-label">FINISH</p>
+              <p class="service-meta-val">Mirror shine, French or hand-painted</p>
+              <p class="service-meta-label">BEST FOR</p>
+              <p class="service-meta-val">Statement nails, seasonal sets and creative ideas.</p>
+            </div>
+            <div class="service-card-foot">
+              <span>Add-on from $18 CAD</span>
+              <button type="button" class="service-book-link" data-book-service="Chrome &amp; Nail Art ($35 CAD)">Book &rarr;</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <h3>Bridal nails</h3>
+              <p class="service-meta-label">FINISH</p>
+              <p class="service-meta-val">Designed around your dress &amp; rings</p>
+              <p class="service-meta-label">BEST FOR</p>
+              <p class="service-meta-val">Your wedding weekend and celebrations around it.</p>
+            </div>
+            <div class="service-card-foot">
+              <span>Custom suite from $140 CAD</span>
+              <button type="button" class="service-book-link" data-book-service="Bridal Custom Nail Suite ($140 CAD)">Book &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BOLVITA ALPHA NAIL SHOP (Combined E-Commerce Store) -->
+    <section class="shop-section" id="shop">
+      <div class="container">
+        <div class="shop-header-row">
+          <div>
+            <p class="micro-kicker">BOLVITA ALPHA NAIL SHOP • SHIPS CANADA-WIDE</p>
+            <h2 class="section-heading crimson">Salon-grade <span class="editorial-italic">nail care</span> at home</h2>
+          </div>
+          <div class="shop-filters" id="shopFilters">
+            <button type="button" class="shop-filter-btn active" data-cat="all">All Products</button>
+            <button type="button" class="shop-filter-btn" data-cat="tools">Clippers &amp; Tools</button>
+            <button type="button" class="shop-filter-btn" data-cat="care">Cuticle &amp; Oils</button>
+            <button type="button" class="shop-filter-btn" data-cat="presson">Press-On Sets</button>
+            <button type="button" class="shop-filter-btn" data-cat="polish">Gel &amp; Polish</button>
+          </div>
+        </div>
+
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. BEFORE YOUR NAIL APPOINTMENT (Exact Screenshot 6) -->
+    <section class="prep-section" id="prep">
+      <div class="container prep-grid">
+        <div class="prep-photo-card reveal">
+          <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=85" alt="Client showing finished nail art" loading="lazy" />
+          <div class="prep-photo-caption">
+            “Bring a picture, or ask us for ideas: we'll shape the design to your nails.”
+          </div>
+        </div>
+
+        <div class="reveal">
+          <p class="micro-kicker">YOUR NAIL APPOINTMENT</p>
+          <h2 class="section-heading crimson"><span class="editorial-italic">Before</span> your nail appointment</h2>
+          <p class="section-lead" style="margin-bottom: 10px;">Five things to tell your nail artist, so your nails turn out the way you pictured them.</p>
+
+          <div class="prep-steps-grid">
+            <div class="prep-step-item">
+              <span class="prep-num">1</span>
+              <div>
+                <h4>Gel or extensions you are wearing now</h4>
+                <p>Safe soak-off removal takes extra time, so let us know when you book.</p>
+              </div>
+            </div>
+            <div class="prep-step-item">
+              <span class="prep-num">2</span>
+              <div>
+                <h4>The length and shape you like</h4>
+                <p>Short or long, and square, almond, coffin or stiletto.</p>
+              </div>
+            </div>
+            <div class="prep-step-item">
+              <span class="prep-num">3</span>
+              <div>
+                <h4>How you use your hands</h4>
+                <p>Typing, cooking or winter sports all help decide length and finish.</p>
+              </div>
+            </div>
+            <div class="prep-step-item">
+              <span class="prep-num">4</span>
+              <div>
+                <h4>The occasion and the date</h4>
+                <p>For weddings and galas, book 1–2 days before the event.</p>
+              </div>
+            </div>
+            <div class="prep-step-item">
+              <span class="prep-num">5</span>
+              <div>
+                <h4>Any sensitivity or nail concerns</h4>
+                <p>Thin, peeling or dry winter nails get a gentler builder plan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="prep-actions">
+            <a href="https://wa.me/14165550192" target="_blank" rel="noopener noreferrer" class="btn-crimson-pill">Message us on WhatsApp</a>
+            <button type="button" class="btn-outline-pill" data-open-booking>Book Online Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. NAIL STORIES FROM OUR CLIENTS (Exact Screenshot 7) -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <h2 class="section-heading crimson reveal"><span class="editorial-italic">Nail</span> stories from our clients</h2>
+        <p class="section-lead reveal">In their own words, from Google reviews across our Canadian studios.</p>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <p class="review-tag">NAIL ART</p>
+            <p class="review-quote">“Clara, the nail artist, was absolutely exceptional. Precision cut and the cleanest French chrome line I've ever worn.”</p>
+            <p class="review-author">Maya T.</p>
+            <p class="review-meta">Yorkville, Toronto • Google review, Nov 2026</p>
+          </article>
+
+          <article class="review-card reveal">
+            <p class="review-tag">LOVE MY NAILS</p>
+            <p class="review-quote">“Bolvita Alpha Nail in Yaletown is my go-to! My Gel-X almond set survived a Whistler ski trip without lifting.”</p>
+            <p class="review-author">Chloe B.</p>
+            <p class="review-meta">Yaletown, Vancouver • Google review, Oct 2026</p>
+          </article>
+
+          <article class="review-card reveal">
+            <p class="review-tag">PRETTY COLOUR</p>
+            <p class="review-quote">“Excellent Russian manicure and winter crimson shade. Plus I picked up their stainless clipper set at checkout.”</p>
+            <p class="review-author">Camille L.</p>
+            <p class="review-meta">Plateau, Montreal • Google review, Dec 2026</p>
+          </article>
+
+          <article class="review-card reveal">
+            <p class="review-tag">LONG-LASTING</p>
+            <p class="review-quote">“Got my powder dip done before my engagement party and it literally didn't budge for four full weeks.”</p>
+            <p class="review-author">Priya S.</p>
+            <p class="review-meta">17th Ave, Calgary • Google review, Sep 2026</p>
+          </article>
+
+          <article class="review-card reveal">
+            <p class="review-tag">NAIL EXTENSIONS</p>
+            <p class="review-quote">“Great attention to detail on the cuticle prep and shaping. Zero heat spikes during curing and super relaxing.”</p>
+            <p class="review-author">Hannah K.</p>
+            <p class="review-meta">ByWard Market, Ottawa • Google review, Nov 2026</p>
+          </article>
+
+          <article class="review-card reveal">
+            <p class="review-tag">EXACTLY AS PICTURED</p>
+            <p class="review-quote">“Showed a Pinterest inspo photo and they matched the almond taper and aura blush gradient down to the millimeter.”</p>
+            <p class="review-author">Sofia M.</p>
+            <p class="review-meta">Queen West, Toronto • Google review, Dec 2026</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FIND YOUR STYLIST + INTERACTIVE CANADA MAP (Screenshot 8 + Live Map) -->
+    <section class="salons-section" id="salons">
+      <div class="container">
+        <h2 class="section-heading reveal"><span class="editorial-italic">Find</span> your stylist at a salon near you</h2>
+        <p class="section-lead">Click any Canadian city studio below or select a crimson pin on the map for hours, directions, and instant booking.</p>
+
+        <div class="salons-layout">
+          <div id="studioListContainer"></div>
+
+          <div class="map-panel">
+            <div class="canada-map-box">
+              <div id="canadaMap"></div>
+              <div class="map-fallback-svg" id="mapFallback">
+                <svg viewBox="0 0 600 320" width="100%" height="100%" aria-label="Canada Studio Map">
+                  <path d="M55,210 L85,115 L170,85 L270,70 L390,85 L495,120 L545,165 L510,235 L410,255 L300,260 L180,250 L80,240 Z" fill="#ffffff" stroke="#d4d4d4" stroke-width="2" />
+                  <circle class="svg-pin" cx="115" cy="215" r="7" fill="#c81e1e" data-city="vancouver" />
+                  <text x="115" y="234" font-size="11" text-anchor="middle" fill="#161616">Vancouver</text>
+                  <circle class="svg-pin" cx="195" cy="205" r="7" fill="#c81e1e" data-city="calgary" />
+                  <text x="195" y="224" font-size="11" text-anchor="middle" fill="#161616">Calgary</text>
+                  <circle class="svg-pin" cx="375" cy="228" r="8" fill="#c81e1e" data-city="toronto" />
+                  <text x="375" y="248" font-size="11" text-anchor="middle" fill="#161616">Toronto</text>
+                  <circle class="svg-pin" cx="420" cy="212" r="7" fill="#c81e1e" data-city="ottawa" />
+                  <text x="420" y="200" font-size="11" text-anchor="middle" fill="#161616">Ottawa</text>
+                  <circle class="svg-pin" cx="465" cy="205" r="7" fill="#c81e1e" data-city="montreal" />
+                  <text x="465" y="224" font-size="11" text-anchor="middle" fill="#161616">Montreal</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="studio-detail-card" id="studioDetailCard">
+              <h4>Bolvita Alpha Nail — Yorkville, Toronto</h4>
+              <p>220 Bloor St W, Toronto, ON M5S 1V9 • Open Daily 9:30 AM – 8:30 PM • ★ 4.9 (410+ reviews)</p>
+              <div class="studio-detail-actions">
+                <button type="button" class="btn-crimson-pill" id="bookSelectedStudioBtn">Book at This Studio</button>
+                <a href="https://maps.google.com/?q=220+Bloor+St+W+Toronto+ON" target="_blank" rel="noopener noreferrer" id="studioDirectionsLink" class="btn-outline-pill">Google Maps &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. COMPLETE NAIL MENU PRICING TABLES (Exact Screenshot 9) -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <h2 class="section-heading crimson reveal">Complete <span class="editorial-italic" style="color: var(--text-main);">Nail Menu</span></h2>
+        <p class="menu-note">All prices in CAD (excl. local HST/GST). Prices marked + depend on nail length and detail; your artist confirms your total before starting. Click any service to book.</p>
+
+        <div class="menu-columns">
+          <div>
+            <h3 class="menu-block-title">Cut, polish, gel and powder dip</h3>
+            <table class="menu-table">
+              <thead>
+                <tr><th>Service</th><th>Price</th></tr>
+              </thead>
+              <tbody>
+                <tr data-book-service="Cut &amp; File ($25 CAD)"><td>Cut &amp; File (Precision Shape)</td><td>$25</td></tr>
+                <tr data-book-service="Change of Polish ($28 CAD)"><td>Change of Polish</td><td>$28</td></tr>
+                <tr data-book-service="French Polish ($38 CAD)"><td>French Polish</td><td>$38</td></tr>
+                <tr data-book-service="Gel Polish Application ($48 CAD)"><td>Gel Polish Application</td><td>$48</td></tr>
+                <tr data-book-service="Gel Polish Removal ($22 CAD)"><td>Gel Polish Removal</td><td>$22</td></tr>
+                <tr data-book-service="Gel Removal &amp; Re-application ($62 CAD)"><td>Gel Removal &amp; Re-application</td><td>$62</td></tr>
+                <tr data-book-service="Powder Dip Polish ($65 CAD)"><td>Powder Dip Polish</td><td>$65</td></tr>
+                <tr data-book-service="Powder Dip with Nail Tips ($82 CAD)"><td>Powder Dip with Nail Tips</td><td>$82</td></tr>
+              </tbody>
+            </table>
+
+            <h3 class="menu-block-title">Nail art</h3>
+            <table class="menu-table">
+              <thead>
+                <tr><th>Service</th><th>Short</th><th>Medium</th><th>Long</th></tr>
+              </thead>
+              <tbody>
+                <tr data-book-service="Classic Nail Art ($18+ CAD)"><td>Classic Minimal</td><td>$18</td><td>$26</td><td>$35+</td></tr>
+                <tr data-book-service="Chrome / Cat-Eye ($24+ CAD)"><td>Chrome / Cat-Eye</td><td>$24</td><td>$32</td><td>$42+</td></tr>
+                <tr data-book-service="Custom Hand-Painted ($40+ CAD)"><td>Hand-Painted Custom</td><td>$40</td><td>$52</td><td>$68+</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <h3 class="menu-block-title">Extensions</h3>
+            <table class="menu-table">
+              <thead>
+                <tr><th>Service</th><th>Acrylic</th><th>Builder Gel</th><th>Gel-X</th></tr>
+              </thead>
+              <tbody>
+                <tr data-book-service="Gel-X Extensions ($95 CAD)"><td>Gel-X Full Set</td><td>—</td><td>—</td><td>$95</td></tr>
+                <tr data-book-service="Natural &amp; Clear Extensions ($95+ CAD)"><td>Natural &amp; Clear</td><td>$95</td><td>$105</td><td>$110</td></tr>
+                <tr data-book-service="French Extensions ($110+ CAD)"><td>French Tips</td><td>$110</td><td>$120</td><td>$125</td></tr>
+                <tr data-book-service="Removal &amp; Reapplication ($120+ CAD)"><td>Removal &amp; Reapplication</td><td>$120</td><td>$130</td><td>$135</td></tr>
+                <tr data-book-service="Infills ($68+ CAD)"><td>Infills (2–3 Weeks)</td><td>$68</td><td>$78</td><td>$85</td></tr>
+                <tr data-book-service="BIAB / Gel Overlays ($75 CAD)"><td>BIAB Overlays</td><td>$65</td><td>$75</td><td>—</td></tr>
+                <tr data-book-service="Extension Removal ($38 CAD)"><td>Extension Removal</td><td>$38</td><td>$38</td><td>$35</td></tr>
+                <tr data-book-service="Tip Repair per Nail ($12 CAD)"><td>Tip Repair (per nail)</td><td>$12</td><td>$12</td><td>$12</td></tr>
+              </tbody>
+            </table>
+
+            <h3 class="menu-block-title">Manicures and pedicures</h3>
+            <table class="menu-table">
+              <thead>
+                <tr><th>Service</th><th>Price</th></tr>
+              </thead>
+              <tbody>
+                <tr data-book-service="Russian Cuticle Manicure ($52 CAD)"><td>Russian Cuticle Manicure</td><td>$52</td></tr>
+                <tr data-book-service="Bolvita Alpha Spa Pedicure ($68 CAD)"><td>Bolvita Alpha Spa Pedicure</td><td>$68</td></tr>
+                <tr data-book-service="Cut, File &amp; Foot Soak Combo ($85 CAD)"><td>Mani + Pedi Classic Combo</td><td>$85</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. NAIL ART QUESTIONS (Exact Screenshot 10) -->
+    <section class="faq-section" id="faqs">
+      <div class="container">
+        <h2 class="section-heading reveal"><span class="editorial-italic">Nail art</span> questions</h2>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q">
+              <span>Where can I get nail art, cutting or extensions near me in Canada?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" style="max-height: 200px;">
+              <p>All 12 Bolvita Alpha Nail studios across Toronto, Vancouver, Montreal, Calgary and Ottawa offer precision nail cutting, gel polish, powder dip, Gel-X extensions and custom nail art. Use our interactive Canada map above to find your closest studio.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Can I walk in, or do I need an appointment?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Walk-ins are always welcome for Cut &amp; File and classic manicures, though we recommend booking ahead for Gel-X extensions, Russian manicures and custom nail art so your dedicated artist has enough time.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>How much does nail cutting or nail art cost at Bolvita Alpha Nail?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Precision Cut &amp; File starts at $25 CAD, gel polish is $48 CAD, nail art add-ons start at $18 CAD, and Gel-X extensions start at $95 CAD. Every price is clearly listed in our Nail Menu above.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Do you ship Bolvita Alpha Nail Shop products across Canada?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes! All orders from the Bolvita Alpha Nail Shop ship from our Toronto fulfillment hub via Canada Post Express &amp; Purolator. Orders over $75 CAD qualify for free Canada-wide shipping.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. NAILS AND BEAUTY, FROM OUR EXPERTS (Exact Screenshot 11) -->
+    <section class="articles-section" id="articles">
+      <div class="container">
+        <div class="articles-head">
+          <div>
+            <h2 class="section-heading reveal"><span class="editorial-italic">Nails and beauty</span>, from our experts</h2>
+            <p class="section-lead" style="margin-bottom: 0;">Carefully curated reads for you.</p>
+          </div>
+          <button type="button" class="btn-outline-pill" data-open-article="0">All articles</button>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card reveal">
+            <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=80" alt="Best nail trends" loading="lazy" />
+            <p class="article-tag">NAIL TRENDS</p>
+            <h3>6 Best Nail Trends To Try This Season</h3>
+            <p>From floating French and aura blush nails to mirror chrome finishes.</p>
+            <button type="button" class="article-link" data-open-article="0">Read the article</button>
+          </article>
+
+          <article class="article-card reveal">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Bridal nail care" loading="lazy" />
+            <p class="article-tag">BRIDAL</p>
+            <h3>Bridal Nail &amp; Hand Care Before Your Wedding</h3>
+            <p>When to shape, strengthen, cuticle-prep and trial your wedding set, week by week.</p>
+            <button type="button" class="article-link" data-open-article="1">Read the article</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 14. CLEAN 5-COLUMN FOOTER (Exact Screenshot 12) -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-wordmark" style="align-items: flex-start;">
+            <span class="brand-main" style="padding-left: 0;">BOLVITA</span>
+            <span class="brand-sub" style="padding-left: 0;">ALPHA NAIL</span>
+          </a>
+          <p class="footer-brand-name">Bolvita Alpha Nail Canada Inc.</p>
+          <p class="footer-office-sub">Corporate office</p>
+          <p class="footer-address">
+            Suite 400, 220 Bloor Street West,<br />
+            Yorkville, Toronto, Ontario M5S 1V9, Canada
+          </p>
+          <div class="footer-contact-links">
+            <a href="https://maps.google.com/?q=220+Bloor+St+W+Toronto+ON" target="_blank" rel="noopener noreferrer">Google Maps</a>
+            <a href="tel:+14165550192">+1 (416) 555-0192</a>
+            <a href="mailto:hello@bolvitaalphanail.ca">hello@bolvitaalphanail.ca</a>
+          </div>
+          <button type="button" class="btn-outline-pill" data-open-booking>Book an Appointment</button>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#glance">About Us</a></li>
+            <li><a href="#nail-craft">Animated Nail Craft</a></li>
+            <li><a href="#salons">Our Canadian Studios</a></li>
+            <li><a href="#shop">Alpha Nail Shop</a></li>
+            <li><a href="#gallery">Client Gallery</a></li>
+            <li><a href="#articles">Editorial Journal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>More Info</h4>
+          <ul>
+            <li><a href="#shop">Canada Shipping &amp; Returns</a></li>
+            <li><a href="#faqs">FAQ</a></li>
+            <li><a href="#menu">Nail Menu (CAD)</a></li>
+            <li><a href="#prep">Appointment Prep</a></li>
+            <li><a href="#top">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect With Us</h4>
+          <ul>
+            <li><a href="mailto:care@bolvitaalphanail.ca">Care: care@bolvitaalphanail.ca</a></li>
+            <li><a href="mailto:press@bolvitaalphanail.ca">Press: press@bolvitaalphanail.ca</a></li>
+            <li><a href="mailto:careers@bolvitaalphanail.ca">Careers: careers@bolvitaalphanail.ca</a></li>
+            <li><a href="mailto:hello@bolvitaalphanail.ca">General: hello@bolvitaalphanail.ca</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visit Us</h4>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0 0 10px;">Find a studio nearest you across Canada.</p>
+          <a href="#salons" style="font-size: 0.82rem; text-decoration: underline;">See our studios</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Bolvita Alpha Nail Canada Inc. All Rights Reserved.</span>
+        <span>Instagram / TikTok / Pinterest / YouTube</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP & LIVE CHAT -->
+  <a href="https://wa.me/14165550192" target="_blank" rel="noopener noreferrer" class="float-whatsapp" aria-label="Message Bolvita Alpha Nail on WhatsApp">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-3.7-.9-3.1-1.3-5.1-4.5-5.3-4.7-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.2.1.3 0 .5-.1.2-.2.3-.3.5l-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.2.1.9-.1 1.5z"/></svg>
+  </a>
+
+  <div class="float-chat-wrap">
+    <button type="button" class="chat-bubble-hint" id="chatBubbleHint">LIVE CHAT! Talk to us now</button>
+    <button type="button" class="float-chat-btn" id="toggleChatBtn" aria-label="Open live chat">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+  </div>
+
+  <!-- LIVE CHAT WIDGET -->
+  <div class="chat-box" id="chatBox" aria-hidden="true">
+    <div class="chat-box-head">
+      <div>
+        <strong style="font-size: 0.9rem;">Bolvita Alpha Concierge</strong>
+        <div style="font-size: 0.72rem; opacity: 0.9;">Canadian Studio Support • Online</div>
+      </div>
+      <button type="button" id="closeChatBtn" style="background: transparent; border: none; color: #fff; font-size: 1.3rem;">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">Hi there! Welcome to Bolvita Alpha Nail Canada. Need help picking a nail shape, booking a studio, or tracking a shop order?</div>
+    </div>
+    <div class="chat-quick-replies">
+      <button type="button" class="chat-quick-btn" data-chat-q="Cut &amp; File price?">Cut &amp; File price?</button>
+      <button type="button" class="chat-quick-btn" data-chat-q="Toronto locations">Toronto locations</button>
+      <button type="button" class="chat-quick-btn" data-chat-q="Shipping in Canada">Shipping in Canada</button>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL (End-to-End Flow) -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+      <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close modal">&times;</button>
+      <p class="micro-kicker" style="color: var(--crimson); margin-bottom: 6px;">BOLVITA ALPHA NAIL • CANADA BOOKING</p>
+      <h3 id="bookingModalTitle" style="margin: 0 0 6px; font-size: 1.45rem;">Book your appointment</h3>
+      <p style="margin: 0; font-size: 0.86rem; color: var(--text-muted);">Instant confirmation across our 12 Canadian studios.</p>
+
+      <form id="bookingForm" class="form-grid">
+        <div class="form-field full">
+          <label for="bookStudio">Canadian Studio</label>
+          <select id="bookStudio" required></select>
+        </div>
+        <div class="form-field full">
+          <label for="bookService">Nail Service</label>
+          <select id="bookService" required>
+            <option value="Cut &amp; File ($25 CAD)">Cut &amp; File ($25 CAD)</option>
+            <option value="Gel Polish Application ($48 CAD)">Gel Polish Application ($48 CAD)</option>
+            <option value="Powder Dip Polish ($65 CAD)">Powder Dip Polish ($65 CAD)</option>
+            <option value="Gel-X Extensions ($95 CAD)">Gel-X Extensions ($95 CAD)</option>
+            <option value="Chrome &amp; Nail Art ($35 CAD)">Chrome &amp; Nail Art ($35 CAD)</option>
+            <option value="Russian Cuticle Manicure ($52 CAD)">Russian Cuticle Manicure ($52 CAD)</option>
+            <option value="Bridal Custom Nail Suite ($140 CAD)">Bridal Custom Nail Suite ($140 CAD)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="bookShape">Preferred Shape</label>
+          <select id="bookShape">
+            <option>Almond</option>
+            <option>Coffin</option>
+            <option>Square</option>
+            <option>Stiletto</option>
+            <option>Short Natural</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="bookDate">Preferred Date</label>
+          <input type="date" id="bookDate" required />
+        </div>
+        <div class="form-field">
+          <label for="bookName">Full Name</label>
+          <input type="text" id="bookName" placeholder="e.g. Claire Tremblay" required />
+        </div>
+        <div class="form-field">
+          <label for="bookPhone">Canadian Phone</label>
+          <input type="tel" id="bookPhone" placeholder="+1 (416) 555-0148" required />
+        </div>
+        <div class="form-field full">
+          <button type="submit" class="btn-crimson-pill" style="width: 100%; justify-content: center;">Confirm Appointment</button>
+        </div>
+      </form>
+      <div id="bookingSuccess" style="display: none; margin-top: 18px; padding: 16px; background: var(--bg-subtle); border: 1px solid var(--crimson); border-radius: var(--radius-sm);"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER (End-to-End Checkout) -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="cart-head">
+      <strong style="font-size: 1.05rem;">Your Bolvita Alpha Bag</strong>
+      <button type="button" class="drawer-close" id="closeCartBtn" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="cart-shipping-bar">
+      <span id="shippingMsg">Add $75.00 CAD for Free Canada-Wide Shipping</span>
+      <div class="shipping-progress"><div class="shipping-progress-fill" id="shippingFill"></div></div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <input type="text" id="promoInput" placeholder="Promo code: ALPHA10" style="flex: 1; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 0.82rem;" />
+        <button type="button" id="applyPromoBtn" class="btn-outline-pill" style="padding: 7px 14px; font-size: 0.78rem;">Apply</button>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px;">
+        <span>Subtotal</span><strong id="cartSubtotal">$0.00 CAD</strong>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+        <span>Est. HST/GST (13%)</span><span id="cartTax">$0.00 CAD</span>
+      </div>
+      <button type="button" class="btn-crimson-pill" id="checkoutBtn" style="width: 100%; justify-content: center;">Proceed to Canadian Checkout</button>
+      <div id="checkoutSuccess" style="display: none; margin-top: 10px; font-size: 0.82rem; color: var(--crimson); font-weight: 600;"></div>
+    </div>
+  </aside>
+
+  <!-- ARTICLE READER MODAL -->
+  <div class="modal-backdrop" id="articleModal">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeArticleModal">&times;</button>
+      <p class="micro-kicker" id="articleModalTag" style="color: var(--crimson);"></p>
+      <h3 id="articleModalTitle" style="margin: 0 0 12px; font-size: 1.4rem;"></h3>
+      <div id="articleModalBody" style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.7;"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
