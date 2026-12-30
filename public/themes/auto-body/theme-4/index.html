@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Mechs | Auto Repair, Mechanic &amp; Collision Solutions Canada</title>
+  <meta name="description" content="Auto Mechs provides certified mechanical repair, auto body collision restoration, ADAS calibration, auto glass, and an online parts & service shop across major Canadian cities." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Header / Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Brand Logo -->
+      <a href="#top" class="brand-logo" aria-label="Auto Mechs Canada Home">
+        <svg class="logo-mark" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" stroke="#4B0082" stroke-width="2.5" stroke-dasharray="4 2" />
+          <path d="M20 6C12.268 6 6 12.268 6 20C6 27.732 12.268 34 20 34C27.732 34 34 27.732 34 20" stroke="#6B21A8" stroke-width="3" stroke-linecap="round" />
+          <path d="M20 11C15.029 11 11 15.029 11 20C11 24.971 15.029 29 20 29C24.971 29 29 24.971 29 20" stroke="#00E5A3" stroke-width="2.8" stroke-linecap="round" />
+          <circle cx="20" cy="20" r="4" fill="#2C0055" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">auto mechs</span>
+          <span class="brand-sub">REPAIR &amp; COLLISION CANADA</span>
+        </div>
+      </a>
+
+      <!-- Desktop Right Navigation Stack -->
+      <div class="nav-right-stack">
+        <!-- Top Utility Row -->
+        <div class="nav-utility-row">
+          <button type="button" class="utility-icon-btn" id="searchToggleBtn" aria-label="Search services and cities" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button type="button" class="utility-link-btn" id="openCartBtn" aria-label="Open Parts and Service Cart">
+            <span>Shop Cart</span>
+            <span class="cart-badge" id="headerCartCount">0</span>
+          </button>
+          <a href="#locations" class="utility-link-btn">Canada Hubs</a>
+          <a href="#schedule-demo" class="btn-mint btn-mint-sm">Contact Us</a>
+        </div>
+
+        <!-- Primary Navigation Links -->
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li><a href="#collision-solutions" class="nav-link">Collision Repairers</a></li>
+            <li><a href="#mechanical-repair" class="nav-link">Auto Mechanic</a></li>
+            <li><a href="#parts-shop" class="nav-link">Parts &amp; Service Shop</a></li>
+            <li><a href="#oem-networks" class="nav-link">OEM &amp; Insurers</a></li>
+            <li><a href="#locations" class="nav-link">Canadian Cities</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Mobile/Tablet Controls -->
+      <div class="mobile-actions">
+        <button type="button" class="utility-icon-btn mobile-cart-trigger" id="mobileCartBtn" aria-label="Open Shop Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="mobileCartCount">0</span>
+        </button>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-bar-panel" id="searchBarPanel" hidden>
+      <div class="container search-bar-inner">
+        <input type="search" id="siteSearchInput" class="search-input" placeholder="Search collision repair, brake service, ADAS, Toronto, Vancouver..." aria-label="Search Auto Mechs services" />
+        <div class="search-quick-tags">
+          <button type="button" class="search-tag" data-jump="#estimating">Estimating</button>
+          <button type="button" class="search-tag" data-jump="#diagnostics">ADAS Calibration</button>
+          <button type="button" class="search-tag" data-jump="#parts-shop">Winter Packages</button>
+          <button type="button" class="search-tag" data-jump="#locations">Toronto &amp; Calgary</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile / Tablet Slide-Out Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" hidden>
+    <div class="mobile-drawer-head">
+      <span class="brand-name">auto mechs</span>
+      <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close Menu">&times;</button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="#collision-solutions" class="drawer-link">Collision &amp; Body Repair</a>
+      <a href="#mechanical-repair" class="drawer-link">Auto Mechanic &amp; Engine</a>
+      <a href="#diagnostics" class="drawer-link">Diagnostics &amp; ADAS</a>
+      <a href="#auto-glass" class="drawer-link">Auto Glass Replacement</a>
+      <a href="#parts-shop" class="drawer-link">Parts &amp; Service Shop</a>
+      <a href="#oem-networks" class="drawer-link">OEM &amp; Fleet Networks</a>
+      <a href="#locations" class="drawer-link">Canadian Cities</a>
+      <a href="#schedule-demo" class="btn-mint drawer-cta">Book 5-Min Estimate</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <p>Serving 18+ Canadian Cities &bull; 24/7 Roadside &amp; Tow Support</p>
+      <p class="drawer-phone">+1 (888) 555-MECH</p>
+    </div>
+  </aside>
+
+  <!-- Breadcrumb Strip -->
+  <div class="breadcrumb-strip" id="top">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+        <a href="#top">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="#collision-solutions">Solutions</a>
+        <span aria-hidden="true">/</span>
+        <span class="current">Auto Repair &amp; Collision Canada</span>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-bg" role="img" aria-label="Auto Mechs technician inspecting a vehicle on a lift in a modern Canadian repair bay"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal-up">
+          <p class="hero-eyebrow">AUTO REPAIR, MECHANIC &amp; COLLISION REPAIR SOLUTIONS</p>
+          <h1 class="hero-title">Auto Body Shop &amp; Mechanical Repair Solutions</h1>
+          <p class="hero-subtitle">
+            Restore your vehicle with Auto Mechs — Canada’s integrated Red Seal mechanical workshop, I-CAR Gold collision centre, and OEM parts shop.
+          </p>
+          <div class="hero-actions">
+            <a href="#schedule-demo" class="btn-mint btn-mint-lg">Book Service</a>
+            <a href="#parts-shop" class="btn-outline-light">Shop Parts &amp; Packages</a>
+          </div>
+        </div>
+
+        <!-- Frosted Glass "Jump to:" Card (Exact Reference Layout) -->
+        <aside class="jump-card reveal-left" aria-label="Quick section navigation">
+          <h2 class="jump-card-title">Jump to:</h2>
+          <ul class="jump-list">
+            <li><a href="#estimating"><span class="chev">&rsaquo;</span> Estimating &amp; Appraisals</a></li>
+            <li><a href="#diagnostics"><span class="chev">&rsaquo;</span> Diagnostics &amp; Calibrations</a></li>
+            <li><a href="#mechanical-repair"><span class="chev">&rsaquo;</span> Mechanical &amp; Repair Management</a></li>
+            <li><a href="#auto-glass"><span class="chev">&rsaquo;</span> Auto Glass Repair</a></li>
+            <li><a href="#parts-shop"><span class="chev">&rsaquo;</span> Auto Mechs Parts Shop</a></li>
+            <li><a href="#oem-networks"><span class="chev">&rsaquo;</span> OEM Networks &amp; Fleet</a></li>
+            <li><a href="#pdr"><span class="chev">&rsaquo;</span> Paintless Dent &amp; Rust Guard</a></li>
+            <li><a href="#locations"><span class="chev">&rsaquo;</span> Canadian City Hubs</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Animated Particle Wave Banner Section -->
+    <section class="wave-banner-section" id="collision-solutions">
+      <canvas id="waveCanvas" class="wave-canvas" aria-hidden="true"></canvas>
+      <div class="container wave-banner-content reveal-up">
+        <h2 class="wave-title">Powerful Solutions Made for Canadian Drivers &amp; Collision Repair</h2>
+        <p class="wave-desc">
+          Auto Mechs is committed to delivering precision mechanical diagnostics and certified collision restoration across Canada. Our facilities are engineered to reduce repair cycle time, streamline insurance approvals, and guarantee safe, factory-spec repairs with full OEM procedures.
+        </p>
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-number" data-target="18">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Canadian Cities</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="45000">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Vehicles Restored</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="99">0</span><span class="stat-suffix">%</span>
+            <span class="stat-label">OEM Spec Accuracy</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="100">0</span><span class="stat-suffix">%</span>
+            <span class="stat-label">Lifetime Paint Warranty</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 50/50 Split 1: Photo Left | Purple Right (Estimating) -->
+    <section class="split-section" id="estimating">
+      <div class="split-media reveal-fade">
+        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1200&q=80" alt="Estimator inspecting vehicle bodywork with digital tablet" loading="lazy" />
+      </div>
+      <div class="split-content split-purple reveal-right">
+        <div class="split-inner">
+          <span class="split-tag">COLLISION &amp; MECHANICAL</span>
+          <h2>Estimating</h2>
+          <p>
+            Backed by Red Seal appraisers and real-time Canadian parts pricing, <span class="text-accent-purple">Auto Mechs Cloud Estimating</span> simplifies your repair quote and delivers transparent, itemized CAD estimates from photos or in-bay inspection in minutes.
+          </p>
+          <a href="#schedule-demo" class="btn-mint">Schedule a 5-Min Estimate</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 50/50 Split 2: Purple Left | Photo Right (Diagnostics & ADAS) -->
+    <section class="split-section split-reverse" id="diagnostics">
+      <div class="split-content split-purple reveal-left">
+        <div class="split-inner">
+          <span class="split-tag">ELECTRONICS &amp; SAFETY</span>
+          <h2>Diagnostics Scanning &amp; ADAS Calibrations</h2>
+          <p>
+            From reading engine &amp; transmission trouble codes to automatically calibrating forward-collision radar, blind-spot sensors, and lane-keep cameras, <span class="text-accent-purple">Auto Mechs Diagnostics</span> restores every safety system in-house without dealership delays.
+          </p>
+          <a href="#parts-shop" class="btn-mint">View Calibration Packages</a>
+        </div>
+      </div>
+      <div class="split-media reveal-fade">
+        <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=1200&q=80" alt="Technician performing wheel alignment and ADAS target calibration" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- 50/50 Split 3: Photo Left | Purple Right (Mechanical & Repair Management) -->
+    <section class="split-section" id="mechanical-repair">
+      <div class="split-media reveal-fade">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80" alt="Mechanic performing precision engine and bodywork sanding in service bay" loading="lazy" />
+      </div>
+      <div class="split-content split-purple reveal-right">
+        <div class="split-inner">
+          <span class="split-tag">RED SEAL MECHANICS</span>
+          <h2>Mechanical &amp; Repair Management</h2>
+          <p>
+            Keep your vehicle running reliably through harsh Canadian winters with our comprehensive <span class="text-accent-purple">Auto Repair &amp; Body Workflow</span> — covering brake overhauls, suspension, engine diagnostics, frame straightening, and live repair tracking.
+          </p>
+          <a href="#parts-shop" class="btn-mint">Build Your Service Plan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 50/50 Split 4: Purple Left | Photo Right (Auto Glass) -->
+    <section class="split-section split-reverse" id="auto-glass">
+      <div class="split-content split-purple reveal-left">
+        <div class="split-inner">
+          <span class="split-tag">WINDSHIELD &amp; SENSORS</span>
+          <h2>Auto Glass Repair &amp; Replacement</h2>
+          <p>
+            With <span class="text-accent-purple">Auto Mechs Glass Care</span>, Canadian drivers get rapid rock-chip repair and OEM windshield replacement complete with heated wiper-park elements and rain-sensor recalibration — billed directly to your insurer.
+          </p>
+          <a href="#parts-shop" class="btn-mint">Shop Glass Solutions</a>
+        </div>
+      </div>
+      <div class="split-media reveal-fade">
+        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80" alt="Technician installing precision auto glass windshield" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- 3-Column Feature Cards over Purple-to-Cyan Gradient -->
+    <section class="cards-gradient-section" id="oem-networks">
+      <div class="container">
+        <div class="section-heading-light reveal-up">
+          <h2>Specialized Collision, Fleet &amp; Body Solutions</h2>
+          <p>Engineered for individual Canadian drivers, commercial fleets, and OEM-certified repairs.</p>
+        </div>
+
+        <div class="three-card-grid">
+          <!-- Card 1 -->
+          <article class="feature-card reveal-up" style="--delay: 0.05s;">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Commercial fleet and multi-site service operations" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Fleet &amp; MSO Solutions</h3>
+              <p>
+                Built for Canadian commercial fleets and multi-vehicle businesses. Priority bay scheduling, consolidated monthly CAD invoicing, and preventative mechanical maintenance keep your fleet on the road.
+              </p>
+              <a href="#schedule-demo" class="card-link">Request Fleet Account &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="feature-card reveal-up" style="--delay: 0.15s;">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="OEM certified headlight and structural collision repair" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>OEM Certified Networks</h3>
+              <p>
+                Factory-certified collision &amp; mechanical repairs adhering strictly to <span class="text-accent-purple">GM Canada, Ford, Honda, Toyota, Mazda &amp; EV</span> manufacturer specifications and genuine OEM parts.
+              </p>
+              <a href="#schedule-demo" class="card-link">View OEM Certifications &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="feature-card reveal-up" id="pdr" style="--delay: 0.25s;">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="Paintless dent repair and exterior restoration" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Paintless Dent Repair</h3>
+              <p>
+                Remove Alberta hail damage, parking-lot dings, and minor creases without repainting or body filler. Our master PDR technicians preserve your factory finish in just a few hours.
+              </p>
+              <a href="#parts-shop" class="card-link">Book PDR &amp; Detailing &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Shop Feature: Auto Mechs Parts & Service Packages -->
+    <section class="shop-section" id="parts-shop">
+      <div class="container">
+        <div class="shop-header reveal-up">
+          <div>
+            <span class="shop-eyebrow">AUTO MECHS ONLINE SHOP &bull; CAD PRICING</span>
+            <h2 class="shop-title">Parts, Maintenance &amp; Collision Packages</h2>
+            <p class="shop-subtitle">Add certified mechanical services, OEM parts, or collision packages directly to your estimate cart and book installation at any Canadian Auto Mechs hub.</p>
+          </div>
+          <button type="button" class="btn-mint" id="shopOpenCartBtn">
+            View Estimate Cart (<span id="shopCartBadge">0</span>)
+          </button>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="shop-filters reveal-up" role="tablist" aria-label="Filter shop items by category">
+          <button type="button" class="filter-pill active" data-category="all" role="tab" aria-selected="true">All Services &amp; Parts</button>
+          <button type="button" class="filter-pill" data-category="mechanical" role="tab" aria-selected="false">Mechanical &amp; Engine</button>
+          <button type="button" class="filter-pill" data-category="collision" role="tab" aria-selected="false">Collision &amp; Body</button>
+          <button type="button" class="filter-pill" data-category="glass" role="tab" aria-selected="false">Glass &amp; ADAS</button>
+          <button type="button" class="filter-pill" data-category="winter" role="tab" aria-selected="false">Winter &amp; Protection</button>
+        </div>
+
+        <!-- Shop Grid -->
+        <div class="shop-grid" id="shopGrid">
+          <!-- Item 1 -->
+          <article class="shop-card reveal-up" data-category="mechanical" data-id="pkg-oil-winter" data-name="Full Synthetic Oil &amp; 40-Point Inspection" data-price="119">
+            <div class="shop-card-top">
+              <span class="shop-badge">Popular</span>
+              <span class="shop-cat">Mechanical</span>
+            </div>
+            <h3>Full Synthetic Oil &amp; 40-Point Inspection</h3>
+            <p>OEM filter, 0W-20/5W-30 synthetic oil, battery load test, brake &amp; fluid check for Canadian climates.</p>
+            <div class="shop-card-footer">
+              <div class="shop-price"><strong>$119</strong> <span>CAD</span></div>
+              <button type="button" class="btn-add-cart">Add to Estimate</button>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="shop-card reveal-up" data-category="mechanical" data-id="pkg-brakes" data-name="Ceramic Brake Pad &amp; Coated Rotor Kit" data-price="389">
+            <div class="shop-card-top">
+              <span class="shop-badge badge-oem">OEM Spec</span>
+              <span class="shop-cat">Mechanical</span>
+            </div>
+            <h3>Ceramic Brake Pad &amp; Coated Rotor Kit</h3>
+            <p>Salt-resistant Geomet-coated rotors + quiet ceramic pads installed with caliper slide lubrication.</p>
+            <div class="shop-card-footer">
+              <div class="shop-price"><strong>$389</strong> <span>CAD</span></div>
+              <button type="button" class="btn-add-cart">Add to Estimate</button>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="shop-card reveal-up" data-category="collision" data-id="pkg-bumper" data-name="Bumper Refinish &amp; Computer Color-Match" data-price="549">
+            <div class="shop-card-top">
+              <span class="shop-badge badge-warranty">Lifetime Warranty</span>
+              <span class="shop-cat">Collision &amp; Body</span>
+            </div>
+            <h3>Bumper Refinish &amp; Computer Color-Match</h3>
+            <p>Scuff, dent, or crack repair with spectrophotometer factory paint match and baked clearcoat.</p>
+            <div class="shop-card-footer">
+              <div class="shop-price"><strong>$549</strong> <span>CAD</span></div>
+              <button type="button" class="btn-add-cart">Add to Estimate</button>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article class="shop-card reveal-up" data-category="glass" data-id="pkg-adas" data-name="ADAS Radar &amp; Camera Calibration" data-price="299">
+            <div class="shop-card-top">
+              <span class="shop-badge">In-House</span>
+              <span class="shop-cat">Glass &amp; ADAS</span>
+            </div>
+            <h3>ADAS Radar &amp; Camera Calibration</h3>
+            <p>Static &amp; dynamic calibration for lane-keep, adaptive cruise, and AEB after collision or glass replacement.</p>
+            <div class="shop-card-footer">
+              <div class="shop-price"><strong>$299</strong> <span>CAD</span></div>
+              <button type="button" class="btn-add-cart">Add to Estimate</button>
+            </div>
+          </article>
+
+          <!-- Item 5 -->
+          <article class="shop-card reveal-up" data-category="glass" data-id="pkg-windshield" data-name="OEM Windshield &amp; Sensor Replacement" data-price="449">
+            <div class="shop-card-top">
+              <span class="shop-badge badge-oem">Direct Insurance</span>
+              <span class="shop-cat">Glass &amp; ADAS</span>
+            </div>
+            <h3>OEM Windshield &amp; Sensor Replacement</h3>
+            <p>Acoustic laminated windshield with heated wiper zone, rain-sensor gel pad, and leak-free urethane seal.</p>
+            <div class="shop-card-footer">
+              <div class="shop-price"><strong>$449</strong> <span>CAD</span></div>
+              <button type="button" class="btn-add-cart">Add to Estimate</button>
+            </div>
+          </article>
+
+          <!-- Item 6 -->
+          <article class="shop-card reveal-up" data-category="winter" data-id="pkg-rust" data-name="Canadian Salt-Guard Undercoating &amp; Rust Shield" data-price="179">
+            <div class="shop-card-top">
+              <span class="shop-badge">Winter Ready</span>
+              <span class="shop-cat">Winter &amp; Protection</span>
+            </div>
+            <h3>Canadian Salt-Guard Undercoating &amp; Rust Shield</h3>
+            <p>Full undercarriage, rocker panel, and wheel-well protection against road salt and brine corrosion.</p>
+            <div class="shop-card-footer">
+              <div class="shop-price"><strong>$179</strong> <span>CAD</span></div>
+              <button type="button" class="btn-add-cart">Add to Estimate</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Gradient Checklist Section (Screenshot 5) -->
+    <section class="checklist-gradient-section">
+      <div class="container checklist-container">
+        <div class="checklist-header reveal-up">
+          <h2>Auto Body &amp; Mechanical Solutions Designed for the Way You Drive</h2>
+          <p>Drivers and fleet managers across Canada trust Auto Mechs to:</p>
+        </div>
+
+        <div class="checklist-grid reveal-up">
+          <ul class="checklist-col">
+            <li>Combine mechanical &amp; collision repair in one certified facility</li>
+            <li>Deliver accurate digital CAD estimates within minutes</li>
+            <li>Follow factory-direct OEM repair &amp; torque procedures</li>
+            <li>Perform in-house diagnostic scanning &amp; ADAS calibration</li>
+            <li>Track live vehicle progress via SMS &amp; Client Portal</li>
+          </ul>
+          <ul class="checklist-col">
+            <li>Coordinate direct billing with major Canadian auto insurers</li>
+            <li>Manage OEM auto glass repair and heated windshield replacement</li>
+            <li>Protect vehicles from road salt with rust &amp; PDR care</li>
+            <li>Support hybrid &amp; EV high-voltage mechanical diagnostics</li>
+            <li>Back every paint &amp; body repair with a lifetime Canadian warranty</li>
+          </ul>
+        </div>
+
+        <div class="checklist-cta reveal-up">
+          <a href="#schedule-demo" class="btn-mint btn-mint-lg">Book Your Inspection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canadian Cities Only Hub Section -->
+    <section class="locations-section" id="locations">
+      <div class="container">
+        <div class="locations-header reveal-up">
+          <span class="shop-eyebrow">COAST-TO-COAST CANADIAN NETWORK</span>
+          <h2>Auto Mechs Canadian City Hubs</h2>
+          <p>Select your Canadian city to view local shop hours, Red Seal bays, and pre-fill your booking hub.</p>
+        </div>
+
+        <div class="locations-layout">
+          <div class="city-pills-grid reveal-left" role="tablist" aria-label="Canadian Cities">
+            <button type="button" class="city-pill active" data-city="Toronto" data-province="ON" data-address="1420 Queensway East, Etobicoke, Toronto, ON M8Z 1S4" data-phone="+1 (416) 555-0192" data-hours="Mon–Sat: 7:30 AM – 6:30 PM">
+              <strong>Toronto, ON</strong>
+              <span>GTA &amp; Etobicoke Hub</span>
+            </button>
+            <button type="button" class="city-pill" data-city="Vancouver" data-province="BC" data-address="3890 Still Creek Ave, Burnaby, Vancouver, BC V5C 4E2" data-phone="+1 (604) 555-0148" data-hours="Mon–Sat: 8:00 AM – 6:00 PM">
+              <strong>Vancouver, BC</strong>
+              <span>Lower Mainland Hub</span>
+            </button>
+            <button type="button" class="city-pill" data-city="Montreal" data-province="QC" data-address="5410 Boulevard Métropolitain E, Montreal, QC H1S 1A7" data-phone="+1 (514) 555-0176" data-hours="Mon–Fri: 7:30 AM – 6:00 PM">
+              <strong>Montreal, QC</strong>
+              <span>Greater Montreal Hub</span>
+            </button>
+            <button type="button" class="city-pill" data-city="Calgary" data-province="AB" data-address="4115 72 Ave SE, Foothills, Calgary, AB T2C 2G5" data-phone="+1 (403) 555-0133" data-hours="Mon–Sat: 7:30 AM – 6:30 PM">
+              <strong>Calgary, AB</strong>
+              <span>Hail &amp; Collision Hub</span>
+            </button>
+            <button type="button" class="city-pill" data-city="Ottawa" data-province="ON" data-address="1950 Merivale Rd, Nepean, Ottawa, ON K2G 1E9" data-phone="+1 (613) 555-0184" data-hours="Mon–Sat: 8:00 AM – 6:00 PM">
+              <strong>Ottawa, ON</strong>
+              <span>National Capital Hub</span>
+            </button>
+            <button type="button" class="city-pill" data-city="Edmonton" data-province="AB" data-address="9620 42 Ave NW, Southside, Edmonton, AB T6E 5Y4" data-phone="+1 (780) 555-0165" data-hours="Mon–Sat: 7:30 AM – 6:00 PM">
+              <strong>Edmonton, AB</strong>
+              <span>Northern Alberta Hub</span>
+            </button>
+            <button type="button" class="city-pill" data-city="Winnipeg" data-province="MB" data-address="1280 Waverley St, Fort Garry, Winnipeg, MB R3T 0P5" data-phone="+1 (204) 555-0119" data-hours="Mon–Fri: 8:00 AM – 6:00 PM">
+              <strong>Winnipeg, MB</strong>
+              <span>Manitoba Central Hub</span>
+            </button>
+            <button type="button" class="city-pill" data-city="Halifax" data-province="NS" data-address="3610 Kempt Rd, North End, Halifax, NS B3K 4X8" data-phone="+1 (902) 555-0154" data-hours="Mon–Fri: 8:00 AM – 5:30 PM">
+              <strong>Halifax, NS</strong>
+              <span>Atlantic Canada Hub</span>
+            </button>
+          </div>
+
+          <!-- Active City Detail Panel -->
+          <div class="city-detail-card reveal-right" id="cityDetailCard">
+            <span class="city-status-badge">Open &bull; Accepting Same-Week Bays</span>
+            <h3 id="detailCityTitle">Auto Mechs — Toronto, ON</h3>
+            <ul class="city-meta-list">
+              <li><strong>Address:</strong> <span id="detailCityAddress">1420 Queensway East, Etobicoke, Toronto, ON M8Z 1S4</span></li>
+              <li><strong>Direct Line:</strong> <span id="detailCityPhone">+1 (416) 555-0192</span></li>
+              <li><strong>Hours:</strong> <span id="detailCityHours">Mon–Sat: 7:30 AM – 6:30 PM</span></li>
+              <li><strong>Capabilities:</strong> Red Seal Mechanical, I-CAR Collision, ADAS Rig, Paint Booth &amp; Auto Glass</li>
+            </ul>
+            <button type="button" class="btn-mint" id="selectCityForBookingBtn">Book at This Canadian Hub</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule a 5-Minute Estimate / Demo Form (Screenshot 9 & 10) -->
+    <section class="form-section" id="schedule-demo">
+      <div class="container form-container reveal-up">
+        <h2 class="form-title">Schedule a 5-Minute Estimate</h2>
+        <p class="form-subtitle">Book mechanical service, collision appraisal, or installation for your cart items at any Canadian Auto Mechs location.</p>
+
+        <!-- Selected Shop Items Banner (dynamically shown if cart has items) -->
+        <div class="form-cart-summary" id="formCartSummary" hidden>
+          <div>
+            <strong>Selected Shop Items (<span id="formCartCount">0</span>):</strong>
+            <span id="formCartList"></span>
+          </div>
+          <strong id="formCartTotal">$0 CAD</strong>
+        </div>
+
+        <form id="estimateForm" class="estimate-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="firstName">First Name<span class="req">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="e.g. Liam" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name<span class="req">*</span></label>
+              <input type="text" id="lastName" name="lastName" placeholder="e.g. Tremblay" required />
+            </div>
+
+            <div class="form-group">
+              <label for="vehicleOrCompany">Vehicle Make/Model or Fleet<span class="req">*</span></label>
+              <input type="text" id="vehicleOrCompany" name="vehicleOrCompany" placeholder="e.g. 2023 Honda CR-V" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email<span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="name@example.ca" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone (Canada)<span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (416) 555-0199" required />
+            </div>
+            <div class="form-group">
+              <label for="province">Province / Territory<span class="req">*</span></label>
+              <select id="province" name="province" required>
+                <option value="">Select Province...</option>
+                <option value="ON">Ontario (ON)</option>
+                <option value="BC">British Columbia (BC)</option>
+                <option value="QC">Quebec (QC)</option>
+                <option value="AB">Alberta (AB)</option>
+                <option value="MB">Manitoba (MB)</option>
+                <option value="SK">Saskatchewan (SK)</option>
+                <option value="NS">Nova Scotia (NS)</option>
+                <option value="NB">New Brunswick (NB)</option>
+                <option value="NL">Newfoundland and Labrador (NL)</option>
+                <option value="PE">Prince Edward Island (PE)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="postalCode">Postal Code<span class="req">*</span></label>
+              <input type="text" id="postalCode" name="postalCode" placeholder="e.g. M5V 2T6" maxlength="7" required />
+            </div>
+            <div class="form-group">
+              <label for="city">Canadian City<span class="req">*</span></label>
+              <select id="city" name="city" required>
+                <option value="">Select Canadian City...</option>
+                <option value="Toronto">Toronto, ON</option>
+                <option value="Vancouver">Vancouver, BC</option>
+                <option value="Montreal">Montreal, QC</option>
+                <option value="Calgary">Calgary, AB</option>
+                <option value="Ottawa">Ottawa, ON</option>
+                <option value="Edmonton">Edmonton, AB</option>
+                <option value="Winnipeg">Winnipeg, MB</option>
+                <option value="Halifax">Halifax, NS</option>
+                <option value="Mississauga">Mississauga, ON</option>
+                <option value="Brampton">Brampton, ON</option>
+                <option value="Hamilton">Hamilton, ON</option>
+                <option value="Victoria">Victoria, BC</option>
+                <option value="Quebec City">Quebec City, QC</option>
+                <option value="Saskatoon">Saskatoon, SK</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" class="btn-mint btn-mint-lg">Get in Touch</button>
+          </div>
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Parts & Service Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Estimate and Parts Cart" hidden>
+    <div class="cart-drawer-head">
+      <h3>Your Estimate &amp; Parts Cart</h3>
+      <button type="button" class="drawer-close-btn" id="closeCartBtn" aria-label="Close Cart">&times;</button>
+    </div>
+    <div class="cart-drawer-body" id="cartItemsContainer">
+      <p class="cart-empty-msg">Your estimate cart is empty. Add mechanical services, parts, or collision packages from the shop.</p>
+    </div>
+    <div class="cart-drawer-foot">
+      <div class="cart-tax-select-row">
+        <label for="cartProvinceTax">Canadian Tax Region:</label>
+        <select id="cartProvinceTax" class="cart-tax-select">
+          <option value="0.13" data-label="HST (13% ON)">Ontario — 13% HST</option>
+          <option value="0.12" data-label="GST+PST (12% BC)">British Columbia — 12%</option>
+          <option value="0.14975" data-label="GST+QST (14.975% QC)">Quebec — 14.975%</option>
+          <option value="0.05" data-label="GST (5% AB)">Alberta — 5% GST</option>
+          <option value="0.12" data-label="GST+PST (12% MB)">Manitoba — 12%</option>
+          <option value="0.11" data-label="GST+PST (11% SK)">Saskatchewan — 11%</option>
+          <option value="0.15" data-label="HST (15% Atlantic)">Nova Scotia / NB — 15% HST</option>
+        </select>
+      </div>
+      <div class="cart-totals">
+        <div class="cart-total-row">
+          <span>Subtotal (CAD)</span>
+          <strong id="cartSubtotal">$0.00</strong>
+        </div>
+        <div class="cart-total-row muted">
+          <span id="cartTaxLabel">Est. HST (13% ON)</span>
+          <span id="cartTax">$0.00</span>
+        </div>
+        <div class="cart-total-row grand">
+          <span>Estimated Total</span>
+          <strong id="cartGrandTotal">$0.00</strong>
+        </div>
+      </div>
+      <div class="cart-foot-actions">
+        <button type="button" class="btn-mint cart-checkout-btn" id="cartProceedBtn">Attach to Booking Form</button>
+        <button type="button" class="btn-clear-cart" id="clearCartBtn">Clear Cart</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite">
+    <span id="toastMessage">Added to Estimate Cart</span>
+    <button type="button" class="toast-action-btn" id="toastViewCartBtn">View Cart</button>
+  </div>
+
+  <!-- Deep Purple Footer (Screenshot 10) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a href="#top" class="brand-logo footer-logo" aria-label="Auto Mechs Canada Home">
+          <svg class="logo-mark" width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="#A855F7" stroke-width="2.5" stroke-dasharray="4 2" />
+            <path d="M20 6C12.268 6 6 12.268 6 20C6 27.732 12.268 34 20 34C27.732 34 34 27.732 34 20" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+            <path d="M20 11C15.029 11 11 15.029 11 20C11 24.971 15.029 29 20 29C24.971 29 29 24.971 29 20" stroke="#00E5A3" stroke-width="2.8" stroke-linecap="round" />
+            <circle cx="20" cy="20" r="4" fill="#FFFFFF" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">auto mechs</span>
+            <span class="brand-sub">AUTO REPAIR &amp; COLLISION CANADA</span>
+          </div>
+        </a>
+
+        <div class="footer-socials" aria-label="Social Media">
+          <a href="#schedule-demo" aria-label="LinkedIn" class="social-box">in</a>
+          <a href="#schedule-demo" aria-label="Facebook" class="social-box">f</a>
+          <a href="#schedule-demo" aria-label="YouTube" class="social-box">&#9654;</a>
+          <a href="#schedule-demo" aria-label="Instagram" class="social-box">IG</a>
+        </div>
+      </div>
+
+      <div class="footer-links-row">
+        <a href="#collision-solutions">Collision Repair</a>
+        <a href="#mechanical-repair">Auto Mechanic</a>
+        <a href="#parts-shop">Parts Shop</a>
+        <a href="#locations">Canadian Hubs</a>
+        <a href="#schedule-demo">Contact Us</a>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Auto Mechs Canada Inc. All rights reserved.</p>
+        <div class="legal-links">
+          <a href="#top">Terms of Use</a>
+          <a href="#top">Privacy Practices (PIPEDA)</a>
+          <a href="#top">Canadian Consumer Rights</a>
+          <a href="#top">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

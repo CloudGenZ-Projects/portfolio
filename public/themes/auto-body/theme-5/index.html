@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voloris Collision Repair Shop &amp; Auto Mechs | Certified Canada Network</title>
+  <meta name="description" content="Voloris Collision Repair Shop &amp; Auto Mechs delivers certified auto body collision repair, mechanical diagnostics, ADAS calibration, OEM parts shop, and restoration gallery across Canada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- TIER 1: Primary White Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container primary-nav-inner">
+      <!-- Brand Logo -->
+      <a href="#top" class="brand-logo" aria-label="Voloris Collision Repair Shop & Auto Mechs Home">
+        <svg class="brand-oval" width="54" height="30" viewBox="0 0 54 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="27" cy="15" rx="25.5" ry="13.5" fill="#0F172A" stroke="#0066CC" stroke-width="2" />
+          <path d="M16 9L23 21L30 9" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M31 15H39M35 11V19" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-title">VOLORIS</span>
+          <span class="brand-subtitle">COLLISION &amp; AUTO MECHS</span>
+        </div>
+      </a>
+
+      <!-- Desktop Primary Links -->
+      <nav class="primary-nav" aria-label="Main Navigation">
+        <a href="#collision-overview" class="primary-link">Collision &amp; Body</a>
+        <a href="#auto-mechs" class="primary-link">Auto Mechs</a>
+        <a href="#parts-shop" class="primary-link">Shop &amp; Parts</a>
+        <a href="#gallery" class="primary-link">Gallery</a>
+        <a href="#genuine-parts" class="primary-link">OEM Parts</a>
+        <a href="#locations" class="primary-link active">Canada Hubs</a>
+      </nav>
+
+      <!-- Desktop Right Utilities -->
+      <div class="primary-utilities">
+        <a href="#locations" class="utility-retailer">Find a Shop</a>
+        <span class="utility-divider" aria-hidden="true">|</span>
+        <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="Search Voloris services and Canadian cities" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button type="button" class="cart-trigger-btn" id="headerCartBtn" aria-label="Open Parts and Service Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count" id="headerCartCount">0</span>
+        </button>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Open Mobile Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-drawer" id="searchDrawer" hidden>
+      <div class="nav-container search-drawer-inner">
+        <input type="search" id="siteSearchInput" class="search-input" placeholder="Search collision repair, Auto Mechs, Toronto, Calgary, brake kits..." aria-label="Search services, parts, or Canadian cities" />
+        <button type="button" class="search-close-btn" id="searchCloseBtn" aria-label="Close search">&times;</button>
+      </div>
+      <div class="nav-container search-results" id="searchResults"></div>
+    </div>
+
+    <!-- TIER 2: Dark Sub-Navbar (Matches Screenshot) -->
+    <div class="sub-navbar" id="subNavbar">
+      <div class="nav-container sub-nav-inner">
+        <a href="#top" class="sub-nav-title">Voloris Certified Collision &amp; Auto Mechs</a>
+        <div class="sub-nav-right">
+          <nav class="sub-nav-links" aria-label="Section Navigation">
+            <a href="#what-to-know" class="sub-link">Owner Support</a>
+            <a href="#benefits-warranty" class="sub-link">Benefits of Repair</a>
+            <a href="#parts-shop" class="sub-link">Parts &amp; Accessories</a>
+            <a href="#gallery" class="sub-link">Repair Gallery</a>
+            <a href="#auto-mechs" class="sub-link">Mechanical Care</a>
+          </nav>
+          <span class="sub-divider" aria-hidden="true">|</span>
+          <div class="sub-dropdown-wrap">
+            <button type="button" class="sub-chevron-btn" id="subDropdownBtn" aria-label="Quick Actions Menu" aria-expanded="false" aria-controls="subDropdownPanel">
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <!-- Dark Floating Dropdown Panel (Matches Screenshot 10) -->
+            <div class="sub-dropdown-panel" id="subDropdownPanel" hidden>
+              <a href="#estimate-section" class="dropdown-item">Schedule Service</a>
+              <a href="#locations" class="dropdown-item active">Collision &amp; Mech Centers</a>
+              <a href="#parts-shop" class="dropdown-item">Shop OEM Parts</a>
+              <a href="#estimate-section" class="dropdown-item">Contact Voloris Canada</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile & Tablet Slide-Out Navigation Drawer -->
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" hidden>
+    <div class="mobile-drawer-header">
+      <span class="mobile-drawer-brand">VOLORIS &bull; AUTO MECHS</span>
+      <button type="button" class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close Menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-list">
+      <a href="#collision-overview" class="mobile-nav-link">Collision &amp; Body Repair</a>
+      <a href="#auto-mechs" class="mobile-nav-link">Auto Mechs Mechanical</a>
+      <a href="#what-to-know" class="mobile-nav-link">What You Need to Know</a>
+      <a href="#genuine-parts" class="mobile-nav-link">Genuine OEM Parts</a>
+      <a href="#gallery" class="mobile-nav-link">Restoration Gallery</a>
+      <a href="#parts-shop" class="mobile-nav-link">Shop &amp; Service Packages</a>
+      <a href="#locations" class="mobile-nav-link">Canadian Locations</a>
+      <a href="#estimate-section" class="mobile-nav-link highlight">Book Free Estimate</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <p>Serving Toronto, Vancouver, Calgary, Montreal, Ottawa, Edmonton, Mississauga &amp; Winnipeg</p>
+      <a href="tel:+18005550199" class="mobile-phone-btn">24/7 Canada Tow &amp; Support: 1-800-555-0199</a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- HERO SECTION (Full-bleed visual matching screenshot) -->
+    <section class="hero-section" aria-label="Voloris Certified Collision and Auto Mechs Showcase">
+      <div class="hero-media-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=85"
+          alt="Voloris Certified Collision advisor handing keys back to customers outside our Canadian repair facility"
+          class="hero-img"
+          loading="eager"
+        />
+        <div class="hero-gradient-overlay"></div>
+        <div class="hero-badge-strip container">
+          <div class="hero-pill animate-fade-up">
+            <span class="pulse-dot"></span>
+            I-CAR Gold Class &amp; Red Seal Certified Across Canada
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature Centered Blue CTA Strip Below Hero (Matches Screenshot 5) -->
+      <div class="hero-cta-band">
+        <div class="container hero-cta-flex">
+          <a href="#locations" class="btn-primary-blue">
+            <span>Find a Certified Collision &amp; Mech Center</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+          <a href="#estimate-section" class="btn-outline-blue">Book Auto Mechs Inspection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTERED INTRO SECTION (Matches Screenshot 5) -->
+    <section class="intro-section section-pad" id="collision-overview">
+      <div class="container narrow-container text-center reveal">
+        <h1 class="page-main-title">Voloris Certified Collision &amp; Auto Mechs</h1>
+        <p class="lead-copy">
+          Accidents and mechanical wear are unfortunate and unpredictable, but if your vehicle is involved in a collision or needs precision mechanical care, choosing where to have it repaired can make all the difference moving forward.
+        </p>
+        <p class="body-copy">
+          Voloris Collision Repair Shop &amp; Auto Mechs combines factory-certified auto body restoration with Red Seal mechanical diagnostics under one roof across Canada. Our technicians use advanced laser frame-measuring, downdraft paint booths, and OEM-calibrated ADAS tools, while our Auto Mechs bay handles engine, brake, suspension, and drivetrain repairs—so you get total peace of mind for all the kilometres ahead.
+        </p>
+
+        <!-- Animated Canadian Trust Metrics -->
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-value" data-target="8">0</span><span class="stat-suffix"> Cities</span>
+            <span class="stat-label">Canadian Hubs</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" data-target="100">0</span><span class="stat-suffix">%</span>
+            <span class="stat-label">OEM Parts &amp; Specs</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" data-target="48">0</span><span class="stat-suffix"> Hr</span>
+            <span class="stat-label">Express Mech Turnaround</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" data-target="99">0</span><span class="stat-suffix">%</span>
+            <span class="stat-label">Insurer Direct Approval</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPLIT HEADER + NUMBERED GUIDE + ACCORDION 1 (Matches Screenshot 6) -->
+    <section class="guide-section section-pad-sm" id="what-to-know">
+      <div class="container">
+        <div class="split-header reveal">
+          <h2 class="split-title">Collision &amp; Mechanical Repair:<br />What You Need to Know</h2>
+          <div class="split-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="numbered-guide-wrap narrow-container reveal">
+          <ol class="numbered-steps">
+            <li>
+              <span class="step-num">1</span>
+              <div class="step-body">
+                <strong>Ensure Safety &amp; Document the Scene:</strong> Move to a safe location, check for injuries, and call local emergency services if needed. Photograph all vehicle angles, road conditions, and warning lights on your dashboard.
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div class="step-body">
+                <strong>Collect Information Without Signing Waivers:</strong> Exchange driver's licence, registration, and provincial insurance details. Unless it is an official police collision report, do not sign agreements until you speak with your insurer.
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div class="step-body">
+                <strong>Exercise Your Canadian Right to Choose:</strong> Before searching "auto body shop near me," remember that across Canada you always have the right to choose where your vehicle is repaired. Request Voloris Collision Repair Shop &amp; Auto Mechs for genuine OEM parts, structural integrity, and full mechanical clearance.
+              </div>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <div class="step-body">
+                <strong>Combined Body + Auto Mechs Final Verification:</strong> Every collision vehicle undergoes a 60-point Auto Mechs mechanical, alignment, and ADAS sensor road test before key handover.
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Accordion Group 1 -->
+        <div class="accordion-stack narrow-container reveal" id="benefits-warranty">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Expertly Trained I-CAR &amp; Red Seal Technicians</span>
+              <span class="acc-plus" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-content">
+              <p>Our collision specialists hold I-CAR Gold Class Platinum credentials, paired with Red Seal Automotive Service Technicians in our Auto Mechs bays. From aluminum unibody welding to hybrid high-voltage isolation, your vehicle is handled by certified Canadian pros.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Up-to-Date OEM Collision &amp; Auto Mechs Procedures</span>
+              <span class="acc-plus" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-content">
+              <p>Modern vehicles rely on ultra-high-strength steel, crumple zones, and integrated radar/camera safety suites. We follow live manufacturer repair blueprints and factory torque/diagnostic specs for every make and model.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Proper Frame, Paint &amp; Diagnostic Equipment</span>
+              <span class="acc-plus" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-content">
+              <p>Voloris shops feature computerized 3D laser frame benches, computerized spectrophotometer colour matching, eco-friendly waterborne downdraft paint booths, and OEM-level OBD-II &amp; ADAS calibration targets.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Direct Canadian Insurance Claims &amp; Courtesy Vehicles</span>
+              <span class="acc-plus" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-content">
+              <p>We work directly with major Canadian insurers—including Intact, Aviva, TD Insurance, Desjardins, ICBC, and SGI—to streamline digital estimates, supplement approvals, and rental coordination.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO / INTERACTIVE WALKTHROUGH SECTION (Matches Screenshot 9) -->
+    <section class="video-section section-pad" id="repair-walkthrough">
+      <div class="container narrow-container text-center reveal">
+        <p class="video-intro-copy">
+          In case you ever experience an accident or mechanical breakdown in Canada, watch this interactive shop walkthrough to learn about our combined Voloris Collision &amp; Auto Mechs repair process, your customer repair rights, and how we restore your vehicle to factory-new condition.
+        </p>
+
+        <div class="video-poster-card" id="openVideoModalBtn" role="button" tabindex="0" aria-label="Play Voloris Collision and Auto Mechs Repair Walkthrough">
+          <img
+            src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1400&q=85"
+            alt="Technician and vehicle owner inspecting rear quarter panel collision repair inside Voloris shop"
+            class="video-poster-img"
+            loading="lazy"
+          />
+          <div class="video-play-circle" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#0066CC">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+          </div>
+          <span class="video-duration-pill">2:45 Interactive Process Tour</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPLIT HEADER + WHY GENUINE PARTS + ACCORDION 2 (Matches Screenshots 1 & 2) -->
+    <section class="parts-why-section section-pad-sm" id="genuine-parts">
+      <div class="container">
+        <div class="split-header reveal">
+          <h2 class="split-title">Why Genuine Collision<br />&amp; Auto Mechs Parts?</h2>
+          <div class="split-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="narrow-container text-center reveal">
+          <p class="body-copy parts-lead">
+            The type of replacement parts used to repair your vehicle can make a substantial difference. Unlike aftermarket alternatives, Genuine OEM Collision &amp; Mechanical Parts are identical to the ones originally installed on your vehicle from the factory. Aftermarket parts are made independently by third-party manufacturers—and though they may appear less expensive, they often compromise fitment, corrosion resistance in Canadian winters, and crash-energy absorption.
+          </p>
+        </div>
+
+        <!-- Accordion Group 2 -->
+        <div class="accordion-stack narrow-container reveal">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Safety Tested &amp; Crash-Verified</span>
+              <span class="acc-plus" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-content">
+              <p>OEM structural rails, bumpers, and airbag sensors are engineered and crash-tested as a unified safety system. Genuine parts ensure airbags deploy at the exact millisecond intended.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Original Fit, Paint Match &amp; Appearance</span>
+              <span class="acc-plus" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-content">
+              <p>Factory-stamped panels align to millimetre tolerances with zero uneven gaps, wind noise, or premature rusting from road salt across Ontario, Quebec, and the Prairies.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Lifetime National Warranty on Body &amp; Auto Mechs</span>
+              <span class="acc-plus" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-content">
+              <p>All Voloris paintwork, structural repairs, and Auto Mechs mechanical installations are backed by our written Lifetime Workmanship Warranty honoured at every Canadian location.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Protects Canadian Vehicle Resale &amp; Lease Value</span>
+              <span class="acc-plus" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-content">
+              <p>Documented OEM repairs and certified Carfax Canada service records protect your trade-in value and prevent costly lease-return penalties.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMBINED AUTO MECHS & COLLISION SERVICES TABS -->
+    <section class="services-section section-pad" id="auto-mechs">
+      <div class="container">
+        <div class="split-header reveal">
+          <h2 class="split-title">Combined Collision &amp;<br />Auto Mechs Services</h2>
+          <div class="split-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="service-tabs reveal" role="tablist" aria-label="Service Categories">
+          <button type="button" class="service-tab active" data-tab="collision" role="tab" aria-selected="true">Auto Body &amp; Collision</button>
+          <button type="button" class="service-tab" data-tab="mechs" role="tab" aria-selected="false">Auto Mechs Mechanical</button>
+          <button type="button" class="service-tab" data-tab="adas" role="tab" aria-selected="false">ADAS &amp; Winter Prep</button>
+        </div>
+
+        <div class="services-grid reveal" id="servicesGrid">
+          <!-- Populated dynamically by script.js for crisp filtering & animation -->
+        </div>
+      </div>
+    </section>
+
+    <!-- RESTORATION & WORKSHOP GALLERY (User Requested) -->
+    <section class="gallery-section section-pad" id="gallery">
+      <div class="container">
+        <div class="split-header reveal">
+          <h2 class="split-title">Voloris &amp; Auto Mechs<br />Restoration Gallery</h2>
+          <div class="split-line" aria-hidden="true"></div>
+        </div>
+        <p class="section-subtitle reveal">
+          Explore real collision restorations, custom waterborne refinishing, and precision Auto Mechs mechanical rebuilds completed across our Canadian centres. Click any project to inspect repair specs.
+        </p>
+
+        <div class="filter-pills reveal" role="group" aria-label="Filter Gallery">
+          <button type="button" class="filter-pill active" data-gallery-filter="all">All Work</button>
+          <button type="button" class="filter-pill" data-gallery-filter="collision">Collision &amp; Body</button>
+          <button type="button" class="filter-pill" data-gallery-filter="paint">Paint &amp; Refinish</button>
+          <button type="button" class="filter-pill" data-gallery-filter="mechs">Auto Mechs</button>
+          <button type="button" class="filter-pill" data-gallery-filter="before-after">Before &amp; After</button>
+        </div>
+
+        <div class="gallery-grid reveal" id="galleryGrid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VOLORIS SHOP: PARTS, ACCESSORIES & SERVICE PACKAGES (User Requested) -->
+    <section class="shop-section section-pad" id="parts-shop">
+      <div class="container">
+        <div class="shop-top-row reveal">
+          <div class="split-header no-margin-bottom">
+            <h2 class="split-title">Voloris Parts &amp;<br />Auto Mechs Shop</h2>
+            <div class="split-line" aria-hidden="true"></div>
+          </div>
+          <button type="button" class="btn-primary-blue shop-cart-open" id="shopSectionCartBtn">
+            <span>View Cart (<span id="sectionCartCount">0</span>)</span>
+          </button>
+        </div>
+        <p class="section-subtitle reveal">
+          Order genuine OEM collision panels, winter protection kits, or pre-booked Auto Mechs service packages online in CAD. Pick up or install at any Canadian Voloris hub.
+        </p>
+
+        <div class="filter-pills reveal" role="group" aria-label="Filter Shop Categories">
+          <button type="button" class="filter-pill active" data-shop-filter="all">All Products</button>
+          <button type="button" class="filter-pill" data-shop-filter="collision-parts">OEM Body Parts</button>
+          <button type="button" class="filter-pill" data-shop-filter="mechs-packages">Auto Mechs Packages</button>
+          <button type="button" class="filter-pill" data-shop-filter="protection">Paint &amp; Winter Care</button>
+        </div>
+
+        <div class="shop-grid reveal" id="shopGrid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CANADIAN CITIES LOCATOR (Canada Cities Only) -->
+    <section class="locations-section section-pad" id="locations">
+      <div class="container">
+        <div class="split-header reveal">
+          <h2 class="split-title">Canadian Collision &amp;<br />Auto Mechs Centres</h2>
+          <div class="split-line" aria-hidden="true"></div>
+        </div>
+        <p class="section-subtitle reveal">
+          Select a Canadian city to view your nearest Voloris Collision Repair Shop &amp; Auto Mechs facility, hours, and direct booking options.
+        </p>
+
+        <div class="city-filter-row reveal" role="group" aria-label="Filter by Canadian City">
+          <button type="button" class="city-pill active" data-city="all">All Canada (8)</button>
+          <button type="button" class="city-pill" data-city="Toronto">Toronto, ON</button>
+          <button type="button" class="city-pill" data-city="Vancouver">Vancouver, BC</button>
+          <button type="button" class="city-pill" data-city="Calgary">Calgary, AB</button>
+          <button type="button" class="city-pill" data-city="Montreal">Montreal, QC</button>
+          <button type="button" class="city-pill" data-city="Ottawa">Ottawa, ON</button>
+          <button type="button" class="city-pill" data-city="Edmonton">Edmonton, AB</button>
+          <button type="button" class="city-pill" data-city="Mississauga">Mississauga, ON</button>
+          <button type="button" class="city-pill" data-city="Winnipeg">Winnipeg, MB</button>
+        </div>
+
+        <div class="locations-grid reveal" id="locationsGrid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- COMBINED ESTIMATE & BOOKING SECTION -->
+    <section class="estimate-section section-pad" id="estimate-section">
+      <div class="container">
+        <div class="estimate-card reveal">
+          <div class="estimate-info">
+            <span class="eyebrow-tag">FREE DIGITAL ESTIMATE</span>
+            <h2>Book Collision Repair or Auto Mechs Service</h2>
+            <p>
+              Whether you need a post-accident insurance assessment or a Red Seal mechanical checkup, choose your Canadian city and preferred time. We respond within 2 business hours.
+            </p>
+            <ul class="estimate-perks">
+              <li>Direct Canadian Insurance Billing (Intact, Aviva, TD, ICBC, Desjardins)</li>
+              <li>Combined Body + Mechanical 60-Point Inspection</li>
+              <li>Complimentary Towing Within City Limits</li>
+            </ul>
+          </div>
+          <form class="estimate-form" id="estimateForm" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="estName">Full Name</label>
+                <input type="text" id="estName" name="name" required placeholder="e.g., Liam Tremblay" />
+              </div>
+              <div class="form-group">
+                <label for="estPhone">Phone Number</label>
+                <input type="tel" id="estPhone" name="phone" required placeholder="(416) 555-0142" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="estCity">Canadian City Hub</label>
+                <select id="estCity" name="city" required>
+                  <option value="Toronto, ON">Toronto, ON</option>
+                  <option value="Vancouver, BC">Vancouver, BC</option>
+                  <option value="Calgary, AB">Calgary, AB</option>
+                  <option value="Montreal, QC">Montreal, QC</option>
+                  <option value="Ottawa, ON">Ottawa, ON</option>
+                  <option value="Edmonton, AB">Edmonton, AB</option>
+                  <option value="Mississauga, ON">Mississauga, ON</option>
+                  <option value="Winnipeg, MB">Winnipeg, MB</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="estService">Service Division</label>
+                <select id="estService" name="service" required>
+                  <option value="Collision & Auto Body Repair">Collision &amp; Auto Body Repair</option>
+                  <option value="Auto Mechs Mechanical Repair">Auto Mechs Mechanical Repair</option>
+                  <option value="Combined Collision + Mechanical">Combined Collision + Mechanical</option>
+                  <option value="ADAS Calibration & Alignment">ADAS Calibration &amp; Alignment</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="estVehicle">Vehicle Year / Make / Model &amp; Notes</label>
+              <textarea id="estVehicle" name="vehicle" rows="3" placeholder="e.g., 2023 Subaru Forester — rear bumper dent + brake inspection"></textarea>
+            </div>
+            <button type="submit" class="btn-primary-blue btn-full">Submit Estimate Request</button>
+            <div class="form-feedback" id="estimateFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENROLLMENT CALLOUT BAND (Matches Screenshot 7) -->
+    <section class="enrollment-section">
+      <div class="container narrow-container text-center reveal">
+        <p class="enrollment-copy">
+          Auto body and mechanical repair shops across Canada interested in joining the Voloris Collision &amp; Auto Mechs Certified Network will need to complete a facility audit and participation agreement. A packet including all Canadian certification requirements is available upon request. For more information, or to begin enrollment, please <a href="#estimate-section" class="inline-blue-link">contact Voloris Canada</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- DARK FOOTER WITH OVERLAPPING BACK-TO-TOP SQUARE (Matches Screenshots 7 & 8) -->
+  <footer class="site-footer">
+    <button type="button" class="back-to-top-box" id="backToTopBtn" aria-label="Back to Top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141B24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <div class="container footer-main-grid">
+      <div class="footer-brand-col">
+        <h2 class="footer-explore-title">Explore<br />Voloris</h2>
+        <p class="footer-tagline">Voloris Collision Repair Shop &amp; Auto Mechs Canada.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Connect with Us</h3>
+        <div class="social-row">
+          <a href="#top" aria-label="Facebook" class="social-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#top" aria-label="Instagram" class="social-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#top" aria-label="YouTube" class="social-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#141B24"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>About Voloris</h3>
+        <ul>
+          <li><a href="#collision-overview">Our Collision Centres</a></li>
+          <li><a href="#auto-mechs">Auto Mechs Division</a></li>
+          <li><a href="#gallery">Restoration Gallery</a></li>
+          <li><a href="#genuine-parts">OEM Parts Standard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Canadian Network</h3>
+        <ul>
+          <li><a href="#locations">Toronto &amp; Mississauga</a></li>
+          <li><a href="#locations">Vancouver &amp; Calgary</a></li>
+          <li><a href="#locations">Montreal &amp; Ottawa</a></li>
+          <li><a href="#locations">Edmonton &amp; Winnipeg</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-legal-bar">
+      <p>&copy; 2026 Voloris Collision Repair Shop &amp; Auto Mechs Canada Inc. All rights reserved.</p>
+      <div class="legal-links">
+        <a href="#top">Privacy Policy (PIPEDA)</a>
+        <span>|</span>
+        <a href="#top">Accessibility (AODA)</a>
+        <span>|</span>
+        <button type="button" class="legal-link-btn" id="openCookieModalBtn">Cookie Settings</button>
+        <span>|</span>
+        <a href="#estimate-section">Terms &amp; Warranty</a>
+      </div>
+    </div>
+
+    <!-- Bottom White Legal Strip (Matches Screenshot 8) -->
+    <div class="footer-white-disclaimer">
+      <div class="container">
+        <p>* All service pricing and OEM parts listed in the Voloris &amp; Auto Mechs Shop are in Canadian Dollars (CAD) before applicable provincial taxes (HST/GST/QST). Final collision estimates are subject to physical teardown inspection.</p>
+        <p>** Lifetime Workmanship Warranty applies to paint, bodywork, and Auto Mechs labour for as long as you own the vehicle in Canada.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SHOP CART SLIDE-OUT DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Parts and Service Cart" hidden>
+    <div class="cart-header">
+      <h2>Voloris &amp; Auto Mechs Cart</h2>
+      <button type="button" class="close-modal-btn" id="closeCartBtn" aria-label="Close Cart">&times;</button>
+    </div>
+    <div class="cart-body" id="cartItemsContainer"></div>
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal (CAD)</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <div class="cart-summary-row muted">
+        <span>Est. HST/GST (13%)</span>
+        <span id="cartTax">$0.00</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Estimated Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button type="button" class="btn-primary-blue btn-full" id="checkoutCartBtn">Reserve Parts &amp; Book Install</button>
+      <div class="cart-checkout-msg" id="cartCheckoutMsg" role="status" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-card lightbox-card">
+      <button type="button" class="close-modal-btn modal-top-close" id="closeLightboxBtn" aria-label="Close Gallery Preview">&times;</button>
+      <img src="" alt="" id="lightboxImg" class="lightbox-img" />
+      <div class="lightbox-body">
+        <span class="lightbox-tag" id="lightboxTag"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+        <div class="lightbox-meta" id="lightboxMeta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE VIDEO / PROCESS TOUR MODAL -->
+  <div class="modal-backdrop" id="videoModal" hidden role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-card video-modal-card">
+      <button type="button" class="close-modal-btn modal-top-close" id="closeVideoModalBtn" aria-label="Close Tour">&times;</button>
+      <h3 id="videoModalTitle">Voloris Collision &amp; Auto Mechs — 4-Stage Restoration</h3>
+      <div class="tour-stages" id="tourStages">
+        <div class="tour-stage active" data-stage="1">
+          <span class="stage-badge">Stage 01</span>
+          <h4>3D Laser Frame &amp; OBD-II Diagnostic Scan</h4>
+          <p>Upon arrival at any Canadian hub, we perform a full structural laser scan and an Auto Mechs electronic diagnostic sweep to uncover hidden suspension or sensor faults.</p>
+        </div>
+        <div class="tour-stage" data-stage="2">
+          <span class="stage-badge">Stage 02</span>
+          <h4>OEM Panel Replacement &amp; Mechanical Rebuild</h4>
+          <p>Factory-certified body techs install genuine OEM panels while Red Seal Auto Mechs specialists service brakes, steering racks, cooling systems, and drivetrain mounts.</p>
+        </div>
+        <div class="tour-stage" data-stage="3">
+          <span class="stage-badge">Stage 03</span>
+          <h4>Waterborne Downdraft Paint &amp; Clearcoat</h4>
+          <p>Spectrophotometer colour matching blends factory metallic and pearl finishes inside our heated, dust-free Canadian downdraft booths.</p>
+        </div>
+        <div class="tour-stage" data-stage="4">
+          <span class="stage-badge">Stage 04</span>
+          <h4>ADAS Calibration &amp; 60-Point Road Test</h4>
+          <p>Cameras, blind-spot radar, and wheel alignment are calibrated to factory spec before your keys are handed back with a Lifetime Warranty.</p>
+        </div>
+      </div>
+      <div class="tour-controls">
+        <button type="button" class="btn-outline-blue" id="prevStageBtn">Previous Stage</button>
+        <button type="button" class="btn-primary-blue" id="nextStageBtn">Next Stage</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIE SETTINGS MODAL -->
+  <div class="modal-backdrop" id="cookieModal" hidden role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
+    <div class="modal-card cookie-modal-card">
+      <h3 id="cookieModalTitle">Voloris Canada Privacy &amp; Cookie Settings</h3>
+      <p>Our website uses essential cookies to keep your parts cart and Canadian city preference active. Choose your preference below.</p>
+      <div class="cookie-actions">
+        <button type="button" class="btn-outline-blue" id="cookieEssentialBtn">Essential Only</button>
+        <button type="button" class="btn-dark-solid" id="cookieAcceptAllBtn">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

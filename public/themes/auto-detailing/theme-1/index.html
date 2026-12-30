@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Premium Collision Repair + Auto Detailing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AutoStudio — Editorial Elegance | Collision Repair &amp; Auto Detailing</title>
   
   <!-- Fonts: Space Grotesk, Inter, IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,17 +22,19 @@
       --volt: #d9ff43;
       --volt-glow: rgb(217 255 67 / 15%);
       --white: #f4f3ef;
-      --steel: #6c8491;
+      --steel: #7f97a5;
       --steel-bg: #111416;
       --border-subtle: rgb(255 255 255 / 9%);
+      --border-strong: rgb(255 255 255 / 16%);
 
       /* Motion */
       --motion-fast: 160ms;
       --motion-base: 280ms;
       --motion-reveal: 700ms;
-      --motion-cinematic: 1100ms;
       --ease-out: cubic-bezier(.22, 1, .36, 1);
-      --ease-standard: cubic-bezier(.2, .7, .2, 1);
+
+      /* Fluid Spacing */
+      --container-pad: clamp(16px, 3.5vw, 36px);
     }
 
     /* =========================================
@@ -42,8 +44,13 @@
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
@@ -51,20 +58,44 @@
       background: var(--graphite);
       color: var(--white);
       font-family: "Inter", sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     h1, h2, h3, h4, h5 {
       font-family: "Space Grotesk", sans-serif;
       margin: 0;
       color: var(--white);
+      overflow-wrap: break-word;
     }
 
-    p { margin: 0 0 1.5rem 0; line-height: 1.6; color: rgba(244, 243, 239, 0.8); }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; object-fit: cover; }
-    ul { margin: 0; padding: 0; list-style: none; }
+    p {
+      margin: 0 0 1.4rem 0;
+      line-height: 1.65;
+      color: rgba(244, 243, 239, 0.8);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
 
     /* =========================================
        3. TYPOGRAPHY & UTILITIES
@@ -72,11 +103,11 @@
     .tech-label {
       font-family: "IBM Plex Mono", monospace;
       text-transform: uppercase;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
+      font-size: clamp(0.68rem, 1.2vw, 0.76rem);
+      letter-spacing: 0.11em;
       color: var(--volt);
       display: inline-block;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .heading-accent {
@@ -88,49 +119,63 @@
     }
 
     .section-heading {
-      max-width: 850px;
-      font-size: clamp(2.5rem, 6vw, 5.5rem);
-      line-height: 1;
-      letter-spacing: -0.04em;
-      margin-bottom: 1.5rem;
+      max-width: 860px;
+      font-size: clamp(1.9rem, 5vw, 4.9rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-subheading {
+      font-size: clamp(1.75rem, 3.8vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
     }
 
     .container {
-      width: min(100% - 40px, 1320px);
+      width: min(100% - (var(--container-pad) * 2), 1320px);
       margin-inline: auto;
     }
 
     .section {
-      padding-block: clamp(80px, 10vw, 160px);
+      padding-block: clamp(56px, 8vw, 132px);
       position: relative;
+      scroll-margin-top: 76px;
     }
 
     .editorial-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: clamp(16px, 2vw, 28px);
+      gap: clamp(16px, 2.2vw, 28px);
+    }
+
+    .editorial-grid > * {
+      min-width: 0;
     }
 
     /* =========================================
        4. UI COMPONENTS
        ========================================= */
-    /* Primary Button */
     .button-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem 2rem;
+      gap: 0.45rem;
+      min-height: 46px;
+      padding: 0.9rem 1.75rem;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--graphite);
       background: var(--volt);
       border: 1px solid var(--volt);
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
       box-shadow: 0 0 0 rgb(217 255 67 / 0%);
       transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
     }
-    
+
     .button-primary:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 24px var(--volt-glow), 0 0 42px rgb(217 255 67 / 8%);
@@ -140,18 +185,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem 2rem;
+      gap: 0.45rem;
+      min-height: 46px;
+      padding: 0.9rem 1.75rem;
       font-weight: 600;
+      font-size: 0.95rem;
       color: var(--white);
       background: transparent;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-strong);
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all var(--motion-base) ease;
     }
+
     .button-secondary:hover {
       border-color: var(--white);
-      background: rgba(255,255,255,0.05);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     /* 3D Service Card */
@@ -170,8 +220,8 @@
 
     @media (hover: hover) and (pointer: fine) {
       .service-card:hover {
-        transform: perspective(1000px) translateY(-5px) rotateX(2deg);
-        border-color: rgba(217, 255, 67, 0.3);
+        transform: perspective(1000px) translateY(-5px) rotateX(1.5deg);
+        border-color: rgba(217, 255, 67, 0.32);
       }
       .service-card:hover .service-card-img img {
         transform: scale(1.05);
@@ -188,14 +238,15 @@
       position: fixed;
       inset: 0 0 auto;
       z-index: 100;
-      padding: 1.25rem 0;
+      padding-block: clamp(0.8rem, 1.8vw, 1.2rem);
+      padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
       background: rgb(15 18 20 / 0%);
       border-bottom: 1px solid transparent;
       transition: background-color 250ms ease, border-color 250ms ease, backdrop-filter 250ms ease;
     }
 
     .site-header.is-scrolled {
-      background: rgb(15 18 20 / 78%);
+      background: rgb(15 18 20 / 82%);
       border-bottom-color: rgb(255 255 255 / 10%);
       backdrop-filter: blur(18px) saturate(140%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
@@ -205,24 +256,124 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hamburger-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+    }
+
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 12, 0.76);
+      backdrop-filter: blur(6px);
+      z-index: 190;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(86vw, 350px);
+      height: 100dvh;
+      background: var(--graphite-panel);
+      border-left: 1px solid var(--border-subtle);
+      z-index: 200;
+      padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--white);
+      font-size: 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .mobile-drawer-links a {
+      padding: 0.9rem 0.85rem;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 1rem;
+      color: rgba(244, 243, 239, 0.9);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mobile-drawer-links a:hover,
+    .mobile-drawer-links a:focus-visible {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--volt);
     }
 
     .logo {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.5rem;
+      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
       font-weight: 700;
       letter-spacing: -0.02em;
+      flex-shrink: 0;
     }
     .logo span { color: var(--volt); }
 
     .nav-links {
       display: flex;
-      gap: 2.5rem;
+      align-items: center;
+      gap: clamp(1.25rem, 2.4vw, 2.5rem);
     }
     .nav-links a {
       font-size: 0.9rem;
       font-weight: 500;
-      color: rgba(244,243,239,0.7);
+      color: rgba(244, 243, 239, 0.74);
+      white-space: nowrap;
       transition: color var(--motion-base);
     }
     .nav-links a:hover { color: var(--white); }
@@ -234,126 +385,149 @@
       position: relative;
       isolation: isolate;
       overflow: clip;
-      min-height: 100vh;
+      min-height: min(100svh, 920px);
       display: flex;
       align-items: center;
-      padding-top: 80px;
+      padding-top: clamp(92px, 12vw, 120px);
+      padding-bottom: clamp(48px, 6vw, 72px);
       background:
         radial-gradient(ellipse at 78% 28%, rgb(217 255 67 / 8%), transparent 34%),
         radial-gradient(ellipse at 12% 88%, rgb(108 132 145 / 13%), transparent 36%),
         linear-gradient(135deg, #171b1e, #0c0e10 68%);
     }
+
     .hero::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: linear-gradient(90deg, #0c0e10 0%, rgb(12 14 16 / 88%) 45%, transparent 100%);
+      background: linear-gradient(90deg, #0c0e10 0%, rgb(12 14 16 / 90%) 46%, transparent 100%);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 55% 45%;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       align-items: center;
       gap: 2rem;
     }
 
     .hero-content {
       z-index: 2;
-      padding-right: 2rem;
+      padding-right: 1rem;
+    }
+
+    .hero-lead {
+      max-width: 520px;
+      font-size: clamp(0.98rem, 1.4vw, 1.12rem);
     }
 
     .hero-actions {
       display: flex;
-      gap: 1rem;
-      margin-top: 2.5rem;
-      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: clamp(1.5rem, 3vw, 2.25rem);
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
     }
 
     .hero-trust {
-      display: flex;
-      gap: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
       border-top: 1px solid var(--border-subtle);
-      padding-top: 2rem;
+      padding-top: 1.5rem;
     }
-    .trust-item h4 { font-size: 0.85rem; margin-bottom: 0.25rem; }
-    .trust-item p { font-size: 0.8rem; color: var(--steel); margin: 0; }
+
+    .trust-item h4 {
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+    .trust-item p {
+      font-size: 0.8rem;
+      color: var(--steel);
+      margin: 0;
+    }
 
     .hero-visual {
       position: absolute;
       top: 0;
       right: 0;
-      width: 50%;
+      width: 52%;
       height: 100%;
       z-index: -2;
-      mask-image: linear-gradient(to right, transparent, black 15%);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 15%);
+      mask-image: linear-gradient(to right, transparent, black 18%);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 18%);
     }
+
     .hero-visual img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.7;
+      opacity: 0.75;
     }
 
     /* =========================================
        7. TWO PATHS (Section 2)
        ========================================= */
     .two-paths-header {
-      max-width: 700px;
-      margin-bottom: 4rem;
+      max-width: 720px;
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
     }
-    
+
     .split-cards {
       align-items: stretch;
     }
-    
+
     .card-restore { grid-column: span 7; }
     .card-refine { grid-column: span 5; }
 
     .service-card-img {
-      height: 350px;
+      aspect-ratio: 16 / 10;
       overflow: hidden;
       position: relative;
+      background: #0d0f11;
     }
+
     .service-card-img img {
       width: 100%;
       height: 100%;
       transition: transform 700ms var(--ease-out);
     }
-    
+
     .card-number {
       position: absolute;
-      top: -20px;
-      right: -10px;
-      font-size: 8rem;
+      top: -14px;
+      right: 12px;
+      font-size: clamp(4.5rem, 7vw, 7.5rem);
       font-weight: 700;
-      font-family: "Space Grotesk";
-      color: rgba(255,255,255,0.03);
+      font-family: "Space Grotesk", sans-serif;
+      color: rgba(255, 255, 255, 0.08);
       line-height: 1;
       pointer-events: none;
     }
 
     .service-card-content {
-      padding: 2.5rem;
+      padding: clamp(1.4rem, 3vw, 2.35rem);
       flex-grow: 1;
       display: flex;
       flex-direction: column;
     }
+
     .service-card-content h3 {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
+      font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+      margin-bottom: 0.85rem;
     }
-    
+
     .service-link {
       margin-top: auto;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--white);
+      padding-top: 0.5rem;
       transition: color var(--motion-base);
     }
 
@@ -367,6 +541,7 @@
         linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
       background-size: 48px 48px;
     }
+
     .technical-surface::after {
       content: "";
       position: absolute;
@@ -378,104 +553,530 @@
     .engineering-grid {
       position: relative;
       z-index: 2;
+      align-items: start;
     }
 
     .engineering-text {
       grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .engineering-photo-card {
+      margin-top: 1.25rem;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--graphite-panel);
+      position: relative;
+    }
+
+    .engineering-photo-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .engineering-photo-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(244, 243, 239, 0.78);
+    }
+
+    .engineering-photo-meta strong {
+      color: var(--volt);
+      font-weight: 500;
     }
 
     .engineering-list {
       grid-column: 7 / -1;
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .tech-item {
-      background: rgba(26, 29, 33, 0.6);
-      border: 1px solid var(--border-subtle);
-      padding: 2rem;
-      border-radius: 12px;
-      backdrop-filter: blur(10px);
-    }
-    .tech-item h4 {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: 1.25rem;
-      margin-bottom: 1rem;
-    }
-    .tech-item h4::before {
-      content: "0" counter(tech-counter);
-      counter-increment: tech-counter;
-      font-family: "IBM Plex Mono";
-      color: var(--volt);
-      font-size: 0.9rem;
-    }
-    .engineering-list {
+      gap: 1.25rem;
       counter-reset: tech-counter;
     }
 
-    /* =========================================
-       9. DETAILING (Section 4)
-       ========================================= */
-    .stages-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      margin-top: 4rem;
+    .tech-item {
+      background: rgba(26, 29, 33, 0.72);
+      border: 1px solid var(--border-subtle);
+      padding: clamp(1.35rem, 2.5vw, 2rem);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
     }
-    .stage-card {
-      padding: 2rem;
-      background: var(--graphite-light);
-      border-top: 2px solid var(--volt);
-      border-radius: 0 0 12px 12px;
+
+    .tech-item h4 {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      font-size: clamp(1.08rem, 1.8vw, 1.25rem);
+      margin-bottom: 0.75rem;
     }
-    .stage-card .tech-label { margin-bottom: 0.5rem; color: var(--steel); }
-    .stage-card h4 { margin-bottom: 1rem; font-size: 1.2rem; }
-    .stage-card p { font-size: 0.9rem; margin: 0; }
+
+    .tech-item h4::before {
+      content: "0" counter(tech-counter);
+      counter-increment: tech-counter;
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--volt);
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .tech-item p {
+      margin-bottom: 0;
+      font-size: 0.94rem;
+    }
 
     /* =========================================
-       10. BEFORE / AFTER (Section 5)
+       9. DETAILING STAGES & PACKAGES (Section 4)
        ========================================= */
-    .ba-container {
-      margin-top: 4rem;
+    .detailing-intro {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: clamp(2.25rem, 4vw, 3.5rem);
+    }
+
+    .stage-card {
+      background: var(--graphite-light);
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--volt);
+      border-radius: 0 0 14px 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-card-thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0d0f11;
+    }
+
+    .stage-card-thumb img {
+      width: 100%;
+      height: 100%;
+      transition: transform 600ms var(--ease-out);
+    }
+
+    .stage-card:hover .stage-card-thumb img {
+      transform: scale(1.05);
+    }
+
+    .stage-card-body {
+      padding: 1.4rem;
+      flex: 1;
+    }
+
+    .stage-card .tech-label {
+      margin-bottom: 0.45rem;
+      color: var(--steel);
+    }
+
+    .stage-card h4 {
+      margin-bottom: 0.65rem;
+      font-size: 1.15rem;
+    }
+
+    .stage-card p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Editorial Tier Cards */
+    .packages-wrap {
+      margin-top: clamp(3.5rem, 6vw, 5rem);
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.25rem;
+    }
+
+    .tier-card {
+      background: var(--graphite-light);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: clamp(1.5rem, 2.5vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--motion-base) var(--ease-out), border-color var(--motion-base);
+    }
+
+    .tier-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(217, 255, 67, 0.35);
+    }
+
+    .tier-card.featured {
+      border-color: rgba(217, 255, 67, 0.45);
+      background: linear-gradient(180deg, rgba(217, 255, 67, 0.06), var(--graphite-light));
+    }
+
+    .tier-price {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.7rem, 2.6vw, 2.1rem);
+      font-weight: 700;
+      color: var(--white);
+      margin: 0.5rem 0 1rem;
+    }
+
+    .tier-price span {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--steel);
+      font-weight: 400;
+    }
+
+    .tier-features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+      flex: 1;
+    }
+
+    .tier-features li {
+      font-size: 0.9rem;
+      color: rgba(244, 243, 239, 0.8);
+      padding-left: 1.25rem;
+      position: relative;
+      line-height: 1.45;
+    }
+
+    .tier-features li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--volt);
+    }
+
+    /* =========================================
+       10. EDITORIAL STUDIO GALLERY (New Section)
+       ========================================= */
+    .gallery-section {
+      background: #0d0f11;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .gallery-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .gallery-filters {
+      display: flex;
+      gap: 0.55rem;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 0.35rem;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .gallery-filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(244, 243, 239, 0.78);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      cursor: pointer;
+      min-height: 38px;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .filter-pill:hover {
+      border-color: rgba(217, 255, 67, 0.5);
+      color: var(--white);
+    }
+
+    .filter-pill.is-active {
+      background: var(--volt);
+      border-color: var(--volt);
+      color: var(--graphite);
+      font-weight: 600;
+    }
+
+    .studio-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 24px);
+    }
+
+    .gallery-card {
+      grid-column: span 4;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--graphite-panel);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      transition: transform 280ms var(--ease-out), border-color 280ms ease;
+    }
+
+    .gallery-card.is-wide {
+      grid-column: span 8;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(217, 255, 67, 0.35);
+    }
+
+    .gallery-card-media {
       position: relative;
       width: 100%;
-      height: 60vh;
-      min-height: 500px;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #090b0c;
+    }
+
+    .gallery-card.is-wide .gallery-card-media {
+      aspect-ratio: 16 / 9;
+    }
+
+    .gallery-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 650ms var(--ease-out);
+    }
+
+    .gallery-card:hover .gallery-card-media img {
+      transform: scale(1.05);
+    }
+
+    .gallery-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(16, 18, 20, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--volt);
+    }
+
+    .gallery-zoom-hint {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(16, 18, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      opacity: 0.85;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .gallery-card:hover .gallery-zoom-hint {
+      background: var(--volt);
+      color: var(--graphite);
+    }
+
+    .gallery-card-caption {
+      padding: 1.15rem 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .gallery-card-caption h4 {
+      font-size: 1.12rem;
+    }
+
+    .gallery-card-caption p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: rgba(244, 243, 239, 0.72);
+      line-height: 1.5;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(8, 10, 12, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 3vw, 32px);
+    }
+
+    .lightbox-dialog {
+      width: min(100%, 1040px);
+      background: var(--graphite-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 92dvh;
+    }
+
+    .lightbox-media {
+      position: relative;
+      background: #08090b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 66dvh;
+      overflow: hidden;
+    }
+
+    .lightbox-media img {
+      width: 100%;
+      max-height: 66dvh;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(16, 18, 20, 0.85);
+      color: var(--white);
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-footer {
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .lightbox-meta h3 {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      margin-bottom: 0.25rem;
+    }
+
+    .lightbox-meta p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: rgba(244, 243, 239, 0.75);
+    }
+
+    .lightbox-nav {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .lightbox-nav button {
+      min-width: 44px;
+      min-height: 42px;
+      padding: 0 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .lightbox-nav button:hover {
+      border-color: var(--volt);
+      color: var(--volt);
+    }
+
+    /* =========================================
+       11. BEFORE / AFTER (Section 5)
+       ========================================= */
+    .ba-container {
+      margin-top: 2.5rem;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 600px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border-subtle);
+      touch-action: pan-y;
     }
 
     .ba-image {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    
-    /* Top image (Before) uses clip-path controlled by CSS variable */
+
     .ba-image-before {
       z-index: 2;
       clip-path: inset(0 calc(100% - var(--expose, 50%)) 0 0);
     }
-    
-    /* Range Slider */
+
     .ba-slider {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      margin: 0;
       opacity: 0;
       z-index: 4;
       cursor: ew-resize;
     }
 
-    /* Visual Divider */
     .ba-divider {
       position: absolute;
       top: 0;
@@ -488,12 +1089,13 @@
       pointer-events: none;
       box-shadow: 0 0 15px rgba(217, 255, 67, 0.5);
     }
+
     .ba-handle {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       background: var(--volt);
       border-radius: 50%;
       transform: translate(-50%, -50%);
@@ -501,130 +1103,237 @@
       align-items: center;
       justify-content: center;
       color: var(--graphite);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     }
-    .ba-handle::before, .ba-handle::after {
+
+    .ba-handle::before,
+    .ba-handle::after {
       content: "";
-      width: 0; height: 0;
+      width: 0;
+      height: 0;
       border-style: solid;
       position: absolute;
     }
+
     .ba-handle::before {
       border-width: 5px 6px 5px 0;
       border-color: transparent var(--graphite) transparent transparent;
-      left: 10px;
+      left: 11px;
     }
+
     .ba-handle::after {
       border-width: 5px 0 5px 6px;
       border-color: transparent transparent transparent var(--graphite);
-      right: 10px;
+      right: 11px;
     }
-    
+
     .ba-labels {
       position: absolute;
-      top: 20px;
+      top: 16px;
       width: 100%;
       display: flex;
       justify-content: space-between;
-      padding: 0 20px;
+      padding: 0 16px;
       z-index: 3;
       pointer-events: none;
+      gap: 0.5rem;
     }
+
     .ba-label {
-      background: rgba(16, 18, 20, 0.8);
+      background: rgba(16, 18, 20, 0.82);
       padding: 6px 12px;
-      border-radius: 4px;
-      font-family: "IBM Plex Mono";
-      font-size: 0.8rem;
+      border-radius: 6px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.08em;
       backdrop-filter: blur(4px);
     }
 
     /* =========================================
-       11. INTAKE FORM (Section 9)
+       12. INTAKE FORM
        ========================================= */
     .form-section {
       background: linear-gradient(to bottom, var(--graphite), var(--steel-bg));
     }
+
+    .intake-info {
+      grid-column: span 5;
+    }
+
+    .intake-studio-preview {
+      margin-top: 1.75rem;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--graphite-panel);
+    }
+
+    .intake-studio-preview img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .intake-studio-caption {
+      padding: 0.85rem 1.1rem;
+      font-size: 0.82rem;
+      color: var(--steel);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .intake-direct-links {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .intake-form-wrap {
+      grid-column: 7 / -1;
+    }
+
     .intake-form {
       background: var(--graphite-panel);
-      padding: 3rem;
+      padding: clamp(1.35rem, 3.5vw, 2.75rem);
       border-radius: 16px;
       border: 1px solid var(--border-subtle);
     }
-    .form-group {
-      margin-bottom: 1.5rem;
+
+    .form-control option {
+      background: var(--graphite-panel);
+      color: var(--white);
     }
+
+    .form-status {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      min-height: 1.4rem;
+      color: var(--volt);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
     .form-group label {
       display: block;
-      font-size: 0.9rem;
-      margin-bottom: 0.5rem;
-      color: rgba(244,243,239,0.9);
+      font-size: 0.88rem;
+      margin-bottom: 0.45rem;
+      color: rgba(244, 243, 239, 0.9);
     }
+
     .form-control {
       width: 100%;
-      padding: 1rem;
-      background: rgba(0,0,0,0.2);
+      padding: 0.9rem 1rem;
+      background: rgba(0, 0, 0, 0.24);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       color: var(--white);
       font-family: "Inter", sans-serif;
+      font-size: 16px; /* Prevents iOS auto-zoom on focus */
       transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
     }
+
     .form-control:focus {
       outline: none;
       border-color: var(--volt);
       box-shadow: 0 0 0 1px var(--volt);
     }
+
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
+      gap: 1.1rem;
+    }
+
+    .photo-upload-box {
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .photo-upload-box input[type="file"] {
+      font-size: 0.85rem;
+      color: rgba(244, 243, 239, 0.78);
+      max-width: 100%;
+    }
+
+    .photo-preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .photo-preview-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
     }
 
     /* =========================================
-       12. FOOTER
+       13. FOOTER
        ========================================= */
     .site-footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 4rem 0 2rem;
+      padding: clamp(2.5rem, 5vw, 4rem) 0 2rem;
       background: #0c0e10;
     }
+
     .footer-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 2rem;
-      margin-bottom: 4rem;
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
     }
+
     .footer-col h5 {
-      font-size: 1.1rem;
-      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+      margin-bottom: 1.1rem;
     }
-    .footer-links li { margin-bottom: 0.75rem; }
-    .footer-links a { color: var(--steel); font-size: 0.9rem; transition: color 0.2s; }
+
+    .footer-links li { margin-bottom: 0.65rem; }
+    .footer-links a {
+      color: var(--steel);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
     .footer-links a:hover { color: var(--white); }
+
     .footer-bottom {
       border-top: 1px solid var(--border-subtle);
-      padding-top: 2rem;
+      padding-top: 1.5rem;
       display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
       justify-content: space-between;
       color: var(--steel);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     /* =========================================
-       13. ANIMATIONS & REVEALS
+       14. ANIMATIONS & REVEALS
        ========================================= */
     .reveal-up {
       opacity: 0;
-      transform: translateY(30px);
+      transform: translateY(26px);
       transition: opacity var(--motion-reveal) var(--ease-out), transform var(--motion-reveal) var(--ease-out);
     }
     .reveal-up.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
-    
+
     .reveal-image {
       overflow: hidden;
       clip-path: inset(0 0 100% 0);
@@ -634,32 +1343,174 @@
       clip-path: inset(0 0 0 0);
     }
 
-    /* Staggered delays */
-    .delay-1 { transition-delay: 100ms; }
-    .delay-2 { transition-delay: 200ms; }
-    .delay-3 { transition-delay: 300ms; }
+    .delay-1 { transition-delay: 80ms; }
+    .delay-2 { transition-delay: 160ms; }
+    .delay-3 { transition-delay: 240ms; }
+    .delay-4 { transition-delay: 320ms; }
 
     /* =========================================
-       14. RESPONSIVE DESIGN
+       15. END-TO-END RESPONSIVE BREAKPOINTS
        ========================================= */
-    @media (max-width: 1024px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: left; }
-      .hero-visual { position: relative; width: 100%; height: 50vh; mask-image: none; -webkit-mask-image: none; border-radius: 16px; overflow: hidden; margin-top: 2rem; }
-      .hero::after { background: linear-gradient(180deg, #0c0e10 0%, transparent 100%); }
-      
-      .card-restore, .card-refine { grid-column: span 12; }
-      .engineering-text, .engineering-list { grid-column: span 12; }
-      .stages-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    /* Tablet & Small Laptop (<= 1080px) */
+    @media (max-width: 1080px) {
+      .hero {
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 96px;
+        padding-bottom: 2.5rem;
+        min-height: auto;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        padding-right: 0;
+      }
+
+      .hero-visual {
+        position: relative;
+        width: min(100% - (var(--container-pad) * 2), 1320px);
+        margin-inline: auto;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        min-height: 230px;
+        mask-image: none;
+        -webkit-mask-image: none;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: 2rem;
+        border: 1px solid var(--border-subtle);
+      }
+
+      .hero::after {
+        background: linear-gradient(180deg, #0c0e10 0%, transparent 100%);
+      }
+
+      .card-restore,
+      .card-refine {
+        grid-column: span 6;
+      }
+
+      .engineering-text,
+      .engineering-list {
+        grid-column: span 12;
+      }
+
+      .stages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tiers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tiers-grid .tier-card:last-child {
+        grid-column: span 2;
+      }
+
+      .gallery-card,
+      .gallery-card.is-wide {
+        grid-column: span 6;
+      }
+
+      .gallery-card.is-wide .gallery-card-media {
+        aspect-ratio: 16 / 10;
+      }
+
+      .intake-info,
+      .intake-form-wrap {
+        grid-column: span 12;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    @media (max-width: 767px) {
+    /* Collapse desktop nav earlier so links never wrap on tablet */
+    @media (max-width: 900px) {
       .nav-links { display: none; }
-      .hero-actions { flex-direction: column; }
-      .hero-trust { flex-direction: column; gap: 1rem; }
-      .stages-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
+      .nav-cta-desktop { display: none; }
+      .hamburger-btn { display: inline-flex; }
+    }
+
+    /* Mobile (<= 767px) */
+    @media (max-width: 767px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions a {
+        width: 100%;
+      }
+
+      .hero-trust {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+
+      .card-restore,
+      .card-refine {
+        grid-column: span 12;
+      }
+
+      .stages-grid,
+      .tiers-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tiers-grid .tier-card:last-child {
+        grid-column: span 1;
+      }
+
+      .gallery-card,
+      .gallery-card.is-wide {
+        grid-column: span 12;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+    }
+
+    /* Small Mobile (<= 480px) */
+    @media (max-width: 480px) {
+      .ba-container {
+        aspect-ratio: 4 / 3;
+      }
+
+      .ba-labels {
+        padding: 0 10px;
+        top: 10px;
+      }
+
+      .ba-label {
+        font-size: 0.65rem;
+        padding: 4px 8px;
+      }
+
+      .ba-handle {
+        width: 38px;
+        height: 38px;
+      }
+
+      .engineering-photo-meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .lightbox-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -676,32 +1527,59 @@
   <!-- NAVIGATION -->
   <header class="site-header" id="header">
     <div class="container nav-container">
-      <div class="logo">Auto<span>Studio</span></div>
-      <nav class="nav-links">
+      <a href="#" class="logo">Auto<span>Studio</span></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#collision">Collision Repair</a>
         <a href="#detailing">Auto Detailing</a>
-        <a href="#work">Our Work</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#packages">Packages</a>
+        <a href="#work">Before &amp; After</a>
       </nav>
-      <a href="#estimate" class="button-primary" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Get an estimate ↗</a>
+      <div class="nav-actions">
+        <a href="#estimate" class="button-primary nav-cta-desktop" style="padding: 0.6rem 1.2rem; min-height: 40px; font-size: 0.88rem;">Get an estimate ↗</a>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" hidden>
+    <div class="mobile-drawer-head">
+      <div class="logo">Auto<span>Studio</span></div>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close Menu">&times;</button>
+    </div>
+    <nav class="mobile-drawer-links">
+      <a href="#collision">Collision Repair</a>
+      <a href="#detailing">Auto Detailing</a>
+      <a href="#gallery">Studio Gallery</a>
+      <a href="#packages">Studio Packages</a>
+      <a href="#work">Before &amp; After</a>
+      <a href="#estimate">Get an Estimate</a>
+    </nav>
+    <a href="#estimate" class="button-primary" style="margin-top: auto; width: 100%;" id="drawerEstimateBtn">Request Estimate ↗</a>
+  </aside>
 
   <main>
     <!-- 01 HERO -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <span class="tech-label reveal-up">Est. Your Brand Story</span>
+          <span class="tech-label reveal-up">Editorial Elegance // Studio Standard</span>
           <h1 class="section-heading reveal-up delay-1">
             Damage happens. <br>
             <span class="heading-accent">Precision brings it back.</span>
           </h1>
-          <p class="reveal-up delay-2" style="max-width: 500px; font-size: 1.1rem;">
+          <p class="hero-lead reveal-up delay-2">
             From structural collision repair to mirror-like paint correction, every vehicle receives a process built around precision, transparency and finish quality.
           </p>
           <div class="hero-actions reveal-up delay-3">
             <a href="#estimate" class="button-primary">Request a repair estimate ↗</a>
-            <a href="#detailing" class="button-secondary">Explore detailing</a>
+            <a href="#gallery" class="button-secondary">View studio gallery</a>
           </div>
           <div class="hero-trust reveal-up delay-3">
             <div class="trust-item">
@@ -720,8 +1598,7 @@
         </div>
       </div>
       <div class="hero-visual reveal-image">
-        <!-- High quality placeholder from Unsplash -->
-        <img src="https://images.unsplash.com/photo-1619551734325-81aaf323686c?q=80&w=2000&auto=format&fit=crop" alt="Sports car details">
+        <img src="./assets/gallery-studio.jpg" alt="Dark gunmetal grand tourer inside minimalist architectural detailing studio">
       </div>
     </section>
 
@@ -730,7 +1607,7 @@
       <div class="container">
         <div class="two-paths-header reveal-up">
           <span class="tech-label">Two Different Problems. One Standard of Care.</span>
-          <h2 class="section-heading" style="font-size: clamp(2rem, 4vw, 3.5rem);">Your car deserves more than a quick fix.</h2>
+          <h2 class="section-subheading">Your car deserves more than a quick fix.</h2>
           <p>A collision can leave you wondering what is happening beneath the bodywork. Everyday driving can gradually dull the finish, hide the depth of the paint and leave fine scratches visible in direct sunlight. Both deserve an informed process, honest recommendations and workmanship that can be inspected.</p>
         </div>
 
@@ -738,7 +1615,7 @@
           <!-- Card 1 -->
           <div class="service-card card-restore reveal-up delay-1">
             <div class="service-card-img">
-              <img src="https://images.unsplash.com/photo-1632731558231-155e8f465c36?q=80&w=800&auto=format&fit=crop" alt="Collision Repair">
+              <img src="./assets/gallery-collision.jpg" alt="Precision collision repair and laser frame alignment bay">
               <span class="card-number">01</span>
             </div>
             <div class="service-card-content">
@@ -747,11 +1624,11 @@
               <a href="#collision" class="service-link">Explore collision repair ↗</a>
             </div>
           </div>
-          
+
           <!-- Card 2 -->
           <div class="service-card card-refine reveal-up delay-2">
             <div class="service-card-img">
-              <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=800&auto=format&fit=crop" alt="Auto Detailing">
+              <img src="./assets/gallery-ceramic.jpg" alt="Technician inspecting ceramic coating gloss under studio LED lighting">
               <span class="card-number">02</span>
             </div>
             <div class="service-card-content">
@@ -768,12 +1645,19 @@
     <section class="section technical-surface" id="collision">
       <div class="container editorial-grid engineering-grid">
         <div class="engineering-text reveal-up">
-          <span class="tech-label">Division 01 / Collision & Body Engineering</span>
-          <h2 class="section-heading" style="font-size: clamp(2rem, 4vw, 3.5rem);">The real repair begins beneath the surface.</h2>
+          <span class="tech-label">Division 01 / Collision &amp; Body Engineering</span>
+          <h2 class="section-subheading">The real repair begins beneath the surface.</h2>
           <p>A vehicle can look straight while concealed damage remains. After a collision, the repair process needs to consider the vehicle's structure, manufacturer repair procedures, safety systems and the condition of the panels and finish.</p>
           <p>Our process begins with a thorough assessment, followed by appropriate structural measurements and a repair plan tailored to the vehicle and the damage.</p>
+          <div class="engineering-photo-card reveal-up delay-1">
+            <img src="./assets/gallery-collision.jpg" alt="Luxury sedan on laser chassis alignment rack" loading="lazy">
+            <div class="engineering-photo-meta">
+              <span>Chassis Telemetry</span>
+              <strong>±0.2mm Laser Tolerance</strong>
+            </div>
+          </div>
         </div>
-        
+
         <div class="engineering-list">
           <div class="tech-item reveal-up delay-1">
             <h4>OEM-Informed Frame Measurement</h4>
@@ -791,56 +1675,222 @@
       </div>
     </section>
 
-    <!-- 04 DETAILING -->
+    <!-- 04 DETAILING STAGES & PACKAGES -->
     <section class="section" id="detailing">
       <div class="container">
-        <div class="reveal-up text-center" style="max-width: 700px; margin: 0 auto; text-align: center;">
-          <span class="tech-label">Division 02 / Paint Correction & Protection</span>
-          <h2 class="section-heading" style="font-size: clamp(2rem, 4vw, 3.5rem); margin-inline: auto;">Bring the depth back to the paint.</h2>
+        <div class="reveal-up detailing-intro">
+          <span class="tech-label">Division 02 / Paint Correction &amp; Protection</span>
+          <h2 class="section-subheading" style="margin-inline: auto;">Bring the depth back to the paint.</h2>
           <p>Sunlight reveals what ordinary lighting can hide. Paint correction is not simply adding shine. It starts with evaluating the paint, testing a suitable polishing approach and refining the surface as safely as the paint condition permits.</p>
         </div>
 
         <div class="stages-grid">
-          <div class="stage-card reveal-up delay-1">
-            <div class="tech-label">Stage 01</div>
-            <h4>Decontaminate</h4>
-            <p>Remove surface contamination using suitable wash, chemical and mechanical decontamination methods.</p>
+          <article class="stage-card reveal-up delay-1">
+            <div class="stage-card-thumb">
+              <img src="./assets/gallery-interior.jpg" alt="Precision interior and trim decontamination" loading="lazy">
+            </div>
+            <div class="stage-card-body">
+              <div class="tech-label">Stage 01</div>
+              <h4>Decontaminate</h4>
+              <p>Remove surface contamination using suitable wash, chemical and mechanical decontamination methods.</p>
+            </div>
+          </article>
+
+          <article class="stage-card reveal-up delay-2">
+            <div class="stage-card-thumb">
+              <img src="./assets/gallery-ceramic.jpg" alt="Paint defect inspection under LED studio bars" loading="lazy">
+            </div>
+            <div class="stage-card-body">
+              <div class="tech-label">Stage 02</div>
+              <h4>Inspect &amp; Test</h4>
+              <p>Assess defects and paint condition. Test a small area before choosing the correction method.</p>
+            </div>
+          </article>
+
+          <article class="stage-card reveal-up delay-3">
+            <div class="stage-card-thumb">
+              <img src="./assets/gallery-correction.jpg" alt="Dual-action machine paint correction on black hood" loading="lazy">
+            </div>
+            <div class="stage-card-body">
+              <div class="tech-label">Stage 03</div>
+              <h4>Correct &amp; Refine</h4>
+              <p>Use an appropriate combination of compounds and polishes to improve clarity while managing paint removal.</p>
+            </div>
+          </article>
+
+          <article class="stage-card reveal-up delay-4">
+            <div class="stage-card-thumb">
+              <img src="./assets/gallery-ppf.jpg" alt="Paint protection film and ceramic coating application" loading="lazy">
+            </div>
+            <div class="stage-card-body">
+              <div class="tech-label">Stage 04</div>
+              <h4>Protect</h4>
+              <p>Prepare the surface and apply the selected sealant, PPF or ceramic coating according to curing requirements.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Editorial Studio Packages -->
+        <div id="packages" class="packages-wrap">
+          <div class="reveal-up" style="max-width: 640px;">
+            <span class="tech-label">Curated Protection &amp; Restoration</span>
+            <h3 style="font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 0.75rem;">Editorial Studio Packages</h3>
+            <p style="margin-bottom: 0;">Select a tailored detailing or collision tier to pre-fill your studio enquiry.</p>
           </div>
-          <div class="stage-card reveal-up delay-2">
-            <div class="tech-label">Stage 02</div>
-            <h4>Inspect & Test</h4>
-            <p>Assess defects and paint condition. Test a small area before choosing the correction method.</p>
-          </div>
-          <div class="stage-card reveal-up delay-3">
-            <div class="tech-label">Stage 03</div>
-            <h4>Correct & Refine</h4>
-            <p>Use an appropriate combination of compounds and polishes to improve clarity while managing paint removal.</p>
-          </div>
-          <div class="stage-card reveal-up delay-4">
-            <div class="tech-label">Stage 04</div>
-            <h4>Protect</h4>
-            <p>Prepare the surface and apply the selected sealant or ceramic coating according to curing requirements.</p>
+          <div class="tiers-grid">
+            <div class="tier-card reveal-up delay-1">
+              <span class="tech-label">Tier 01 / Gloss</span>
+              <h4>Single-Stage Enhancement</h4>
+              <div class="tier-price">$590 <span>/ starting</span></div>
+              <ul class="tier-features">
+                <li>pH-neutral snow foam &amp; iron decontamination</li>
+                <li>Clay bar surface preparation</li>
+                <li>Single-stage machine polish (65%+ swirl removal)</li>
+                <li>6-month SiO2 hydrophobic sealant</li>
+              </ul>
+              <button type="button" class="button-secondary select-tier-btn" data-service="Paint Correction">Select Package ↗</button>
+            </div>
+            <div class="tier-card featured reveal-up delay-2">
+              <span class="tech-label">Tier 02 / Signature</span>
+              <h4>Multi-Stage &amp; Ceramic</h4>
+              <div class="tier-price">$1,450 <span>/ starting</span></div>
+              <ul class="tier-features">
+                <li>Full paint depth gauge mapping</li>
+                <li>2-stage compound &amp; jewel polish (90%+ clarity)</li>
+                <li>5-year 9H ceramic coating on paint &amp; trim</li>
+                <li>Wheel face &amp; glass hydrophobic treatment</li>
+              </ul>
+              <button type="button" class="button-primary select-tier-btn" data-service="Ceramic Coating">Select Signature ↗</button>
+            </div>
+            <div class="tier-card reveal-up delay-3">
+              <span class="tech-label">Tier 03 / Structural</span>
+              <h4>Collision &amp; Refinish</h4>
+              <div class="tier-price">Custom <span>/ appraisal</span></div>
+              <ul class="tier-features">
+                <li>Digital 3D frame &amp; chassis measurement</li>
+                <li>OEM panel replacement &amp; gap calibration</li>
+                <li>Spectrophotometer color-match &amp; booth cure</li>
+                <li>Post-repair ADAS sensor verification</li>
+              </ul>
+              <button type="button" class="button-secondary select-tier-btn" data-service="Collision Repair">Request Appraisal ↗</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 05 BEFORE & AFTER -->
+    <!-- 05 EDITORIAL STUDIO GALLERY -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-header reveal-up">
+          <div style="max-width: 620px;">
+            <span class="tech-label">Studio Photography // Inside the Bay</span>
+            <h2 class="section-subheading" style="margin-bottom: 0.75rem;">Craftsmanship in every frame.</h2>
+            <p style="margin-bottom: 0;">Explore our recent ceramic coatings, multi-stage paint corrections, PPF installations and structural collision bays. Tap any photo to inspect full-screen.</p>
+          </div>
+
+          <div class="gallery-filters" role="tablist" aria-label="Filter studio photography">
+            <button type="button" class="filter-pill is-active" data-filter="all">All Work</button>
+            <button type="button" class="filter-pill" data-filter="ceramic">Ceramic &amp; Gloss</button>
+            <button type="button" class="filter-pill" data-filter="correction">Correction</button>
+            <button type="button" class="filter-pill" data-filter="ppf">PPF &amp; Wheels</button>
+            <button type="button" class="filter-pill" data-filter="interior">Interior</button>
+            <button type="button" class="filter-pill" data-filter="collision">Collision Bay</button>
+          </div>
+        </div>
+
+        <div class="studio-gallery-grid" id="studioGalleryGrid">
+          <button type="button" class="gallery-card is-wide reveal-up" data-category="ceramic" data-title="9H Ceramic Coating &amp; Architectural Bay Finish" data-desc="Gunmetal grand tourer after 2-stage jewel polish and infrared-cured ceramic protection." data-img="./assets/gallery-studio.jpg">
+            <div class="gallery-card-media">
+              <img src="./assets/gallery-studio.jpg" alt="Gunmetal grand tourer finished in studio bay" loading="lazy">
+              <span class="gallery-badge">Ceramic &amp; Gloss</span>
+              <span class="gallery-zoom-hint" aria-hidden="true">↗</span>
+            </div>
+            <div class="gallery-card-caption">
+              <h4>Architectural Studio Finish</h4>
+              <p>Two-stage paint correction and 5-year ceramic protection under linear inspection lighting.</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card reveal-up delay-1" data-category="ceramic" data-title="LED Light-Bar Gloss &amp; Reflection Check" data-desc="High-CRI inspection verifying zero haze and uniform hydrophobic layer along sculpted fenders." data-img="./assets/gallery-ceramic.jpg">
+            <div class="gallery-card-media">
+              <img src="./assets/gallery-ceramic.jpg" alt="Technician inspecting ceramic coating gloss" loading="lazy">
+              <span class="gallery-badge">Inspection</span>
+              <span class="gallery-zoom-hint" aria-hidden="true">↗</span>
+            </div>
+            <div class="gallery-card-caption">
+              <h4>Mirror-Depth Inspection</h4>
+              <p>Panel-by-panel LED verification after coating cure.</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card reveal-up delay-1" data-category="correction" data-title="Rotary &amp; Dual-Action Paint Correction" data-desc="Targeted defect removal on jet-black clearcoat, eliminating 92% of wash marring and micro-swirls." data-img="./assets/gallery-correction.jpg">
+            <div class="gallery-card-media">
+              <img src="./assets/gallery-correction.jpg" alt="Dual-action polishing on jet black hood" loading="lazy">
+              <span class="gallery-badge">Correction</span>
+              <span class="gallery-zoom-hint" aria-hidden="true">↗</span>
+            </div>
+            <div class="gallery-card-caption">
+              <h4>Jet-Black Clearcoat Refinement</h4>
+              <p>Precision pad and compound pairing for distortion-free clarity.</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card reveal-up delay-2" data-category="ppf" data-title="Satin &amp; Gloss Paint Protection Film" data-desc="Seamless wrapped edges on front bumper and forged wheel/caliper ceramic sealing." data-img="./assets/gallery-ppf.jpg">
+            <div class="gallery-card-media">
+              <img src="./assets/gallery-ppf.jpg" alt="PPF installation on performance car front bumper" loading="lazy">
+              <span class="gallery-badge">PPF &amp; Wheels</span>
+              <span class="gallery-zoom-hint" aria-hidden="true">↗</span>
+            </div>
+            <div class="gallery-card-caption">
+              <h4>Wrapped-Edge PPF &amp; Calipers</h4>
+              <p>Self-healing stone-chip defense with invisible edge tucking.</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card reveal-up delay-3" data-category="interior" data-title="Leather, Alcantara &amp; Carbon Restoration" data-desc="Dry-steam sanitization, matte leather conditioning and carbon-weave trim preservation." data-img="./assets/gallery-interior.jpg">
+            <div class="gallery-card-media">
+              <img src="./assets/gallery-interior.jpg" alt="Luxury sports car leather and carbon interior detailing" loading="lazy">
+              <span class="gallery-badge">Interior Care</span>
+              <span class="gallery-zoom-hint" aria-hidden="true">↗</span>
+            </div>
+            <div class="gallery-card-caption">
+              <h4>Cockpit &amp; Alcantara Care</h4>
+              <p>Factory-matte finish preserved without greasy dressings.</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card is-wide reveal-up delay-2" data-category="collision" data-title="3D Laser Frame &amp; Body Engineering Bay" data-desc="OEM-spec structural alignment, panel gap calibration and ADAS sensor verification." data-img="./assets/gallery-collision.jpg">
+            <div class="gallery-card-media">
+              <img src="./assets/gallery-collision.jpg" alt="Luxury sedan on laser chassis alignment bay" loading="lazy">
+              <span class="gallery-badge">Collision Bay</span>
+              <span class="gallery-zoom-hint" aria-hidden="true">↗</span>
+            </div>
+            <div class="gallery-card-caption">
+              <h4>Structural Frame &amp; Panel Calibration</h4>
+              <p>Sub-millimeter laser verification before refinish booth prep.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 BEFORE & AFTER -->
     <section class="section" id="work" style="background: var(--graphite-light);">
       <div class="container">
-        <div class="reveal-up" style="max-width: 600px;">
+        <div class="reveal-up" style="max-width: 640px;">
           <span class="tech-label">Real Work / Visible Difference</span>
-          <h2 class="section-heading" style="font-size: clamp(2rem, 4vw, 3.5rem);">See the work.<br>Not just the promise.</h2>
-          <p>Every vehicle starts with a different set of challenges. Explore documented repairs and paint correction projects to understand the work performed and the result achieved.</p>
+          <h2 class="section-subheading">See the work.<br>Not just the promise.</h2>
+          <p>Every vehicle starts with a different set of challenges. Drag the comparison handle to inspect paint clarity before and after multi-stage correction.</p>
         </div>
 
         <div class="ba-container reveal-image delay-2">
           <!-- Before Image -->
-          <img src="https://images.unsplash.com/photo-1587842323868-b7890a2c5b73?q=80&w=1200&auto=format&fit=crop" class="ba-image ba-image-before" alt="Car Before Polish">
-          
+          <img src="https://images.unsplash.com/photo-1587842323868-b7890a2c5b73?q=80&w=1200&auto=format&fit=crop" class="ba-image ba-image-before" alt="Car paint before correction">
+
           <!-- After Image -->
-          <img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?q=80&w=1200&auto=format&fit=crop" class="ba-image" alt="Car After Polish">
-          
+          <img src="./assets/gallery-studio.jpg" class="ba-image" alt="Car finish after studio correction and ceramic coating">
+
           <!-- Labels -->
           <div class="ba-labels">
             <span class="ba-label">Before Correction</span>
@@ -851,68 +1901,106 @@
           <div class="ba-divider">
             <div class="ba-handle"></div>
           </div>
-          
+
           <!-- Input Range covering the element -->
-          <input type="range" min="0" max="100" value="50" class="ba-slider" aria-label="Percentage of before/after slider">
+          <input type="range" min="0" max="100" value="50" class="ba-slider" aria-label="Percentage of before and after comparison">
         </div>
       </div>
     </section>
 
-    <!-- 09 INTAKE FORM -->
+    <!-- 07 INTAKE FORM -->
     <section class="section form-section" id="estimate">
       <div class="container editorial-grid">
-        <div class="reveal-up" style="grid-column: span 5;">
+        <div class="reveal-up intake-info">
           <span class="tech-label">Start your vehicle's next chapter</span>
-          <h2 class="section-heading" style="font-size: clamp(2rem, 4vw, 3.5rem);">Tell us what happened.</h2>
+          <h2 class="section-subheading">Tell us what happened.</h2>
           <p>Share a few details and, if possible, photographs. We'll use them to understand your requirements before discussing the next step.</p>
-          <div style="margin-top: 3rem;">
-            <p><strong>Or reach us directly:</strong></p>
-            <a href="#" class="service-link" style="color: var(--volt);">Phone call ↗</a><br><br>
-            <a href="#" class="service-link" style="color: var(--volt);">WhatsApp ↗</a>
+
+          <div class="intake-studio-preview">
+            <img src="./assets/gallery-ceramic.jpg" alt="AutoStudio detailing bay" loading="lazy">
+            <div class="intake-studio-caption">
+              <span>Mon–Sat · 8:00 AM – 6:00 PM</span>
+              <span style="color: var(--volt);">By Appointment &amp; Walk-In Appraisal</span>
+            </div>
+          </div>
+
+          <div class="intake-direct-links">
+            <strong>Or reach us directly:</strong>
+            <a href="tel:+15551234567" class="service-link" style="color: var(--volt); margin-top: 0; padding-top: 0;">Phone call ↗</a>
+            <a href="#estimate" class="service-link" style="color: var(--volt); margin-top: 0; padding-top: 0;">WhatsApp ↗</a>
           </div>
         </div>
 
-        <div class="reveal-up delay-2" style="grid-column: 7 / -1;">
+        <div class="reveal-up delay-2 intake-form-wrap">
           <form class="intake-form" id="contactForm">
             <div class="form-row">
               <div class="form-group">
-                <label>First Name</label>
-                <input type="text" class="form-control" required placeholder="John">
+                <label for="fFirst">First Name</label>
+                <input type="text" id="fFirst" class="form-control" required placeholder="John">
               </div>
               <div class="form-group">
-                <label>Last Name</label>
-                <input type="text" class="form-control" required placeholder="Doe">
+                <label for="fLast">Last Name</label>
+                <input type="text" id="fLast" class="form-control" required placeholder="Doe">
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label>Email Address</label>
-                <input type="email" class="form-control" required placeholder="john@example.com">
+                <label for="fEmail">Email Address</label>
+                <input type="email" id="fEmail" class="form-control" required placeholder="john@example.com">
               </div>
               <div class="form-group">
-                <label>Phone Number</label>
-                <input type="tel" class="form-control" required placeholder="(555) 000-0000">
+                <label for="fPhone">Phone Number</label>
+                <input type="tel" id="fPhone" class="form-control" required placeholder="(555) 000-0000">
               </div>
             </div>
             <div class="form-group">
-              <label>Service Type</label>
-              <select class="form-control">
-                <option>Collision Repair</option>
-                <option>Paint Correction</option>
-                <option>Ceramic Coating</option>
-                <option>Consultation</option>
+              <label for="serviceSelect">Service Type</label>
+              <select id="serviceSelect" class="form-control">
+                <option value="Collision Repair">Collision Repair</option>
+                <option value="Paint Correction">Paint Correction</option>
+                <option value="Ceramic Coating">Ceramic Coating</option>
+                <option value="PPF Installation">PPF Installation</option>
+                <option value="Consultation">Consultation</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Vehicle Details & Condition</label>
-              <textarea class="form-control" rows="4" placeholder="Briefly describe the vehicle and current condition..."></textarea>
+              <label for="fNotes">Vehicle Details &amp; Condition</label>
+              <textarea id="fNotes" class="form-control" rows="4" placeholder="Year, make, model and a brief note on the damage or finish goals..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="fPhotos">Attach Reference Photos (Optional)</label>
+              <div class="photo-upload-box">
+                <input type="file" id="fPhotos" accept="image/*" multiple>
+                <div class="photo-preview-strip" id="photoPreviewStrip" hidden></div>
+              </div>
             </div>
             <button type="submit" class="button-primary" style="width: 100%;">Prepare Enquiry ↗</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo preview">&times;</button>
+      </div>
+      <div class="lightbox-footer">
+        <div class="lightbox-meta">
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxDesc"></p>
+        </div>
+        <div class="lightbox-nav">
+          <button type="button" id="lightboxPrev" aria-label="Previous photo">← Prev</button>
+          <button type="button" id="lightboxNext" aria-label="Next photo">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -925,25 +2013,25 @@
         <div class="footer-col">
           <h5>Services</h5>
           <ul class="footer-links">
-            <li><a href="#collision">Collision & Body Engineering</a></li>
+            <li><a href="#collision">Collision &amp; Body Engineering</a></li>
             <li><a href="#detailing">Paint Correction</a></li>
-            <li><a href="#detailing">Ceramic Protection</a></li>
+            <li><a href="#packages">Ceramic Protection</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h5>Workshop</h5>
           <ul class="footer-links">
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Our Process</a></li>
-            <li><a href="#work">Case Studies</a></li>
+            <li><a href="#services">Our Approach</a></li>
+            <li><a href="#gallery">Studio Gallery</a></li>
+            <li><a href="#work">Before &amp; After</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h5>Contact</h5>
           <ul class="footer-links">
-            <li><a href="#">(555) 123-4567</a></li>
-            <li><a href="#">hello@autostudio.local</a></li>
-            <li><a href="#">123 Precision Way, Auto City</a></li>
+            <li><a href="tel:+15551234567">(555) 123-4567</a></li>
+            <li><a href="mailto:hello@autostudio.local">hello@autostudio.local</a></li>
+            <li><a href="#estimate">123 Precision Way, Auto City</a></li>
           </ul>
         </div>
       </div>
@@ -960,85 +2048,220 @@
   <!-- JAVASCRIPT -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      
       // 1. Header Scroll Effect
       const header = document.getElementById("header");
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 50) {
-          header.classList.add("is-scrolled");
+      const syncHeader = () => {
+        if (window.scrollY > 40) {
+          header?.classList.add("is-scrolled");
         } else {
-          header.classList.remove("is-scrolled");
+          header?.classList.remove("is-scrolled");
         }
-      }, { passive: true });
+      };
+      window.addEventListener("scroll", syncHeader, { passive: true });
+      syncHeader();
 
       // 2. Scroll Reveal Animations (Intersection Observer)
       const revealElements = document.querySelectorAll('.reveal-up, .reveal-image');
-      
-      // Respect reduced motion preference
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      
+
       if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver((entries, observer) => {
+        const revealObserver = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-visible');
-              // Optional: Stop observing once revealed
-              // observer.unobserve(entry.target);
             }
           });
         }, {
           root: null,
-          threshold: 0.1,
-          rootMargin: "0px 0px -50px 0px"
+          threshold: 0.08,
+          rootMargin: "0px 0px -40px 0px"
         });
 
         revealElements.forEach(el => revealObserver.observe(el));
       } else {
-        // Fallback for no-js or reduced motion
         revealElements.forEach(el => el.classList.add('is-visible'));
       }
 
       // 3. Before/After Slider Logic
       const baContainer = document.querySelector('.ba-container');
       const baSlider = document.querySelector('.ba-slider');
-      
-      if(baContainer && baSlider) {
-        // Update CSS variable --expose based on slider value
+
+      if (baContainer && baSlider) {
         const updateSlider = (val) => {
           baContainer.style.setProperty('--expose', `${val}%`);
         };
-        
-        baSlider.addEventListener('input', (e) => {
-          updateSlider(e.target.value);
-        });
-
-        // Initialize at 50
+        baSlider.addEventListener('input', (e) => updateSlider(e.target.value));
         updateSlider(50);
       }
 
-      // 4. Form Submission Simulation
+      // 4. Mobile Drawer Navigation
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+      const openDrawer = () => {
+        if (!mobileDrawer || !mobileDrawerBackdrop) return;
+        mobileDrawer.hidden = false;
+        mobileDrawerBackdrop.hidden = false;
+        hamburgerBtn?.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeDrawer = () => {
+        if (!mobileDrawer || !mobileDrawerBackdrop) return;
+        mobileDrawer.hidden = true;
+        mobileDrawerBackdrop.hidden = true;
+        hamburgerBtn?.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      };
+
+      hamburgerBtn?.addEventListener('click', openDrawer);
+      closeDrawerBtn?.addEventListener('click', closeDrawer);
+      mobileDrawerBackdrop?.addEventListener('click', closeDrawer);
+      mobileDrawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+      // 5. Studio Gallery Filters & Lightbox
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxDesc = document.getElementById('lightboxDesc');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const lightboxPrev = document.getElementById('lightboxPrev');
+      const lightboxNext = document.getElementById('lightboxNext');
+
+      let activeCards = [...galleryCards];
+      let currentIndex = 0;
+
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const filter = pill.getAttribute('data-filter');
+          filterPills.forEach(p => p.classList.remove('is-active'));
+          pill.classList.add('is-active');
+
+          galleryCards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            const match = filter === 'all' || cat === filter;
+            card.hidden = !match;
+            if (match) card.classList.add('is-visible');
+          });
+
+          activeCards = galleryCards.filter(card => !card.hidden);
+        });
+      });
+
+      const showLightboxItem = (idx) => {
+        if (!activeCards.length) return;
+        currentIndex = (idx + activeCards.length) % activeCards.length;
+        const card = activeCards[currentIndex];
+        if (!card) return;
+        lightboxImg.src = card.getAttribute('data-img') || '';
+        lightboxImg.alt = card.getAttribute('data-title') || '';
+        lightboxTitle.textContent = card.getAttribute('data-title') || '';
+        lightboxDesc.textContent = card.getAttribute('data-desc') || '';
+      };
+
+      const openLightbox = (card) => {
+        if (!lightboxModal) return;
+        activeCards = galleryCards.filter(c => !c.hidden);
+        const idx = activeCards.indexOf(card);
+        showLightboxItem(idx >= 0 ? idx : 0);
+        lightboxModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeLightbox = () => {
+        if (!lightboxModal) return;
+        lightboxModal.hidden = true;
+        document.body.style.overflow = '';
+      };
+
+      galleryCards.forEach(card => {
+        card.addEventListener('click', () => openLightbox(card));
+      });
+
+      lightboxClose?.addEventListener('click', closeLightbox);
+      lightboxModal?.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+      lightboxPrev?.addEventListener('click', () => showLightboxItem(currentIndex - 1));
+      lightboxNext?.addEventListener('click', () => showLightboxItem(currentIndex + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          closeLightbox();
+        } else if (lightboxModal && !lightboxModal.hidden) {
+          if (e.key === 'ArrowLeft') showLightboxItem(currentIndex - 1);
+          if (e.key === 'ArrowRight') showLightboxItem(currentIndex + 1);
+        }
+      });
+
+      // 6. Studio Package Tier Selector -> Pre-fill Intake Form
+      const serviceSelect = document.getElementById('serviceSelect');
+      document.querySelectorAll('.select-tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const svc = btn.getAttribute('data-service');
+          if (serviceSelect && svc) serviceSelect.value = svc;
+          document.getElementById('estimate')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // 7. Photo Attachment Preview
+      const photoInput = document.getElementById('fPhotos');
+      const photoPreviewStrip = document.getElementById('photoPreviewStrip');
+      if (photoInput && photoPreviewStrip) {
+        photoInput.addEventListener('change', () => {
+          photoPreviewStrip.innerHTML = '';
+          const files = Array.from(photoInput.files || []).slice(0, 6);
+          if (!files.length) {
+            photoPreviewStrip.hidden = true;
+            return;
+          }
+          files.forEach(file => {
+            const img = document.createElement('img');
+            img.className = 'photo-preview-thumb';
+            img.alt = file.name;
+            img.src = URL.createObjectURL(file);
+            photoPreviewStrip.appendChild(img);
+          });
+          photoPreviewStrip.hidden = false;
+        });
+      }
+
+      // 8. Form Submission Simulation
       const contactForm = document.getElementById('contactForm');
-      if(contactForm) {
+      const formStatus = document.getElementById('formStatus');
+      if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const btn = contactForm.querySelector('button');
+          const btn = contactForm.querySelector('button[type="submit"]');
           const originalText = btn.innerHTML;
-          
+
           btn.innerHTML = 'Sending...';
           btn.style.opacity = '0.8';
-          
-          // Simulate network request delay
+
           setTimeout(() => {
             btn.innerHTML = 'Enquiry Sent ✓';
             btn.style.background = '#fff';
             btn.style.color = '#101214';
+            btn.style.opacity = '1';
+            if (formStatus) {
+              formStatus.textContent = 'Thank you — our studio advisor will review your details and photos shortly.';
+            }
             contactForm.reset();
-            
+            if (photoPreviewStrip) {
+              photoPreviewStrip.innerHTML = '';
+              photoPreviewStrip.hidden = true;
+            }
+
             setTimeout(() => {
               btn.innerHTML = originalText;
               btn.style.background = 'var(--volt)';
             }, 3000);
-          }, 1500);
+          }, 900);
         });
       }
     });
