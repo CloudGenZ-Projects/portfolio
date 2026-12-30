@@ -562,21 +562,16 @@ img {
   align-items: center;
   gap: 0.6rem;
   color: var(--accent-gold-light);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.24em;
   margin-bottom: 1.4rem;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-full);
-  background: rgba(212, 175, 55, 0.05);
-  backdrop-filter: blur(6px);
 }
 
 .hero-title {
-  font-size: clamp(3rem, 5.8vw, 5.2rem);
-  line-height: 1.04;
+  font-size: clamp(2.15rem, 5.6vw, 5.1rem);
+  line-height: 1.06;
   font-weight: 700;
   margin-bottom: 1.75rem;
 }
@@ -2068,24 +2063,86 @@ textarea.form-control {
 }
 
 /* ==========================================================================
-   RESPONSIVE DESIGN (TABLETS & PHONES)
+   RESPONSIVE DESIGN (LAPTOPS, TABLETS & ALL PHONES)
    ========================================================================== */
+html, body, main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.container > *,
+.artists-grid > *,
+.styles-grid > *,
+.portfolio-grid > *,
+.custom-workflow-grid > *,
+.pricing-grid > *,
+.hygiene-grid > *,
+.testimonials-grid > *,
+.estimator-layout > *,
+.booking-grid-layout > *,
+.contact-layout > *,
+.about-atelier-grid > *,
+.footer-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 1180px) {
+  .main-nav {
+    gap: 1.1rem;
+  }
+  .nav-link {
+    font-size: 0.76rem;
+  }
+}
+
 @media (max-width: 1024px) {
+  .main-nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    width: 100%;
+    background: rgba(7, 7, 10, 0.98);
+    padding: 2rem 1.5rem;
+    border-bottom: 1px solid var(--border-gold);
+    gap: 1.2rem;
+    backdrop-filter: blur(18px);
+    z-index: 999;
+  }
+  .main-nav.mobile-open {
+    display: flex;
+  }
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
   .estimator-layout,
   .about-atelier-grid,
   .booking-grid-layout,
   .contact-layout {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
   }
   .booking-sidebar-info {
     border-right: none;
     border-bottom: 1px solid var(--border-subtle);
     padding-right: 0;
-    padding-bottom: 2.5rem;
+    padding-bottom: 2.2rem;
   }
+  .artists-grid,
+  .styles-grid,
+  .portfolio-grid,
+  .pricing-grid,
+  .hygiene-grid,
+  .testimonials-grid,
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+  .custom-workflow-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .lightbox-content {
     grid-template-columns: 1fr;
@@ -2093,35 +2150,72 @@ textarea.form-control {
   .lightbox-img-box {
     max-height: 320px;
   }
+  .interactive-map-frame {
+    min-height: 360px;
+  }
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
   .section-spacing {
-    padding: 5rem 0;
+    padding: 4.5rem 0;
   }
   .ticker-flex {
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.45rem;
     text-align: center;
   }
   .ticker-contacts {
     gap: 1rem;
     font-size: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .header-inner {
+    height: 74px;
   }
   .main-nav {
-    display: none;
+    top: 74px;
   }
-  .menu-toggle {
-    display: block;
+  .brand-logo .logo-main {
+    font-size: 1.4rem;
+  }
+  .brand-logo .logo-sub {
+    font-size: 0.54rem;
+    letter-spacing: 0.2em;
+  }
+  .header-actions .btn-sm {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.72rem;
+  }
+  .hero {
+    min-height: auto;
+    padding: 4rem 0 4.5rem;
   }
   .hero-media-wrapper {
     width: 100%;
     opacity: 0.25;
   }
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-cta-group .btn {
+    width: 100%;
+  }
   .hero-stats-row {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.35rem;
   }
+  .artists-grid,
+  .styles-grid,
+  .portfolio-grid,
+  .custom-workflow-grid,
+  .pricing-grid,
+  .hygiene-grid,
+  .testimonials-grid,
   .form-row-2,
   .heritage-badges,
   .do-dont-grid,
@@ -2130,15 +2224,45 @@ textarea.form-control {
   }
   .booking-card-wrapper,
   .idea-box-container {
-    padding: 2rem 1.5rem;
+    padding: 1.75rem 1.25rem;
+  }
+  .interactive-map-frame {
+    min-height: 290px;
+  }
+  .floating-whatsapp {
+    width: 52px;
+    height: 52px;
+    font-size: 1.65rem;
+    bottom: 1.25rem;
+    right: 1.25rem;
   }
   .footer-bottom {
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1rem;
     text-align: center;
+  }
+  .legal-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
   }
   .custom-cursor,
   .custom-cursor-follower {
     display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .ticker-bar {
+    display: none;
+  }
+  .header-actions .btn-gold {
+    display: none;
+  }
+  .section-title {
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
   }
 }

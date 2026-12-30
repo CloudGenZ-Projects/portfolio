@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Voloric Spa — Luxury Day Spa, Massage &amp; Wellness Apothecary</title>
+  <meta name="description" content="Voloric Spa — Relax, refresh, and rejuvenate. Signature day spa treatments, therapeutic massages, memberships, gift vouchers, and curated botanical apothecary shop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Luxury Preloader / Split Curtain Reveal -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-curtain loader-curtain-top"></div>
+    <div class="loader-curtain loader-curtain-bottom"></div>
+    <div class="loader-inner">
+      <div class="loader-emblem">
+        <span class="loader-ring loader-ring-outer"></span>
+        <span class="loader-ring loader-ring-inner"></span>
+        <svg class="loader-lotus-svg" viewBox="0 0 64 44" width="58" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="lotus-petal p1" d="M32 4C27 12 24 21 32 34C40 21 37 12 32 4Z" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="lotus-petal p2" d="M32 34C22 27 15 18 14 9C21 12 27 19 32 34Z" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="lotus-petal p3" d="M32 34C42 27 49 18 50 9C43 12 37 19 32 34Z" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="lotus-petal p4" d="M32 36C18 34 8 27 4 18C12 19 22 24 32 36Z" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="lotus-petal p5" d="M32 36C46 34 56 27 60 18C52 19 42 24 32 36Z" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="loader-brand">VOLORIC SPA</div>
+      <div class="loader-sub">DAY SPA &amp; BOTANICAL WELLNESS</div>
+      <div class="loader-progress-wrap">
+        <div class="loader-progress-track">
+          <div class="loader-progress-fill" id="loaderProgressFill"></div>
+        </div>
+        <span class="loader-percent" id="loaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Sticky / Transparent-to-White Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="Voloric Spa Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 44" width="42" height="29" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4C27 12 24 21 32 34C40 21 37 12 32 4Z" stroke="currentColor" stroke-width="2.2" fill="rgba(212,175,55,0.15)"/>
+            <path d="M32 34C22 27 15 18 14 9C21 12 27 19 32 34Z" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M32 34C42 27 49 18 50 9C43 12 37 19 32 34Z" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M32 36C18 34 8 27 4 18C12 19 22 24 32 36Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M32 36C46 34 56 27 60 18C52 19 42 24 32 36Z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">VOLORIC SPA</span>
+          <span class="brand-tagline">Day Spa &amp; Wellness</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Spa Services</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#franchise" class="nav-link">Franchise</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#locations" class="nav-link">Locations</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="nav-book-btn" id="headerBookBtn">
+          <span>Book Now</span>
+        </button>
+
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <span class="mobile-brand">VOLORIC SPA</span>
+      <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#services" class="mobile-link">Spa Services</a>
+      <a href="#other-services" class="mobile-link">Memberships &amp; Vouchers</a>
+      <a href="#shop" class="mobile-link">Wellness Shop</a>
+      <a href="#franchise" class="mobile-link">Franchise</a>
+      <a href="#gallery" class="mobile-link">Gallery</a>
+      <a href="#locations" class="mobile-link">Locations</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <button type="button" class="btn-outline-dark full-width" id="mobileBookBtn">Book an Appointment</button>
+      <a href="tel:+14165550114" class="mobile-phone">Appointment: +1 (416) 555-0114</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section" id="home">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="ambient-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="container hero-content">
+        <h1 class="hero-title animate-hero">
+          RELAX, REFRESH<br />&amp; REJUVENATE
+        </h1>
+        <div class="hero-subtitle-wrap animate-hero delay-1">
+          <p class="hero-subtitle">CHOOSE FROM A RANGE OF TREATMENTS</p>
+        </div>
+        <div class="hero-actions animate-hero delay-2">
+          <button type="button" class="hero-cta-btn" id="heroBookBtn">BOOK A TREATMENT</button>
+          <a href="#shop" class="hero-cta-ghost">EXPLORE SHOP</a>
+        </div>
+        <a href="#about" class="hero-scroll-arrow animate-hero delay-3" aria-label="Scroll to About section">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section class="about-section" id="about">
+      <div class="section-bg about-bg" aria-hidden="true"></div>
+      <div class="section-overlay plum-overlay" aria-hidden="true"></div>
+      <div class="container section-inner text-center">
+        <div class="box-badge reveal" data-reveal="fade-up">ABOUT</div>
+        <h2 class="about-lead reveal" data-reveal="fade-up">
+          VOLORIC SPA, THE IDEAL PLACE FOR FEELING LAYERS<br />OF DAILY STRESS OFF YOUR BODY AND MIND.
+        </h2>
+        <p class="about-copy reveal" data-reveal="fade-up">
+          We have crafted perfection with a unique concept of providing our guests with individual attention and a deeply pampering day spa experience. Our sanctuary brings together every essential element of restorative wellness. Our team comprises highly qualified, trained, and certified therapists dedicated to holistic healing. Voloric Spa is a premier wellness destination trusted by thousands of guests seeking tranquility, balance, and bespoke botanical rituals.
+        </p>
+        <p class="about-subcopy reveal" data-reveal="fade-up">
+          We wish to share the timeless wonders of authentic day spa therapies with every guest.
+        </p>
+        <div class="about-highlights reveal" data-reveal="fade-up">
+          <div class="highlight-pill">
+            <span class="highlight-num" data-count="50">50+</span>
+            <span class="highlight-label">Specialty Treatments</span>
+          </div>
+          <div class="highlight-pill">
+            <span class="highlight-num" data-count="20">20+</span>
+            <span class="highlight-label">Wellness Studios</span>
+          </div>
+          <div class="highlight-pill">
+            <span class="highlight-num" data-count="100">100%</span>
+            <span class="highlight-label">Pure Botanical Oils</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR SERVICES SECTION (4x2 Edge-to-Edge Grid) -->
+    <section class="services-section" id="services">
+      <div class="container section-heading-wrap text-center">
+        <h2 class="section-heading-light reveal" data-reveal="fade-up">OUR SERVICES</h2>
+        <p class="section-sub-light reveal" data-reveal="fade-up">
+          Curated massages, Ayurvedic therapies, and restorative body rituals
+        </p>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        <!-- Rendered cleanly with rich interactive cards -->
+        <article class="service-tile reveal" data-reveal="zoom-in" data-service-id="head-aroma">
+          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Aromatherapy and Head Massage" loading="lazy" />
+          <div class="service-tile-overlay">
+            <span class="service-duration">45 / 60 MIN • ₹1,800</span>
+            <h3>Aromatherapy Head &amp; Face Ritual</h3>
+            <p>Warm essential oils ease cranial tension and awaken deep calm.</p>
+            <button type="button" class="tile-book-btn" data-book-service="Aromatherapy Head & Face Ritual">Book Ritual</button>
+          </div>
+        </article>
+
+        <article class="service-tile reveal" data-reveal="zoom-in" data-service-id="back-therapy">
+          <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=80" alt="Deep Tissue Back Therapy" loading="lazy" />
+          <div class="service-tile-overlay">
+            <span class="service-duration">60 / 90 MIN • ₹2,400</span>
+            <h3>Deep Tissue &amp; Back Therapy</h3>
+            <p>Targeted myofascial release for chronic posture and shoulder fatigue.</p>
+            <button type="button" class="tile-book-btn" data-book-service="Deep Tissue & Back Therapy">Book Ritual</button>
+          </div>
+        </article>
+
+        <article class="service-tile reveal" data-reveal="zoom-in" data-service-id="swedish">
+          <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=80" alt="Swedish Relaxation Massage" loading="lazy" />
+          <div class="service-tile-overlay">
+            <span class="service-duration">60 MIN • ₹2,200</span>
+            <h3>Swedish Relaxation Massage</h3>
+            <p>Long rhythmic strokes to boost circulation and melt away daily stress.</p>
+            <button type="button" class="tile-book-btn" data-book-service="Swedish Relaxation Massage">Book Ritual</button>
+          </div>
+        </article>
+
+        <article class="service-tile reveal" data-reveal="zoom-in" data-service-id="hot-stone">
+          <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" alt="Signature Oil and Reflexology" loading="lazy" />
+          <div class="service-tile-overlay">
+            <span class="service-duration">75 MIN • ₹2,800</span>
+            <h3>Voloric Hot Stone &amp; Reflexology</h3>
+            <p>Heated basalt stones paired with meridian foot &amp; palm therapy.</p>
+            <button type="button" class="tile-book-btn" data-book-service="Voloric Hot Stone & Reflexology">Book Ritual</button>
+          </div>
+        </article>
+
+        <article class="service-tile reveal" data-reveal="zoom-in" data-service-id="potli">
+          <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=900&q=80" alt="Herbal Potli Therapy" loading="lazy" />
+          <div class="service-tile-overlay">
+            <span class="service-duration">75 MIN • ₹3,100</span>
+            <h3>Herbal Potli Poultice Therapy</h3>
+            <p>Steamed medicinal herb bundles soothe joints and restore vitality.</p>
+            <button type="button" class="tile-book-btn" data-book-service="Herbal Potli Poultice Therapy">Book Ritual</button>
+          </div>
+        </article>
+
+        <article class="service-tile reveal" data-reveal="zoom-in" data-service-id="floral-bath">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80" alt="Floral Soak and Foot Spa" loading="lazy" />
+          <div class="service-tile-overlay">
+            <span class="service-duration">45 MIN • ₹1,650</span>
+            <h3>Frangipani &amp; Milk Bath Soak</h3>
+            <p>Warm botanical immersion with sea minerals and fresh petals.</p>
+            <button type="button" class="tile-book-btn" data-book-service="Frangipani & Milk Bath Soak">Book Ritual</button>
+          </div>
+        </article>
+
+        <article class="service-tile reveal" data-reveal="zoom-in" data-service-id="body-polish">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80" alt="Himalayan Salt Body Polish" loading="lazy" />
+          <div class="service-tile-overlay">
+            <span class="service-duration">60 MIN • ₹2,500</span>
+            <h3>Himalayan Salt Body Polish</h3>
+            <p>Gentle exfoliation with pink salt, sweet almond, and shea butter.</p>
+            <button type="button" class="tile-book-btn" data-book-service="Himalayan Salt Body Polish">Book Ritual</button>
+          </div>
+        </article>
+
+        <article class="service-tile reveal" data-reveal="zoom-in" data-service-id="ayurvedic-facial">
+          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=900&q=80" alt="Botanical Glow Facial" loading="lazy" />
+          <div class="service-tile-overlay">
+            <span class="service-duration">60 MIN • ₹2,600</span>
+            <h3>Botanical Radiance Facial</h3>
+            <p>Lymphatic facial sculpting with saffron, rosewater, and jade gua sha.</p>
+            <button type="button" class="tile-book-btn" data-book-service="Botanical Radiance Facial">Book Ritual</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. OTHER SERVICES LISTED BELOW (Membership, Couple Suite, Gift Voucher) -->
+    <section class="other-services-section" id="other-services">
+      <div class="container text-center">
+        <h2 class="section-heading-light reveal" data-reveal="fade-up">OTHER SERVICES LISTED BELOW</h2>
+
+        <div class="other-cards-grid">
+          <!-- Card 1: Membership Card -->
+          <div class="other-card reveal" data-reveal="fade-up">
+            <div class="other-card-visual membership-visual">
+              <div class="vip-card-mockup">
+                <div class="vip-card-top">
+                  <span class="vip-chip"></span>
+                  <span class="vip-brand">VOLORIC SPA</span>
+                </div>
+                <div class="vip-card-title">Membership Card</div>
+                <div class="vip-card-meta">Priority Booking • 25% Off</div>
+              </div>
+            </div>
+            <div class="other-card-body">
+              <h3>Annual Wellness Membership</h3>
+              <p>Enjoy monthly signature massages, complimentary steam &amp; sauna access, and priority suite reservations.</p>
+              <div class="other-card-footer">
+                <span class="other-price">₹14,999 / yr</span>
+                <button type="button" class="btn-outline-dark add-to-bag-btn"
+                  data-id="membership-annual"
+                  data-name="Voloric Annual Membership Card"
+                  data-price="14999"
+                  data-category="Memberships"
+                  data-image="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80">
+                  Add to Bag
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Group & Couple Day Spa -->
+          <div class="other-card reveal" data-reveal="fade-up">
+            <div class="other-card-visual">
+              <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Couple & Group Day Spa Suite" loading="lazy" />
+            </div>
+            <div class="other-card-body">
+              <h3>Couple &amp; Group Spa Retreat</h3>
+              <p>Private candlelit suites with herbal foot baths, synchronized massages, and organic herbal infusions.</p>
+              <div class="other-card-footer">
+                <span class="other-price">From ₹5,500</span>
+                <button type="button" class="btn-outline-dark tile-book-btn" data-book-service="Couple & Group Spa Retreat">
+                  Reserve Suite
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Gift Voucher -->
+          <div class="other-card reveal" data-reveal="fade-up">
+            <div class="other-card-visual voucher-visual">
+              <div class="voucher-mockup">
+                <div class="voucher-ribbon-v"></div>
+                <div class="voucher-ribbon-h"></div>
+                <div class="voucher-bow">✦</div>
+                <div class="voucher-text">
+                  <span class="voucher-small">a</span>
+                  <span class="voucher-main">Gift <em>VOUCHER</em></span>
+                  <span class="voucher-for">for you</span>
+                </div>
+              </div>
+            </div>
+            <div class="other-card-body">
+              <h3>Luxury Spa Gift Voucher</h3>
+              <p>The timeless gift of relaxation. Redeemable across all Voloric Spa treatments and apothecary products.</p>
+              <div class="other-card-footer">
+                <span class="other-price">₹3,000</span>
+                <button type="button" class="btn-outline-dark add-to-bag-btn"
+                  data-id="gift-voucher-3000"
+                  data-name="Voloric Luxury Gift Voucher (₹3,000)"
+                  data-price="3000"
+                  data-category="Gift Vouchers"
+                  data-image="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=600&q=80">
+                  Add to Bag
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VOLORIC APOTHECARY SHOP SECTION -->
+    <section class="shop-section" id="shop">
+      <div class="container">
+        <div class="shop-header text-center">
+          <div class="box-badge-dark reveal" data-reveal="fade-up">VOLORIC SHOP</div>
+          <h2 class="section-heading-light reveal" data-reveal="fade-up">THE BOTANICAL APOTHECARY</h2>
+          <p class="section-sub-light reveal" data-reveal="fade-up">
+            Bring the tranquility of Voloric Spa home with our small-batch essential oils, Himalayan bath salts, and soy candles.
+          </p>
+        </div>
+
+        <!-- Shop Filter Bar -->
+        <div class="shop-controls reveal" data-reveal="fade-up">
+          <div class="shop-filters" role="tablist" aria-label="Shop product categories">
+            <button type="button" class="filter-pill active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="Essential Oils">Essential Oils</button>
+            <button type="button" class="filter-pill" data-filter="Bath Salts">Bath Salts</button>
+            <button type="button" class="filter-pill" data-filter="Body Care">Body Care</button>
+            <button type="button" class="filter-pill" data-filter="Candles">Candles</button>
+            <button type="button" class="filter-pill" data-filter="Gift Sets">Gift Sets</button>
+          </div>
+
+          <div class="shop-search-wrap">
+            <input type="search" id="shopSearchInput" class="shop-search-input" placeholder="Search oils, salts, candles..." aria-label="Search shop products" />
+          </div>
+        </div>
+
+        <!-- Product Grid (populated by JS) -->
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. FRANCHISE SECTION -->
+    <section class="franchise-section" id="franchise">
+      <div class="section-bg franchise-bg" aria-hidden="true"></div>
+      <div class="section-overlay dark-salt-overlay" aria-hidden="true"></div>
+      <div class="container section-inner text-center">
+        <div class="box-badge reveal" data-reveal="fade-up">FRANCHISE</div>
+        <p class="franchise-copy reveal" data-reveal="fade-up">
+          The spa industry is a multi-billion dollar wellness sector showing remarkable growth. Both men and women alike are seeking restorative day spa experiences in record numbers. We compete in the rapidly expanding luxury Day Spa category.
+        </p>
+        <p class="franchise-copy reveal" data-reveal="fade-up">
+          We have designed a comprehensive franchise model to fuel our expansion across the country. Our franchise partners enjoy the full strength, supply chain, and prestige of the Voloric Spa brand.
+        </p>
+        <p class="franchise-copy reveal" data-reveal="fade-up">
+          We educate, train, and assist our franchise owners on every facet of the business including therapist protocols, apothecary retail, marketing, and day-to-day operations.
+        </p>
+        <h3 class="franchise-callout reveal" data-reveal="fade-up">
+          Become a "Business Partner" not only "Franchise" —<br />Earn 3 Lakh/Month*
+        </h3>
+        <div class="reveal" data-reveal="fade-up">
+          <button type="button" class="btn-outline-light" id="openFranchiseBtn">REQUEST FRANCHISE BROCHURE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PAMPER YOURSELF & GALLERY SECTION -->
+    <section class="gallery-banner-section" id="gallery">
+      <div class="section-bg gallery-bg" aria-hidden="true"></div>
+      <div class="section-overlay deep-violet-overlay" aria-hidden="true"></div>
+      <div class="container section-inner text-center">
+        <h2 class="pamper-title reveal" data-reveal="fade-up">PAMPER YOURSELF</h2>
+        <p class="pamper-copy reveal" data-reveal="fade-up">
+          Revive, refresh and recharge in our remarkable spa. Start with a hot-stone massage, one of over 50 specialty treatments offered by our well-trained massage therapists. Just simply inhale, exhale and be well.
+        </p>
+
+        <div class="gallery-divider-cta reveal" data-reveal="fade-up">
+          <button type="button" class="view-gallery-btn" id="openGalleryBtn">VIEW GALLERY</button>
+        </div>
+
+        <!-- Inline Preview Strip -->
+        <div class="gallery-strip reveal" data-reveal="fade-up">
+          <button type="button" class="gallery-thumb" data-gallery-idx="0" aria-label="View Lavender Sanctuary Suite">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=80" alt="Lavender Sanctuary Suite" loading="lazy" />
+          </button>
+          <button type="button" class="gallery-thumb" data-gallery-idx="1" aria-label="View Candlelit Therapy Room">
+            <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=500&q=80" alt="Candlelit Therapy Room" loading="lazy" />
+          </button>
+          <button type="button" class="gallery-thumb" data-gallery-idx="2" aria-label="View Himalayan Salt Lounge">
+            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=500&q=80" alt="Himalayan Salt Lounge" loading="lazy" />
+          </button>
+          <button type="button" class="gallery-thumb" data-gallery-idx="3" aria-label="View Botanical Apothecary Bar">
+            <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=500&q=80" alt="Botanical Apothecary Bar" loading="lazy" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LOCATIONS & COMING SOON SECTION -->
+    <section class="locations-section" id="locations">
+      <div class="section-bg locations-bg" aria-hidden="true"></div>
+      <div class="section-overlay mauve-overlay" aria-hidden="true"></div>
+
+      <div class="container section-inner text-center">
+        <div class="box-badge reveal" data-reveal="fade-up">LOCATIONS</div>
+        <h2 class="locations-subheading reveal" data-reveal="fade-up">OUR SERVICE LOCATIONS</h2>
+
+        <div class="locations-grid" id="activeLocationsGrid">
+          <!-- Populated dynamically or clean static grid with interactive click-to-call & book -->
+        </div>
+
+        <h2 class="locations-subheading coming-soon-title reveal" data-reveal="fade-up">COMING SOON LOCATIONS</h2>
+
+        <div class="locations-grid coming-soon-grid" id="comingSoonGrid"></div>
+
+        <div class="tlc-callout reveal" data-reveal="fade-up">
+          <p class="tlc-small">When life’s stress takes over you need to let go with a</p>
+          <h3 class="tlc-large">handful of tender loving care.</h3>
+          <button type="button" class="btn-outline-light" id="refreshNowBtn">REFRESH NOW!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="section-bg contact-bg" aria-hidden="true"></div>
+      <div class="section-overlay plum-overlay" aria-hidden="true"></div>
+
+      <div class="container section-inner">
+        <div class="text-center">
+          <div class="box-badge reveal" data-reveal="fade-up">CONTACT</div>
+          <h2 class="contact-lead reveal" data-reveal="fade-up">
+            THANK YOU FOR YOUR INTEREST IN VOLORIC SPA<br />SERVICES.
+          </h2>
+          <p class="contact-sub reveal" data-reveal="fade-up">
+            Please provide the following information about your wellness or business needs to help us serve you better. This information will enable us to route your request to the appropriate specialist. You should receive a response within 24 hours.
+          </p>
+          <button type="button" class="career-link-btn reveal" id="openCareerBtn" data-reveal="fade-up">
+            CAREER REGISTRATION FORM
+          </button>
+        </div>
+
+        <hr class="contact-hr" />
+
+        <div class="contact-columns">
+          <!-- Left: Address & Direct Info -->
+          <div class="contact-info reveal" data-reveal="fade-up">
+            <h3 class="contact-col-title">OUR ADDRESS</h3>
+            <p class="contact-address-line">Voloric Spa Flagship &amp; Studios</p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <a href="tel:+14165550114">For Appointment +1 (416) 555-0114</a>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <a href="tel:+14165550192">For Franchise Inquiry +1 (416) 555-0192</a>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <a href="mailto:concierge@voloricspa.com">concierge@voloricspa.com</a>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+                <a href="#home">www.voloricspa.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: Translucent Contact Form -->
+          <form class="contact-form reveal" id="contactForm" data-reveal="fade-up" novalidate>
+            <div class="form-group">
+              <input type="text" id="contactName" name="name" placeholder="Your Name" required aria-label="Your Name" />
+            </div>
+            <div class="form-group">
+              <input type="tel" id="contactMobile" name="mobile" placeholder="Your Mobile" required aria-label="Your Mobile" />
+            </div>
+            <div class="form-group">
+              <input type="email" id="contactEmail" name="email" placeholder="Your Email" required aria-label="Your Email" />
+            </div>
+            <div class="form-group">
+              <textarea id="contactComment" name="comment" rows="5" placeholder="Your Comment" required aria-label="Your Comment"></textarea>
+            </div>
+            <button type="submit" class="btn-outline-light">SEND MESSAGE</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="site-footer">
+    <div class="section-bg footer-bg" aria-hidden="true"></div>
+    <div class="section-overlay footer-overlay" aria-hidden="true"></div>
+    <div class="container footer-inner text-center">
+      <div class="footer-socials">
+        <a href="#contact" aria-label="Voloric Spa on Facebook" class="social-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#contact" aria-label="Voloric Spa on Instagram" class="social-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+      <hr class="footer-hr" />
+      <p class="footer-copy">&copy; 2026 Voloric Spa. All rights reserved. Crafted for pure serenity.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Back To Top Button -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <div>
+        <h3>Your Wellness Bag</h3>
+        <span class="cart-sub-note">Complimentary gift wrap on orders above ₹2,500</span>
+      </div>
+      <button type="button" class="drawer-close-btn" id="closeCartBtn" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="cart-items-container" id="cartItemsContainer"></div>
+
+    <div class="cart-drawer-footer" id="cartFooter">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (try VOLORIC15)" aria-label="Promo code" />
+        <button type="button" id="applyPromoBtn">Apply</button>
+      </div>
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-summary-row discount-row" id="discountRow" hidden>
+        <span>Discount (15%)</span>
+        <span id="cartDiscount">-₹0</span>
+      </div>
+      <div class="cart-summary-row total-row">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button type="button" class="checkout-btn" id="checkoutBtn">PROCEED TO CHECKOUT</button>
+    </div>
+  </aside>
+
+  <!-- APPOINTMENT BOOKING MODAL -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" data-close-modal="bookingModal" aria-label="Close booking modal">&times;</button>
+      <div class="modal-header">
+        <span class="modal-kicker">VOLORIC CONCIERGE</span>
+        <h3 id="bookingModalTitle">Reserve Your Spa Ritual</h3>
+      </div>
+      <form id="bookingForm" class="modal-form">
+        <div class="modal-grid">
+          <div class="modal-field">
+            <label for="bookService">Treatment</label>
+            <select id="bookService" required>
+              <option value="Aromatherapy Head & Face Ritual">Aromatherapy Head &amp; Face Ritual — ₹1,800</option>
+              <option value="Deep Tissue & Back Therapy">Deep Tissue &amp; Back Therapy — ₹2,400</option>
+              <option value="Swedish Relaxation Massage">Swedish Relaxation Massage — ₹2,200</option>
+              <option value="Voloric Hot Stone & Reflexology">Voloric Hot Stone &amp; Reflexology — ₹2,800</option>
+              <option value="Herbal Potli Poultice Therapy">Herbal Potli Poultice Therapy — ₹3,100</option>
+              <option value="Frangipani & Milk Bath Soak">Frangipani &amp; Milk Bath Soak — ₹1,650</option>
+              <option value="Himalayan Salt Body Polish">Himalayan Salt Body Polish — ₹2,500</option>
+              <option value="Botanical Radiance Facial">Botanical Radiance Facial — ₹2,600</option>
+              <option value="Couple & Group Spa Retreat">Couple &amp; Group Spa Retreat — ₹5,500</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="bookLocation">Preferred Studio</label>
+            <select id="bookLocation" required>
+              <option value="Toronto 1">Toronto 1 (Downtown)</option>
+              <option value="North York">North York</option>
+              <option value="Mississauga">Mississauga</option>
+              <option value="Vancouver 1">Vancouver 1</option>
+              <option value="Calgary 1">Calgary 1</option>
+              <option value="Montreal 1">Montreal 1</option>
+              <option value="Ottawa">Ottawa</option>
+              <option value="Edmonton">Edmonton</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="bookDate">Date</label>
+            <input type="date" id="bookDate" required />
+          </div>
+          <div class="modal-field">
+            <label for="bookTime">Preferred Time</label>
+            <select id="bookTime" required>
+              <option value="10:30 AM">10:30 AM</option>
+              <option value="12:30 PM">12:30 PM</option>
+              <option value="03:00 PM">03:00 PM</option>
+              <option value="05:30 PM">05:30 PM</option>
+              <option value="07:30 PM">07:30 PM</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="bookName">Full Name</label>
+            <input type="text" id="bookName" placeholder="Your full name" required />
+          </div>
+          <div class="modal-field">
+            <label for="bookPhone">Mobile Number</label>
+            <input type="tel" id="bookPhone" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+        <button type="submit" class="modal-submit-btn">CONFIRM RESERVATION</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-label="Spa Gallery Lightbox" hidden>
+    <div class="lightbox-card">
+      <button type="button" class="modal-close-btn light" data-close-modal="galleryModal" aria-label="Close gallery">&times;</button>
+      <button type="button" class="lightbox-nav prev" id="galleryPrev" aria-label="Previous image">&#10094;</button>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="" alt="" />
+        <p id="lightboxCaption"></p>
+      </div>
+      <button type="button" class="lightbox-nav next" id="galleryNext" aria-label="Next image">&#10095;</button>
+    </div>
+  </div>
+
+  <!-- CAREER / FRANCHISE MODAL -->
+  <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" data-close-modal="inquiryModal" aria-label="Close modal">&times;</button>
+      <div class="modal-header">
+        <span class="modal-kicker" id="inquiryKicker">VOLORIC SPA</span>
+        <h3 id="inquiryModalTitle">Career Registration Form</h3>
+      </div>
+      <form id="inquiryForm" class="modal-form">
+        <div class="modal-grid">
+          <div class="modal-field">
+            <label for="inqName">Full Name</label>
+            <input type="text" id="inqName" required placeholder="Your name" />
+          </div>
+          <div class="modal-field">
+            <label for="inqPhone">Phone Number</label>
+            <input type="tel" id="inqPhone" required placeholder="+91 ..." />
+          </div>
+          <div class="modal-field">
+            <label for="inqEmail">Email Address</label>
+            <input type="email" id="inqEmail" required placeholder="you@example.com" />
+          </div>
+          <div class="modal-field">
+            <label for="inqCity">City / Preferred Role</label>
+            <input type="text" id="inqCity" required placeholder="e.g. Mumbai / Senior Therapist" />
+          </div>
+        </div>
+        <div class="modal-field full-span">
+          <label for="inqNotes">Message / Experience</label>
+          <textarea id="inqNotes" rows="3" placeholder="Tell us a little about your background..."></textarea>
+        </div>
+        <button type="submit" class="modal-submit-btn">SUBMIT APPLICATION</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -103,28 +103,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (menuToggle && mainNav) {
     menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.style.display === 'flex';
-      mainNav.style.display = isOpen ? 'none' : 'flex';
-      if (!isOpen) {
-        mainNav.style.flexDirection = 'column';
-        mainNav.style.position = 'absolute';
-        mainNav.style.top = '82px';
-        mainNav.style.left = '0';
-        mainNav.style.width = '100%';
-        mainNav.style.background = 'rgba(7, 7, 10, 0.98)';
-        mainNav.style.padding = '2.5rem 2rem';
-        mainNav.style.borderBottom = '1px solid var(--border-gold)';
-        mainNav.style.gap = '1.5rem';
-        mainNav.style.backdropFilter = 'blur(16px)';
-      }
+      const isOpen = mainNav.classList.toggle('mobile-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     document.querySelectorAll('.nav-link').forEach(link => {
       link.addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-          mainNav.style.display = 'none';
-        }
+        mainNav.classList.remove('mobile-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
       });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1024 && mainNav.classList.contains('mobile-open')) {
+        mainNav.classList.remove('mobile-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
@@ -210,21 +204,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const sizeInput = document.getElementById('sizeRangeInput');
   const sizeDisplayLabel = document.getElementById('sizeDisplayLabel');
   const complexitySelect = document.getElementById('complexitySelect');
-  const placementChips = document.querySelectorAll('#placementChipContainer .chip');
+  const placementSelect = document.getElementById('placementSelect');
   const dynamicPriceLabel = document.getElementById('dynamicPriceLabel');
   const timeEstimateLabel = document.getElementById('timeEstimateLabel');
   const placementSurchargeLabel = document.getElementById('placementSurchargeLabel');
 
-  let currentPlacement = 'Forearm';
+  let currentPlacement = placementSelect ? placementSelect.value : 'Forearm';
 
-  placementChips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      placementChips.forEach(c => c.classList.remove('selected'));
-      chip.classList.add('selected');
-      currentPlacement = chip.getAttribute('data-placement');
+  if (placementSelect) {
+    placementSelect.addEventListener('change', () => {
+      currentPlacement = placementSelect.value;
       recalculateEstimate();
     });
-  });
+  }
 
   if (sizeInput && complexitySelect) {
     sizeInput.addEventListener('input', recalculateEstimate);
