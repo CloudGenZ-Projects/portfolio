@@ -302,7 +302,7 @@
   function initRegionToggle() {
     const btn = document.getElementById('regionToggleBtn');
     if (!btn) return;
-    const regions = ['US · USD', 'UK · GBP', 'EU · EUR', 'SG · SGD'];
+    const regions = ['CA · CAD', 'US · USD', 'UK · GBP', 'EU · EUR'];
     let idx = 0;
     btn.addEventListener('click', () => {
       idx = (idx + 1) % regions.length;
