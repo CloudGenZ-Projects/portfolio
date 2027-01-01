@@ -2003,8 +2003,12 @@ a {
   font-weight: 700;
 }
 
+.nav-mobile-login {
+  display: none;
+}
+
 /* ==========================================================================
-   Responsive Breakpoints (Tablet & Low-End to High-End Mobile)
+   Responsive Breakpoints (Tablet, Large/Small Mobile & All Foldable Phones)
    ========================================================================== */
 @media (max-width: 1024px) {
   .nav-pill {
@@ -2015,26 +2019,41 @@ a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .nav-pill.mobile-open {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    gap: 4px;
     position: absolute;
     top: calc(100% + 6px);
-    left: 16px;
-    right: 16px;
-    padding: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 14px;
     z-index: 99;
     box-shadow: var(--shadow-lg);
-    max-height: 75vh;
+    max-height: 78vh;
     overflow-y: auto;
+    border-radius: 18px;
   }
 
   .nav-pill.mobile-open .nav-link {
     width: 100%;
-    padding: 11px 14px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+  }
+
+  .nav-pill.mobile-open .nav-mobile-login {
+    display: inline-flex;
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+    margin-top: 8px;
   }
 
   .hero-grid,
@@ -2292,10 +2311,15 @@ a {
   }
 }
 
-/* Low-End Compact Mobile (320px - 390px) */
+/* Low-End & Foldable Cover Displays (280px - 390px) */
 @media (max-width: 390px) {
   .container {
     padding: 0 12px;
+  }
+
+  .header-inner {
+    min-height: 60px;
+    gap: 8px;
   }
 
   .brand {
@@ -2305,6 +2329,7 @@ a {
   .brand-seal {
     width: 34px;
     height: 34px;
+    flex-shrink: 0;
   }
 
   .brand-text strong {
@@ -2316,24 +2341,64 @@ a {
     letter-spacing: 0.1em;
   }
 
-  .header-actions .btn {
-    padding: 8px 12px;
-    font-size: 0.8rem;
-  }
-
   .hero-title {
-    font-size: 1.85rem;
+    font-size: clamp(1.58rem, 7.2vw, 1.88rem);
+    line-height: 1.12;
   }
 
   .section-title {
-    font-size: 1.5rem;
+    font-size: clamp(1.35rem, 6vw, 1.55rem);
+  }
+
+  .doc-card-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .doc-meta-row {
+    font-size: 0.8rem;
+    gap: 8px;
+  }
+
+  .phone-frame {
+    max-width: 100%;
+    border-radius: 28px;
+    padding: 8px;
+  }
+
+  .phone-screen {
+    min-height: 380px;
+    border-radius: 22px;
   }
 
   .feature-card,
   .testimonial-card,
   .expat-benefit,
   .pdf-tool-card {
-    padding: 18px 15px;
+    padding: 16px 14px;
+  }
+}
+
+/* Narrow Foldables (e.g. 280px - 320px outer cover screens) */
+@media (max-width: 330px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  .brand-text span {
+    display: none;
+  }
+
+  .nav-pill.mobile-open {
+    left: 10px;
+    right: 10px;
+    padding: 12px;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 0.86rem;
   }
 }
 

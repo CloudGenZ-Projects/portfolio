@@ -80,8 +80,17 @@ document.addEventListener('DOMContentLoaded', () => {
       navLinks.forEach((l) => l.classList.remove('active'));
       link.classList.add('active');
       if (mainNav) mainNav.classList.remove('mobile-open');
+      if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
     });
   });
+
+  const mobileLoginBtn = mainNav ? mainNav.querySelector('.nav-mobile-login') : null;
+  if (mobileLoginBtn) {
+    mobileLoginBtn.addEventListener('click', () => {
+      mainNav.classList.remove('mobile-open');
+      if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    });
+  }
 
   /* 4. Interactive 8-Step Walkthrough & Phone Preview */
   const stepData = {
